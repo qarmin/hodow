@@ -77,7 +77,7 @@ impl MappingType {
     }
 
     /// `getRemapSingleConstructionType`: the binary construction type is what is left for `interaction_with_shader_object`.
-    fn from_binary(self) -> bool {
+    fn uses_binary_shaders(self) -> bool {
         self == MappingType::InteractionWithShaderObject
     }
 }
@@ -473,13 +473,13 @@ fn run_mapping(context: &Context<'_>, test_type: MappingType, secondary: bool) -
                 device,
                 vk::ShaderStageFlags::VERTEX,
                 &binaries.get("vert")?,
-                test_type.from_binary(),
+                test_type.uses_binary_shaders(),
             )?,
             frag: make_mapping_shader(
                 device,
                 vk::ShaderStageFlags::FRAGMENT,
                 &binaries.get("frag")?,
-                test_type.from_binary(),
+                test_type.uses_binary_shaders(),
             )?,
         });
     } else {
