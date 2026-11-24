@@ -778,7 +778,7 @@ Then the three things you actually run:
 
 ```bash
 # Regenerate shaders + parameter constants after editing a manifest.
-python3 hodow_cts/scripts/compile_shaders.py --glslang tmp/glslang-build/StandAlone/glslang
+python3 hodow_cts/scripts/compile_shaders.py --glslang tmp/glslang-16.6/bin/glslang
 
 # Regenerate the manifests and case trees that are written by text generators (no glslang, no spirv-as, no cargo), then rerun
 # compile_shaders.py: fragment_shading_barycentric (gen_barycentric_manifest.py), the Vulkan `glsl` shader library

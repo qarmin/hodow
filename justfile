@@ -7,7 +7,7 @@ DEQP_VK := "tmp/VK-GL-CTS/build-vk-headless/external/vulkancts/modules/vulkan/de
 DEQP_GLES2 := "tmp/glcts-build/modules/gles2/deqp-gles2"
 DEQP_GLES3 := "tmp/glcts-build/modules/gles3/deqp-gles3"
 DEQP_GLES31 := "tmp/glcts-build/modules/gles31/deqp-gles31"
-GLSLANG := "tmp/VK-GL-CTS/tmpbuild-glslang/StandAlone/glslang"
+GLSLANG := "tmp/glslang-16.6/bin/glslang"
 CTS_DIR := "tmp/VK-GL-CTS"
 GLCTS := "tmp/glcts-build/external/openglcts/modules/glcts"
 
