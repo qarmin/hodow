@@ -135,6 +135,12 @@ def collect() -> dict:
         found[key_map["fs"]] = {"kind": "fs", "flags": dict(flags)}
         found[key_map["cs"]] = {"kind": "cs", "flags": dict(flags), "samples": 4, "extent": (32, 33)}
         found[key_map["vs"]] = {"kind": "vs", "flags": dict(flags), "vtx_depth": vtx_depth}
+    # misc_tests.garbage_color_attachment: 32x33, 1 sample, a vertex shader that does not write the rate
+    flags = case_flags("basic", "vs", False)
+    key_map, vtx_depth = keys(flags, 1, (32, 33))
+    found[key_map["fs"]] = {"kind": "fs", "flags": dict(flags)}
+    found[key_map["cs"]] = {"kind": "cs", "flags": dict(flags), "samples": 1, "extent": (32, 33)}
+    found[key_map["vs"]] = {"kind": "vs", "flags": dict(flags), "vtx_depth": vtx_depth}
     return found
 
 

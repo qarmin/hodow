@@ -82,6 +82,10 @@ pub mod compute_zero_initialize_types;
 /// Upstream: `external/vulkancts/modules/vulkan/descriptor_indexing/vktDescriptorIndexingMiscTests.cpp`
 pub mod descriptor_indexing_misc;
 
+/// Cases for `descriptor_indexing/sets_tests`.
+/// Upstream: `external/vulkancts/modules/vulkan/descriptor_indexing/vktDescriptorSetsIndexingTests.cpp`
+pub mod descriptor_indexing_sets;
+
 /// Cases for `dgc/compute_get_info_tests`.
 /// Upstream: `external/vulkancts/modules/vulkan/device_generated_commands/vktDGCComputeGetInfoTestsExt.cpp`
 pub mod dgc_compute_get_info;
@@ -465,6 +469,10 @@ pub mod spirv_assembly_float_controls2;
 /// Cases for `spirv_assembly/float_controls2_tests`.
 /// Upstream: `external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmFloatControls2Tests.cpp`
 pub mod spirv_assembly_float_controls2_graphics;
+
+/// Cases for `spirv_assembly/float_controls_tests`.
+/// Upstream: `external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmFloatControlsTests.cpp`
+pub mod spirv_assembly_float_controls_settings;
 
 /// Cases for `spirv_assembly/fma_tests`.
 /// Upstream: `external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmFmaTests.cpp`

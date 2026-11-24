@@ -61,6 +61,29 @@ BLEND_FRAG = (
     "}\n"
 )
 
+MAPPING_SO_FRAG = (
+    "#version 450\n"
+    "layout(location = 0) out vec4 outColor0;\n"
+    "layout(location = 1) out vec4 outColor1;\n"
+    "layout(location = 2) out vec4 outColor2;\n"
+    "void main()\n{\n"
+    "  outColor0 = vec4(1.0, 0.0, 1.0, 1.0);\n"
+    "  outColor1 = vec4(1.0, 1.0, 0.0, 1.0);\n"
+    "  outColor2 = vec4(0.0, 1.0, 1.0, 1.0);\n"
+    "}\n"
+)
+
+MAPPING_GPL_FRAG = (
+    "#version 450\n"
+    "layout(input_attachment_index = 0, binding = 0) uniform subpassInput inColor0;\n"
+    "layout(input_attachment_index = 1, binding = 1) uniform subpassInput inColor1;\n"
+    "layout(input_attachment_index = 2, binding = 2) uniform subpassInput inColor2;\n"
+    "layout(location = 3) out vec4 outColor;\n"
+    "void main()\n{\n"
+    "  outColor = subpassLoad(inColor0) + subpassLoad(inColor2);\n"
+    "}\n"
+)
+
 FRAG_ONLY_COLOR_0 = (
     "#version 450\n"
     "layout(location = 0) out uint outColor0;\n"
@@ -269,6 +292,8 @@ def main() -> None:
     add("large_index", "frag1", same_index_frag(True))
 
     add("blend", "frag", BLEND_FRAG)
+    add("mapping_so", "frag", MAPPING_SO_FRAG)
+    add("mapping_gpl", "frag", MAPPING_GPL_FRAG)
     add("frag_only_color", "frag0", FRAG_ONLY_COLOR_0)
     add("frag_only_color", "frag1", FRAG_ONLY_COLOR_1)
     add("feedback_loop", "frag", FEEDBACK_FRAG)

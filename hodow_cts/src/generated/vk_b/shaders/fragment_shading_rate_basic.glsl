@@ -282,6 +282,22 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void main()
 {
    for (int i = 0; i < 1; ++i) {
+      uint idx = ((gl_GlobalInvocationID.z * 33 + gl_GlobalInvocationID.y) * 32 + gl_GlobalInvocationID.x) * 1 + i;
+      colorbuf.b[idx] = texelFetch(colorTex, ivec3(gl_GlobalInvocationID.xyz), i);
+   }
+}
+#version 450 core
+#extension GL_EXT_samplerless_texture_functions : enable
+layout(set = 0, binding = 1) uniform utexture2DArray colorTex;
+layout(set = 0, binding = 2, std430) buffer Block0 { uvec4 b[]; } colorbuf;
+layout(set = 0, binding = 4, std430) buffer Block1 { float b[]; } depthbuf;
+layout(set = 0, binding = 5, std430) buffer Block2 { uint b[]; } stencilbuf;
+layout(set = 0, binding = 6) uniform texture2DArray depthTex;
+layout(set = 0, binding = 7) uniform utexture2DArray stencilTex;
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+void main()
+{
+   for (int i = 0; i < 1; ++i) {
       uint idx = ((gl_GlobalInvocationID.z * 35 + gl_GlobalInvocationID.y) * 33 + gl_GlobalInvocationID.x) * 1 + i;
       colorbuf.b[idx] = texelFetch(colorTex, ivec3(gl_GlobalInvocationID.xyz), i);
    }

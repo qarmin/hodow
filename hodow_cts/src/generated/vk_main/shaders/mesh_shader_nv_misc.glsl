@@ -1202,6 +1202,71 @@ void main ()
     triangleColor[0] = vec4(0.0, 0.0, td.values[0] + pc.values[0], td.values[1] + pc.values[1]);
 }
 #version 450
+
+layout (location=0) in  vec4 inColor;
+layout (location=0) out vec4 outColor;
+
+void main ()
+{
+    outColor = inColor;
+}
+#version 450
+
+layout (push_constant, std430) uniform PushConstantBlock {
+    vec4 color;
+    uint firstVertex;
+} pc;
+layout (location=0) out vec4 outColor;
+layout (location=0) in  vec4 inPos;
+
+void main ()
+{
+    gl_Position = inPos;
+    outColor    = pc.color;
+}
+#version 450
+#extension GL_NV_mesh_shader : enable
+
+layout (push_constant, std430) uniform PushConstantBlock {
+    vec4 color;
+    uint firstVertex;
+} pc;
+
+layout (local_size_x=2) in;
+layout (triangles) out;
+layout (max_vertices=4, max_primitives=2) out;
+
+layout (location=0) out vec4 outColor[];
+
+layout (set=0, binding=0) readonly buffer VertexBlock {
+    vec4 positions[];
+} vertexData;
+
+void main ()
+{
+    // Emit 4 vertices starting at firstVertex, 2 per invocation.
+    gl_PrimitiveCountNV = 2u;
+    
+    const uint localVertexOffset = 2u * gl_LocalInvocationIndex;
+    const uint firstLocalVertex  = pc.firstVertex + localVertexOffset;
+    const uint localIndexOffset  = 3u * gl_LocalInvocationIndex;
+
+    for (uint i = 0; i < 2; ++i)
+    {
+        gl_MeshVerticesNV[localVertexOffset + i].gl_Position = vertexData.positions[firstLocalVertex + i];
+        outColor[localVertexOffset + i] = pc.color;
+    }
+
+    // Emit 2 primitives, 1 per invocation.
+    const uint indices[] = uint[](0, 1, 2, 2, 1, 3);
+
+    for (uint i = 0; i < 3; ++i)
+    {
+        const uint pos = localIndexOffset + i;
+        gl_PrimitiveIndicesNV[pos] = indices[pos];
+    }
+}
+#version 450
 #extension GL_NV_mesh_shader : enable
 
 layout(local_size_x=32) in;

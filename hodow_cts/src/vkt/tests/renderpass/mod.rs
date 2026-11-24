@@ -18,6 +18,7 @@ pub mod dynamic_rendering_depth_stencil_resolve_tests;
 pub mod dynamic_rendering_local_read_basic_tests;
 pub mod dynamic_rendering_local_read_extra_tests;
 pub mod dynamic_rendering_local_read_maint10_tests;
+pub mod dynamic_rendering_local_read_mapping_tests;
 pub mod dynamic_rendering_local_read_tests;
 pub mod dynamic_rendering_multiview_clear_tests;
 pub mod dynamic_rendering_random_tests;

@@ -199,12 +199,68 @@ def dyn_frag(swizzle):
     )
 
 
+MIX_MESH_COMMON = (
+    "layout (set=0, binding=0, std430) readonly buffer VertBuffer0 {\n"
+    "    vec4 position[];\n"
+    "} vb0;\n"
+    "layout (set=0, binding=1, std430) readonly buffer VertBuffer1 {\n"
+    "    vec4 position[];\n"
+    "} vb1;\n"
+    "layout (push_constant, std430) uniform PushConstantBlock {\n"
+    "    uint firstVertex;\n"
+    "} pc;\n"
+)
+
+MIX_MESH_POINTS = (
+    "#version 460\n"
+    "#extension GL_EXT_mesh_shader : enable\n"
+    "layout (local_size_x=1) in;\n"
+    "layout (points) out;\n"
+    "layout (max_vertices=1, max_primitives=1) out;\n"
+    + MIX_MESH_COMMON
+    + "uint getWorkGroupIndex (void) {\n"
+    "    const uint workGroupIndex = gl_NumWorkGroups.x * gl_NumWorkGroups.y * gl_WorkGroupID.z +\n"
+    "                                gl_NumWorkGroups.x * gl_WorkGroupID.y +\n"
+    "                                gl_WorkGroupID.x;\n"
+    "    return workGroupIndex;\n"
+    "}\n"
+    "void main(void) {\n"
+    "    const uint wgIndex = getWorkGroupIndex();\n"
+    "    const uint vertIdx = wgIndex + pc.firstVertex;\n"
+    "    SetMeshOutputsEXT(1, 1);\n"
+    "    gl_MeshVerticesEXT[0].gl_Position = vb0.position[vertIdx];\n"
+    "    gl_MeshVerticesEXT[0].gl_PointSize = 1.0;\n"
+    "    gl_PrimitivePointIndicesEXT[0] = 0;\n"
+    "}\n"
+)
+
+MIX_MESH_STRIP = (
+    "#version 460\n"
+    "#extension GL_EXT_mesh_shader : enable\n"
+    "layout (local_size_x=4) in;\n"
+    "layout (triangles) out;\n"
+    "layout (max_vertices=4, max_primitives=2) out;\n"
+    + MIX_MESH_COMMON
+    + "void main(void) {\n"
+    "    SetMeshOutputsEXT(4, 2);\n"
+    "    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_Position = vb1.position[pc.firstVertex + gl_LocalInvocationIndex];\n"
+    "    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_PointSize = 1.0;\n"
+    "    if (gl_LocalInvocationIndex == 0u) {\n"
+    "        gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0, 1, 2);\n"
+    "        gl_PrimitiveTriangleIndicesEXT[1] = uvec3(2, 1, 3);\n"
+    "    }\n"
+    "}\n"
+)
+
+
 FILES = {
     "misc_dyn_vtx_vert.vert": DYN_VERT,
     "misc_dyn_vtx_frag0.frag": dyn_frag("rgba"),
     "misc_dyn_vtx_frag1.frag": dyn_frag("abgr"),
     "misc_mix_vert.vert": MIX_VERT,
     "misc_mix_frag.frag": MIX_FRAG,
+    "misc_mix_points.mesh": MIX_MESH_POINTS,
+    "misc_mix_strip.mesh": MIX_MESH_STRIP,
     "misc_rebind_vert.vert": REBIND_VERT,
     "misc_rebind_frag_normal.frag": REBIND_FRAG_NORMAL,
     "misc_rebind_frag_dgc0.frag": rebind_frag_dgc("1.0"),
@@ -228,6 +284,10 @@ for _key, _colors in REUSE_COLORS.items():
 MIX_CASE = (
     '\n[[case]]\nname = "mix_normal_dgc"\nrust_const = "MIX_NORMAL_DGC"\nrust_type = "SharedProgram"\n'
     'programs = [ { name = "vert", template = "dgc/misc_mix_vert.vert", stage = "vert" }, '
+    '{ name = "frag", template = "dgc/misc_mix_frag.frag", stage = "frag" } ]\n'
+    '\n[[case]]\nname = "mix_normal_dgc_mesh"\nrust_const = "MIX_NORMAL_DGC_MESH"\nrust_type = "SharedProgram"\n'
+    'programs = [ { name = "mesh-points", template = "dgc/misc_mix_points.mesh", stage = "mesh", spirv_version = "spirv1.4" }, '
+    '{ name = "mesh-strip", template = "dgc/misc_mix_strip.mesh", stage = "mesh", spirv_version = "spirv1.4" }, '
     '{ name = "frag", template = "dgc/misc_mix_frag.frag", stage = "frag" } ]\n'
 )
 

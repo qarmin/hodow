@@ -23,6 +23,7 @@ pub mod dot_product_tests;
 pub mod early_fragment_cases;
 pub mod early_fragment_tests;
 pub mod float_controls2_tests;
+pub mod float_controls_tests;
 pub mod fma_tests;
 pub mod function_params_tests;
 pub mod graphics_shader_case;

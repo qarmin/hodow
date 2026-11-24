@@ -9,16 +9,18 @@
 // Licensed under the Apache License, Version 2.0 (see LICENSE at the repo root).
 //
 // Modifications: rewritten in Rust for hodow_cts. The programs are in `shaders/manifest/dgc_graphics_misc.toml` (case `dyn_vtx_input`,
-// `scripts/gen_dgc_graphics_misc_manifest.py`). Only the monolithic `dynamic_vertex_input_monolithic[_execution_set]` cases are here (the
-// library and shader object constructions stay gated stubs); the pipelines come from `make_mix_pipeline` of the mix tests with the vertex input
-// and the binding strides as dynamic state. Vertex input binding divisors are 1 (the spec requires it for per-vertex rates; upstream uses 0).
+// `scripts/gen_dgc_graphics_misc_manifest.py`). The monolithic `dynamic_vertex_input_monolithic[_execution_set]` cases and the
+// shader object ones (`unlinked_spirv`) and the `fast_lib` / `optimized_lib` ones are here; the pipelines come from `build_draw_pipeline_with_input` of the
+// draw tests with the vertex input and the binding strides as dynamic state, the shader objects are bound inside dynamic rendering. Vertex input binding divisors are 1 (the spec requires it for per-vertex rates; upstream uses 0).
 //
 // Check dynamic vertex input combined with DGC: 2x2 framebuffer, two executes with different vertex input states (one binding with two
 // attributes for the top row, two bindings with separate attributes for the bottom row). With an execution set the frag shader of the second
 // column reverses the colour components.
 
 use vulkanalia::prelude::v1_0::*;
-use vulkanalia::vk::{ExtDeviceGeneratedCommandsExtensionDeviceCommands, ExtShaderObjectExtensionDeviceCommands};
+use vulkanalia::vk::{
+    DeviceV1_3, ExtDeviceGeneratedCommandsExtensionDeviceCommands, ExtShaderObjectExtensionDeviceCommands,
+};
 
 use crate::generated::shaders::dgc_graphics_misc::ALL_SHARED_PROGRAM;
 use crate::tcu::{TestError, TestOutcome, TestStatus};
@@ -26,6 +28,7 @@ use crate::vk::cmd_util::{
     begin_command_buffer, begin_render_pass, end_command_buffer, end_render_pass, make_rect_2d,
     submit_commands_and_wait,
 };
+use crate::vk::image_util::{make_image_memory_barrier, make_image_subresource_range};
 use crate::vk::mem_util::{MemoryRequirement, flush_alloc};
 use crate::vk::obj_util::{
     allocate_command_buffer, make_command_pool, make_framebuffer, make_pipeline_layout_with_push_constants,
@@ -34,14 +37,16 @@ use crate::vk::obj_util::{
 pub use crate::vk::programs::SharedProgram;
 use crate::vk::programs::{BinaryCollection, create_shader_module};
 use crate::vkt::tests::dgc::graphics_draw_tests::{
-    copy_image_to_buffer, float_threshold_compare, make_address_buffer, push_back_element,
+    Construction, DrawPipeline, ExtraState, PipelineOptions, StageModules, bind_shader_object_state,
+    bind_shaders_with_nulls, build_draw_pipeline_with_input, copy_image_to_buffer, float_threshold_compare,
+    make_address_buffer, push_back_element,
 };
-use crate::vkt::tests::dgc::graphics_misc_mix_tests::make_mix_pipeline;
 use crate::vkt::tests::dgc::util_ext::{
     DgcBuffer, DgcGenCmdsInfo, ExecutionSetManagerExt, IndirectCommandsLayoutBuilderExt, PreprocessBufferExt,
     check_dgc_ext_support,
 };
 use crate::vkt::tests::draw::util::ImageWithBuffer;
+use crate::vkt::tests::shader_object::util::{ShaderObject, create_shader, shader_create_info};
 use crate::vkt::{Context, TestCase, TestInstance};
 
 type Vec4 = [f32; 4];
@@ -51,6 +56,8 @@ const FRAG_SHADER_COUNT: u32 = 2;
 struct DynVtxCase {
     name: String,
     use_execution_set: bool,
+    shader_objects: bool,
+    construction: Construction,
 }
 
 impl TestCase for DynVtxCase {
@@ -58,7 +65,7 @@ impl TestCase for DynVtxCase {
         &self.name
     }
 
-    /// `DynVtxInputCase::checkSupport` (pipelines)
+    /// `DynVtxInputCase::checkSupport`
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
         let stage_flags = vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT;
         let bind_stages = if self.use_execution_set {
@@ -66,15 +73,28 @@ impl TestCase for DynVtxCase {
         } else {
             vk::ShaderStageFlags::empty()
         };
+        let (bind_stages_pipeline, bind_stages_shader_object) = if self.shader_objects {
+            (vk::ShaderStageFlags::empty(), bind_stages)
+        } else {
+            (bind_stages, vk::ShaderStageFlags::empty())
+        };
         check_dgc_ext_support(
             context,
             stage_flags,
-            bind_stages,
-            vk::ShaderStageFlags::empty(),
+            bind_stages_pipeline,
+            bind_stages_shader_object,
             vk::IndirectCommandsInputModeFlagsEXT::empty(),
             false,
         )?;
-        context.require_device_functionality("VK_EXT_vertex_input_dynamic_state")
+        if self.construction != Construction::Monolithic {
+            context.require_device_functionality("VK_EXT_graphics_pipeline_library")?;
+        }
+        if self.shader_objects {
+            // With shader objects everything is dynamic.
+            context.require_device_functionality("VK_EXT_shader_object")
+        } else {
+            context.require_device_functionality("VK_EXT_vertex_input_dynamic_state")
+        }
     }
 
     fn programs(&self) -> BinaryCollection {
@@ -88,6 +108,8 @@ impl TestCase for DynVtxCase {
         Box::new(DynVtxInstance {
             context,
             use_execution_set: self.use_execution_set,
+            shader_objects: self.shader_objects,
+            construction: self.construction,
         })
     }
 }
@@ -95,6 +117,8 @@ impl TestCase for DynVtxCase {
 struct DynVtxInstance<'a> {
     context: &'a Context<'a>,
     use_execution_set: bool,
+    shader_objects: bool,
+    construction: Construction,
 }
 
 /// A vertex of `PositionColor`: padding, position, padding, colour (16 bytes each).
@@ -124,6 +148,8 @@ impl TestInstance for DynVtxInstance<'_> {
     fn iterate(&mut self) -> TestOutcome {
         let context = self.context;
         let use_execution_set = self.use_execution_set;
+        let shader_objects = self.shader_objects;
+        let construction = self.construction;
         let device = context.get_device();
         let queue = context.get_universal_queue();
         let fb_extent = 2u32;
@@ -193,7 +219,11 @@ impl TestInstance for DynVtxInstance<'_> {
         if use_execution_set {
             cmds_layout_builder.add_execution_set_token(
                 0,
-                vk::IndirectExecutionSetInfoTypeEXT::PIPELINES,
+                if shader_objects {
+                    vk::IndirectExecutionSetInfoTypeEXT::SHADER_OBJECTS
+                } else {
+                    vk::IndirectExecutionSetInfoTypeEXT::PIPELINES
+                },
                 shader_stages,
             );
         }
@@ -218,31 +248,94 @@ impl TestInstance for DynVtxInstance<'_> {
             frag_modules.push(create_shader_module(device, binaries.get(&format!("frag{i}"))?)?);
         }
 
-        let mut pipelines = Vec::new();
-        for frag_module in &frag_modules {
-            pipelines.push(make_mix_pipeline(
+        let shader_flags = if use_execution_set {
+            vk::ShaderCreateFlagsEXT::INDIRECT_BINDABLE
+        } else {
+            vk::ShaderCreateFlagsEXT::empty()
+        };
+        let make_shader_object = |stage: vk::ShaderStageFlags, name: &str| {
+            let binary = binaries.get(name)?;
+            let create_info = shader_create_info(
+                shader_flags,
+                stage,
+                if stage == vk::ShaderStageFlags::VERTEX {
+                    vk::ShaderStageFlags::FRAGMENT
+                } else {
+                    vk::ShaderStageFlags::empty()
+                },
+                vk::ShaderCodeTypeEXT::SPIRV,
+                std::mem::size_of_val(binary.spirv),
+                binary.spirv.as_ptr().cast(),
+                &[],
+                &[],
+            );
+            create_shader(device, &create_info)
+        };
+        let mut vert_shader_object: Option<ShaderObject<'_>> = None;
+        let mut frag_shader_objects: Vec<ShaderObject<'_>> = Vec::new();
+        if shader_objects {
+            vert_shader_object = Some(make_shader_object(vk::ShaderStageFlags::VERTEX, "vert")?);
+            for i in 0..pipeline_count {
+                frag_shader_objects.push(make_shader_object(vk::ShaderStageFlags::FRAGMENT, &format!("frag{i}"))?);
+            }
+        }
+        let vert_shader_handle = vert_shader_object
+            .as_ref()
+            .map_or(vk::ShaderEXT::null(), ShaderObject::get);
+
+        let mut pipelines: Vec<DrawPipeline<'_>> = Vec::new();
+        for frag_module in frag_modules.iter().filter(|_| !shader_objects) {
+            pipelines.push(build_draw_pipeline_with_input(
                 device,
                 *pipeline_layout,
                 *render_pass,
-                *vert_module,
-                **frag_module,
-                fb_extent,
-                vk::PrimitiveTopology::TRIANGLE_STRIP,
-                vk::CullModeFlags::NONE,
-                false,
-                vk::CompareOp::LESS_OR_EQUAL,
-                true,
-                use_execution_set,
-                true,
+                &StageModules {
+                    vert: *vert_module,
+                    tesc: None,
+                    tese: None,
+                    geom: None,
+                    frag: **frag_module,
+                },
+                &PipelineOptions {
+                    extent: (fb_extent, fb_extent),
+                    topology: vk::PrimitiveTopology::TRIANGLE_STRIP,
+                    patch_control_points: 0,
+                    dynamic_stride: true,
+                    dynamic_patch_control_points: false,
+                    no_vertex_input: true,
+                    extra_attribute: false,
+                    indirect_bindable: use_execution_set,
+                    construction,
+                    depth_test: false,
+                    rendering: None,
+                },
+                None,
+                ExtraState {
+                    dynamic_vertex_input: true,
+                    ..Default::default()
+                },
             )?);
         }
 
         let mut ies_manager: Option<ExecutionSetManagerExt<'_>> = None;
         if use_execution_set {
-            let mut manager = ExecutionSetManagerExt::new_pipeline(device, *pipelines[0], pipeline_count)?;
-            for (i, pipeline) in pipelines.iter().enumerate() {
-                manager.add_pipeline(i as u32, **pipeline);
-            }
+            let mut manager = if shader_objects {
+                let stage_infos = [
+                    (vert_shader_handle, Vec::new()),
+                    (frag_shader_objects[0].get(), Vec::new()),
+                ];
+                let mut manager = ExecutionSetManagerExt::new_shader(device, &stage_infos, &[], pipeline_count + 1)?;
+                for (i, frag_shader) in frag_shader_objects.iter().enumerate() {
+                    manager.add_shader(i as u32 + 1, frag_shader.get());
+                }
+                manager
+            } else {
+                let mut manager = ExecutionSetManagerExt::new_pipeline(device, *pipelines[0], pipeline_count)?;
+                for (i, pipeline) in pipelines.iter().enumerate() {
+                    manager.add_pipeline(i as u32, **pipeline);
+                }
+                manager
+            };
             manager.update();
             ies_manager = Some(manager);
         }
@@ -281,7 +374,12 @@ impl TestInstance for DynVtxInstance<'_> {
         for (data, bindings) in row_data.iter_mut().zip([&top_row_bindings, &bottom_row_bindings]) {
             for i in 0..sequence_count {
                 if use_execution_set {
-                    data.push(i);
+                    if shader_objects {
+                        data.push(0); // Vert shader index.
+                        data.push(i + 1); // Frag shader index.
+                    } else {
+                        data.push(i);
+                    }
                 }
                 for binding_cmd in bindings {
                     push_back_element(data, binding_cmd);
@@ -316,20 +414,26 @@ impl TestInstance for DynVtxInstance<'_> {
             dgc_buffers.push(buffer);
         }
 
-        let preprocess_pipeline = if !use_execution_set {
+        let preprocess_pipeline = if !use_execution_set && !shader_objects {
             *pipelines[0]
         } else {
             vk::Pipeline::null()
         };
+        let preprocess_shaders: Vec<vk::ShaderEXT> = if !use_execution_set && shader_objects {
+            vec![vert_shader_handle, frag_shader_objects[0].get()]
+        } else {
+            Vec::new()
+        };
         let mut preprocess_buffers = Vec::new();
         for _ in 0..2 {
-            preprocess_buffers.push(PreprocessBufferExt::new(
+            preprocess_buffers.push(PreprocessBufferExt::new_with_shaders(
                 context,
                 ies_handle,
                 cmds_layout.get(),
                 sequence_count,
                 0,
                 preprocess_pipeline,
+                &preprocess_shaders,
                 0,
             )?);
         }
@@ -339,18 +443,49 @@ impl TestInstance for DynVtxInstance<'_> {
         let cmd_buffer = cmd_buffer_owner.get();
 
         begin_command_buffer(device, cmd_buffer)?;
-        begin_render_pass(
-            device,
-            cmd_buffer,
-            *render_pass,
-            *framebuffer,
-            make_rect_2d(0, 0, fb_extent, fb_extent),
-            vk::ClearValue {
-                color: vk::ClearColorValue {
-                    float32: [0.0, 0.0, 0.0, 1.0],
-                },
+        let render_area = make_rect_2d(0, 0, fb_extent, fb_extent);
+        let clear_value = vk::ClearValue {
+            color: vk::ClearColorValue {
+                float32: [0.0, 0.0, 0.0, 1.0],
             },
-        );
+        };
+        if shader_objects {
+            let to_attachment = make_image_memory_barrier(
+                vk::AccessFlags::empty(),
+                vk::AccessFlags::COLOR_ATTACHMENT_READ | vk::AccessFlags::COLOR_ATTACHMENT_WRITE,
+                vk::ImageLayout::UNDEFINED,
+                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+                color_buffer.image.get(),
+                make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1),
+            );
+            let color_attachment = [vk::RenderingAttachmentInfo::builder()
+                .image_view(*color_buffer.view)
+                .image_layout(vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL)
+                .resolve_mode(vk::ResolveModeFlags::NONE)
+                .load_op(vk::AttachmentLoadOp::CLEAR)
+                .store_op(vk::AttachmentStoreOp::STORE)
+                .clear_value(clear_value)
+                .build()];
+            let rendering_info = vk::RenderingInfo::builder()
+                .render_area(render_area)
+                .layer_count(1)
+                .view_mask(0)
+                .color_attachments(&color_attachment);
+            unsafe {
+                device.cmd_pipeline_barrier(
+                    cmd_buffer,
+                    vk::PipelineStageFlags::TOP_OF_PIPE,
+                    vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+                    vk::DependencyFlags::empty(),
+                    &[] as &[vk::MemoryBarrier],
+                    &[] as &[vk::BufferMemoryBarrier],
+                    &[to_attachment],
+                );
+                device.cmd_begin_rendering(cmd_buffer, &rendering_info);
+            }
+        } else {
+            begin_render_pass(device, cmd_buffer, *render_pass, *framebuffer, render_area, clear_value);
+        }
 
         let binding_descriptions = [
             vk::VertexInputBindingDescription2EXT {
@@ -379,29 +514,73 @@ impl TestInstance for DynVtxInstance<'_> {
         let bind_point = vk::PipelineBindPoint::GRAPHICS;
         let execute_row = |row: usize, attributes: &[vk::VertexInputAttributeDescription2EXT]| {
             unsafe { device.cmd_set_vertex_input_ext(cmd_buffer, &binding_descriptions, attributes) };
-            let cmds_info = DgcGenCmdsInfo::new(
-                shader_stages,
-                ies_handle,
-                cmds_layout.get(),
-                dgc_buffers[row].get_device_address(),
-                dgc_buffers[row].get_size(),
-                preprocess_buffers[row].get_device_address(),
-                preprocess_buffers[row].get_size(),
-                sequence_count,
-                0,
-                0,
-                preprocess_pipeline,
-            );
+            let cmds_info = if shader_objects {
+                DgcGenCmdsInfo::new_with_shaders(
+                    shader_stages,
+                    ies_handle,
+                    cmds_layout.get(),
+                    dgc_buffers[row].get_device_address(),
+                    dgc_buffers[row].get_size(),
+                    preprocess_buffers[row].get_device_address(),
+                    preprocess_buffers[row].get_size(),
+                    sequence_count,
+                    0,
+                    0,
+                    &preprocess_shaders,
+                )
+            } else {
+                DgcGenCmdsInfo::new(
+                    shader_stages,
+                    ies_handle,
+                    cmds_layout.get(),
+                    dgc_buffers[row].get_device_address(),
+                    dgc_buffers[row].get_size(),
+                    preprocess_buffers[row].get_device_address(),
+                    preprocess_buffers[row].get_size(),
+                    sequence_count,
+                    0,
+                    0,
+                    preprocess_pipeline,
+                )
+            };
             unsafe { device.cmd_execute_generated_commands_ext(cmd_buffer, false, cmds_info.get()) };
         };
 
-        unsafe { device.cmd_bind_pipeline(cmd_buffer, bind_point, *pipelines[0]) };
+        // `GraphicsPipelineWrapper::bind`: a pipeline, or a vertex and fragment shader pair with every other state set dynamically.
+        let bind_pipeline = |index: usize| {
+            if shader_objects {
+                bind_shaders_with_nulls(
+                    context,
+                    cmd_buffer,
+                    &[
+                        (vk::ShaderStageFlags::VERTEX, vert_shader_handle),
+                        (vk::ShaderStageFlags::FRAGMENT, frag_shader_objects[index].get()),
+                    ],
+                );
+                bind_shader_object_state(
+                    context,
+                    cmd_buffer,
+                    vk::PrimitiveTopology::TRIANGLE_STRIP,
+                    0,
+                    (fb_extent, fb_extent),
+                    None,
+                );
+            } else {
+                unsafe { device.cmd_bind_pipeline(cmd_buffer, bind_point, *pipelines[index]) };
+            }
+        };
+
+        bind_pipeline(0);
         execute_row(0, &[attribute(0, 0, 16), attribute(1, 0, 48)]);
 
-        unsafe { device.cmd_bind_pipeline(cmd_buffer, bind_point, **pipelines.last().expect("pipelines")) };
+        bind_pipeline(pipeline_count as usize - 1);
         execute_row(1, &[attribute(0, 1, 64), attribute(1, 0, 32)]);
 
-        end_render_pass(device, cmd_buffer);
+        if shader_objects {
+            unsafe { device.cmd_end_rendering(cmd_buffer) };
+        } else {
+            end_render_pass(device, cmd_buffer);
+        }
         copy_image_to_buffer(
             device,
             cmd_buffer,
@@ -435,22 +614,30 @@ impl TestInstance for DynVtxInstance<'_> {
     }
 }
 
-/// The monolithic `dynamic_vertex_input_*` cases, by their full dotted path in `dgc`.
+/// The `dynamic_vertex_input_*` cases, by their full dotted path in `dgc`.
 pub fn create_dgc_graphics_misc_dyn_vtx_tests_ext() -> Vec<(String, Box<dyn TestCase>)> {
-    [false, true]
-        .into_iter()
-        .map(|use_execution_set| {
+    let mut cases: Vec<(String, Box<dyn TestCase>)> = Vec::new();
+    for (suffix, shader_objects, construction) in [
+        ("monolithic", false, Construction::Monolithic),
+        ("fast_lib", false, Construction::FastLinked),
+        ("optimized_lib", false, Construction::LinkTimeOptimized),
+        ("unlinked_spirv", true, Construction::Monolithic),
+    ] {
+        for use_execution_set in [false, true] {
             let name = format!(
-                "dynamic_vertex_input_monolithic{}",
+                "dynamic_vertex_input_{suffix}{}",
                 if use_execution_set { "_execution_set" } else { "" }
             );
-            (
+            cases.push((
                 format!("ext.graphics.misc.{name}"),
                 Box::new(DynVtxCase {
                     name,
                     use_execution_set,
+                    shader_objects,
+                    construction,
                 }) as Box<dyn TestCase>,
-            )
-        })
-        .collect()
+            ));
+        }
+    }
+    cases
 }

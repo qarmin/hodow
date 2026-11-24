@@ -7,8 +7,8 @@
 // Copyright (c) 2014 The Khronos Group Inc.
 // Licensed under the Apache License, Version 2.0 (see LICENSE at the repo root).
 //
-// Modifications: rewritten in Rust for hodow_cts. The `_shader_objects` repetitions of the state switch and unused builtin output cases are registered but report NotPorted,
-// as a graphics pipeline cannot be built from shader objects here.
+// Modifications: rewritten in Rust for hodow_cts. The `_shader_objects` repetitions draw inside dynamic rendering with the shader objects bound by
+// `ShaderObjectDraw`; the reference image of the state switch is still a monolithic pipeline in a render pass.
 // The programs upstream generates from strings are pre-expanded in
 // `shaders/manifest/tessellation_misc_draw.toml`, and the reference PNGs are embedded from `data/tessellation/`. The instanced draw
 // cases (`TessInstancedDrawTestCase`) render their reference with `rr::`.
@@ -57,6 +57,7 @@ use crate::vkt::tests::draw::util::{
     DrawPipelineState, ImageWithBuffer, clear_value_color, create_draw_pipeline, rect_2d,
 };
 use crate::vkt::tests::fragment_ops::copy_image_to_buffer;
+use crate::vkt::tests::pipeline::shader_object_draw::{ShaderObjectDraw, begin_draw, end_draw};
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 const RGBA8: vk::Format = vk::Format::R8G8B8A8_UNORM;
@@ -512,10 +513,7 @@ fn run_state_switch(context: &Context<'_>, params: &SwitchParams) -> TestOutcome
         vk::PolygonMode::FILL
     };
 
-    let pipeline_for = |domain_origin: DomainOrigin,
-                        tesc: vk::ShaderModule,
-                        tese: vk::ShaderModule,
-                        construction: PipelineConstructionType| {
+    let state_for = |domain_origin: DomainOrigin, construction: PipelineConstructionType| {
         let mut state = DrawPipelineState::new(vk::PrimitiveTopology::PATCH_LIST)
             .with_position_input()
             .with_full_viewport(FB_SIZE, FB_SIZE);
@@ -535,7 +533,13 @@ fn run_state_switch(context: &Context<'_>, params: &SwitchParams) -> TestOutcome
             .depth_bias_enable(false)
             .line_width(1.0)
             .build();
-
+        state
+    };
+    let pipeline_for = |domain_origin: DomainOrigin,
+                        tesc: vk::ShaderModule,
+                        tese: vk::ShaderModule,
+                        construction: PipelineConstructionType| {
+        let state = state_for(domain_origin, construction);
         let mut stages = vec![
             (vk::ShaderStageFlags::VERTEX, *vert_module),
             (vk::ShaderStageFlags::TESSELLATION_CONTROL, tesc),
@@ -549,18 +553,51 @@ fn run_state_switch(context: &Context<'_>, params: &SwitchParams) -> TestOutcome
     };
 
     // Create two pipelines varying the tessellation evaluation module and domain origin.
-    let pipeline0 = pipeline_for(
-        params.domain_origin.0,
-        *tesc_module0,
-        *tese_module0,
-        params.construction,
-    )?;
-    let pipeline1 = pipeline_for(
-        params.domain_origin.1,
-        *tesc_module1,
-        *tese_module1,
-        params.construction,
-    )?;
+    let shader_objects_for = |tesc: &str, tese: &str| -> Result<Option<ShaderObjectDraw<'_>>, TestError> {
+        if !params.construction.is_shader_object() {
+            return Ok(None);
+        }
+        let mut stages = vec![
+            (vk::ShaderStageFlags::VERTEX, binaries.get("vert")?),
+            (vk::ShaderStageFlags::TESSELLATION_CONTROL, binaries.get(tesc)?),
+            (vk::ShaderStageFlags::TESSELLATION_EVALUATION, binaries.get(tese)?),
+        ];
+        if params.geometry_shader {
+            stages.push((vk::ShaderStageFlags::GEOMETRY, binaries.get("geom")?));
+        }
+        stages.push((vk::ShaderStageFlags::FRAGMENT, binaries.get("frag")?));
+        Ok(Some(ShaderObjectDraw::new_stages(
+            context,
+            params.construction,
+            stages,
+            &[],
+            &pc_ranges,
+        )?))
+    };
+    let shader_objects0 = shader_objects_for("tesc0", "tese0")?;
+    let shader_objects1 = shader_objects_for("tesc1", "tese1")?;
+    let state0 = state_for(params.domain_origin.0, params.construction);
+    let state1 = state_for(params.domain_origin.1, params.construction);
+    let pipeline0 = if shader_objects0.is_some() {
+        None
+    } else {
+        Some(pipeline_for(
+            params.domain_origin.0,
+            *tesc_module0,
+            *tese_module0,
+            params.construction,
+        )?)
+    };
+    let pipeline1 = if shader_objects1.is_some() {
+        None
+    } else {
+        Some(pipeline_for(
+            params.domain_origin.1,
+            *tesc_module1,
+            *tese_module1,
+            params.construction,
+        )?)
+    };
     // pipeline2 is like pipeline1 but always monolithic, and it's the one used to create the reference image.
     let pipeline2 = pipeline_for(
         params.domain_origin.1,
@@ -619,25 +656,37 @@ fn run_state_switch(context: &Context<'_>, params: &SwitchParams) -> TestOutcome
     {
         let cmd = *cmd_buffer_res;
         begin_command_buffer(device, cmd)?;
-        let info = begin_info(*framebuffer1);
+        begin_draw(
+            device,
+            cmd,
+            shader_objects0.as_ref(),
+            &state0,
+            pipeline0.as_ref().map(|pipeline| **pipeline),
+            *render_pass,
+            *framebuffer1,
+            rect_2d(FB_SIZE, FB_SIZE),
+            &clear_values,
+            &[(result_buffer.image.get(), *result_buffer.view)],
+        );
         unsafe {
-            device.cmd_begin_render_pass(cmd, &info, vk::SubpassContents::INLINE);
             device.cmd_bind_vertex_buffers(cmd, 0, &[vertex_buffer.get()], &[0]);
-            // Draw offscreen first to force tessellation state emission.
-            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline0.get());
         }
         push_offset(cmd, &offscreen_offset);
         unsafe {
             device.cmd_draw(cmd, vertex_count, 1, 0, 0);
-            // Draw onscreen second, changing some tessellation state. Domain origin is not part of the shader state, so we need a full
-            // state rebind to change it.
-            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline1.get());
+        }
+        // Draw onscreen second, changing some tessellation state. Domain origin is not part of the shader state, so we need a full
+        // state rebind to change it.
+        if let Some(shader_objects1) = &shader_objects1 {
+            shader_objects1.bind(cmd, &state1);
+        } else if let Some(pipeline1) = &pipeline1 {
+            unsafe { device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline1.get()) };
         }
         push_offset(cmd, &no_offset);
         unsafe {
             device.cmd_draw(cmd, vertex_count, 1, 0, 0);
-            device.cmd_end_render_pass(cmd);
         }
+        end_draw(device, cmd, shader_objects0.is_some());
         copy_image_to_buffer(
             device,
             cmd,
@@ -1292,18 +1341,38 @@ fn run_unused_builtin_output(context: &Context<'_>, construction: PipelineConstr
         .depth_bias_enable(false)
         .line_width(1.0)
         .build();
-    let pipeline = create_draw_pipeline(
-        device,
-        *pipeline_layout,
-        *render_pass,
-        &[
-            (vk::ShaderStageFlags::VERTEX, *vert_module),
-            (vk::ShaderStageFlags::TESSELLATION_CONTROL, *tesc_module),
-            (vk::ShaderStageFlags::TESSELLATION_EVALUATION, *tese_module),
-            (vk::ShaderStageFlags::FRAGMENT, *frag_module),
-        ],
-        &state,
-    )?;
+    let shader_objects = if construction.is_shader_object() {
+        Some(ShaderObjectDraw::new_stages(
+            context,
+            construction,
+            vec![
+                (vk::ShaderStageFlags::VERTEX, binaries.get("vert")?),
+                (vk::ShaderStageFlags::TESSELLATION_CONTROL, binaries.get("tesc")?),
+                (vk::ShaderStageFlags::TESSELLATION_EVALUATION, binaries.get("tese")?),
+                (vk::ShaderStageFlags::FRAGMENT, binaries.get("frag")?),
+            ],
+            &[],
+            &[],
+        )?)
+    } else {
+        None
+    };
+    let pipeline = if shader_objects.is_some() {
+        None
+    } else {
+        Some(create_draw_pipeline(
+            device,
+            *pipeline_layout,
+            *render_pass,
+            &[
+                (vk::ShaderStageFlags::VERTEX, *vert_module),
+                (vk::ShaderStageFlags::TESSELLATION_CONTROL, *tesc_module),
+                (vk::ShaderStageFlags::TESSELLATION_EVALUATION, *tese_module),
+                (vk::ShaderStageFlags::FRAGMENT, *frag_module),
+            ],
+            &state,
+        )?)
+    };
 
     let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
     let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
@@ -1311,18 +1380,23 @@ fn run_unused_builtin_output(context: &Context<'_>, construction: PipelineConstr
 
     let clear_values = [clear_value_color([0.0, 0.0, 0.0, 1.0])];
     begin_command_buffer(device, cmd)?;
-    let begin_info = vk::RenderPassBeginInfo::builder()
-        .render_pass(*render_pass)
-        .framebuffer(*framebuffer)
-        .render_area(rect_2d(FB_SIZE, FB_SIZE))
-        .clear_values(&clear_values);
+    begin_draw(
+        device,
+        cmd,
+        shader_objects.as_ref(),
+        &state,
+        pipeline.as_ref().map(|pipeline| **pipeline),
+        *render_pass,
+        *framebuffer,
+        rect_2d(FB_SIZE, FB_SIZE),
+        &clear_values,
+        &[(result_buffer.image.get(), *result_buffer.view)],
+    );
     unsafe {
-        device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE);
         device.cmd_bind_vertex_buffers(cmd, 0, &[vertex_buffer.get()], &[0]);
-        device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline.get());
         device.cmd_draw(cmd, vertex_count, 1, 0, 0);
-        device.cmd_end_render_pass(cmd);
     }
+    end_draw(device, cmd, shader_objects.is_some());
     copy_image_to_buffer(
         device,
         cmd,

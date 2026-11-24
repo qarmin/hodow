@@ -371,6 +371,7 @@ impl TestInstance for StatQueryMeshInstance<'_> {
                         rasterizer_discard: false,
                         fast_linked: params.construction == Construction::FastLib,
                         link_time_optimized: false,
+                        ..Default::default()
                     },
                 )?);
             }

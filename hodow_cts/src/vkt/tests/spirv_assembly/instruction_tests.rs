@@ -1752,6 +1752,10 @@ pub fn create_instruction_tests() -> TestCaseGroup {
         insert(&mut compute, &groups, case);
     }
 
+    for (groups, case) in super::float_controls_tests::create_float_controls_cases() {
+        insert(&mut compute, &groups, case);
+    }
+
     for (groups, case) in super::untyped_pointers_tests::create_untyped_pointers_cases() {
         insert(&mut compute, &groups, case);
     }

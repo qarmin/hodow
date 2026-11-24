@@ -1,0 +1,23 @@
+#version 460
+#extension GL_EXT_mesh_shader : enable
+layout (local_size_x=4) in;
+layout (triangles) out;
+layout (max_vertices=4, max_primitives=2) out;
+layout (set=0, binding=0, std430) readonly buffer VertBuffer0 {
+    vec4 position[];
+} vb0;
+layout (set=0, binding=1, std430) readonly buffer VertBuffer1 {
+    vec4 position[];
+} vb1;
+layout (push_constant, std430) uniform PushConstantBlock {
+    uint firstVertex;
+} pc;
+void main(void) {
+    SetMeshOutputsEXT(4, 2);
+    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_Position = vb1.position[pc.firstVertex + gl_LocalInvocationIndex];
+    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_PointSize = 1.0;
+    if (gl_LocalInvocationIndex == 0u) {
+        gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0, 1, 2);
+        gl_PrimitiveTriangleIndicesEXT[1] = uvec3(2, 1, 3);
+    }
+}

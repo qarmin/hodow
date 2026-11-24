@@ -573,8 +573,46 @@ pub static LRB_BLEND: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_LRB_BLEND),
 };
 
-static SPV_LRB_FRAG_ONLY_COLOR_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 26102, 116);
-static SPV_LRB_FRAG_ONLY_COLOR_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 26218, 252);
+static SPV_LRB_MAPPING_SO_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26102, 136);
+static PROGRAMS_LRB_MAPPING_SO: [ProgramBinary; 2] = [
+    ProgramBinary {
+        name: "vert",
+        spirv: SPV_LRB_MAX_INPUT_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 180),
+    },
+    ProgramBinary {
+        name: "frag",
+        spirv: SPV_LRB_MAPPING_SO_FRAG,
+        glsl: glsl_text(GLSL_BLOB, 61351, 272),
+    },
+];
+
+pub static LRB_MAPPING_SO: SharedProgram = SharedProgram {
+    name: "mapping_so",
+    programs: BinaryCollection::new(&PROGRAMS_LRB_MAPPING_SO),
+};
+
+static SPV_LRB_MAPPING_GPL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26238, 191);
+static PROGRAMS_LRB_MAPPING_GPL: [ProgramBinary; 2] = [
+    ProgramBinary {
+        name: "vert",
+        spirv: SPV_LRB_MAX_INPUT_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 180),
+    },
+    ProgramBinary {
+        name: "frag",
+        spirv: SPV_LRB_MAPPING_GPL_FRAG,
+        glsl: glsl_text(GLSL_BLOB, 61623, 366),
+    },
+];
+
+pub static LRB_MAPPING_GPL: SharedProgram = SharedProgram {
+    name: "mapping_gpl",
+    programs: BinaryCollection::new(&PROGRAMS_LRB_MAPPING_GPL),
+};
+
+static SPV_LRB_FRAG_ONLY_COLOR_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 26429, 116);
+static SPV_LRB_FRAG_ONLY_COLOR_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 26545, 252);
 static PROGRAMS_LRB_FRAG_ONLY_COLOR: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -584,12 +622,12 @@ static PROGRAMS_LRB_FRAG_ONLY_COLOR: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "frag0",
         spirv: SPV_LRB_FRAG_ONLY_COLOR_FRAG0,
-        glsl: glsl_text(GLSL_BLOB, 61351, 209),
+        glsl: glsl_text(GLSL_BLOB, 61989, 209),
     },
     ProgramBinary {
         name: "frag1",
         spirv: SPV_LRB_FRAG_ONLY_COLOR_FRAG1,
-        glsl: glsl_text(GLSL_BLOB, 61560, 440),
+        glsl: glsl_text(GLSL_BLOB, 62198, 440),
     },
 ];
 
@@ -598,7 +636,7 @@ pub static LRB_FRAG_ONLY_COLOR: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_LRB_FRAG_ONLY_COLOR),
 };
 
-static SPV_LRB_FEEDBACK_LOOP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26470, 297);
+static SPV_LRB_FEEDBACK_LOOP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26797, 297);
 static PROGRAMS_LRB_FEEDBACK_LOOP: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -608,7 +646,7 @@ static PROGRAMS_LRB_FEEDBACK_LOOP: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
         spirv: SPV_LRB_FEEDBACK_LOOP_FRAG,
-        glsl: glsl_text(GLSL_BLOB, 62000, 343),
+        glsl: glsl_text(GLSL_BLOB, 62638, 343),
     },
 ];
 
@@ -617,8 +655,8 @@ pub static LRB_FEEDBACK_LOOP: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_LRB_FEEDBACK_LOOP),
 };
 
-static SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26767, 326);
-static SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG_INIT: &[u32] = spirv_words(SPIRV_BLOB, 27093, 249);
+static SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 27094, 326);
+static SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG_INIT: &[u32] = spirv_words(SPIRV_BLOB, 27420, 249);
 static PROGRAMS_LRB_FEEDBACK_LOOP_MSAA: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -628,12 +666,12 @@ static PROGRAMS_LRB_FEEDBACK_LOOP_MSAA: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "frag",
         spirv: SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG,
-        glsl: glsl_text(GLSL_BLOB, 62343, 358),
+        glsl: glsl_text(GLSL_BLOB, 62981, 358),
     },
     ProgramBinary {
         name: "frag_init",
         spirv: SPV_LRB_FEEDBACK_LOOP_MSAA_FRAG_INIT,
-        glsl: glsl_text(GLSL_BLOB, 62701, 265),
+        glsl: glsl_text(GLSL_BLOB, 63339, 265),
     },
 ];
 
@@ -642,7 +680,7 @@ pub static LRB_FEEDBACK_LOOP_MSAA: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_LRB_FEEDBACK_LOOP_MSAA),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 15] = [
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 17] = [
     &LRB_MAX_INPUT,
     &LRB_MAX_REMAPPED,
     &LRB_UNUSED_WRITTEN,
@@ -655,6 +693,8 @@ pub static ALL_SHARED_PROGRAM: [&SharedProgram; 15] = [
     &LRB_SAME_INDEX,
     &LRB_LARGE_INDEX,
     &LRB_BLEND,
+    &LRB_MAPPING_SO,
+    &LRB_MAPPING_GPL,
     &LRB_FRAG_ONLY_COLOR,
     &LRB_FEEDBACK_LOOP,
     &LRB_FEEDBACK_LOOP_MSAA,

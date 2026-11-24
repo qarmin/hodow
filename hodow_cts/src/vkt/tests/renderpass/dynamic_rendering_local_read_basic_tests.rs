@@ -8,7 +8,7 @@
 // Copyright (c) 2023 Valve Corporation.
 // Licensed under the Apache License, Version 2.0 (see LICENSE at the repo root).
 //
-// Modifications: rewritten in Rust for hodow_cts. `LocalReadTestCase` for the test types `BasicLocalReadTestInstance` runs: max_input_attachments,
+// Modifications: rewritten in Rust for hodow_cts. `LocalReadTestCase` for the test types `BasicLocalReadTestInstance` runs (the mapping ones are in `dynamic_rendering_local_read_mapping_tests.rs`): max_input_attachments,
 // max_attachments_remapped_repeatedly, input_attachments_without_mapping, unused_writen_discarded, the six depth_stencil_*/depth_mapping_* cases and
 // the color_write_enable and extended_dynamic_state3 interactions. The pipelines are monolithic and built without `GraphicsPipelineWrapper`, and
 // the log of the color attachments after a failure is dropped. With `secondary` every draw is recorded in a secondary command buffer.
@@ -21,6 +21,7 @@ use vulkanalia::vk::{
 };
 
 use super::dynamic_rendering_local_read_extra_tests::{ExtraLocalReadTestCase, ExtraType};
+use super::dynamic_rendering_local_read_mapping_tests::{MappingLocalReadTestCase, MappingType};
 use crate::generated::shaders::renderpass_local_read_basic::{
     LRB_COLOR_WRITE, LRB_DEPTH_NOT_STENCIL, LRB_DS_DEPTH_CLEAR, LRB_DS_NO_INDEX, LRB_DS_STENCIL_CLEAR, LRB_LARGE_INDEX,
     LRB_MAX_INPUT, LRB_MAX_REMAPPED, LRB_SAME_INDEX, LRB_UNUSED_WRITTEN, LRB_WITHOUT_MAPPING,
@@ -1359,7 +1360,7 @@ fn run_basic(context: &Context<'_>, test_type: BasicType, mut config: Config, se
 enum Kind {
     Basic(BasicType),
     Extra(ExtraType),
-    NotPorted,
+    Mapping(MappingType),
 }
 
 /// `testConfigs` of `createDynamicRenderingLocalReadTests`, in upstream's order
@@ -1403,17 +1404,35 @@ const TEST_CONFIGS: [(&str, Kind); 22] = [
         "interaction_with_color_write_enable",
         Kind::Basic(BasicType::InteractionWithColorWriteEnable),
     ),
-    ("interaction_with_graphics_pipeline_library", Kind::NotPorted),
+    (
+        "interaction_with_graphics_pipeline_library",
+        Kind::Mapping(MappingType::InteractionWithGraphicsPipelineLibrary),
+    ),
     (
         "interaction_with_extended_dynamic_state3",
         Kind::Basic(BasicType::InteractionWithExtendedDynamicState3),
     ),
-    ("interaction_with_shader_object", Kind::NotPorted),
-    ("remap_single_attachment_monolithic", Kind::NotPorted),
-    ("remap_single_attachment_fast_lib", Kind::NotPorted),
-    ("remap_single_attachment_shader_object", Kind::NotPorted),
+    (
+        "interaction_with_shader_object",
+        Kind::Mapping(MappingType::InteractionWithShaderObject),
+    ),
+    (
+        "remap_single_attachment_monolithic",
+        Kind::Mapping(MappingType::RemapSingleMonolithic),
+    ),
+    (
+        "remap_single_attachment_fast_lib",
+        Kind::Mapping(MappingType::RemapSingleFastLib),
+    ),
+    (
+        "remap_single_attachment_shader_object",
+        Kind::Mapping(MappingType::RemapSingleShaderObject),
+    ),
     ("feedback_loop", Kind::Extra(ExtraType::FeedbackLoop)),
-    ("feedback_loop_with_shader_object", Kind::NotPorted),
+    (
+        "feedback_loop_with_shader_object",
+        Kind::Extra(ExtraType::FeedbackLoopShaderObject),
+    ),
     ("feedback_loop_msaa", Kind::Extra(ExtraType::FeedbackLoopMsaa)),
     ("frag_shader_only_color", Kind::Extra(ExtraType::FragShaderOnlyColor)),
 ];
@@ -1480,8 +1499,12 @@ pub fn add_local_read_test_configs(group: &mut TestCaseGroup, secondary: bool) {
                     secondary,
                 }) as Box<dyn TestCase>);
             }
-            Kind::NotPorted => {
-                group.add_child(Box::new(NotPortedLocalReadCase { name }) as Box<dyn TestCase>);
+            Kind::Mapping(test_type) => {
+                group.add_child(Box::new(MappingLocalReadTestCase {
+                    name,
+                    test_type,
+                    secondary,
+                }) as Box<dyn TestCase>);
             }
         }
     }

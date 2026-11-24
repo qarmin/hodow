@@ -203,11 +203,23 @@ pub static CS_S1_W256_H256_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S1_W256_H256_D1),
 };
 
-static SPV_CS_S1_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9496, 545);
+static SPV_CS_S1_W32_H33_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9496, 545);
+static PROGRAMS_CS_S1_W32_H33_D0: [ProgramBinary; 1] = [ProgramBinary {
+    name: "comp",
+    spirv: SPV_CS_S1_W32_H33_D0_COMP,
+    glsl: glsl_text(GLSL_BLOB, 14468, 812),
+}];
+
+pub static CS_S1_W32_H33_D0: SharedProgram = SharedProgram {
+    name: "cs_s1_w32_h33_d0",
+    programs: BinaryCollection::new(&PROGRAMS_CS_S1_W32_H33_D0),
+};
+
+static SPV_CS_S1_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10041, 545);
 static PROGRAMS_CS_S1_W33_H35_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S1_W33_H35_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 14468, 812),
+    glsl: glsl_text(GLSL_BLOB, 15280, 812),
 }];
 
 pub static CS_S1_W33_H35_D0: SharedProgram = SharedProgram {
@@ -215,11 +227,11 @@ pub static CS_S1_W33_H35_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S1_W33_H35_D0),
 };
 
-static SPV_CS_S1_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10041, 639);
+static SPV_CS_S1_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10586, 639);
 static PROGRAMS_CS_S1_W33_H35_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S1_W33_H35_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 15280, 986),
+    glsl: glsl_text(GLSL_BLOB, 16092, 986),
 }];
 
 pub static CS_S1_W33_H35_D1: SharedProgram = SharedProgram {
@@ -227,11 +239,11 @@ pub static CS_S1_W33_H35_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S1_W33_H35_D1),
 };
 
-static SPV_CS_S1_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10680, 541);
+static SPV_CS_S1_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11225, 541);
 static PROGRAMS_CS_S1_W4_H4_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S1_W4_H4_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 16266, 810),
+    glsl: glsl_text(GLSL_BLOB, 17078, 810),
 }];
 
 pub static CS_S1_W4_H4_D0: SharedProgram = SharedProgram {
@@ -239,11 +251,11 @@ pub static CS_S1_W4_H4_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S1_W4_H4_D0),
 };
 
-static SPV_CS_S1_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11221, 635);
+static SPV_CS_S1_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11766, 635);
 static PROGRAMS_CS_S1_W4_H4_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S1_W4_H4_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 17076, 984),
+    glsl: glsl_text(GLSL_BLOB, 17888, 984),
 }];
 
 pub static CS_S1_W4_H4_D1: SharedProgram = SharedProgram {
@@ -251,11 +263,11 @@ pub static CS_S1_W4_H4_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S1_W4_H4_D1),
 };
 
-static SPV_CS_S2_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11856, 549);
+static SPV_CS_S2_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12401, 549);
 static PROGRAMS_CS_S2_W151_H431_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W151_H431_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 18060, 820),
+    glsl: glsl_text(GLSL_BLOB, 18872, 820),
 }];
 
 pub static CS_S2_W151_H431_D0: SharedProgram = SharedProgram {
@@ -263,11 +275,11 @@ pub static CS_S2_W151_H431_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W151_H431_D0),
 };
 
-static SPV_CS_S2_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12405, 643);
+static SPV_CS_S2_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12950, 643);
 static PROGRAMS_CS_S2_W151_H431_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W151_H431_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 18880, 994),
+    glsl: glsl_text(GLSL_BLOB, 19692, 994),
 }];
 
 pub static CS_S2_W151_H431_D1: SharedProgram = SharedProgram {
@@ -275,11 +287,11 @@ pub static CS_S2_W151_H431_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W151_H431_D1),
 };
 
-static SPV_CS_S2_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13048, 541);
+static SPV_CS_S2_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13593, 541);
 static PROGRAMS_CS_S2_W1_H1_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W1_H1_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 19874, 816),
+    glsl: glsl_text(GLSL_BLOB, 20686, 816),
 }];
 
 pub static CS_S2_W1_H1_D0: SharedProgram = SharedProgram {
@@ -287,11 +299,11 @@ pub static CS_S2_W1_H1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W1_H1_D0),
 };
 
-static SPV_CS_S2_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13589, 635);
+static SPV_CS_S2_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14134, 635);
 static PROGRAMS_CS_S2_W1_H1_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W1_H1_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 20690, 990),
+    glsl: glsl_text(GLSL_BLOB, 21502, 990),
 }];
 
 pub static CS_S2_W1_H1_D1: SharedProgram = SharedProgram {
@@ -299,11 +311,11 @@ pub static CS_S2_W1_H1_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W1_H1_D1),
 };
 
-static SPV_CS_S2_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14224, 545);
+static SPV_CS_S2_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14769, 545);
 static PROGRAMS_CS_S2_W256_H256_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W256_H256_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 21680, 820),
+    glsl: glsl_text(GLSL_BLOB, 22492, 820),
 }];
 
 pub static CS_S2_W256_H256_D0: SharedProgram = SharedProgram {
@@ -311,11 +323,11 @@ pub static CS_S2_W256_H256_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W256_H256_D0),
 };
 
-static SPV_CS_S2_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14769, 639);
+static SPV_CS_S2_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15314, 639);
 static PROGRAMS_CS_S2_W256_H256_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W256_H256_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 22500, 994),
+    glsl: glsl_text(GLSL_BLOB, 23312, 994),
 }];
 
 pub static CS_S2_W256_H256_D1: SharedProgram = SharedProgram {
@@ -323,11 +335,11 @@ pub static CS_S2_W256_H256_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W256_H256_D1),
 };
 
-static SPV_CS_S2_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15408, 549);
+static SPV_CS_S2_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15953, 549);
 static PROGRAMS_CS_S2_W33_H35_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W33_H35_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 23494, 818),
+    glsl: glsl_text(GLSL_BLOB, 24306, 818),
 }];
 
 pub static CS_S2_W33_H35_D0: SharedProgram = SharedProgram {
@@ -335,11 +347,11 @@ pub static CS_S2_W33_H35_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W33_H35_D0),
 };
 
-static SPV_CS_S2_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15957, 643);
+static SPV_CS_S2_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 16502, 643);
 static PROGRAMS_CS_S2_W33_H35_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W33_H35_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 24312, 992),
+    glsl: glsl_text(GLSL_BLOB, 25124, 992),
 }];
 
 pub static CS_S2_W33_H35_D1: SharedProgram = SharedProgram {
@@ -347,11 +359,11 @@ pub static CS_S2_W33_H35_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W33_H35_D1),
 };
 
-static SPV_CS_S2_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 16600, 545);
+static SPV_CS_S2_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 17145, 545);
 static PROGRAMS_CS_S2_W4_H4_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W4_H4_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 25304, 816),
+    glsl: glsl_text(GLSL_BLOB, 26116, 816),
 }];
 
 pub static CS_S2_W4_H4_D0: SharedProgram = SharedProgram {
@@ -359,11 +371,11 @@ pub static CS_S2_W4_H4_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W4_H4_D0),
 };
 
-static SPV_CS_S2_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 17145, 639);
+static SPV_CS_S2_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 17690, 639);
 static PROGRAMS_CS_S2_W4_H4_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S2_W4_H4_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 26120, 990),
+    glsl: glsl_text(GLSL_BLOB, 26932, 990),
 }];
 
 pub static CS_S2_W4_H4_D1: SharedProgram = SharedProgram {
@@ -371,11 +383,11 @@ pub static CS_S2_W4_H4_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S2_W4_H4_D1),
 };
 
-static SPV_CS_S4_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 17784, 553);
+static SPV_CS_S4_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 18329, 553);
 static PROGRAMS_CS_S4_W151_H431_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W151_H431_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 27110, 820),
+    glsl: glsl_text(GLSL_BLOB, 27922, 820),
 }];
 
 pub static CS_S4_W151_H431_D0: SharedProgram = SharedProgram {
@@ -383,11 +395,11 @@ pub static CS_S4_W151_H431_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W151_H431_D0),
 };
 
-static SPV_CS_S4_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 18337, 647);
+static SPV_CS_S4_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 18882, 647);
 static PROGRAMS_CS_S4_W151_H431_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W151_H431_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 27930, 994),
+    glsl: glsl_text(GLSL_BLOB, 28742, 994),
 }];
 
 pub static CS_S4_W151_H431_D1: SharedProgram = SharedProgram {
@@ -395,11 +407,11 @@ pub static CS_S4_W151_H431_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W151_H431_D1),
 };
 
-static SPV_CS_S4_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 18984, 545);
+static SPV_CS_S4_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 19529, 545);
 static PROGRAMS_CS_S4_W1_H1_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W1_H1_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 28924, 816),
+    glsl: glsl_text(GLSL_BLOB, 29736, 816),
 }];
 
 pub static CS_S4_W1_H1_D0: SharedProgram = SharedProgram {
@@ -407,11 +419,11 @@ pub static CS_S4_W1_H1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W1_H1_D0),
 };
 
-static SPV_CS_S4_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 19529, 639);
+static SPV_CS_S4_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 20074, 639);
 static PROGRAMS_CS_S4_W1_H1_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W1_H1_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 29740, 990),
+    glsl: glsl_text(GLSL_BLOB, 30552, 990),
 }];
 
 pub static CS_S4_W1_H1_D1: SharedProgram = SharedProgram {
@@ -419,11 +431,11 @@ pub static CS_S4_W1_H1_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W1_H1_D1),
 };
 
-static SPV_CS_S4_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 20168, 549);
+static SPV_CS_S4_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 20713, 549);
 static PROGRAMS_CS_S4_W256_H256_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W256_H256_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 30730, 820),
+    glsl: glsl_text(GLSL_BLOB, 31542, 820),
 }];
 
 pub static CS_S4_W256_H256_D0: SharedProgram = SharedProgram {
@@ -431,11 +443,11 @@ pub static CS_S4_W256_H256_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W256_H256_D0),
 };
 
-static SPV_CS_S4_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 20717, 643);
+static SPV_CS_S4_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 21262, 643);
 static PROGRAMS_CS_S4_W256_H256_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W256_H256_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 31550, 994),
+    glsl: glsl_text(GLSL_BLOB, 32362, 994),
 }];
 
 pub static CS_S4_W256_H256_D1: SharedProgram = SharedProgram {
@@ -443,11 +455,11 @@ pub static CS_S4_W256_H256_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W256_H256_D1),
 };
 
-static SPV_CS_S4_W32_H33_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 21360, 553);
+static SPV_CS_S4_W32_H33_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 21905, 553);
 static PROGRAMS_CS_S4_W32_H33_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W32_H33_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 32544, 818),
+    glsl: glsl_text(GLSL_BLOB, 33356, 818),
 }];
 
 pub static CS_S4_W32_H33_D0: SharedProgram = SharedProgram {
@@ -455,11 +467,11 @@ pub static CS_S4_W32_H33_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W32_H33_D0),
 };
 
-static SPV_CS_S4_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 21913, 553);
+static SPV_CS_S4_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 22458, 553);
 static PROGRAMS_CS_S4_W33_H35_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W33_H35_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 33362, 818),
+    glsl: glsl_text(GLSL_BLOB, 34174, 818),
 }];
 
 pub static CS_S4_W33_H35_D0: SharedProgram = SharedProgram {
@@ -467,11 +479,11 @@ pub static CS_S4_W33_H35_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W33_H35_D0),
 };
 
-static SPV_CS_S4_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 22466, 647);
+static SPV_CS_S4_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 23011, 647);
 static PROGRAMS_CS_S4_W33_H35_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W33_H35_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 34180, 992),
+    glsl: glsl_text(GLSL_BLOB, 34992, 992),
 }];
 
 pub static CS_S4_W33_H35_D1: SharedProgram = SharedProgram {
@@ -479,11 +491,11 @@ pub static CS_S4_W33_H35_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W33_H35_D1),
 };
 
-static SPV_CS_S4_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 23113, 545);
+static SPV_CS_S4_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 23658, 545);
 static PROGRAMS_CS_S4_W4_H4_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W4_H4_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 35172, 816),
+    glsl: glsl_text(GLSL_BLOB, 35984, 816),
 }];
 
 pub static CS_S4_W4_H4_D0: SharedProgram = SharedProgram {
@@ -491,11 +503,11 @@ pub static CS_S4_W4_H4_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W4_H4_D0),
 };
 
-static SPV_CS_S4_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 23658, 639);
+static SPV_CS_S4_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 24203, 639);
 static PROGRAMS_CS_S4_W4_H4_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S4_W4_H4_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 35988, 990),
+    glsl: glsl_text(GLSL_BLOB, 36800, 990),
 }];
 
 pub static CS_S4_W4_H4_D1: SharedProgram = SharedProgram {
@@ -503,11 +515,11 @@ pub static CS_S4_W4_H4_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S4_W4_H4_D1),
 };
 
-static SPV_CS_S8_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 24297, 553);
+static SPV_CS_S8_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 24842, 553);
 static PROGRAMS_CS_S8_W151_H431_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W151_H431_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 36978, 820),
+    glsl: glsl_text(GLSL_BLOB, 37790, 820),
 }];
 
 pub static CS_S8_W151_H431_D0: SharedProgram = SharedProgram {
@@ -515,11 +527,11 @@ pub static CS_S8_W151_H431_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W151_H431_D0),
 };
 
-static SPV_CS_S8_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 24850, 647);
+static SPV_CS_S8_W151_H431_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 25395, 647);
 static PROGRAMS_CS_S8_W151_H431_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W151_H431_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 37798, 994),
+    glsl: glsl_text(GLSL_BLOB, 38610, 994),
 }];
 
 pub static CS_S8_W151_H431_D1: SharedProgram = SharedProgram {
@@ -527,11 +539,11 @@ pub static CS_S8_W151_H431_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W151_H431_D1),
 };
 
-static SPV_CS_S8_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 25497, 545);
+static SPV_CS_S8_W1_H1_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 26042, 545);
 static PROGRAMS_CS_S8_W1_H1_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W1_H1_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 38792, 816),
+    glsl: glsl_text(GLSL_BLOB, 39604, 816),
 }];
 
 pub static CS_S8_W1_H1_D0: SharedProgram = SharedProgram {
@@ -539,11 +551,11 @@ pub static CS_S8_W1_H1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W1_H1_D0),
 };
 
-static SPV_CS_S8_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 26042, 639);
+static SPV_CS_S8_W1_H1_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 26587, 639);
 static PROGRAMS_CS_S8_W1_H1_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W1_H1_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 39608, 990),
+    glsl: glsl_text(GLSL_BLOB, 40420, 990),
 }];
 
 pub static CS_S8_W1_H1_D1: SharedProgram = SharedProgram {
@@ -551,11 +563,11 @@ pub static CS_S8_W1_H1_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W1_H1_D1),
 };
 
-static SPV_CS_S8_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 26681, 549);
+static SPV_CS_S8_W256_H256_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 27226, 549);
 static PROGRAMS_CS_S8_W256_H256_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W256_H256_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 40598, 820),
+    glsl: glsl_text(GLSL_BLOB, 41410, 820),
 }];
 
 pub static CS_S8_W256_H256_D0: SharedProgram = SharedProgram {
@@ -563,11 +575,11 @@ pub static CS_S8_W256_H256_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W256_H256_D0),
 };
 
-static SPV_CS_S8_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 27230, 643);
+static SPV_CS_S8_W256_H256_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 27775, 643);
 static PROGRAMS_CS_S8_W256_H256_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W256_H256_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 41418, 994),
+    glsl: glsl_text(GLSL_BLOB, 42230, 994),
 }];
 
 pub static CS_S8_W256_H256_D1: SharedProgram = SharedProgram {
@@ -575,11 +587,11 @@ pub static CS_S8_W256_H256_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W256_H256_D1),
 };
 
-static SPV_CS_S8_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 27873, 553);
+static SPV_CS_S8_W33_H35_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 28418, 553);
 static PROGRAMS_CS_S8_W33_H35_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W33_H35_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 42412, 818),
+    glsl: glsl_text(GLSL_BLOB, 43224, 818),
 }];
 
 pub static CS_S8_W33_H35_D0: SharedProgram = SharedProgram {
@@ -587,11 +599,11 @@ pub static CS_S8_W33_H35_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W33_H35_D0),
 };
 
-static SPV_CS_S8_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 28426, 647);
+static SPV_CS_S8_W33_H35_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 28971, 647);
 static PROGRAMS_CS_S8_W33_H35_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W33_H35_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 43230, 992),
+    glsl: glsl_text(GLSL_BLOB, 44042, 992),
 }];
 
 pub static CS_S8_W33_H35_D1: SharedProgram = SharedProgram {
@@ -599,11 +611,11 @@ pub static CS_S8_W33_H35_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W33_H35_D1),
 };
 
-static SPV_CS_S8_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 29073, 549);
+static SPV_CS_S8_W4_H4_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 29618, 549);
 static PROGRAMS_CS_S8_W4_H4_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W4_H4_D0_COMP,
-    glsl: glsl_text(GLSL_BLOB, 44222, 816),
+    glsl: glsl_text(GLSL_BLOB, 45034, 816),
 }];
 
 pub static CS_S8_W4_H4_D0: SharedProgram = SharedProgram {
@@ -611,11 +623,11 @@ pub static CS_S8_W4_H4_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W4_H4_D0),
 };
 
-static SPV_CS_S8_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 29622, 643);
+static SPV_CS_S8_W4_H4_D1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 30167, 643);
 static PROGRAMS_CS_S8_W4_H4_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_CS_S8_W4_H4_D1_COMP,
-    glsl: glsl_text(GLSL_BLOB, 45038, 990),
+    glsl: glsl_text(GLSL_BLOB, 45850, 990),
 }];
 
 pub static CS_S8_W4_H4_D1: SharedProgram = SharedProgram {
@@ -623,11 +635,11 @@ pub static CS_S8_W4_H4_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CS_S8_W4_H4_D1),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 30265, 1154);
+static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 30810, 1154);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 46028, 1413),
+    glsl: glsl_text(GLSL_BLOB, 46840, 1413),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -635,11 +647,11 @@ pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 31419, 1201);
+static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 31964, 1201);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 47441, 1446),
+    glsl: glsl_text(GLSL_BLOB, 48253, 1446),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: SharedProgram = SharedProgram {
@@ -647,11 +659,11 @@ pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 32620, 1241);
+static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 33165, 1241);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 48887, 1492),
+    glsl: glsl_text(GLSL_BLOB, 49699, 1492),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: SharedProgram = SharedProgram {
@@ -659,11 +671,11 @@ pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 33861, 586);
+static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34406, 586);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 50379, 827),
+    glsl: glsl_text(GLSL_BLOB, 51191, 827),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: SharedProgram = SharedProgram {
@@ -671,11 +683,11 @@ pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34447, 621);
+static SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34992, 621);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 51206, 848),
+    glsl: glsl_text(GLSL_BLOB, 52018, 848),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -683,11 +695,11 @@ pub static FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35068, 1171);
+static SPV_FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35613, 1171);
 static PROGRAMS_FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 52054, 1513),
+    glsl: glsl_text(GLSL_BLOB, 52866, 1513),
 }];
 
 pub static FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -695,11 +707,11 @@ pub static FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 36239, 1196);
+static SPV_FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 36784, 1196);
 static PROGRAMS_FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 53567, 1453),
+    glsl: glsl_text(GLSL_BLOB, 54379, 1453),
 }];
 
 pub static FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -707,11 +719,11 @@ pub static FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37435, 1196);
+static SPV_FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37980, 1196);
 static PROGRAMS_FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 55020, 1464),
+    glsl: glsl_text(GLSL_BLOB, 55832, 1464),
 }];
 
 pub static FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -719,11 +731,11 @@ pub static FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 38631, 1227);
+static SPV_FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 39176, 1227);
 static PROGRAMS_FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 56484, 1628),
+    glsl: glsl_text(GLSL_BLOB, 57296, 1628),
 }];
 
 pub static FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -731,11 +743,11 @@ pub static FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 39858, 1227);
+static SPV_FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 40403, 1227);
 static PROGRAMS_FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 58112, 1617),
+    glsl: glsl_text(GLSL_BLOB, 58924, 1617),
 }];
 
 pub static FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -743,11 +755,11 @@ pub static FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W0_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41085, 1184);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41630, 1184);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 59729, 1452),
+    glsl: glsl_text(GLSL_BLOB, 60541, 1452),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -755,11 +767,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 42269, 1231);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 42814, 1231);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 61181, 1485),
+    glsl: glsl_text(GLSL_BLOB, 61993, 1485),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: SharedProgram = SharedProgram {
@@ -767,11 +779,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO0_SM1),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 43500, 1271);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44045, 1271);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 62666, 1531),
+    glsl: glsl_text(GLSL_BLOB, 63478, 1531),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: SharedProgram = SharedProgram {
@@ -779,11 +791,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE0_SO1_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44771, 616);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45316, 616);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 64197, 866),
+    glsl: glsl_text(GLSL_BLOB, 65009, 866),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: SharedProgram = SharedProgram {
@@ -791,11 +803,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI0_SE1_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45387, 651);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45932, 651);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 65063, 887),
+    glsl: glsl_text(GLSL_BLOB, 65875, 887),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -803,11 +815,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI0_SI1_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 46038, 1214);
+static SPV_FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 46583, 1214);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 65950, 1476),
+    glsl: glsl_text(GLSL_BLOB, 66762, 1476),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -815,11 +827,11 @@ pub static FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL0_HI1_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 47252, 1201);
+static SPV_FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 47797, 1201);
 static PROGRAMS_FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 67426, 1552),
+    glsl: glsl_text(GLSL_BLOB, 68238, 1552),
 }];
 
 pub static FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -827,11 +839,11 @@ pub static FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS0_IL1_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48453, 1226);
+static SPV_FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48998, 1226);
 static PROGRAMS_FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 68978, 1492),
+    glsl: glsl_text(GLSL_BLOB, 69790, 1492),
 }];
 
 pub static FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -839,11 +851,11 @@ pub static FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 49679, 1226);
+static SPV_FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 50224, 1226);
 static PROGRAMS_FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 70470, 1503),
+    glsl: glsl_text(GLSL_BLOB, 71282, 1503),
 }];
 
 pub static FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -851,11 +863,11 @@ pub static FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E0_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 50905, 1257);
+static SPV_FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 51450, 1257);
 static PROGRAMS_FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 71973, 1667),
+    glsl: glsl_text(GLSL_BLOB, 72785, 1667),
 }];
 
 pub static FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -863,11 +875,11 @@ pub static FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E1_FD0_FS1_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 52162, 1257);
+static SPV_FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 52707, 1257);
 static PROGRAMS_FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: [ProgramBinary; 1] = [ProgramBinary {
     name: "frag",
     spirv: SPV_FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0_FRAG,
-    glsl: glsl_text(GLSL_BLOB, 73640, 1656),
+    glsl: glsl_text(GLSL_BLOB, 74452, 1656),
 }];
 
 pub static FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgram {
@@ -875,11 +887,11 @@ pub static FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_FS_W1_E1_FD1_FS0_IL0_HI0_SI0_SE0_SO0_SM0),
 };
 
-static SPV_MS_W0_P0_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 53419, 654);
+static SPV_MS_W0_P0_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 53964, 654);
 static PROGRAMS_MS_W0_P0_L0_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W0_P0_L0_D0_MESH,
-    glsl: glsl_text(GLSL_BLOB, 75296, 973),
+    glsl: glsl_text(GLSL_BLOB, 76108, 973),
 }];
 
 pub static MS_W0_P0_L0_D0: SharedProgram = SharedProgram {
@@ -887,11 +899,11 @@ pub static MS_W0_P0_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W0_P0_L0_D0),
 };
 
-static SPV_MS_W0_P0_L0_D1_MESH: &[u32] = spirv_words(SPIRV_BLOB, 54073, 658);
+static SPV_MS_W0_P0_L0_D1_MESH: &[u32] = spirv_words(SPIRV_BLOB, 54618, 658);
 static PROGRAMS_MS_W0_P0_L0_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W0_P0_L0_D1_MESH,
-    glsl: glsl_text(GLSL_BLOB, 76269, 973),
+    glsl: glsl_text(GLSL_BLOB, 77081, 973),
 }];
 
 pub static MS_W0_P0_L0_D1: SharedProgram = SharedProgram {
@@ -899,11 +911,11 @@ pub static MS_W0_P0_L0_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W0_P0_L0_D1),
 };
 
-static SPV_MS_W1_P0_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 54731, 750);
+static SPV_MS_W1_P0_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 55276, 750);
 static PROGRAMS_MS_W1_P0_L0_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W1_P0_L0_D0_MESH,
-    glsl: glsl_text(GLSL_BLOB, 77242, 1198),
+    glsl: glsl_text(GLSL_BLOB, 78054, 1198),
 }];
 
 pub static MS_W1_P0_L0_D0: SharedProgram = SharedProgram {
@@ -911,11 +923,11 @@ pub static MS_W1_P0_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W1_P0_L0_D0),
 };
 
-static SPV_MS_W1_P0_L0_D1_MESH: &[u32] = spirv_words(SPIRV_BLOB, 55481, 754);
+static SPV_MS_W1_P0_L0_D1_MESH: &[u32] = spirv_words(SPIRV_BLOB, 56026, 754);
 static PROGRAMS_MS_W1_P0_L0_D1: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W1_P0_L0_D1_MESH,
-    glsl: glsl_text(GLSL_BLOB, 78440, 1198),
+    glsl: glsl_text(GLSL_BLOB, 79252, 1198),
 }];
 
 pub static MS_W1_P0_L0_D1: SharedProgram = SharedProgram {
@@ -923,11 +935,11 @@ pub static MS_W1_P0_L0_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W1_P0_L0_D1),
 };
 
-static SPV_MS_W1_P0_L1_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 56235, 798);
+static SPV_MS_W1_P0_L1_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 56780, 798);
 static PROGRAMS_MS_W1_P0_L1_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W1_P0_L1_D0_MESH,
-    glsl: glsl_text(GLSL_BLOB, 79638, 1285),
+    glsl: glsl_text(GLSL_BLOB, 80450, 1285),
 }];
 
 pub static MS_W1_P0_L1_D0: SharedProgram = SharedProgram {
@@ -935,11 +947,11 @@ pub static MS_W1_P0_L1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W1_P0_L1_D0),
 };
 
-static SPV_MS_W1_P1_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 57033, 795);
+static SPV_MS_W1_P1_L0_D0_MESH: &[u32] = spirv_words(SPIRV_BLOB, 57578, 795);
 static PROGRAMS_MS_W1_P1_L0_D0: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_MS_W1_P1_L0_D0_MESH,
-    glsl: glsl_text(GLSL_BLOB, 80923, 1294),
+    glsl: glsl_text(GLSL_BLOB, 81735, 1294),
 }];
 
 pub static MS_W1_P1_L0_D0: SharedProgram = SharedProgram {
@@ -947,18 +959,18 @@ pub static MS_W1_P1_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MS_W1_P1_L0_D0),
 };
 
-static SPV_SIMPLE_FD0_FS0_VD0_VERT_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 57828, 126);
-static SPV_SIMPLE_FD0_FS0_VD0_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 57954, 194);
+static SPV_SIMPLE_FD0_FS0_VD0_VERT_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58373, 126);
+static SPV_SIMPLE_FD0_FS0_VD0_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58499, 194);
 static PROGRAMS_SIMPLE_FD0_FS0_VD0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert_simple",
         spirv: SPV_SIMPLE_FD0_FS0_VD0_VERT_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 82217, 153),
+        glsl: glsl_text(GLSL_BLOB, 83029, 153),
     },
     ProgramBinary {
         name: "frag_simple",
         spirv: SPV_SIMPLE_FD0_FS0_VD0_FRAG_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 82370, 298),
+        glsl: glsl_text(GLSL_BLOB, 83182, 298),
     },
 ];
 
@@ -967,18 +979,18 @@ pub static SIMPLE_FD0_FS0_VD0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SIMPLE_FD0_FS0_VD0),
 };
 
-static SPV_SIMPLE_FD0_FS1_VD1_VERT_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58148, 151);
-static SPV_SIMPLE_FD0_FS1_VD1_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58299, 269);
+static SPV_SIMPLE_FD0_FS1_VD1_VERT_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58693, 151);
+static SPV_SIMPLE_FD0_FS1_VD1_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58844, 269);
 static PROGRAMS_SIMPLE_FD0_FS1_VD1: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert_simple",
         spirv: SPV_SIMPLE_FD0_FS1_VD1_VERT_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 82668, 174),
+        glsl: glsl_text(GLSL_BLOB, 83480, 174),
     },
     ProgramBinary {
         name: "frag_simple",
         spirv: SPV_SIMPLE_FD0_FS1_VD1_FRAG_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 82842, 405),
+        glsl: glsl_text(GLSL_BLOB, 83654, 405),
     },
 ];
 
@@ -987,17 +999,17 @@ pub static SIMPLE_FD0_FS1_VD1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SIMPLE_FD0_FS1_VD1),
 };
 
-static SPV_SIMPLE_FD1_FS0_VD0_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 58568, 259);
+static SPV_SIMPLE_FD1_FS0_VD0_FRAG_SIMPLE: &[u32] = spirv_words(SPIRV_BLOB, 59113, 259);
 static PROGRAMS_SIMPLE_FD1_FS0_VD0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert_simple",
         spirv: SPV_SIMPLE_FD0_FS0_VD0_VERT_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 82217, 153),
+        glsl: glsl_text(GLSL_BLOB, 83029, 153),
     },
     ProgramBinary {
         name: "frag_simple",
         spirv: SPV_SIMPLE_FD1_FS0_VD0_FRAG_SIMPLE,
-        glsl: glsl_text(GLSL_BLOB, 83247, 394),
+        glsl: glsl_text(GLSL_BLOB, 84059, 394),
     },
 ];
 
@@ -1006,18 +1018,18 @@ pub static SIMPLE_FD1_FS0_VD0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SIMPLE_FD1_FS0_VD0),
 };
 
-static SPV_VS_W0_G0_P0_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 58827, 310);
-static SPV_VS_W0_G0_P0_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 59137, 311);
+static SPV_VS_W0_G0_P0_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 59372, 310);
+static SPV_VS_W0_G0_P0_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 59682, 311);
 static PROGRAMS_VS_W0_G0_P0_L0_D0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W0_G0_P0_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 83641, 529),
+        glsl: glsl_text(GLSL_BLOB, 84453, 529),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W0_G0_P0_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 83641, 529),
+        glsl: glsl_text(GLSL_BLOB, 84453, 529),
     },
 ];
 
@@ -1026,18 +1038,18 @@ pub static VS_W0_G0_P0_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W0_G0_P0_L0_D0),
 };
 
-static SPV_VS_W0_G0_P0_L0_D1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 59448, 314);
-static SPV_VS_W0_G0_P0_L0_D1_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 59762, 315);
+static SPV_VS_W0_G0_P0_L0_D1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 59993, 314);
+static SPV_VS_W0_G0_P0_L0_D1_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 60307, 315);
 static PROGRAMS_VS_W0_G0_P0_L0_D1: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W0_G0_P0_L0_D1_VERT,
-        glsl: glsl_text(GLSL_BLOB, 84170, 529),
+        glsl: glsl_text(GLSL_BLOB, 84982, 529),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W0_G0_P0_L0_D1_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 84170, 529),
+        glsl: glsl_text(GLSL_BLOB, 84982, 529),
     },
 ];
 
@@ -1046,18 +1058,18 @@ pub static VS_W0_G0_P0_L0_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W0_G0_P0_L0_D1),
 };
 
-static SPV_VS_W1_G0_P0_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60077, 391);
-static SPV_VS_W1_G0_P0_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 60468, 392);
+static SPV_VS_W1_G0_P0_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60622, 391);
+static SPV_VS_W1_G0_P0_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 61013, 392);
 static PROGRAMS_VS_W1_G0_P0_L0_D0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
 ];
 
@@ -1066,18 +1078,18 @@ pub static VS_W1_G0_P0_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G0_P0_L0_D0),
 };
 
-static SPV_VS_W1_G0_P0_L0_D1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60860, 395);
-static SPV_VS_W1_G0_P0_L0_D1_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 61255, 396);
+static SPV_VS_W1_G0_P0_L0_D1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 61405, 395);
+static SPV_VS_W1_G0_P0_L0_D1_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 61800, 396);
 static PROGRAMS_VS_W1_G0_P0_L0_D1: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L0_D1_VERT,
-        glsl: glsl_text(GLSL_BLOB, 85343, 644),
+        glsl: glsl_text(GLSL_BLOB, 86155, 644),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L0_D1_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 85343, 644),
+        glsl: glsl_text(GLSL_BLOB, 86155, 644),
     },
 ];
 
@@ -1086,18 +1098,18 @@ pub static VS_W1_G0_P0_L0_D1: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G0_P0_L0_D1),
 };
 
-static SPV_VS_W1_G0_P0_L1_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 61651, 438);
-static SPV_VS_W1_G0_P0_L1_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 62089, 429);
+static SPV_VS_W1_G0_P0_L1_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 62196, 438);
+static SPV_VS_W1_G0_P0_L1_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 62634, 429);
 static PROGRAMS_VS_W1_G0_P0_L1_D0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L1_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 85987, 685),
+        glsl: glsl_text(GLSL_BLOB, 86799, 685),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L1_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 85987, 685),
+        glsl: glsl_text(GLSL_BLOB, 86799, 685),
     },
 ];
 
@@ -1106,18 +1118,18 @@ pub static VS_W1_G0_P0_L1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G0_P0_L1_D0),
 };
 
-static SPV_VS_W1_G0_P1_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 62518, 431);
-static SPV_VS_W1_G0_P1_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 62949, 422);
+static SPV_VS_W1_G0_P1_L0_D0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 63063, 431);
+static SPV_VS_W1_G0_P1_L0_D0_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 63494, 422);
 static PROGRAMS_VS_W1_G0_P1_L0_D0: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P1_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 86672, 684),
+        glsl: glsl_text(GLSL_BLOB, 87484, 684),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P1_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 86672, 684),
+        glsl: glsl_text(GLSL_BLOB, 87484, 684),
     },
 ];
 
@@ -1126,22 +1138,22 @@ pub static VS_W1_G0_P1_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G0_P1_L0_D0),
 };
 
-static SPV_VS_W1_G1_P0_L0_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 63371, 576);
+static SPV_VS_W1_G1_P0_L0_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 63916, 576);
 static PROGRAMS_VS_W1_G1_P0_L0_D0: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "geom",
         spirv: SPV_VS_W1_G1_P0_L0_D0_GEOM,
-        glsl: glsl_text(GLSL_BLOB, 87356, 1221),
+        glsl: glsl_text(GLSL_BLOB, 88168, 1221),
     },
 ];
 
@@ -1150,22 +1162,22 @@ pub static VS_W1_G1_P0_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G1_P0_L0_D0),
 };
 
-static SPV_VS_W1_G1_P0_L1_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 63947, 656);
+static SPV_VS_W1_G1_P0_L1_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 64492, 656);
 static PROGRAMS_VS_W1_G1_P0_L1_D0: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "geom",
         spirv: SPV_VS_W1_G1_P0_L1_D0_GEOM,
-        glsl: glsl_text(GLSL_BLOB, 88577, 1353),
+        glsl: glsl_text(GLSL_BLOB, 89389, 1353),
     },
 ];
 
@@ -1174,22 +1186,22 @@ pub static VS_W1_G1_P0_L1_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G1_P0_L1_D0),
 };
 
-static SPV_VS_W1_G1_P1_L0_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 64603, 645);
+static SPV_VS_W1_G1_P1_L0_D0_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 65148, 645);
 static PROGRAMS_VS_W1_G1_P1_L0_D0: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "vert_1_2",
         spirv: SPV_VS_W1_G0_P0_L0_D0_VERT_1_2,
-        glsl: glsl_text(GLSL_BLOB, 84699, 644),
+        glsl: glsl_text(GLSL_BLOB, 85511, 644),
     },
     ProgramBinary {
         name: "geom",
         spirv: SPV_VS_W1_G1_P1_L0_D0_GEOM,
-        glsl: glsl_text(GLSL_BLOB, 89930, 1356),
+        glsl: glsl_text(GLSL_BLOB, 90742, 1356),
     },
 ];
 
@@ -1198,7 +1210,7 @@ pub static VS_W1_G1_P1_L0_D0: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VS_W1_G1_P1_L0_D0),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 90] = [
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 91] = [
     &CS_S16_W151_H431_D0,
     &CS_S16_W151_H431_D1,
     &CS_S16_W1_H1_D0,
@@ -1215,6 +1227,7 @@ pub static ALL_SHARED_PROGRAM: [&SharedProgram; 90] = [
     &CS_S1_W1_H1_D1,
     &CS_S1_W256_H256_D0,
     &CS_S1_W256_H256_D1,
+    &CS_S1_W32_H33_D0,
     &CS_S1_W33_H35_D0,
     &CS_S1_W33_H35_D1,
     &CS_S1_W4_H4_D0,

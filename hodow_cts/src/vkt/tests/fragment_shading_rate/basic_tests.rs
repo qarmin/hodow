@@ -12,7 +12,7 @@
 // combination of the case flags each program depends on (`scripts/gen_fsr_basic_manifest.py`), found by `vertex_key`, `mesh_key`,
 // `fragment_key` and `compute_key` below. `GraphicsPipelineWrapper` is `DrawPipelineState` with a pipeline construction type, and
 // `RenderPassWrapper` is a render pass created with `vkCreateRenderPass2`, its framebuffer and the begin and end commands written out
-// here. Not ported: `garbageAttachment`, which only the attachment rate tests set. The three `multipass` groups draw a quad in a second
+// here. The three `multipass` groups draw a quad in a second
 // subpass without a shading rate (`vert_simple`/`frag_simple`) into a second colour image, which is read back by a copy.
 //
 // A frame of 81 triangles is drawn with a pipeline, primitive and attachment shading rate each, the fragment shader records the rate
@@ -165,6 +165,8 @@ pub struct CaseDef {
     pub maintenance6: bool,
     pub helper_invocation: bool,
     pub multi_subpasses: bool,
+    /// Creates the pipeline with ten UNDEFINED colour attachment formats in its rendering info
+    pub garbage_attachment: bool,
 }
 
 impl CaseDef {
@@ -1141,6 +1143,9 @@ impl<'a> FsrInstance<'a> {
             });
             if data.group_params.use_dynamic_rendering {
                 state.rendering_format = Some(CB_FORMAT);
+                if data.garbage_attachment {
+                    state.rendering_formats = vec![vk::Format::UNDEFINED; 10];
+                }
                 state.depth_rendering_format = args.ds_format;
                 state.stencil_rendering_format = args.ds_format;
                 state.view_mask = if data.multi_view { 0x3 } else { 0 };
@@ -3851,6 +3856,7 @@ pub fn create_basic_tests(parent_group: &mut TestCaseGroup, group_params: GroupP
                                             maintenance6,
                                             helper_invocation: false,
                                             multi_subpasses: multi_pass,
+                                            garbage_attachment: false,
                                         };
                                         seed += 1;
                                         samp_group.add_child(Box::new(FsrTestCase {
@@ -3922,9 +3928,58 @@ pub fn create_basic_tests(parent_group: &mut TestCaseGroup, group_params: GroupP
                 maintenance6: false,
                 helper_invocation,
                 multi_subpasses: false,
+                garbage_attachment: false,
             };
             group.add_child(Box::new(FsrTestCase {
                 name: name.to_string(),
+                data,
+            }) as Box<dyn TestCase>);
+        }
+        if group_params.use_dynamic_rendering && group_params.construction != PipelineConstructionType::Monolithic {
+            let data = CaseDef {
+                group_params,
+                seed: 123,
+                framebuffer_dim: vk::Extent2D { width: 32, height: 33 },
+                samples: vk::SampleCountFlags::_1,
+                combiner_op: [
+                    vk::FragmentShadingRateCombinerOpKHR::KEEP,
+                    vk::FragmentShadingRateCombinerOpKHR::KEEP,
+                ],
+                attachment_usage: AttachmentUsage::NoAttachment,
+                shader_writes_rate: false,
+                geometry_shader: false,
+                mesh_shader: false,
+                use_dynamic_state: false,
+                use_api_sample_mask: false,
+                use_sample_mask_in: false,
+                use_sample_mask_out: false,
+                conservative_enable: false,
+                conservative_mode: vk::ConservativeRasterizationModeEXT::UNDERESTIMATE,
+                use_depth_stencil: false,
+                frag_depth: false,
+                frag_stencil: false,
+                multi_viewport: false,
+                color_layered: false,
+                sr_layered: false,
+                num_color_layers: 1,
+                multi_view: false,
+                correlation_mask: false,
+                interlock: false,
+                sample_locations: false,
+                sample_shading_enable: false,
+                sample_shading_input: false,
+                sample_mask_test: false,
+                early_and_late_test: false,
+                ds_clear_op: false,
+                ds_base_mip_level: 0,
+                ds_base_layer: 0,
+                maintenance6: false,
+                helper_invocation: false,
+                multi_subpasses: false,
+                garbage_attachment: true,
+            };
+            group.add_child(Box::new(FsrTestCase {
+                name: "garbage_color_attachment".to_string(),
                 data,
             }) as Box<dyn TestCase>);
         }

@@ -3,7 +3,7 @@
 
 Each case class of upstream builds a task and mesh shader from its parameters; this does the same once per case. The generic
 fragment shader is shared. The families written so far: complex_task_data, single_point/line/triangle, max_points/lines/triangles,
-many_*_work_groups, no_*, barrier_in_*, the memory barrier cases, custom_attributes, push_constant and maximize_*.
+many_*_work_groups, no_*, barrier_in_*, the memory barrier cases, custom_attributes, push_constant, mixed_pipelines and maximize_*.
 
 Usage: python3 hodow_cts/scripts/gen_mesh_shader_nv_misc.py [--check]
 """
@@ -754,6 +754,79 @@ def custom_attributes(use_task):
     return out
 
 
+def mixed_pipelines():
+    pc_decl = (
+        "layout (push_constant, std430) uniform PushConstantBlock {\n"
+        "    vec4 color;\n"
+        "    uint firstVertex;\n"
+        "} pc;\n"
+    )
+    frag = (
+        "#version 450\n"
+        "\n"
+        "layout (location=0) in  vec4 inColor;\n"
+        "layout (location=0) out vec4 outColor;\n"
+        "\n"
+        "void main ()\n"
+        "{\n"
+        "    outColor = inColor;\n"
+        "}\n"
+    )
+    vert = (
+        "#version 450\n"
+        "\n"
+        + pc_decl
+        + "layout (location=0) out vec4 outColor;\n"
+        "layout (location=0) in  vec4 inPos;\n"
+        "\n"
+        "void main ()\n"
+        "{\n"
+        "    gl_Position = inPos;\n"
+        "    outColor    = pc.color;\n"
+        "}\n"
+    )
+    mesh = (
+        HEADER
+        + pc_decl
+        + "\n"
+        "layout (local_size_x=2) in;\n"
+        "layout (triangles) out;\n"
+        "layout (max_vertices=4, max_primitives=2) out;\n"
+        "\n"
+        "layout (location=0) out vec4 outColor[];\n"
+        "\n"
+        "layout (set=0, binding=0) readonly buffer VertexBlock {\n"
+        "    vec4 positions[];\n"
+        "} vertexData;\n"
+        "\n"
+        "void main ()\n"
+        "{\n"
+        "    // Emit 4 vertices starting at firstVertex, 2 per invocation.\n"
+        "    gl_PrimitiveCountNV = 2u;\n"
+        "    \n"
+        "    const uint localVertexOffset = 2u * gl_LocalInvocationIndex;\n"
+        "    const uint firstLocalVertex  = pc.firstVertex + localVertexOffset;\n"
+        "    const uint localIndexOffset  = 3u * gl_LocalInvocationIndex;\n"
+        "\n"
+        "    for (uint i = 0; i < 2; ++i)\n"
+        "    {\n"
+        "        gl_MeshVerticesNV[localVertexOffset + i].gl_Position = vertexData.positions[firstLocalVertex + i];\n"
+        "        outColor[localVertexOffset + i] = pc.color;\n"
+        "    }\n"
+        "\n"
+        "    // Emit 2 primitives, 1 per invocation.\n"
+        "    const uint indices[] = uint[](0, 1, 2, 2, 1, 3);\n"
+        "\n"
+        "    for (uint i = 0; i < 3; ++i)\n"
+        "    {\n"
+        "        const uint pos = localIndexOffset + i;\n"
+        "        gl_PrimitiveIndicesNV[pos] = indices[pos];\n"
+        "    }\n"
+        "}\n"
+    )
+    return {"frag": frag, "vert": vert, "mesh": mesh}
+
+
 def maximize_primitives(local_size, num_vertices, num_primitives, width):
     vertices_per_invocation = num_vertices // local_size
     primitives_per_vertex = num_primitives // num_vertices
@@ -909,6 +982,7 @@ for _task in (False, True):
     CASES.append(("custom_attributes" + ("_and_task_shader" if _task else ""), custom_attributes(_task)))
 for _task in (False, True):
     CASES.append(("push_constant" + ("_and_task_shader" if _task else ""), push_constant(_task)))
+CASES.append(("mixed_pipelines", mixed_pipelines()))
 CASES.append(("maximize_primitives", maximize_primitives(32, 128, 256, 128)))
 CASES.append(("maximize_vertices", maximize_vertices(32, 256, 128, 64)))
 for _invocations in (32, 64, 128, 256):

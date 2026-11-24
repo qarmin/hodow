@@ -35,6 +35,24 @@ use crate::vk::programs::{BinaryCollection, ProgramBinary, create_shader_module}
 use crate::vk::ref_util::Unique;
 use crate::vkt::{Context, TestCase, TestInstance};
 
+/// `VkShaderFloatControlsIndependence` as a request: how independent of each other the device must let the float widths be.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Independence {
+    None,
+    ThirtyTwoBitOnly,
+    All,
+}
+
+impl Independence {
+    fn is_provided_by(self, device: vk::ShaderFloatControlsIndependence) -> bool {
+        match self {
+            Independence::None => true,
+            Independence::ThirtyTwoBitOnly => device != vk::ShaderFloatControlsIndependence::NONE,
+            Independence::All => device == vk::ShaderFloatControlsIndependence::ALL,
+        }
+    }
+}
+
 /// `VerifyIOFunc`
 pub type VerifyIo = fn(inputs: &[Vec<u8>], outputs: &[Vec<u8>], expected_outputs: &[Vec<u8>]) -> bool;
 
@@ -128,6 +146,8 @@ pub struct ComputeShaderSpec {
     pub float_controls_property: Option<(u32, &'static str)>,
     /// More float controls properties of the given width, by the name of their execution mode, that the device must have.
     pub extra_float_controls_properties: Vec<(u32, &'static str)>,
+    /// The denorm behaviour and rounding mode independence (`denormBehaviorIndependence`, `roundingModeIndependence`) the device must offer.
+    pub float_controls_independence: Option<(Independence, Independence)>,
     /// `shaderFloatControls2` of `VkPhysicalDeviceShaderFloatControls2FeaturesKHR`.
     pub float_controls2: bool,
     pub variable_pointers_storage_buffer: bool,
@@ -187,6 +207,7 @@ impl Default for ComputeShaderSpec {
             fma_float_bits: 0,
             float_controls_property: None,
             extra_float_controls_properties: Vec::new(),
+            float_controls_independence: None,
             float_controls2: false,
             variable_pointers_storage_buffer: false,
             variable_pointers: false,
@@ -589,6 +610,21 @@ impl TestCase for SpvAsmComputeShaderCase {
             };
             if memory_model.vulkan_memory_model == vk::FALSE {
                 return Err(TestError::NotSupported("vulkanMemoryModel not supported".to_string()));
+            }
+        }
+
+        if let Some((denorm, rounding)) = self.spec.float_controls_independence {
+            let mut float_controls = vk::PhysicalDeviceFloatControlsProperties::default();
+            let mut properties2 = vk::PhysicalDeviceProperties2::builder().push_next(&mut float_controls);
+            unsafe {
+                context
+                    .get_instance()
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            };
+            if !denorm.is_provided_by(float_controls.denorm_behavior_independence)
+                || !rounding.is_provided_by(float_controls.rounding_mode_independence)
+            {
+                return Err(TestError::NotSupported("Property is not supported".to_string()));
             }
         }
 

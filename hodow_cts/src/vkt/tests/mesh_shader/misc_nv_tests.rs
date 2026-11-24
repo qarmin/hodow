@@ -14,7 +14,7 @@
 // Families in this file so far: complex_task_data, single_point, single_line, single_triangle, max_points, max_lines, max_triangles,
 // many_task_work_groups, many_mesh_work_groups, many_task_mesh_work_groups, no_points/lines/triangles (with and without extra
 // writes), barrier_in_task/mesh, the memory_barrier_shared/group_memory_barrier cases, custom_attributes, push_constant and
-// maximize_*. Not ported yet: mixed_pipelines (in_out is in_out_nv_tests.rs).
+// maximize_* and mixed_pipelines (in_out is in_out_nv_tests.rs).
 
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::NvMeshShaderExtensionDeviceCommands;
@@ -26,10 +26,10 @@ use crate::generated::shaders::mesh_shader_nv_misc::{
     NV_MISC_MANY_TASK_WORK_GROUPS, NV_MISC_MAX_LINES, NV_MISC_MAX_POINTS, NV_MISC_MAX_TRIANGLES,
     NV_MISC_MAXIMIZE_INVOCATIONS_32, NV_MISC_MAXIMIZE_INVOCATIONS_64, NV_MISC_MAXIMIZE_INVOCATIONS_128,
     NV_MISC_MAXIMIZE_INVOCATIONS_256, NV_MISC_MAXIMIZE_PRIMITIVES, NV_MISC_MAXIMIZE_VERTICES,
-    NV_MISC_MEMORY_BARRIER_SHARED_IN_MESH, NV_MISC_MEMORY_BARRIER_SHARED_IN_TASK, NV_MISC_NO_LINES,
-    NV_MISC_NO_LINES_EXTRA_WRITES, NV_MISC_NO_POINTS, NV_MISC_NO_POINTS_EXTRA_WRITES, NV_MISC_NO_TRIANGLES,
-    NV_MISC_NO_TRIANGLES_EXTRA_WRITES, NV_MISC_PUSH_CONSTANT, NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER,
-    NV_MISC_SINGLE_LINE, NV_MISC_SINGLE_POINT, NV_MISC_SINGLE_TRIANGLE,
+    NV_MISC_MEMORY_BARRIER_SHARED_IN_MESH, NV_MISC_MEMORY_BARRIER_SHARED_IN_TASK, NV_MISC_MIXED_PIPELINES,
+    NV_MISC_NO_LINES, NV_MISC_NO_LINES_EXTRA_WRITES, NV_MISC_NO_POINTS, NV_MISC_NO_POINTS_EXTRA_WRITES,
+    NV_MISC_NO_TRIANGLES, NV_MISC_NO_TRIANGLES_EXTRA_WRITES, NV_MISC_PUSH_CONSTANT,
+    NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER, NV_MISC_SINGLE_LINE, NV_MISC_SINGLE_POINT, NV_MISC_SINGLE_TRIANGLE,
 };
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
@@ -809,6 +809,315 @@ impl TestInstance for MeshShaderMiscInstance<'_> {
     }
 }
 
+/// `testMixedPipelines`'s quadrants: the vertex offset, the pixel origin (in halves of the image) and the color of each.
+const MIXED_QUADRANTS: [([f32; 2], [u32; 2], Color); 4] = [
+    ([-1.0, -1.0], [0, 0], [0.0, 0.0, 1.0, 1.0]),
+    ([0.0, -1.0], [1, 0], [1.0, 1.0, 0.0, 1.0]),
+    ([-1.0, 0.0], [0, 1], [1.0, 0.0, 1.0, 1.0]),
+    ([0.0, 0.0], [1, 1], [0.0, 1.0, 1.0, 1.0]),
+];
+
+/// `testMixedPipelines`: a classic and a mesh pipeline draw one quadrant each, alternating, in the same render pass.
+fn run_mixed_pipelines(context: &Context<'_>) -> Result<Vec<u8>, TestError> {
+    let device = context.get_device();
+    let alloc = context.get_default_allocator();
+
+    let image_format = OUTPUT_FORMAT;
+    let (width, height) = (32u32, 32u32);
+    let image_extent = vk::Extent3D {
+        width,
+        height,
+        depth: 1,
+    };
+
+    let std_quad: [[f32; 4]; 4] = [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+    ];
+    let vertex_bytes: Vec<u8> = MIXED_QUADRANTS
+        .iter()
+        .flat_map(|(offset, _, _)| {
+            std_quad.iter().flat_map(move |vertex| {
+                [vertex[0] + offset[0], vertex[1] + offset[1], vertex[2], vertex[3]]
+                    .into_iter()
+                    .flat_map(f32::to_ne_bytes)
+            })
+        })
+        .collect();
+    let vertex_indices: [u32; 6] = [0, 1, 2, 2, 1, 3];
+    let index_bytes: Vec<u8> = vertex_indices.iter().flat_map(|index| index.to_ne_bytes()).collect();
+
+    let vertex_buffer = BufferWithMemory::new(
+        device,
+        alloc,
+        make_buffer_create_info(
+            vertex_bytes.len() as vk::DeviceSize,
+            vk::BufferUsageFlags::STORAGE_BUFFER | vk::BufferUsageFlags::VERTEX_BUFFER,
+        ),
+        MemoryRequirement::HOST_VISIBLE,
+    )?;
+    let index_buffer = BufferWithMemory::new(
+        device,
+        alloc,
+        make_buffer_create_info(index_bytes.len() as vk::DeviceSize, vk::BufferUsageFlags::INDEX_BUFFER),
+        MemoryRequirement::HOST_VISIBLE,
+    )?;
+    for (buffer, bytes) in [(&vertex_buffer, &vertex_bytes), (&index_buffer, &index_bytes)] {
+        unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len()) };
+        flush_alloc(device, buffer.get_allocation())?;
+    }
+
+    let color_buffer_info = vk::ImageCreateInfo::builder()
+        .image_type(vk::ImageType::_2D)
+        .format(image_format)
+        .extent(image_extent)
+        .mip_levels(1)
+        .array_layers(1)
+        .samples(vk::SampleCountFlags::_1)
+        .tiling(vk::ImageTiling::OPTIMAL)
+        .usage(vk::ImageUsageFlags::COLOR_ATTACHMENT | vk::ImageUsageFlags::TRANSFER_SRC)
+        .sharing_mode(vk::SharingMode::EXCLUSIVE)
+        .initial_layout(vk::ImageLayout::UNDEFINED)
+        .build();
+    let color_image = ImageWithMemory::new(device, alloc, color_buffer_info, MemoryRequirement::ANY)?;
+    let color_srr = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
+    let color_srl = make_image_subresource_layers(vk::ImageAspectFlags::COLOR, 0, 0, 1);
+    let color_view = make_image_view(
+        device,
+        color_image.get(),
+        vk::ImageViewType::_2D,
+        image_format,
+        color_srr,
+    )?;
+
+    let verification_buffer_size = (width * height * 4) as vk::DeviceSize;
+    let verification_buffer = BufferWithMemory::new(
+        device,
+        alloc,
+        make_buffer_create_info(verification_buffer_size, vk::BufferUsageFlags::TRANSFER_DST),
+        MemoryRequirement::HOST_VISIBLE,
+    )?;
+
+    let render_pass = make_render_pass(device, image_format)?;
+    let framebuffer = make_framebuffer(device, *render_pass, &[*color_view], width, height, 1)?;
+
+    let pc_size = 20u32;
+    let pc_stages = vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::MESH_EXT;
+    let pc_range = vk::PushConstantRange {
+        stage_flags: pc_stages,
+        offset: 0,
+        size: pc_size,
+    };
+
+    let mesh_set_layout = DescriptorSetLayoutBuilder::new()
+        .add_single_binding(vk::DescriptorType::STORAGE_BUFFER, vk::ShaderStageFlags::MESH_EXT)
+        .build(device)?;
+
+    let classic_layout_info =
+        vk::PipelineLayoutCreateInfo::builder().push_constant_ranges(std::slice::from_ref(&pc_range));
+    let classic_pipeline_layout = Unique::new(
+        device,
+        unsafe { device.create_pipeline_layout(&classic_layout_info, None) }.vk_check("vkCreatePipelineLayout")?,
+    );
+    let mesh_set_layouts = [mesh_set_layout.get()];
+    let mesh_layout_info = vk::PipelineLayoutCreateInfo::builder()
+        .set_layouts(&mesh_set_layouts)
+        .push_constant_ranges(std::slice::from_ref(&pc_range));
+    let mesh_pipeline_layout = Unique::new(
+        device,
+        unsafe { device.create_pipeline_layout(&mesh_layout_info, None) }.vk_check("vkCreatePipelineLayout")?,
+    );
+
+    let descriptor_pool = DescriptorPoolBuilder::new()
+        .add_type(vk::DescriptorType::STORAGE_BUFFER, 1)
+        .build(device, vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET, 1)?;
+    let mesh_descriptor_set = make_descriptor_set(device, *descriptor_pool, mesh_set_layout.get())?;
+    let vertex_buffer_info = [make_descriptor_buffer_info(
+        vertex_buffer.get(),
+        0,
+        vertex_bytes.len() as vk::DeviceSize,
+    )];
+    let write = vk::WriteDescriptorSet::builder()
+        .dst_set(mesh_descriptor_set.get())
+        .dst_binding(0)
+        .descriptor_type(vk::DescriptorType::STORAGE_BUFFER)
+        .buffer_info(&vertex_buffer_info);
+    unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
+
+    let binaries = context.get_binary_collection();
+    let vert_shader = create_shader_module(device, binaries.get("vert")?)?;
+    let mesh_shader = create_shader_module(device, binaries.get("mesh")?)?;
+    let frag_shader = create_shader_module(device, binaries.get("frag")?)?;
+
+    let classic_state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_LIST)
+        .with_position_input()
+        .with_full_viewport(width, height);
+    let classic_pipeline = create_draw_pipeline(
+        device,
+        *classic_pipeline_layout,
+        *render_pass,
+        &[
+            (vk::ShaderStageFlags::VERTEX, *vert_shader),
+            (vk::ShaderStageFlags::FRAGMENT, *frag_shader),
+        ],
+        &classic_state,
+    )?;
+    let mesh_state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_LIST).with_full_viewport(width, height);
+    let mesh_pipeline = create_draw_pipeline(
+        device,
+        *mesh_pipeline_layout,
+        *render_pass,
+        &[
+            (vk::ShaderStageFlags::MESH_EXT, *mesh_shader),
+            (vk::ShaderStageFlags::FRAGMENT, *frag_shader),
+        ],
+        &mesh_state,
+    )?;
+
+    let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
+    let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
+    let cmd = *cmd_buffer;
+
+    begin_command_buffer(device, cmd)?;
+
+    let clear_values = [clear_value_color([0.0, 0.0, 0.0, 1.0])];
+    let begin_info = vk::RenderPassBeginInfo::builder()
+        .render_pass(*render_pass)
+        .framebuffer(*framebuffer)
+        .render_area(rect_2d(width, height))
+        .clear_values(&clear_values);
+    unsafe {
+        device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE);
+        for (quadrant_idx, (_, _, color)) in MIXED_QUADRANTS.iter().enumerate() {
+            let first_vertex = (quadrant_idx * std_quad.len()) as u32;
+            let mut pc_bytes: Vec<u8> = color.iter().flat_map(|value| value.to_ne_bytes()).collect();
+            pc_bytes.extend_from_slice(&first_vertex.to_ne_bytes());
+
+            if quadrant_idx % 2 == 0 {
+                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, mesh_pipeline.get());
+                device.cmd_bind_descriptor_sets(
+                    cmd,
+                    vk::PipelineBindPoint::GRAPHICS,
+                    *mesh_pipeline_layout,
+                    0,
+                    &[mesh_descriptor_set.get()],
+                    &[] as &[u32],
+                );
+                device.cmd_push_constants(cmd, *mesh_pipeline_layout, pc_stages, 0, &pc_bytes);
+                device.cmd_draw_mesh_tasks_nv(cmd, 1, 0);
+            } else {
+                let vertex_offset = u64::from(first_vertex) * 16;
+                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, classic_pipeline.get());
+                device.cmd_bind_vertex_buffers(cmd, 0, &[vertex_buffer.get()], &[vertex_offset]);
+                device.cmd_bind_index_buffer(cmd, index_buffer.get(), 0, vk::IndexType::UINT32);
+                device.cmd_push_constants(cmd, *classic_pipeline_layout, pc_stages, 0, &pc_bytes);
+                device.cmd_draw_indexed(cmd, vertex_indices.len() as u32, 1, 0, 0, 0);
+            }
+        }
+        device.cmd_end_render_pass(cmd);
+    }
+
+    let color_access = vk::AccessFlags::COLOR_ATTACHMENT_WRITE | vk::AccessFlags::COLOR_ATTACHMENT_READ;
+    let pre_copy_barrier = make_image_memory_barrier(
+        color_access,
+        vk::AccessFlags::TRANSFER_READ,
+        vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+        vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+        color_image.get(),
+        color_srr,
+    );
+    let post_copy_barrier = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
+    let copy_region = make_buffer_image_copy(image_extent, color_srl);
+    unsafe {
+        device.cmd_pipeline_barrier(
+            cmd,
+            vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+            vk::PipelineStageFlags::TRANSFER,
+            vk::DependencyFlags::empty(),
+            &[] as &[vk::MemoryBarrier],
+            &[] as &[vk::BufferMemoryBarrier],
+            &[pre_copy_barrier],
+        );
+        device.cmd_copy_image_to_buffer(
+            cmd,
+            color_image.get(),
+            vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+            verification_buffer.get(),
+            &[copy_region],
+        );
+        device.cmd_pipeline_barrier(
+            cmd,
+            vk::PipelineStageFlags::TRANSFER,
+            vk::PipelineStageFlags::HOST,
+            vk::DependencyFlags::empty(),
+            &[post_copy_barrier],
+            &[] as &[vk::BufferMemoryBarrier],
+            &[] as &[vk::ImageMemoryBarrier],
+        );
+    }
+
+    end_command_buffer(device, cmd)?;
+    submit_commands_and_wait(device, context.get_universal_queue(), cmd)?;
+
+    invalidate_alloc(device, verification_buffer.get_allocation())?;
+    Ok(unsafe {
+        std::slice::from_raw_parts(
+            verification_buffer.get_allocation().get_host_ptr().cast_const(),
+            verification_buffer_size as usize,
+        )
+    }
+    .to_vec())
+}
+
+/// The reference image of `testMixedPipelines`: each quadrant cleared to its color.
+fn mixed_pipelines_reference() -> Reference {
+    let (width, height) = (32u32, 32u32);
+    let mut pixels = vec![[0u8; 4]; (width * height) as usize];
+    for (_, origin, color) in MIXED_QUADRANTS {
+        let (x0, y0) = (origin[0] * width / 2, origin[1] * height / 2);
+        for y in y0..y0 + height / 2 {
+            for x in x0..x0 + width / 2 {
+                pixels[(y * width + x) as usize] = to_bytes(color);
+            }
+        }
+    }
+    Reference::Image(pixels)
+}
+
+struct MixedPipelinesCase;
+
+impl TestCase for MixedPipelinesCase {
+    fn name(&self) -> &str {
+        "mixed_pipelines"
+    }
+
+    fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
+        check_task_mesh_shader_support_nv(context, false, true)
+    }
+
+    fn programs(&self) -> BinaryCollection {
+        NV_MISC_MIXED_PIPELINES.programs
+    }
+
+    fn create_instance<'a>(&'a self, context: &'a Context<'a>) -> Box<dyn TestInstance + 'a> {
+        Box::new(MixedPipelinesInstance { context })
+    }
+}
+
+struct MixedPipelinesInstance<'a> {
+    context: &'a Context<'a>,
+}
+
+impl TestInstance for MixedPipelinesInstance<'_> {
+    fn iterate(&mut self) -> TestOutcome {
+        let result = run_mixed_pipelines(self.context)?;
+        mixed_pipelines_reference().verify(&result)?;
+        Ok(TestStatus::pass("Pass"))
+    }
+}
+
 /// `createMeshShaderMiscTests`
 pub fn create_mesh_shader_misc_tests() -> TestCaseGroup {
     let mut misc_tests = TestCaseGroup::new("misc");
@@ -966,6 +1275,8 @@ pub fn create_mesh_shader_misc_tests() -> TestCaseGroup {
             MiscParams::new(None, 1, num_pixels, 1).with_maximize(invocation_case, num_pixels, num_pixels),
         );
     }
+
+    misc_tests.add_child(Box::new(MixedPipelinesCase) as Box<dyn TestCase>);
 
     misc_tests
 }

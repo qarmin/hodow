@@ -40,12 +40,17 @@ use crate::vk::obj_util::{
 use crate::vk::programs::{BinaryCollection, create_shader_module};
 use crate::vk::ref_util::Unique;
 use crate::vkt::tests::draw::util::rect_2d;
+use crate::vkt::tests::shader_object::util::{
+    ShaderObject, bind_graphics_shaders, create_shader, create_shader_from_binary, get_mesh_shader_features,
+    get_shader_binary_data, make_shader_create_info, set_default_shader_object_dynamic_states,
+};
 use crate::vkt::{Context, TestCase, TestInstance};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(super) enum ExtraType {
     BlendState,
     FeedbackLoop,
+    FeedbackLoopShaderObject,
     FeedbackLoopMsaa,
     FragShaderOnlyColor,
 }
@@ -63,13 +68,17 @@ impl TestCase for ExtraLocalReadTestCase {
 
     /// `LocalReadTestCase::checkSupport`
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
-        context.require_device_functionality("VK_KHR_dynamic_rendering_local_read")
+        context.require_device_functionality("VK_KHR_dynamic_rendering_local_read")?;
+        if self.test_type == ExtraType::FeedbackLoopShaderObject {
+            context.require_device_functionality("VK_EXT_shader_object")?;
+        }
+        Ok(())
     }
 
     fn programs(&self) -> BinaryCollection {
         match self.test_type {
             ExtraType::BlendState => LRB_BLEND.programs,
-            ExtraType::FeedbackLoop => LRB_FEEDBACK_LOOP.programs,
+            ExtraType::FeedbackLoop | ExtraType::FeedbackLoopShaderObject => LRB_FEEDBACK_LOOP.programs,
             ExtraType::FeedbackLoopMsaa => LRB_FEEDBACK_LOOP_MSAA.programs,
             ExtraType::FragShaderOnlyColor => LRB_FRAG_ONLY_COLOR.programs,
         }
@@ -94,8 +103,9 @@ impl TestInstance for ExtraLocalReadTestInstance<'_> {
     fn iterate(&mut self) -> TestOutcome {
         match self.test_type {
             ExtraType::BlendState => run_blend_state(self.context, self.secondary),
-            ExtraType::FeedbackLoop => run_feedback_loop(self.context, false, self.secondary),
-            ExtraType::FeedbackLoopMsaa => run_feedback_loop(self.context, true, self.secondary),
+            ExtraType::FeedbackLoop => run_feedback_loop(self.context, false, false, self.secondary),
+            ExtraType::FeedbackLoopShaderObject => run_feedback_loop(self.context, false, true, self.secondary),
+            ExtraType::FeedbackLoopMsaa => run_feedback_loop(self.context, true, false, self.secondary),
             ExtraType::FragShaderOnlyColor => run_frag_shader_only_color(self.context, self.secondary),
         }
     }
@@ -850,8 +860,14 @@ fn run_frag_shader_only_color(context: &Context<'_>, secondary: bool) -> TestOut
     Ok(TestStatus::pass("Pass"))
 }
 
-/// `FeedbackLoopTestInstance::iterate`
-fn run_feedback_loop(context: &Context<'_>, is_msaa_test: bool, secondary: bool) -> TestOutcome {
+/// `FeedbackLoopTestInstance::iterate`; `use_shader_objects` is `FEEDBACK_LOOP_ESO` (the binary construction type: both shaders are recreated from
+/// the binaries of shader objects made from SPIR-V)
+fn run_feedback_loop(
+    context: &Context<'_>,
+    is_msaa_test: bool,
+    use_shader_objects: bool,
+    secondary: bool,
+) -> TestOutcome {
     let device = context.get_device();
     let queue = context.get_universal_queue();
     let allocator = context.get_default_allocator();
@@ -982,29 +998,84 @@ fn run_feedback_loop(context: &Context<'_>, is_msaa_test: bool, secondary: bool)
     }];
     let color_formats = [image_format];
 
-    let pipeline = make_pipeline(
-        device,
-        &PipelineSetup {
-            layout: *pipeline_layout,
-            vert: *vert_shader,
-            frag: *frag_shader,
-            color_formats: &color_formats,
-            depth_format: vk::Format::UNDEFINED,
-            stencil_format: vk::Format::UNDEFINED,
-            blend_states: &color_blend_attachment_states,
-            samples: msaa_samples,
-            sample_shading: is_msaa_test,
-            depth_stencil: default_depth_stencil(),
-            dynamic_state: None,
-            location_info: None,
-            input_index_info: None,
-        },
-    )?;
+    let pipeline = if use_shader_objects {
+        None
+    } else {
+        Some(make_pipeline(
+            device,
+            &PipelineSetup {
+                layout: *pipeline_layout,
+                vert: *vert_shader,
+                frag: *frag_shader,
+                color_formats: &color_formats,
+                depth_format: vk::Format::UNDEFINED,
+                stencil_format: vk::Format::UNDEFINED,
+                blend_states: &color_blend_attachment_states,
+                samples: msaa_samples,
+                sample_shading: is_msaa_test,
+                depth_stencil: default_depth_stencil(),
+                dynamic_state: None,
+                location_info: None,
+                input_index_info: None,
+            },
+        )?)
+    };
+    let pipeline_handle = pipeline
+        .as_ref()
+        .map_or(vk::Pipeline::null(), |pipeline| pipeline.get());
 
-    let draw = |cmd: vk::CommandBuffer, layout: vk::PipelineLayout, pipeline: vk::Pipeline, set: vk::DescriptorSet| unsafe {
-        device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline);
-        device.cmd_bind_descriptor_sets(cmd, vk::PipelineBindPoint::GRAPHICS, layout, 0, &[set], &[] as &[u32]);
-        device.cmd_draw(cmd, 4, 1, 0, 0);
+    // The shader objects of the shader object flavour: made from SPIR-V, then recreated from their binaries.
+    let make_shader_object = |stage: vk::ShaderStageFlags, name: &str| {
+        let binary = binaries.get(name)?;
+        let create_info = make_shader_create_info(stage, &binary, false, false, Some(&*descriptor_set_layout), None);
+        let spirv_shader = create_shader(device, &create_info)?;
+        let code = get_shader_binary_data(device, spirv_shader.get())?;
+        create_shader_from_binary(device, stage, &code, false, false, Some(*descriptor_set_layout))
+    };
+    let mut shader_objects: Option<(ShaderObject<'_>, ShaderObject<'_>)> = None;
+    if use_shader_objects {
+        shader_objects = Some((
+            make_shader_object(vk::ShaderStageFlags::VERTEX, "vert")?,
+            make_shader_object(vk::ShaderStageFlags::FRAGMENT, "frag")?,
+        ));
+    }
+
+    // `GraphicsPipelineWrapper::bind`: the pipeline, or the shader objects with the states set one by one.
+    let draw = |cmd: vk::CommandBuffer, layout: vk::PipelineLayout, pipeline: vk::Pipeline, set: vk::DescriptorSet| {
+        if let Some((vert, frag)) = &shader_objects {
+            let mesh_features = if context.is_device_functionality_supported("VK_EXT_mesh_shader") {
+                get_mesh_shader_features(context)
+            } else {
+                vk::PhysicalDeviceMeshShaderFeaturesEXT::default()
+            };
+            bind_graphics_shaders(
+                device,
+                cmd,
+                vert.get(),
+                vk::ShaderEXT::null(),
+                vk::ShaderEXT::null(),
+                vk::ShaderEXT::null(),
+                frag.get(),
+                mesh_features.task_shader != vk::FALSE,
+                mesh_features.mesh_shader != vk::FALSE,
+            );
+            set_default_shader_object_dynamic_states(
+                device,
+                cmd,
+                context.get_device_extensions(),
+                vk::PrimitiveTopology::TRIANGLE_STRIP,
+                false,
+                false,
+                image_size,
+                image_size,
+            );
+        } else {
+            unsafe { device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline) };
+        }
+        unsafe {
+            device.cmd_bind_descriptor_sets(cmd, vk::PipelineBindPoint::GRAPHICS, layout, 0, &[set], &[] as &[u32]);
+            device.cmd_draw(cmd, 4, 1, 0, 0);
+        }
     };
 
     let secondary_buffer = if secondary {
@@ -1018,7 +1089,7 @@ fn run_feedback_loop(context: &Context<'_>, is_msaa_test: bool, secondary: bool)
             vk::Format::UNDEFINED,
             msaa_samples,
         )?;
-        draw(*buffer, *pipeline_layout, pipeline.get(), descriptor_set.get());
+        draw(*buffer, *pipeline_layout, pipeline_handle, descriptor_set.get());
         end_command_buffer(device, *buffer)?;
         Some(buffer)
     } else {
@@ -1217,7 +1288,7 @@ fn run_feedback_loop(context: &Context<'_>, is_msaa_test: bool, secondary: bool)
 
     match &secondary_buffer {
         Some(buffer) => unsafe { device.cmd_execute_commands(cmd, &[**buffer]) },
-        None => draw(cmd, *pipeline_layout, pipeline.get(), descriptor_set.get()),
+        None => draw(cmd, *pipeline_layout, pipeline_handle, descriptor_set.get()),
     }
     unsafe { device.cmd_end_rendering(cmd) };
 

@@ -115,23 +115,48 @@ pub static MIX_NORMAL_DGC: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MIX_NORMAL_DGC),
 };
 
-static SPV_DYN_VTX_INPUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1438, 230);
-static SPV_DYN_VTX_INPUT_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 1668, 103);
+static SPV_MIX_NORMAL_DGC_MESH_MESH_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 1438, 651);
+static SPV_MIX_NORMAL_DGC_MESH_MESH_STRIP: &[u32] = spirv_words(SPIRV_BLOB, 2089, 544);
+static PROGRAMS_MIX_NORMAL_DGC_MESH: [ProgramBinary; 3] = [
+    ProgramBinary {
+        name: "mesh-points",
+        spirv: SPV_MIX_NORMAL_DGC_MESH_MESH_POINTS,
+        glsl: glsl_text(GLSL_BLOB, 1844, 990),
+    },
+    ProgramBinary {
+        name: "mesh-strip",
+        spirv: SPV_MIX_NORMAL_DGC_MESH_MESH_STRIP,
+        glsl: glsl_text(GLSL_BLOB, 2834, 824),
+    },
+    ProgramBinary {
+        name: "frag",
+        spirv: SPV_MIX_NORMAL_DGC_FRAG,
+        glsl: glsl_text(GLSL_BLOB, 1730, 114),
+    },
+];
+
+pub static MIX_NORMAL_DGC_MESH: SharedProgram = SharedProgram {
+    name: "mix_normal_dgc_mesh",
+    programs: BinaryCollection::new(&PROGRAMS_MIX_NORMAL_DGC_MESH),
+};
+
+static SPV_DYN_VTX_INPUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2633, 230);
+static SPV_DYN_VTX_INPUT_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 2863, 103);
 static PROGRAMS_DYN_VTX_INPUT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_DYN_VTX_INPUT_VERT,
-        glsl: glsl_text(GLSL_BLOB, 1844, 219),
+        glsl: glsl_text(GLSL_BLOB, 3658, 219),
     },
     ProgramBinary {
         name: "frag0",
         spirv: SPV_DRAW_INDEX_BASE_INSTANCE_FRAG,
-        glsl: glsl_text(GLSL_BLOB, 2063, 139),
+        glsl: glsl_text(GLSL_BLOB, 3877, 139),
     },
     ProgramBinary {
         name: "frag1",
         spirv: SPV_DYN_VTX_INPUT_FRAG1,
-        glsl: glsl_text(GLSL_BLOB, 2202, 139),
+        glsl: glsl_text(GLSL_BLOB, 4016, 139),
     },
 ];
 
@@ -140,30 +165,30 @@ pub static DYN_VTX_INPUT: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_DYN_VTX_INPUT),
 };
 
-static SPV_REUSE_ES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1771, 225);
-static SPV_REUSE_ES_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 1996, 88);
-static SPV_REUSE_ES_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 2084, 88);
-static SPV_REUSE_ES_FRAG2: &[u32] = spirv_words(SPIRV_BLOB, 2172, 84);
+static SPV_REUSE_ES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2966, 225);
+static SPV_REUSE_ES_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 3191, 88);
+static SPV_REUSE_ES_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 3279, 88);
+static SPV_REUSE_ES_FRAG2: &[u32] = spirv_words(SPIRV_BLOB, 3367, 84);
 static PROGRAMS_REUSE_ES: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_REUSE_ES_VERT,
-        glsl: glsl_text(GLSL_BLOB, 2341, 174),
+        glsl: glsl_text(GLSL_BLOB, 4155, 174),
     },
     ProgramBinary {
         name: "frag0",
         spirv: SPV_REUSE_ES_FRAG0,
-        glsl: glsl_text(GLSL_BLOB, 2515, 114),
+        glsl: glsl_text(GLSL_BLOB, 4329, 114),
     },
     ProgramBinary {
         name: "frag1",
         spirv: SPV_REUSE_ES_FRAG1,
-        glsl: glsl_text(GLSL_BLOB, 2629, 114),
+        glsl: glsl_text(GLSL_BLOB, 4443, 114),
     },
     ProgramBinary {
         name: "frag2",
         spirv: SPV_REUSE_ES_FRAG2,
-        glsl: glsl_text(GLSL_BLOB, 2743, 114),
+        glsl: glsl_text(GLSL_BLOB, 4557, 114),
     },
 ];
 
@@ -172,17 +197,17 @@ pub static REUSE_ES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_REUSE_ES),
 };
 
-static SPV_REUSE_NOES_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 2256, 88);
+static SPV_REUSE_NOES_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 3451, 88);
 static PROGRAMS_REUSE_NOES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_REUSE_ES_VERT,
-        glsl: glsl_text(GLSL_BLOB, 2341, 174),
+        glsl: glsl_text(GLSL_BLOB, 4155, 174),
     },
     ProgramBinary {
         name: "frag0",
         spirv: SPV_REUSE_NOES_FRAG0,
-        glsl: glsl_text(GLSL_BLOB, 2857, 114),
+        glsl: glsl_text(GLSL_BLOB, 4671, 114),
     },
 ];
 
@@ -191,30 +216,30 @@ pub static REUSE_NOES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_REUSE_NOES),
 };
 
-static SPV_REBIND_ES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2344, 176);
-static SPV_REBIND_ES_FRAGNORMAL: &[u32] = spirv_words(SPIRV_BLOB, 2520, 145);
-static SPV_REBIND_ES_FRAGDGC0: &[u32] = spirv_words(SPIRV_BLOB, 2665, 149);
-static SPV_REBIND_ES_FRAGDGC1: &[u32] = spirv_words(SPIRV_BLOB, 2814, 149);
+static SPV_REBIND_ES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3539, 176);
+static SPV_REBIND_ES_FRAGNORMAL: &[u32] = spirv_words(SPIRV_BLOB, 3715, 145);
+static SPV_REBIND_ES_FRAGDGC0: &[u32] = spirv_words(SPIRV_BLOB, 3860, 149);
+static SPV_REBIND_ES_FRAGDGC1: &[u32] = spirv_words(SPIRV_BLOB, 4009, 149);
 static PROGRAMS_REBIND_ES: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_REBIND_ES_VERT,
-        glsl: glsl_text(GLSL_BLOB, 2971, 94),
+        glsl: glsl_text(GLSL_BLOB, 4785, 94),
     },
     ProgramBinary {
         name: "fragNormal",
         spirv: SPV_REBIND_ES_FRAGNORMAL,
-        glsl: glsl_text(GLSL_BLOB, 3065, 199),
+        glsl: glsl_text(GLSL_BLOB, 4879, 199),
     },
     ProgramBinary {
         name: "fragDGC0",
         spirv: SPV_REBIND_ES_FRAGDGC0,
-        glsl: glsl_text(GLSL_BLOB, 3264, 199),
+        glsl: glsl_text(GLSL_BLOB, 5078, 199),
     },
     ProgramBinary {
         name: "fragDGC1",
         spirv: SPV_REBIND_ES_FRAGDGC1,
-        glsl: glsl_text(GLSL_BLOB, 3463, 199),
+        glsl: glsl_text(GLSL_BLOB, 5277, 199),
     },
 ];
 
@@ -227,17 +252,17 @@ static PROGRAMS_REBIND_NOES: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_REBIND_ES_VERT,
-        glsl: glsl_text(GLSL_BLOB, 2971, 94),
+        glsl: glsl_text(GLSL_BLOB, 4785, 94),
     },
     ProgramBinary {
         name: "fragNormal",
         spirv: SPV_REBIND_ES_FRAGNORMAL,
-        glsl: glsl_text(GLSL_BLOB, 3065, 199),
+        glsl: glsl_text(GLSL_BLOB, 4879, 199),
     },
     ProgramBinary {
         name: "fragDGC0",
         spirv: SPV_REBIND_ES_FRAGDGC0,
-        glsl: glsl_text(GLSL_BLOB, 3264, 199),
+        glsl: glsl_text(GLSL_BLOB, 5078, 199),
     },
 ];
 
@@ -246,12 +271,13 @@ pub static REBIND_NOES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_REBIND_NOES),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 10] = [
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 11] = [
     &EARLY_FRAGMENT_TESTS,
     &DRAW_INDEX_BASE_INSTANCE,
     &VBO_UPDATE,
     &SEQUENCE_INDEX_TOKEN,
     &MIX_NORMAL_DGC,
+    &MIX_NORMAL_DGC_MESH,
     &DYN_VTX_INPUT,
     &REUSE_ES,
     &REUSE_NOES,

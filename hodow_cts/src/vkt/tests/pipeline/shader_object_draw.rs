@@ -287,6 +287,9 @@ pub fn set_dynamic_states_from_pipeline_state(device: &Device, cmd: vk::CommandB
         if let Some(control_points) = state.patch_control_points {
             device.cmd_set_patch_control_points_ext(cmd, control_points);
         }
+        if let Some(domain_origin) = state.tessellation_domain_origin {
+            device.cmd_set_tessellation_domain_origin_ext(cmd, domain_origin);
+        }
 
         // Rasterization
         device.cmd_set_polygon_mode_ext(cmd, rasterization.polygon_mode);

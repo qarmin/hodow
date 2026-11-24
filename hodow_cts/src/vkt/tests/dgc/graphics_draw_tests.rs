@@ -10,8 +10,7 @@
 //
 // Modifications: rewritten in Rust for hodow_cts. The programs are pre-expanded in `shaders/manifest/dgc_graphics_draw.toml`
 // (`scripts/gen_dgc_graphics_draw_manifest.py`), one set per (extra stages, checkDrawParams, execution set / flipped triangles).
-// The monolithic and the four `gpl_*` flavours are ported (the libraries are built by `build_draw_pipeline` itself); `shader_objects`
-// needs the shader object plumbing of `DGCShaderExt` and stays a NotPorted stub.
+// The monolithic, the four `gpl_*` and the `shader_objects` flavours are ported (the libraries are built by `build_draw_pipeline` itself).
 //
 // Test mechanism (upstream comments): a 2x2 framebuffer, three sequences drawing triangles over the pixels 0 1 / 1 2, with a push constant
 // for the red channel, a vertex or index buffer token (or none), a draw token and optionally an execution set token whose pipelines flip
@@ -614,6 +613,8 @@ pub(super) struct ExtraState {
     pub descriptor_heap: bool,
     /// The compare op of the depth test, when `PipelineOptions::depth_test` is set (GREATER_OR_EQUAL otherwise).
     pub depth_compare_op: Option<vk::CompareOp>,
+    /// The whole vertex input state is dynamic (`VK_EXT_vertex_input_dynamic_state`).
+    pub dynamic_vertex_input: bool,
 }
 
 /// The vertex bindings and attributes of a pipeline that `build_draw_pipeline` cannot express.
@@ -635,6 +636,7 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
     let ExtraState {
         descriptor_heap,
         depth_compare_op,
+        dynamic_vertex_input,
     } = extra_state;
     let PipelineOptions {
         extent,
@@ -782,6 +784,9 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
         .blend_constants([0.0; 4]);
 
     let mut dynamic_states = Vec::new();
+    if dynamic_vertex_input {
+        dynamic_states.push(vk::DynamicState::VERTEX_INPUT_EXT);
+    }
     if dynamic_stride {
         dynamic_states.push(vk::DynamicState::VERTEX_INPUT_BINDING_STRIDE);
     }
@@ -2319,8 +2324,7 @@ impl TestInstance for IndexedDrawWithoutIndexTokenInstance<'_> {
     }
 }
 
-/// `createDGCGraphicsDrawTestsExt`: the cases by their full dotted path in `dgc`. The monolithic and `gpl_*` flavours are registered; the
-/// `shader_objects` names stay gated stubs.
+/// `createDGCGraphicsDrawTestsExt`: the cases by their full dotted path in `dgc`. All the flavours are registered.
 pub fn create_dgc_graphics_draw_tests_ext() -> Vec<(String, Box<dyn TestCase>)> {
     let extra_stage_cases = [
         (ExtraStages::None, ""),

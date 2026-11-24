@@ -153,6 +153,15 @@ programs = [
 derived = { samples = "1", width = "256", height = "256", use_depth_stencil = "True" }
 
 [[case]]
+name = "cs_s1_w32_h33_d0"
+rust_const = "CS_S1_W32_H33_D0"
+rust_type = "SharedProgram"
+programs = [
+    { name = "comp", template = "fragment_shading_rate/basic/comp.comp", stage = "comp" },
+]
+derived = { samples = "1", width = "32", height = "33", use_depth_stencil = "False" }
+
+[[case]]
 name = "cs_s1_w33_h35_d0"
 rust_const = "CS_S1_W33_H35_D0"
 rust_type = "SharedProgram"

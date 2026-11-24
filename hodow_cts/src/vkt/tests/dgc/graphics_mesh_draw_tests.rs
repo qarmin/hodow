@@ -660,6 +660,7 @@ impl TestInstance for MeshDrawInstance<'_> {
                             rasterizer_discard: false,
                             fast_linked: is_library && fast,
                             link_time_optimized: is_library && !fast,
+                            ..Default::default()
                         },
                     )?);
                 }

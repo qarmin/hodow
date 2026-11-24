@@ -163,6 +163,12 @@ rust_type = "SharedProgram"
 programs = [ { name = "task", template = "mesh_shader/nv_misc/push_constant_and_task_shader.task", stage = "task" }, { name = "mesh", template = "mesh_shader/nv_misc/push_constant_and_task_shader.mesh", stage = "mesh" }, { name = "frag", template = "mesh_shader/nv_misc/frag_ec0f4cf7.frag", stage = "frag" } ]
 
 [[case]]
+name = "mixed_pipelines"
+rust_const = "NV_MISC_MIXED_PIPELINES"
+rust_type = "SharedProgram"
+programs = [ { name = "frag", template = "mesh_shader/nv_misc/frag_5adefac6.frag", stage = "frag" }, { name = "vert", template = "mesh_shader/nv_misc/mixed_pipelines.vert", stage = "vert" }, { name = "mesh", template = "mesh_shader/nv_misc/mixed_pipelines.mesh", stage = "mesh" } ]
+
+[[case]]
 name = "maximize_primitives"
 rust_const = "NV_MISC_MAXIMIZE_PRIMITIVES"
 rust_type = "SharedProgram"
