@@ -31,6 +31,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 import tempfile
 from pathlib import Path
@@ -206,6 +207,34 @@ def main() -> int:
     return status
 
 
+def wait_with_progress(procs, label: str, total: int, count_done) -> None:
+    """Waits for every process, printing a line every 15 s so a long comparison visibly moves (a silent run looks hung)."""
+    started = time.monotonic()
+    while any(proc.poll() is None for proc in procs):
+        time.sleep(15)
+        done = count_done()
+        print(f"  [{label}] {done}/{total} cases, {int(time.monotonic() - started)} s", flush=True)
+
+
+def count_lines(path: Path) -> int:
+    try:
+        with open(path, "rb") as handle:
+            return sum(1 for _ in handle)
+    except OSError:
+        return 0
+
+
+def count_qpa_cases(paths: list[Path]) -> int:
+    total = 0
+    for path in paths:
+        try:
+            with open(path, "rb") as handle:
+                total += sum(line.startswith(b"#beginTestCaseResult") for line in handle)
+        except OSError:
+            pass
+    return total
+
+
 def compare(api: str, binary: Path, args) -> int:
     spec = APIS[api]
 
@@ -247,7 +276,10 @@ def compare(api: str, binary: Path, args) -> int:
             "--device-id", str(args.device_id),
             "--jobs", str(args.jobs),
         ]
-        subprocess.run(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL)
+        print("running hodow_cts:", flush=True)
+        ours_proc = subprocess.Popen(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL)
+        wait_with_progress([ours_proc], "hodow_cts", len(names), lambda: count_lines(ours_path))
+        ours_proc.wait()
 
         # 3. Run upstream, from its own directory - deqp resolves its data archive
         #    relative to the working directory.
@@ -274,6 +306,10 @@ def compare(api: str, binary: Path, args) -> int:
                     ),
                 )
             )
+        print("running upstream:", flush=True)
+        wait_with_progress(
+            [proc for _, proc in procs], binary.name, len(names), lambda: count_qpa_cases([log for log, _ in procs])
+        )
         with open(theirs_path, "wb") as merged:
             for shard_log, proc in procs:
                 proc.wait()
