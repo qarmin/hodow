@@ -914,8 +914,12 @@ fn run_supervised(
         stop_on_crash: args.stop_on_crash,
     };
 
-    let (results, summary) = run_isolated(names, &options, |r| {
+    let mut write_error = None;
+    let (_, summary) = run_isolated(names, &options, |r| {
         progress.print(r);
+        if let Err(error) = writer.write_case(r) {
+            write_error.get_or_insert(error);
+        }
         if args.emit_results
             && let Ok(json) = serde_json::to_string(r)
         {
@@ -923,8 +927,8 @@ fn run_supervised(
         }
     })?;
 
-    for result in &results {
-        writer.write_case(result)?;
+    if let Some(error) = write_error {
+        return Err(error.into());
     }
 
     Ok(summary)

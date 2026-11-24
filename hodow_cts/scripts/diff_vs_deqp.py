@@ -31,6 +31,7 @@ import json
 import os
 import re
 import subprocess
+import threading
 import time
 import sys
 import tempfile
@@ -63,6 +64,29 @@ KNOWN_STATUSES = {
     "DeviceLost",
     "Waiver",
 }
+
+
+
+_builtin_print = print
+
+
+def print(*args, **kwargs):
+    """Every line this script prints on stdout starts with the wall-clock time, so a quiet stretch is visible as a gap."""
+    if args and kwargs.get("file") in (None, sys.stdout):
+        args = (f"[{time.strftime('%H:%M:%S')}]", *args)
+    _builtin_print(*args, **kwargs)
+
+
+def stamp_stream(stream) -> threading.Thread:
+    """Copies a child's stderr to ours with a time prefix on every line."""
+
+    def pump() -> None:
+        for raw in stream:
+            _builtin_print(f"[{time.strftime('%H:%M:%S')}] {raw.decode(errors='replace').rstrip()}", flush=True)
+
+    thread = threading.Thread(target=pump, daemon=True)
+    thread.start()
+    return thread
 
 
 def parse_qpa(path: Path) -> dict[str, str]:
@@ -277,9 +301,11 @@ def compare(api: str, binary: Path, args) -> int:
             "--jobs", str(args.jobs),
         ]
         print("running hodow_cts:", flush=True)
-        ours_proc = subprocess.Popen(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL)
+        ours_proc = subprocess.Popen(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        pump = stamp_stream(ours_proc.stderr)
         wait_with_progress([ours_proc], "hodow_cts", len(names), lambda: count_lines(ours_path))
         ours_proc.wait()
+        pump.join()
 
         # 3. Run upstream, from its own directory - deqp resolves its data archive
         #    relative to the working directory.
