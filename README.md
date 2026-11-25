@@ -22,6 +22,7 @@ It can stand in for the C++ Khronos CTS (`deqp-vk`, `glcts`), which has to be bu
 | `--flows` | 15 whole processing pipelines (camera frame, GEMM, sort, histogram, ...), bit-exact against a scalar reference |
 | `hodow burn` | stress for a machine suspected of being unstable: memory tests, vector-unit FMA chains, GPU memory/ALU/blending, every result checked, a crash or hang is a result and not the end of the run |
 | `hodow bench` | image kernels timed on the CPU and on GLES, Vulkan, OpenCL and TFLite |
+| `hodow net` | network checks: every byte and UDP datagram is regenerated and compared on the receiving side, over loopback or between two machines (`hodow net --listen` on one, `hodow net --peer <ip>:7979` on the other), with the NIC error counters of the interface that carried the traffic |
 | `hodow cts` | a Rust rewrite of the Khronos conformance suites (Vulkan, OpenGL ES, desktop OpenGL), same case names as upstream; only in builds with the `cts_*` features |
 | `hodow` / `hodow serve` | web dashboard: start checks, watch them, read the results |
 
@@ -51,6 +52,7 @@ hodow test vulkan            # Vulkan compute on every device
 hodow test cpu --flows       # also the processing flows (--flows-size full: 1080p-class frames)
 hodow burn                   # CPU, RAM and GPU loaded in turn, then together
 hodow bench --quick          # image kernels on the CPU and every GPU API
+hodow net --peer 192.168.1.50:7979   # data integrity and throughput over the wire (the peer runs `hodow net --listen`)
 hodow cts --case 'dEQP-GLES2.*'   # conformance suites (a build with the cts_* features; otherwise it says they are not compiled in)
 hodow runs                   # the runs kept on this machine; `hodow runs <id>` shows one
 hodow info                   # this machine, and which CPU extensions are compiled in vs. present
@@ -76,7 +78,7 @@ Total             47325
 
 **Results.** Every run is kept under `~/.local/share/hodow/` (`%LOCALAPPDATA%\hodow\` on Windows; `--data-dir` or `$HODOW_HOME` move it) as `results/<time>-<check>/`, and the folder is trimmed to 5 GiB (`HODOW_RETENTION_GB`), oldest first, never a running or pinned run. `--no-results` skips it, `--events` prints the run as `@hodow {json}` lines.
 
-**The dashboard has no authentication, on purpose**: anyone who can reach the port can queue `test`, `burn`, `bench` and `cts` jobs (none that writes outside the results folder). `hodow serve --local` listens on 127.0.0.1 only. The page is plain HTML/CSS/JS inside the binary and fetches nothing from the internet. A job can be sent to another machine with `--submit-to http://<ip>:7878`.
+**The dashboard has no authentication, on purpose**: anyone who can reach the port can queue `test`, `burn`, `bench`, `net` (not `--listen`) and `cts` jobs (none that writes outside the results folder). `hodow serve --local` listens on 127.0.0.1 only. The page is plain HTML/CSS/JS inside the binary and fetches nothing from the internet. A job can be sent to another machine with `--submit-to http://<ip>:7878`.
 
 ## What is covered, what is missing
 

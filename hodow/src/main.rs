@@ -20,6 +20,7 @@ mod gpu;
 mod gpu_isolate;
 mod info;
 mod isolate;
+mod net;
 mod probe;
 mod run_log;
 mod runs;
@@ -249,6 +250,7 @@ fn main() {
         Commands::Serve(args) => serve::process_serve(args),
         Commands::Info(args) => info::process_info(args),
         Commands::Coverage(args) => coverage::process_coverage(args),
+        Commands::Net(args) => net::process_net(args),
         Commands::Runs(args) => runs::process_runs(args),
         Commands::Probe(args) => probe::process_probe(args),
         Commands::Cts(args) => std::process::exit(cts::process_cts(args)),

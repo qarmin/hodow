@@ -67,6 +67,8 @@ pub enum Commands {
     /// Time image-processing kernels and building blocks on the CPU and every GPU API,
     /// end to end with upload/compute/download broken out, every result checked
     Bench(BenchArgs),
+    /// Check the network: data integrity and throughput over loopback or against another machine, UDP loss, NIC error counters
+    Net(NetArgs),
     /// List the runs kept in the results directory, or show one
     Runs(RunsArgs),
     /// The Khronos conformance suites (Vulkan, OpenGL ES, OpenGL): every argument goes to the runner, see `hodow cts --help`
@@ -143,6 +145,33 @@ impl Commands {
             other => other,
         }
     }
+}
+
+#[derive(Args, Debug)]
+pub struct NetArgs {
+    /// Test against a `hodow net --listen` on another machine, over the real wire (ADDR:PORT); without it only loopback is tested
+    #[arg(long = "peer", value_name = "ADDR:PORT", conflicts_with = "listen")]
+    pub peer: Option<String>,
+
+    /// Be the other end of a peer test and wait for it (default 0.0.0.0:7979); Ctrl+C stops
+    #[arg(long = "listen", value_name = "ADDR:PORT", num_args = 0..=1, default_missing_value = "0.0.0.0:7979")]
+    pub listen: Option<String>,
+
+    /// Seconds each test streams data
+    #[arg(long = "secs", default_value_t = 5)]
+    pub secs: u64,
+
+    /// Parallel TCP connections per test
+    #[arg(long = "connections", default_value_t = 4)]
+    pub connections: usize,
+
+    /// UDP send rate in Mbit/s
+    #[arg(long = "udp-mbit", default_value_t = 100)]
+    pub udp_mbit: u32,
+
+    /// UDP datagram size in bytes (1400 fits a standard Ethernet MTU)
+    #[arg(long = "packet-size", default_value_t = 1400, value_parser = clap::value_parser!(u32).range(64..=65000))]
+    pub packet_size: u32,
 }
 
 #[derive(Args, Debug)]

@@ -86,11 +86,17 @@ pub fn validate(args: &[String]) -> Result<Validated, String> {
             }
             "bench"
         }
+        Commands::Net(a) => {
+            if a.listen.is_some() {
+                return Err("--listen waits for a peer indefinitely and is not accepted in a job".into());
+            }
+            "net"
+        }
         Commands::Cts(a) => {
             validate_cts(&a.args)?;
             "cts"
         }
-        _ => return Err("only test, burn, bench and cts can be queued".into()),
+        _ => return Err("only test, burn, bench, net and cts can be queued".into()),
     };
     Ok(Validated { module, args })
 }
