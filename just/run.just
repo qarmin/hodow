@@ -70,3 +70,18 @@ bench *args:
 [group('run')]
 memtest *args:
     @scripts/run_logged.sh memtest cargo +{{NIGHTLY}} run -p hodow --features vulkan --release -- -d gpu --memtest {{args}}
+
+# Network checks on this machine's loopback: every byte and datagram verified (no NIC involved).
+[group('run')]
+net *args:
+    @scripts/run_logged.sh net cargo +{{NIGHTLY}} run -p hodow --features vulkan --release -- net {{args}}
+
+# The other end of a network test: wait for `just net-peer <this machine's ip>` (Ctrl+C stops).
+[group('run')]
+net-listen *args:
+    @scripts/run_logged.sh net-listen cargo +{{NIGHTLY}} run -p hodow --features vulkan --release -- net --listen {{args}}
+
+# Network test over the real wire against a machine running `just net-listen` (or `hodow net --listen`); also compares the NIC error counters.
+[group('run')]
+net-peer ip *args:
+    @scripts/run_logged.sh net-peer cargo +{{NIGHTLY}} run -p hodow --features vulkan --release -- net --peer {{ip}}:7979 {{args}}

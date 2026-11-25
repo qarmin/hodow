@@ -219,3 +219,8 @@ hotspot *args:
     cargo build -p hodow --profile rdebug
     perf record -o perf.data --call-graph dwarf,8192 --aio -z --sample-cpu target/rdebug/hodow {{args}}
     hotspot
+
+# The hodow_net gate: unit tests plus loopback and peer end to end tests (a few seconds).
+[group('dev')]
+net-test:
+    cargo test -p hodow_net
