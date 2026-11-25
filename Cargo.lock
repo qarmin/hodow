@@ -999,6 +999,7 @@ dependencies = [
  "hodow_cpu",
  "hodow_cts",
  "hodow_gpu",
+ "hodow_net",
  "indicatif",
  "libc",
  "log",
@@ -1156,6 +1157,13 @@ dependencies = [
  "wayland-client",
  "winit",
  "x11-dl",
+]
+
+[[package]]
+name = "hodow_net"
+version = "0.1.0"
+dependencies = [
+ "libc",
 ]
 
 [[package]]

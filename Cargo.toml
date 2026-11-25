@@ -5,6 +5,7 @@ members = [
     "hodow_cpu",
     "hodow_gpu",
     "hodow_bench",
+    "hodow_net",
     "hodow",
     "hodow_cts",
     "hodow_cts/crates/base",

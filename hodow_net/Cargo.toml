@@ -1,0 +1,15 @@
+[package]
+name = "hodow_net"
+version = "0.1.0"
+authors = ["Rafał Mikrut <mikrutrafal@protonmail.com>"]
+edition = "2024"
+rust-version = "1.98"
+description = "Network checks for hodow: data integrity and throughput over loopback and between two machines, UDP loss, NIC error counters"
+license = "Apache-2.0"
+repository = "https://github.com/qarmin/hodow"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true
