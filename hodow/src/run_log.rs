@@ -115,10 +115,14 @@ fn unused_path(dir: &Path, stem: &str) -> PathBuf {
     if !first.exists() {
         return first;
     }
-    (2..)
-        .map(|n| dir.join(format!("{stem}-{n}.log")))
-        .find(|p| !p.exists())
-        .expect("unbounded range")
+    let mut n = 2_u64;
+    loop {
+        let candidate = dir.join(format!("{stem}-{n}.log"));
+        if !candidate.exists() {
+            return candidate;
+        }
+        n += 1;
+    }
 }
 
 fn point_last_at(target: &Path, link: &Path) {

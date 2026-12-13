@@ -430,7 +430,7 @@ impl Run {
         let t0 = self.start.elapsed().as_secs_f64();
         let (stop, max_temp, samples) = (self.stop.clone(), self.max_temp, self.samples.clone());
         let mut beats = 0u64;
-        let outcomes = supervise::run_parts(specs, self.hang_timeout, || {
+        let outcomes = supervise::run_parts(&specs, self.hang_timeout, || {
             beats += 1;
             let elapsed = row_start.elapsed();
             bar.set_position(elapsed.as_millis() as u64);
@@ -483,7 +483,7 @@ impl Run {
         let loads_cpu = parts.iter().any(|p| matches!(p, Part::Cpu(_) | Part::Memory(_)));
         let (row_max_temp, thermal) = thermal_warnings(&window, &self.info, loads_cpu);
         warnings.extend(thermal);
-        let mut result = combine(row, outcomes, warnings, secs, row_max_temp);
+        let mut result = combine(row, &outcomes, warnings, secs, row_max_temp);
         result.warnings.retain(|w| {
             let key = w
                 .split_once(": ")
@@ -497,7 +497,7 @@ impl Run {
 
 fn combine(
     row: &Row,
-    #[expect(clippy::needless_pass_by_value, reason = "the caller hands the outcomes over")] outcomes: Vec<PartOutcome>,
+    outcomes: &[PartOutcome],
     mut warnings: Vec<String>,
     secs: f64,
     max_temp: Option<f32>,
@@ -521,7 +521,7 @@ fn combine(
         .iter()
         .flat_map(|o| o.samples.iter().map(move |s| label(o, s)))
         .collect();
-    for o in &outcomes {
+    for o in outcomes {
         warnings.extend(o.warnings.iter().map(|w| label(o, w)));
     }
     RowResult {

@@ -40,8 +40,16 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v6
-      - run: rustup default $RUST_VERSION
+      - name: Toolchain (the pinned nightly on macOS, whose aarch64 build of hodow_cpu needs #![feature])
         shell: bash
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            toolchain=$(grep -m1 '^NIGHTLY' justfile | sed 's/.*"\(.*\)".*/\1/')
+            rustup toolchain install "$toolchain" --profile minimal --no-self-update
+            rustup default "$toolchain"
+          else
+            rustup default $RUST_VERSION
+          fi
       - run: cargo test -p hodow_common -p hodow -p hodow_bench -p hodow_gpu
 
   dashboard:
