@@ -116,7 +116,7 @@ struct ColorAttachment<'a> {
     srr: vk::ImageSubresourceRange,
     srl: vk::ImageSubresourceLayers,
     extent: vk::Extent3D,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     layers: u32,
     verification_size: usize,
 }
@@ -285,12 +285,12 @@ enum PayLoadShMemSizeType {
 
 impl PayLoadShMemSizeType {
     fn has_payload(self) -> bool {
-        self != PayLoadShMemSizeType::SharedMemory
+        self != Self::SharedMemory
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     fn has_shared_memory(self) -> bool {
-        self != PayLoadShMemSizeType::Payload
+        self != Self::Payload
     }
 }
 
@@ -618,7 +618,7 @@ impl TestInstance for PayloadShMemSizeInstance<'_> {
 // Max view index and max output layers
 // ---------------------------------------------------------------------------------------------------------------------------------
 
-/// Checks every layer of an R32_UINT verification buffer holds `layer + 1`.
+/// Checks every layer of an `R32_UINT` verification buffer holds `layer + 1`.
 fn verify_layer_values(result: &[u8], layer_count: u32, pixels_per_layer: u32) -> Result<(), TestError> {
     for z in 0..layer_count {
         for pixel in 0..pixels_per_layer {
@@ -656,7 +656,7 @@ impl TestCase for MaxViewIndexCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if multiview_features.multiview == vk::FALSE {
@@ -1280,7 +1280,7 @@ impl TestCase for MaxMeshOutputSizeCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if multiview_features.multiview == vk::FALSE {

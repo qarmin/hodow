@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_mesh_misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_mesh_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_mesh_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_mesh_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_MESH_MANY_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 229);
 static PROGRAMS_MESH_MANY: [ProgramBinary; 1] = [ProgramBinary {
@@ -123,4 +127,11 @@ pub static MESH_NOFRAG_TASK_IES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MESH_NOFRAG_TASK_IES),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [&MESH_MANY, &MESH_MANY_TASK, &MESH_NOFRAG, &MESH_NOFRAG_IES, &MESH_NOFRAG_TASK, &MESH_NOFRAG_TASK_IES];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [
+    &MESH_MANY,
+    &MESH_MANY_TASK,
+    &MESH_NOFRAG,
+    &MESH_NOFRAG_IES,
+    &MESH_NOFRAG_TASK,
+    &MESH_NOFRAG_TASK_IES,
+];

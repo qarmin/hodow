@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_ops::transient_attachment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_ops_transient_attachment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_ops_transient_attachment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_ops_transient_attachment.glsl")
+} else {
+    ""
+};
 
 static SPV_TRANSIENT_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_TRANSIENT_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 135);

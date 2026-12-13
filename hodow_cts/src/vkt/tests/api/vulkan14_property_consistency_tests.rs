@@ -23,7 +23,7 @@ fn bytes_eq(a: &[vk::ImageLayout], b: &[vk::ImageLayout], byte_count: usize) -> 
     let as_bytes = |layouts: &[vk::ImageLayout]| {
         unsafe {
             std::slice::from_raw_parts(
-                layouts.as_ptr() as *const u8,
+                layouts.as_ptr().cast::<u8>(),
                 byte_count.min(std::mem::size_of_val(layouts)),
             )
         }

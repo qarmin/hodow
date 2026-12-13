@@ -116,7 +116,7 @@ impl TextureWrapCase {
                     }
                 } else {
                     // Create ETC texture. Any content is valid.
-                    for byte in data.iter_mut() {
+                    for byte in &mut data {
                         *byte = (rnd.get_uint32() & 0xff) as u8;
                     }
                 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::user_defined_io_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_user_defined_io.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_user_defined_io.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_user_defined_io.glsl")
+} else {
+    ""
+};
 
 static SPV_UDIO_PER_PATCH_IMPLICIT_TRIANGLES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 88);
 static SPV_UDIO_PER_PATCH_IMPLICIT_TRIANGLES_TESC: &[u32] = spirv_words(SPIRV_BLOB, 88, 611);

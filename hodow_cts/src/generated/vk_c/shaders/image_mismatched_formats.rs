@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::mismatched_formats_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_mismatched_formats.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_mismatched_formats.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_mismatched_formats.glsl")
+} else {
+    ""
+};
 
 static SPV_READ_RGBA32F_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 165);
 static PROGRAMS_READ_RGBA32F: [ProgramBinary; 1] = [ProgramBinary {

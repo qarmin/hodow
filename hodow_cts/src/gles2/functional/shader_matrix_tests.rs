@@ -641,7 +641,7 @@ fn result_data_type(in0: &ShaderInput, in1: &ShaderInput, op: MatrixOp) -> DataT
     ) {
         in0.data_type()
     } else {
-        let mat_ndx = if in0.data_type().is_matrix() { 0 } else { 1 };
+        let mat_ndx = i32::from(!in0.data_type().is_matrix());
         let (matrix_type, other_type) = if mat_ndx == 0 {
             (in0.data_type(), in1.data_type())
         } else {
@@ -784,16 +784,16 @@ fn build_shader_sources(in0: &ShaderInput, in1: &ShaderInput, op: MatrixOp, is_v
     let op_name = operation_name(op);
     match operation_type(op) {
         OperationType::BinaryOperator => {
-            op_out!("    {prec_name} {type_name} res = {operation_value0} {op_name} {operation_value1};\n")
+            op_out!("    {prec_name} {type_name} res = {operation_value0} {op_name} {operation_value1};\n");
         }
         OperationType::UnaryPrefixOperator => {
-            op_out!("    {prec_name} {type_name} res = {op_name}{operation_value0};\n")
+            op_out!("    {prec_name} {type_name} res = {op_name}{operation_value0};\n");
         }
         OperationType::UnaryPostfixOperator => {
-            op_out!("    {prec_name} {type_name} res = {operation_value0}{op_name};\n")
+            op_out!("    {prec_name} {type_name} res = {operation_value0}{op_name};\n");
         }
         OperationType::BinaryFunction => {
-            op_out!("    {prec_name} {type_name} res = {op_name}({operation_value0}, {operation_value1});\n")
+            op_out!("    {prec_name} {type_name} res = {op_name}({operation_value0}, {operation_value1});\n");
         }
         OperationType::Assignment => {
             op_out!("    {prec_name} {type_name} res = {operation_value0};\n");

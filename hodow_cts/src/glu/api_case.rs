@@ -77,7 +77,7 @@ impl<'ctx> ApiCase<'ctx> {
         let mut num_formats = 0;
         // SAFETY: the count query writes one integer, and the array below is sized from
         // what it answered.
-        unsafe { gl.get_integerv(num_supported_values, &mut num_formats) };
+        unsafe { gl.get_integerv(num_supported_values, &raw mut num_formats) };
         self.expect_no_error("glGetIntegerv()");
 
         if num_formats <= 0 {
@@ -190,9 +190,9 @@ impl<'ctx> ApiCase<'ctx> {
         }
     }
 
-    /// The verdict: NotSupported, else the first failure, else Pass.
+    /// The verdict: `NotSupported`, else the first failure, else Pass.
     ///
-    /// NotSupported wins over a recorded failure because upstream's exception unwinds
+    /// `NotSupported` wins over a recorded failure because upstream's exception unwinds
     /// past `m_testCtx`'s result entirely - the wrapper that catches it sets the verdict
     /// from the exception, not from what the body had already recorded.
     pub fn finish(self) -> TestOutcome {

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::binding_model::buffer_device_address_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("bda_320_339.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("bda_320_339.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("bda_320_339.glsl")
+} else {
+    ""
+};
 
 static SPV_BDA_320_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 1875);
 static PROGRAMS_BDA_320: [ProgramBinary; 1] = [ProgramBinary {

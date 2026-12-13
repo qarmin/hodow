@@ -212,10 +212,10 @@ pub fn compute_quad_tex_coord_cube_array(
     let cube = compute_quad_tex_coord_cube_region(face, bottom_left, top_right);
     let l0 = layer_range.x();
     let l1 = layer_range.y();
-    let q: [f32; 4] = if l0 != l1 {
-        [l0, l0 * 0.5 + l1 * 0.5, l0 * 0.5 + l1 * 0.5, l1]
-    } else {
+    let q: [f32; 4] = if l0 == l1 {
         [l0; 4]
+    } else {
+        [l0, l0 * 0.5 + l1 * 0.5, l0 * 0.5 + l1 * 0.5, l1]
     };
     std::array::from_fn(|i| {
         if i % 4 == 3 {
@@ -428,8 +428,8 @@ pub fn is_fragment_high_precision_supported(gl: &crate::glw::Functions) -> bool 
             crate::glw::GL_FRAGMENT_SHADER,
             crate::glw::GL_HIGH_FLOAT,
             range.as_mut_ptr(),
-            &mut precision,
-        )
+            &raw mut precision,
+        );
     };
     !(range[0] == 0 && range[1] == 0 && precision == 0)
 }

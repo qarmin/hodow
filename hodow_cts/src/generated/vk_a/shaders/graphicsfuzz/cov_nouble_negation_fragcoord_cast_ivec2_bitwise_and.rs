@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nouble_negation_fragcoord_cast_ivec2_bitwise_and.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nouble_negation_fragcoord_cast_ivec2_bitwise_and.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nouble_negation_fragcoord_cast_ivec2_bitwise_and.glsl")
 } else {

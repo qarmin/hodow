@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_inst_combine_and_or_xor_pack_unpack.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_inst_combine_and_or_xor_pack_unpack.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_inst_combine_and_or_xor_pack_unpack.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_INST_COMBINE_AND_OR_XOR_PACK_UNPACK_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_INST_COMBINE_AND_OR_XOR_PACK_UNPACK_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 757);

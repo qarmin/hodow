@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::qualifiers_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_qualifiers.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_qualifiers.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_qualifiers.glsl")
+} else {
+    ""
+};
 
 static SPV_QUAL_COHERENT_1D_F_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 762);
 static PROGRAMS_QUAL_COHERENT_1D_F: [ProgramBinary; 1] = [ProgramBinary {

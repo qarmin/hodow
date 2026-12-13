@@ -131,7 +131,7 @@ fn pipeline_image_memory_barrier(
 }
 
 /// `copyImageLayerToBuffer`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn copy_image_layer_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -233,11 +233,11 @@ fn common_submission(
     Ok(())
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -262,7 +262,7 @@ fn check_common_support(context: &Context<'_>, params: &TestParameters) -> Resul
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if view_features.image_2d_view_of_3d == vk::FALSE {
@@ -289,7 +289,7 @@ fn check_sparse_support(context: &Context<'_>, params: &TestParameters) -> Resul
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     if maintenance9.image_2d_view_of_3d_sparse == vk::FALSE {
         return Err(TestError::NotSupported(
@@ -362,7 +362,7 @@ struct Image2DView3DImageInstance<'a> {
 
 impl<'a> Image2DView3DImageInstance<'a> {
     /// `runComputePipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_compute_pipeline(
         &self,
         descriptor_set: vk::DescriptorSet,
@@ -416,7 +416,7 @@ impl<'a> Image2DView3DImageInstance<'a> {
     }
 
     /// `runGraphicsPipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_graphics_pipeline(
         &self,
         descriptor_set: vk::DescriptorSet,
@@ -502,7 +502,7 @@ impl<'a> Image2DView3DImageInstance<'a> {
             cmd,
             shader_objects.as_ref(),
             &state,
-            pipeline.as_ref().map(|pipeline| pipeline.get()),
+            pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
             *render_pass,
             *framebuffer,
             rect_2d(test_mip_level_size.0, test_mip_level_size.1),
@@ -846,7 +846,7 @@ impl<'a> Image2DView3DImageInstance<'a> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color,
                     &[result_img_subresource_range],
-                )
+                );
             };
 
             let post_image_barrier = make_image_memory_barrier(
@@ -892,7 +892,7 @@ impl<'a> Image2DView3DImageInstance<'a> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color,
                     &[single_mip_srr],
-                )
+                );
             };
 
             let post_image_barrier = make_image_memory_barrier(
@@ -982,7 +982,9 @@ impl<'a> Image2DView3DImageInstance<'a> {
         let descriptor_set_layout = set_layout_builder.build(device)?;
         let descriptor_pool = pool_builder.build(device, vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET, 1)?;
         let descriptor_set = make_descriptor_set(device, *descriptor_pool, *descriptor_set_layout)?;
-        let sampler_handle = sampler.as_ref().map_or_else(vk::Sampler::null, |s| s.get());
+        let sampler_handle = sampler
+            .as_ref()
+            .map_or_else(vk::Sampler::null, hodow_cts_base::vk::Unique::get);
         let test_image_descriptor_info = [vk::DescriptorImageInfo::builder()
             .sampler(sampler_handle)
             .image_view(*image_view)

@@ -42,14 +42,14 @@ pub struct NameAllocator {
 }
 
 impl Default for NameAllocator {
-    fn default() -> NameAllocator {
-        NameAllocator { next_name: 1 }
+    fn default() -> Self {
+        Self { next_name: 1 }
     }
 }
 
 impl NameAllocator {
-    pub fn new() -> NameAllocator {
-        NameAllocator::default()
+    pub fn new() -> Self {
+        Self::default()
     }
 
     /// Port of `NameAllocator::allocate` - returns the next name in sequence and

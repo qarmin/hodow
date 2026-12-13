@@ -217,7 +217,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
                 image_buffer.get_allocation().get_host_ptr(),
                 0,
                 layer_size_bytes * NUM_LAYERS as usize,
-            )
+            );
         };
         flush_alloc(device, image_buffer.get_allocation())?;
 
@@ -364,7 +364,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
                 *query_pool,
                 0,
                 MAX_QUERIES,
-            )
+            );
         };
 
         clear_color_image(
@@ -423,7 +423,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
 
         for i in 0..NUM_ITERATIONS {
             let mut flags = vk::RenderingFlags::empty();
-            let use_secondary_cmd_buffer = random.get_uint32() % 5 == 0;
+            let use_secondary_cmd_buffer = random.get_uint32().is_multiple_of(5);
             let mut bind_pipeline_before_begin_rendering = random.get_bool();
 
             if use_secondary_cmd_buffer {
@@ -505,7 +505,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
             };
             let use_layers = pipeline_type == PipelineType::VertexGeomFragmentLayer
                 || pipeline_type == PipelineType::AttachmentClear;
-            let suspend = random.get_uint32() % 5 == 0 && i != NUM_ITERATIONS - 1;
+            let suspend = random.get_uint32().is_multiple_of(5) && i != NUM_ITERATIONS - 1;
 
             if suspend {
                 flags |= vk::RenderingFlags::SUSPENDING;
@@ -518,7 +518,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
 
             if bind_pipeline_before_begin_rendering {
                 unsafe {
-                    device.cmd_bind_pipeline(primary, vk::PipelineBindPoint::GRAPHICS, pipeline_for(pipeline_type))
+                    device.cmd_bind_pipeline(primary, vk::PipelineBindPoint::GRAPHICS, pipeline_for(pipeline_type));
                 };
             }
 
@@ -578,7 +578,7 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
 
             if !bind_pipeline_before_begin_rendering {
                 unsafe {
-                    device.cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::GRAPHICS, pipeline_for(pipeline_type))
+                    device.cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::GRAPHICS, pipeline_for(pipeline_type));
                 };
             }
 
@@ -812,7 +812,10 @@ impl TestInstance for DynamicRenderingTestInstance<'_> {
         {
             let fence =
                 unsafe { device.create_fence(&vk::FenceCreateInfo::builder(), None) }.vk_check("vkCreateFence")?;
-            let handles: Vec<vk::CommandBuffer> = cmd_buffers.iter().map(|cmd_buffer| cmd_buffer.get()).collect();
+            let handles: Vec<vk::CommandBuffer> = cmd_buffers
+                .iter()
+                .map(hodow_cts_base::vk::UniqueCommandBuffer::get)
+                .collect();
             let submit_info = vk::SubmitInfo::builder().command_buffers(&handles);
             let result = (|| -> Result<(), TestError> {
                 unsafe { device.queue_submit(queue, &[submit_info], fence) }.vk_check("vkQueueSubmit")?;

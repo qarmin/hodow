@@ -13,6 +13,7 @@ Written: shaders/manifest/reconvergence_compute.toml, shaders/src/reconvergence_
 src/vkt/tests/reconvergence/compute_cases.rs. Run from hodow_cts/:  python3 scripts/gen_reconvergence_maximal_compute.py
 (then `just cts-shaders`). Pure text, no compilation.
 """
+
 import sys
 from pathlib import Path
 
@@ -350,7 +351,12 @@ class RandomProgram:
         self.pick_op(1)
         self.push(OP_CASE_END, 0)
 
-        self.push(OP_CASE_LOOP_COUNT_BEGIN, (~6) & M64, 0xFFFFFFFF, uvec4_ballot((~6) & 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF))
+        self.push(
+            OP_CASE_LOOP_COUNT_BEGIN,
+            (~6) & M64,
+            0xFFFFFFFF,
+            uvec4_ballot((~6) & 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF),
+        )
         self.pick_op(1)
         self.push(OP_CASE_END, 0)
 
@@ -413,13 +419,17 @@ class RandomProgram:
     def gen_ballot(self):
         ops = self.ops
         if (self.u32() % 100) < 20:
-            if len(ops) < 2 or not (ops[-1].type == OP_BALLOT or (ops[-1].type == OP_STORE and ops[-2].type == OP_BALLOT)):
+            if len(ops) < 2 or not (
+                ops[-1].type == OP_BALLOT or (ops[-1].type == OP_STORE and ops[-2].type == OP_BALLOT)
+            ):
                 if not self.maximal:
                     self.push(OP_STORE, len(ops) + self.store_base)
                 self.push(OP_BALLOT, 0)
 
         if (self.u32() % 100) < 10:
-            if len(ops) < 2 or not (ops[-1].type == OP_STORE or (ops[-1].type == OP_BALLOT and ops[-2].type == OP_STORE)):
+            if len(ops) < 2 or not (
+                ops[-1].type == OP_STORE or (ops[-1].type == OP_BALLOT and ops[-2].type == OP_STORE)
+            ):
                 if self.maximal:
                     self.push(OP_STORE, len(ops) + self.store_base)
 
@@ -484,7 +494,9 @@ class RandomProgram:
                     emit(f"{self.pad()}if (inputA.a[{idx}] == {idx}) {{\n")
                 else:
                     v = [(op.bvalue >> (32 * k)) & 0xFFFFFFFF for k in range(4)]
-                    emit(f"{self.pad()}if (testBit(uvec4(0x{v[0]:x}, 0x{v[1]:x}, 0x{v[2]:x}, 0x{v[3]:x}), gl_SubgroupInvocationID)) {{\n")
+                    emit(
+                        f"{self.pad()}if (testBit(uvec4(0x{v[0]:x}, 0x{v[1]:x}, 0x{v[2]:x}, 0x{v[3]:x}), gl_SubgroupInvocationID)) {{\n"
+                    )
                 self.indent += 4
             elif t == OP_IF_LOOPCOUNT:
                 emit(f"{self.pad()}if (gl_SubgroupInvocationID == loopIdx{self.loop_nesting - 1}) {{\n")
@@ -504,7 +516,9 @@ class RandomProgram:
                 emit(self.print_ballot(True))
             elif t == OP_STORE:
                 emit(f"{self.pad()}outputC.loc[gl_LocalInvocationIndex]++;\n")
-                emit(f"{self.pad()}outputB.b[(outLoc++)*invocationStride + gl_LocalInvocationIndex].x = 0x{op.value:x};\n")
+                emit(
+                    f"{self.pad()}outputB.b[(outLoc++)*invocationStride + gl_LocalInvocationIndex].x = 0x{op.value:x};\n"
+                )
             elif t == OP_BEGIN_FOR_VAR:
                 n = self.loop_nesting
                 emit(f"{self.pad()}for (int loopIdx{n} = 0;\n")
@@ -627,7 +641,6 @@ class RandomProgram:
         return "".join(functions), "".join(main), local_index_count
 
 
-
 # ---- the simulation of `RandomProgram::execute(countOnly = true)`: only the ballots it flags as non uniform matter here -----------------
 
 
@@ -736,12 +749,18 @@ def simulate_flags(program, subgroup_size):
         elif t == OP_ELSE_LOCAL_INVOCATION_INDEX:
             end = min(op.value % stride, count * subgroup_size)
             mask = zeros()
-            for ident in range(0, end):
+            for ident in range(end):
                 mask[ident // subgroup_size] |= 1 << (ident % subgroup_size)
             stack[nesting].active = band(stack[nesting - 1].active, mask)
         elif t == OP_ENDIF:
             nesting -= 1
-        elif t in (OP_BEGIN_FOR_UNIF, OP_BEGIN_FOR_VAR, OP_BEGIN_FOR_INF, OP_BEGIN_DO_WHILE_INF, OP_BEGIN_DO_WHILE_UNIF):
+        elif t in (
+            OP_BEGIN_FOR_UNIF,
+            OP_BEGIN_FOR_VAR,
+            OP_BEGIN_FOR_INF,
+            OP_BEGIN_DO_WHILE_INF,
+            OP_BEGIN_DO_WHILE_UNIF,
+        ):
             nesting += 1
             loop_nesting += 1
             stack[nesting].active = list(stack[nesting - 1].active)
@@ -899,8 +918,12 @@ def any_letter(text, length):
 def build_shader(test_type, functions, main_text, cmp_count):
     maximal = test_type == "maximal"
     header = HEADER if maximal else HEADER.replace("#extension GL_EXT_maximal_reconvergence : require\n", "")
-    globals_text = GLOBALS + "".join(f"layout(constant_id = {10 + k}) const uint cmpIndex{k} = 0u;\n" for k in range(cmp_count))
-    attributes = ("[[subgroup_uniform_control_flow]]\n" if test_type.startswith("subgroup") else "") + ("[[maximally_reconverges]]\n" if maximal else "")
+    globals_text = GLOBALS + "".join(
+        f"layout(constant_id = {10 + k}) const uint cmpIndex{k} = 0u;\n" for k in range(cmp_count)
+    )
+    attributes = ("[[subgroup_uniform_control_flow]]\n" if test_type.startswith("subgroup") else "") + (
+        "[[maximally_reconverges]]\n" if maximal else ""
+    )
     return (
         header
         + LAYOUT
@@ -978,8 +1001,18 @@ def main():
                                 variant["strides"].append(stride)
                                 break
                         else:
-                            variants.append({"strides": [stride], "source": source, "tokens": tokens, "main": main_text, "program": program})
-                    masks = ", ".join(f"0x{m:032x}" for m in RandomProgram(this_seed, nesting, 91, test_type).ballot_masks)
+                            variants.append(
+                                {
+                                    "strides": [stride],
+                                    "source": source,
+                                    "tokens": tokens,
+                                    "main": main_text,
+                                    "program": program,
+                                }
+                            )
+                    masks = ", ".join(
+                        f"0x{m:032x}" for m in RandomProgram(this_seed, nesting, 91, test_type).ballot_masks
+                    )
                     rows = []
                     base_key = f"reconvergence_compute_{short}_n{nesting}_s{seed_group}_{ndx}"
                     entries = []
@@ -991,7 +1024,9 @@ def main():
                         )
                         empty = "true" if not any_letter(variant["main"], min(len(variant["main"]), 20)) else "false"
                         strides_text = ", ".join(str(v) for v in variant["strides"] if v)
-                        rows.append(f'ReconvergenceVariant {{ strides: &[{strides_text}], empty_main: {empty}, ops: "{variant["tokens"]}" }}')
+                        rows.append(
+                            f'ReconvergenceVariant {{ strides: &[{strides_text}], empty_main: {empty}, ops: "{variant["tokens"]}" }}'
+                        )
                         shaders += 1
                     if entries:
                         manifest += [

@@ -45,7 +45,7 @@ impl Texture {
     }
 
     /// `Texture(other, samples)`
-    pub fn with_samples(other: &Texture, samples: i32) -> Self {
+    pub fn with_samples(other: &Self, samples: i32) -> Self {
         Self::new(
             other.type_,
             other.layer_size,
@@ -62,34 +62,34 @@ impl Texture {
 
         match self.type_ {
             ImageType::OneD | ImageType::Buffer => {
-                debug_assert!(self.num_layers == 1);
-                debug_assert!(self.num_samples == 1);
+                debug_assert_eq!(self.num_layers, 1);
+                debug_assert_eq!(self.num_samples, 1);
                 debug_assert!(self.layer_size[1] == 1 && self.layer_size[2] == 1);
             }
             ImageType::OneDArray => {
-                debug_assert!(self.num_samples == 1);
+                debug_assert_eq!(self.num_samples, 1);
                 debug_assert!(self.layer_size[1] == 1 && self.layer_size[2] == 1);
             }
             ImageType::TwoD => {
-                debug_assert!(self.num_layers == 1);
-                debug_assert!(self.layer_size[2] == 1);
+                debug_assert_eq!(self.num_layers, 1);
+                debug_assert_eq!(self.layer_size[2], 1);
             }
             ImageType::TwoDArray => {
-                debug_assert!(self.layer_size[2] == 1);
+                debug_assert_eq!(self.layer_size[2], 1);
             }
             ImageType::Cube => {
-                debug_assert!(self.num_samples == 1);
-                debug_assert!(self.num_layers == 6);
-                debug_assert!(self.layer_size[2] == 1);
+                debug_assert_eq!(self.num_samples, 1);
+                debug_assert_eq!(self.num_layers, 6);
+                debug_assert_eq!(self.layer_size[2], 1);
             }
             ImageType::CubeArray => {
-                debug_assert!(self.num_samples == 1);
+                debug_assert_eq!(self.num_samples, 1);
                 debug_assert!(self.num_layers >= 6 && self.num_layers % 6 == 0);
-                debug_assert!(self.layer_size[2] == 1);
+                debug_assert_eq!(self.layer_size[2], 1);
             }
             ImageType::ThreeD => {
-                debug_assert!(self.num_samples == 1);
-                debug_assert!(self.num_layers == 1);
+                debug_assert_eq!(self.num_samples, 1);
+                debug_assert_eq!(self.num_layers, 1);
             }
         }
     }

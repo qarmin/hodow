@@ -117,7 +117,7 @@ impl TestInstance for BufferSparseBindingInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirement.size % buffer_mem_requirement.alignment == 0);
+        assert_eq!(buffer_mem_requirement.size % buffer_mem_requirement.alignment, 0);
 
         let num_sparse_binds = (buffer_mem_requirement.size / buffer_mem_requirement.alignment) as u32;
         let memory_type = find_matching_memory_type(
@@ -185,7 +185,7 @@ impl TestInstance for BufferSparseBindingInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, input_buffer.get_allocation())?;
 

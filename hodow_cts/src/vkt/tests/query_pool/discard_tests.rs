@@ -104,7 +104,7 @@ impl TestCase for QueryPoolDiscardTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if eds3_features.extended_dynamic_state3_alpha_to_coverage_enable == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -124,7 +124,7 @@ impl TestCase for QueryPoolDiscardTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if maintenance5.early_fragment_sample_mask_test_before_sample_counting == vk::FALSE {
                 return Err(TestError::NotSupported(

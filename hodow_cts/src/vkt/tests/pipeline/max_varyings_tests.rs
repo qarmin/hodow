@@ -46,10 +46,10 @@ impl Stage {
     /// `getShaderStageName`
     fn name(self) -> &'static str {
         match self {
-            Stage::Vertex => "vertex",
-            Stage::TessEval => "tess_eval",
-            Stage::Geometry => "geometry",
-            Stage::Fragment => "fragment",
+            Self::Vertex => "vertex",
+            Self::TessEval => "tess_eval",
+            Self::Geometry => "geometry",
+            Self::Fragment => "fragment",
         }
     }
 }
@@ -136,21 +136,21 @@ impl TestCase for MaxVaryingsCase {
             Stage::Fragment => "FS",
         };
 
-        if param.stage_to_stress_io != Stage::Fragment {
-            let outputs = output_components(param.stage_to_stress_io);
-            if param.input_stage == Stage::Fragment && fragment_inputs < outputs.saturating_sub(4) {
-                return Err(TestError::NotSupported(format!(
-                    "Device supports smaller number of FS inputs ({fragment_inputs}) than {} outputs ({outputs} - 4 built-ins)",
-                    stage_label(param.stage_to_stress_io)
-                )));
-            }
-        } else {
+        if param.stage_to_stress_io == Stage::Fragment {
             debug_assert!(param.input_stage == Stage::Fragment);
             let outputs = output_components(param.output_stage);
             if outputs.saturating_sub(4) < fragment_inputs {
                 return Err(TestError::NotSupported(format!(
                     "Device supports smaller number of {} outputs ({outputs} - 4 built-ins) than FS inputs ({fragment_inputs})",
                     stage_label(param.output_stage)
+                )));
+            }
+        } else {
+            let outputs = output_components(param.stage_to_stress_io);
+            if param.input_stage == Stage::Fragment && fragment_inputs < outputs.saturating_sub(4) {
+                return Err(TestError::NotSupported(format!(
+                    "Device supports smaller number of FS inputs ({fragment_inputs}) than {} outputs ({outputs} - 4 built-ins)",
+                    stage_label(param.stage_to_stress_io)
                 )));
             }
         }

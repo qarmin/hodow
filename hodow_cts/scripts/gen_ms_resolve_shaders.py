@@ -121,9 +121,15 @@ def max_attachments_frag(type_prefix: str, color_val: str, attachment_count: int
         )
         layout += "".join(generic_layout(i, type_prefix) for i in range(half))
         if select_int_body:
-            body = "".join(f"\to_color{i} = subpassLoad(i_color{i}) / 2 + subpassLoad(i_color{half + i}) / 4;\n" for i in range(half))
+            body = "".join(
+                f"\to_color{i} = subpassLoad(i_color{i}) / 2 + subpassLoad(i_color{half + i}) / 4;\n"
+                for i in range(half)
+            )
         else:
-            body = "".join(f"\to_color{i} = subpassLoad(i_color{i})*0.5 + subpassLoad(i_color{half + i})*0.25;\n" for i in range(half))
+            body = "".join(
+                f"\to_color{i} = subpassLoad(i_color{i})*0.5 + subpassLoad(i_color{half + i})*0.25;\n"
+                for i in range(half)
+            )
     return "#version 450\n" + layout + "void main (void)\n{\n" + body + "}\n"
 
 
@@ -135,7 +141,13 @@ def main() -> int:
         programs.append((f"geom_{layer_count}", "geom", geom(layer_count)))
     for suffix, type_prefix, resolve_color, max_color in CHANNEL_CLASSES:
         for attachment_count in RESOLVE_ATTACHMENT_COUNTS:
-            programs.append((f"quad_frag_{suffix}_{attachment_count}", "frag", resolve_frag(type_prefix, resolve_color, attachment_count)))
+            programs.append(
+                (
+                    f"quad_frag_{suffix}_{attachment_count}",
+                    "frag",
+                    resolve_frag(type_prefix, resolve_color, attachment_count),
+                )
+            )
         for attachment_count in MAX_ATTACHMENT_COUNTS:
             for subpass in (0, 1):
                 programs.append(
@@ -165,7 +177,9 @@ def main() -> int:
     ]
     for name, stage, source in programs:
         (SRC_DIR / f"ms_resolve_{name}.{stage}").write_text(source)
-        lines.append(f'    {{ name = "{name}", template = "renderpass/generated/ms_resolve_{name}.{stage}", stage = "{stage}" }},')
+        lines.append(
+            f'    {{ name = "{name}", template = "renderpass/generated/ms_resolve_{name}.{stage}", stage = "{stage}" }},'
+        )
     lines += ["]", ""]
 
     MANIFEST.write_text("\n".join(lines))

@@ -315,7 +315,7 @@ impl FragmentShader for GradientShader {
                 let coord = unsafe { read_varying(&packets[packet_ndx], context, 0, frag_ndx) };
                 let x = coord.x();
                 let y = coord.y();
-                let f0 = (x + y) * 0.5;
+                let f0 = f32::midpoint(x, y);
                 let f1 = 0.5 + (x - y) * 0.5;
                 let fv = [f0, f1, 1.0 - f0, 1.0 - f1];
 
@@ -1012,7 +1012,7 @@ impl FragmentShader for DepthGradientShader {
             for frag_ndx in 0..4usize {
                 // SAFETY: the context was set up by the renderer for exactly these packets.
                 let coord = unsafe { read_varying(&packets[packet_ndx], context, 0, frag_ndx) };
-                let f0 = (coord.x() + coord.y()) * 0.5;
+                let f0 = f32::midpoint(coord.x(), coord.y());
 
                 if !context.fragment_depths.is_null() {
                     // SAFETY: as above, and the depth array was checked to exist.
@@ -1023,7 +1023,7 @@ impl FragmentShader for DepthGradientShader {
                             frag_ndx as i32,
                             0,
                             gradient_min + (gradient_max - gradient_min) * f0,
-                        )
+                        );
                     };
                 }
                 // SAFETY: as above.
@@ -1050,7 +1050,7 @@ fn fbo_incomplete_reason_name(reason: GLenum) -> &'static str {
 }
 
 /// `FboIncompleteException`, as `FboTestCase::iterate` ends up treating it: `GL_FRAMEBUFFER_UNSUPPORTED`
-/// is NotSupported and any other status is rethrown as a failure.
+/// is `NotSupported` and any other status is rethrown as a failure.
 pub fn fbo_incomplete_error(reason: GLenum) -> TestError {
     let message = format!("Framebuffer is not complete: {}", fbo_incomplete_reason_name(reason));
     if reason == glw::GL_FRAMEBUFFER_UNSUPPORTED {
@@ -1124,7 +1124,10 @@ pub fn get_format_name(format: GLenum) -> &'static str {
 
 /// `clearColorBuffer`
 pub fn clear_color_buffer(ctx: &mut dyn SglrContext, format: TextureFormat, value: [f32; 4]) {
-    use ChannelType::*;
+    use ChannelType::{
+        SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16,
+        UNSIGNED_INT32,
+    };
 
     match format.type_ {
         SIGNED_INT8 | SIGNED_INT16 | SIGNED_INT32 => {
@@ -1151,7 +1154,7 @@ pub fn clear_color_buffer(ctx: &mut dyn SglrContext, format: TextureFormat, valu
 
 /// `readPixels` - reads through `getFramebufferReadFormat` (RGBA8 for fixed point, RGBA float/int32/uint32
 /// otherwise) and converts every pixel to `value * scale + bias` in the 8-bit `Surface`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn read_pixels(
     ctx: &mut dyn SglrContext,
     dst: &mut Surface,
@@ -1213,7 +1216,11 @@ pub enum ChannelClass {
 
 /// `tcu::getTextureChannelClass`
 pub fn channel_class(type_: ChannelType) -> ChannelClass {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, FLOAT64, HALF_FLOAT, SIGNED_INT_1010102_REV, SIGNED_INT8, SIGNED_INT16,
+        SIGNED_INT32, SIGNED_INT64, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_999_E5_REV, UNSIGNED_INT_1010102_REV,
+        UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT24, UNSIGNED_INT32, UNSIGNED_INT64,
+    };
 
     match type_ {
         HALF_FLOAT

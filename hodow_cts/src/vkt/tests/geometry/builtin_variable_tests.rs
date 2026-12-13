@@ -37,7 +37,7 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 struct MatchingPrimitiveIdTest;
 
 impl TestCase for MatchingPrimitiveIdTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "matching"
     }
 

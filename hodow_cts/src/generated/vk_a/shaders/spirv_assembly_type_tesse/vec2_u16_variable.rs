@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec2_u16_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec2_u16_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec2_u16_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TESSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 449, 599);
@@ -42,7 +46,8 @@ pub static TYPE_VEC2_U16_VARIABLE_INITIALIZER_TESSE: TypeGraphicsCase = TypeGrap
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TESSE),
 };
 
-static SPV_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2617, 1174);
+static SPV_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2617, 1174);
 static PROGRAMS_TYPE_VEC2_U16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

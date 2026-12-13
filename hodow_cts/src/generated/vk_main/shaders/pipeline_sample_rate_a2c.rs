@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::sample_rate_a2c_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_sample_rate_a2c.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_sample_rate_a2c.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_sample_rate_a2c.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_RATE_A2C_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 267);
 static SPV_SAMPLE_RATE_A2C_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 267, 357);

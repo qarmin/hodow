@@ -6,6 +6,7 @@ NotSupported without it, NotPorted with it. The names come from the mustpass lis
 
 Run from hodow_cts/:  python3 scripts/gen_gated_groups.py [group ...]  (no argument: every group, overwriting each mod.rs)
 """
+
 import sys
 from pathlib import Path
 
@@ -15,15 +16,35 @@ TESTS = ROOT / "src" / "vkt" / "tests"
 
 # group -> (mustpass file, upstream entry point, required device extensions, description of what is not ported)
 GROUPS = {
-    "ray_query": ("ray-query.txt", "ray_query/vktRayQueryTests.cpp", ["VK_KHR_ray_query", "VK_KHR_acceleration_structure"], "the ray query tests"),
-    "ray_tracing_pipeline": ("ray-tracing-pipeline.txt", "ray_tracing/vktRayTracingTests.cpp", ["VK_KHR_ray_tracing_pipeline", "VK_KHR_acceleration_structure"], "the ray tracing pipeline tests"),
-    "protected_memory": ("protected-memory.txt", "protected_memory/vktProtectedMemTests.cpp", [], "the protected memory tests"),
+    "ray_query": (
+        "ray-query.txt",
+        "ray_query/vktRayQueryTests.cpp",
+        ["VK_KHR_ray_query", "VK_KHR_acceleration_structure"],
+        "the ray query tests",
+    ),
+    "ray_tracing_pipeline": (
+        "ray-tracing-pipeline.txt",
+        "ray_tracing/vktRayTracingTests.cpp",
+        ["VK_KHR_ray_tracing_pipeline", "VK_KHR_acceleration_structure"],
+        "the ray tracing pipeline tests",
+    ),
+    "protected_memory": (
+        "protected-memory.txt",
+        "protected_memory/vktProtectedMemTests.cpp",
+        [],
+        "the protected memory tests",
+    ),
     "video": ("video.txt", "video/vktVideoTests.cpp", ["VK_KHR_video_queue"], "the video tests"),
     "wsi": ("wsi.txt", "wsi/vktWsiTests.cpp", ["VK_KHR_swapchain"], "the WSI tests"),
-    "cooperative_vector": ("cooperative-vector.txt", "cooperative_vector/vktCooperativeVectorTests.cpp", ["VK_NV_cooperative_vector"], "the cooperative vector tests"),
+    "cooperative_vector": (
+        "cooperative-vector.txt",
+        "cooperative_vector/vktCooperativeVectorTests.cpp",
+        ["VK_NV_cooperative_vector"],
+        "the cooperative vector tests",
+    ),
 }
 
-TEMPLATE = '''// SPDX-License-Identifier: Apache-2.0
+TEMPLATE = """// SPDX-License-Identifier: Apache-2.0
 //
 // Derived from VK-GL-CTS:
 //   external/vulkancts/modules/vulkan/{upstream}
@@ -49,7 +70,7 @@ pub fn create_tests() -> TestCaseGroup {{
     }}
     group
 }}
-'''
+"""
 
 
 def main():
@@ -57,7 +78,9 @@ def main():
     for group in wanted:
         mustpass, upstream, extensions, what = GROUPS[group]
         prefix = f"dEQP-VK.{group}."
-        names = [l.strip()[len(prefix):] for l in (MUSTPASS / mustpass).read_text().splitlines() if l.startswith(prefix)]
+        names = [
+            l.strip()[len(prefix) :] for l in (MUSTPASS / mustpass).read_text().splitlines() if l.startswith(prefix)
+        ]
         out = TESTS / group
         out.mkdir(parents=True, exist_ok=True)
         (out / "cases.txt").write_text("\n".join(names) + "\n")

@@ -49,7 +49,7 @@ pub fn check_dgc_compute_support(
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if require_pipelines && features.device_generated_compute_pipelines == vk::FALSE {
@@ -177,7 +177,7 @@ pub struct IndirectCommandsLayoutBuilderNv {
 impl IndirectCommandsLayoutBuilderNv {
     pub fn new(flags: vk::IndirectCommandsLayoutUsageFlagsNV, bind_point: vk::PipelineBindPoint) -> Self {
         // We don't support anything else currently.
-        debug_assert!(bind_point == vk::PipelineBindPoint::COMPUTE);
+        debug_assert_eq!(bind_point, vk::PipelineBindPoint::COMPUTE);
         Self {
             layout_usage_flags: flags,
             bind_point,
@@ -347,7 +347,7 @@ pub struct GeneratedCommandsInfoNv {
 }
 
 impl GeneratedCommandsInfoNv {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         bind_point: vk::PipelineBindPoint,
         pipeline: vk::Pipeline,
@@ -516,7 +516,7 @@ pub struct DgcComputePipeline<'a> {
 }
 
 impl<'a> DgcComputePipeline<'a> {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         meta_data_pool: &DgcComputePipelineMetaDataPool<'a>,
         device: &'a Device,
@@ -540,11 +540,11 @@ impl<'a> DgcComputePipeline<'a> {
             stage: vk::ShaderStageFlags::COMPUTE,
             module,
             name: c"main".as_ptr(),
-            specialization_info: specialization_info.map_or(std::ptr::null(), |info| info as *const _),
+            specialization_info: specialization_info.map_or(std::ptr::null(), std::ptr::from_ref),
             ..Default::default()
         };
         if subgroup_size > 0 {
-            stage.next = (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast();
+            stage.next = (&raw const subgroup_size_info).cast();
         }
 
         // Make sure the required flag is always passed.
@@ -566,7 +566,7 @@ impl<'a> DgcComputePipeline<'a> {
             pipeline_device_address_capture_replay,
             ..Default::default()
         };
-        create_info.next = (&meta_data_buffer_info as *const vk::ComputePipelineIndirectBufferInfoNV).cast();
+        create_info.next = (&raw const meta_data_buffer_info).cast();
         let pipelines = unsafe { device.create_compute_pipelines(vk::PipelineCache::null(), &[create_info], None) }
             .vk_check("vkCreateComputePipelines")?;
         let pipeline = Unique::new(device, pipelines.0[0]);
@@ -589,12 +589,12 @@ impl<'a> DgcComputePipeline<'a> {
 
 /// `makeComputePipeline` with the required subgroup size of the stage (zero for none): a plain compute pipeline for the tests that also use DGC
 /// pipelines.
-pub fn create_compute_pipeline<'a>(
-    device: &'a Device,
+pub fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
     subgroup_size: u32,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let subgroup_size_info = vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo {
         required_subgroup_size: subgroup_size,
         ..Default::default()
@@ -606,7 +606,7 @@ pub fn create_compute_pipeline<'a>(
         ..Default::default()
     };
     if subgroup_size > 0 {
-        stage.next = (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast();
+        stage.next = (&raw const subgroup_size_info).cast();
     }
     let info = vk::ComputePipelineCreateInfo {
         stage,

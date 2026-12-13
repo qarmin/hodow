@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_framebuffer_vertex.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_ballot_framebuffer_vertex.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_ballot_framebuffer_vertex.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BALLOT_FRAMEBUFFER_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 549);
 static PROGRAMS_SG_BALLOT_FRAMEBUFFER_VERTEX: [ProgramBinary; 1] = [ProgramBinary {

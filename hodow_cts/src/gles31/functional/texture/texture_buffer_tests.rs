@@ -159,7 +159,7 @@ fn texture_buffer_data_store_query_case(case: &mut ApiCase<'_>, verifier: QueryT
     // SAFETY: the buffer is bound to GL_TEXTURE_BUFFER and outlives the query.
     unsafe {
         case.gl()
-            .tex_buffer(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get())
+            .tex_buffer(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get());
     };
     case.expect_no_error("tex buffer");
 
@@ -201,7 +201,7 @@ fn texture_buffer_range_query_case(
     // SAFETY: the buffer is bound to GL_TEXTURE_BUFFER and outlives both queries.
     unsafe {
         case.gl()
-            .tex_buffer(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get())
+            .tex_buffer(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get());
     };
     case.expect_no_error("tex buffer");
     verify_state_texture_level_integer(case, glw::GL_TEXTURE_BUFFER, 0, pname, whole, verifier);
@@ -209,7 +209,7 @@ fn texture_buffer_range_query_case(
     // SAFETY: as above; 256 is the alignment every implementation is allowed to require.
     unsafe {
         case.gl()
-            .tex_buffer_range(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get(), 256, 512)
+            .tex_buffer_range(glw::GL_TEXTURE_BUFFER, glw::GL_R32UI, buffer.get(), 256, 512);
     };
     case.expect_no_error("tex buffer");
     verify_state_texture_level_integer(case, glw::GL_TEXTURE_BUFFER, 0, pname, ranged, verifier);

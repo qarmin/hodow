@@ -29,7 +29,6 @@ import csv
 import re
 import sys
 from pathlib import Path
-from typing import Optional
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 
@@ -48,7 +47,7 @@ GL_CALL_RE = re.compile(r"\bgl::([A-Z][A-Za-z0-9_]*)\b")
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 
-def parse_version(v: str) -> Optional[tuple[int, int]]:
+def parse_version(v: str) -> tuple[int, int] | None:
     """Parse '4.3' -> (4, 3); returns None for empty/invalid."""
     if not v:
         return None
@@ -61,9 +60,9 @@ def parse_version(v: str) -> Optional[tuple[int, int]]:
         return None
 
 
-def load_gl_csv(csv_path: Path) -> dict[str, Optional[tuple[int, int]]]:
+def load_gl_csv(csv_path: Path) -> dict[str, tuple[int, int] | None]:
     """Returns {gl_function_name: min_core_version_tuple_or_None}."""
-    mapping: dict[str, Optional[tuple[int, int]]] = {}
+    mapping: dict[str, tuple[int, int] | None] = {}
     with csv_path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -78,21 +77,19 @@ def load_gl_csv(csv_path: Path) -> dict[str, Optional[tuple[int, int]]]:
             short = name[2:]  # strip leading 'gl'
             ver = parse_version(core)
             # If already seen, keep the minimum version (earliest introduction)
-            if short not in mapping:
-                mapping[short] = ver
-            elif ver is not None and (mapping[short] is None or ver < mapping[short]):
+            if short not in mapping or (ver is not None and (mapping[short] is None or ver < mapping[short])):
                 mapping[short] = ver
     return mapping
 
 
-def scan_test_file(path: Path) -> tuple[Optional[tuple[int, int]], list[str]]:
+def scan_test_file(path: Path) -> tuple[tuple[int, int] | None, list[str]]:
     """
     Returns (declared_version, [function_names_called]).
     declared_version is None if not found.
     """
     src = path.read_text(encoding="utf-8")
     m = VERSION_RE.search(src)
-    declared: Optional[tuple[int, int]] = None
+    declared: tuple[int, int] | None = None
     if m:
         declared = (int(m.group(1)), int(m.group(2)))
     calls = GL_CALL_RE.findall(src)
@@ -100,6 +97,7 @@ def scan_test_file(path: Path) -> tuple[Optional[tuple[int, int]], list[str]]:
 
 
 # ── Constants and GL enum names we don't need to look up ─────────────────────
+
 
 # These are constants/enum values exposed by the gl crate, not functions.
 # They follow ALL_CAPS or mixed patterns; functions are CamelCase (first char uppercase,
@@ -159,7 +157,7 @@ def main() -> int:
         declared_ver, calls = scan_test_file(test_file)
 
         if declared_ver is None:
-            print(f"[SKIP]  {test_file.name} — no GLVersion::new(...) found")
+            print(f"[SKIP]  {test_file.name} - no GLVersion::new(...) found")
             continue
 
         # De-duplicate calls
@@ -171,18 +169,18 @@ def main() -> int:
 
         for func in unique_calls:
             if func not in gl_db:
-                warnings.append(f"  [?] gl::{func} — not found in CSV (possibly a constant or missing entry)")
+                warnings.append(f"  [?] gl::{func} - not found in CSV (possibly a constant or missing entry)")
                 continue
             min_ver = gl_db[func]
             if min_ver is None:
-                msg = f"  [W] gl::{func} — extension-only, no core version"
+                msg = f"  [W] gl::{func} - extension-only, no core version"
                 if args.strict:
                     violations.append(msg.replace("[W]", "[E]"))
                 else:
                     warnings.append(msg)
             elif min_ver > declared_ver:
                 violations.append(
-                    f"  [E] gl::{func} — requires GL {min_ver[0]}.{min_ver[1]}, "
+                    f"  [E] gl::{func} - requires GL {min_ver[0]}.{min_ver[1]}, "
                     f"but test declares GL {declared_ver[0]}.{declared_ver[1]}"
                 )
             else:
@@ -190,7 +188,7 @@ def main() -> int:
 
         status = "FAIL" if violations else ("WARN" if warnings else "OK  ")
         ver_str = f"GL {declared_ver[0]}.{declared_ver[1]}"
-        print(f"[{status}] {test_file.name} ({ver_str}) — {len(unique_calls)} functions checked")
+        print(f"[{status}] {test_file.name} ({ver_str}) - {len(unique_calls)} functions checked")
 
         for v in violations:
             print(v)
@@ -205,13 +203,11 @@ def main() -> int:
     print()
     print("=" * 70)
     if total_violations == 0:
-        print(f"✓ Validation passed — 0 violations, {total_warnings} warning(s)")
+        print(f"✓ Validation passed - 0 violations, {total_warnings} warning(s)")
         return 0
-    else:
-        print(f"✗ Validation FAILED — {total_violations} violation(s), {total_warnings} warning(s)")
-        return 1
+    print(f"✗ Validation FAILED - {total_violations} violation(s), {total_warnings} warning(s)")
+    return 1
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

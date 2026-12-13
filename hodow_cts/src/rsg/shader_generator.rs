@@ -423,7 +423,7 @@ pub fn generate<'a>(
                     );
                     fields
                         .inputs
-                        .push(ShaderInput::new(variable, name.clone(), &value_range.as_const_access()));
+                        .push(ShaderInput::new(variable, name, &value_range.as_const_access()));
                 }
                 Storage::Uniform => {
                     let value_range = ValueRange::from_access(
@@ -434,7 +434,7 @@ pub fn generate<'a>(
                     );
                     fields
                         .uniforms
-                        .push(ShaderInput::new(variable, name.clone(), &value_range.as_const_access()));
+                        .push(ShaderInput::new(variable, name, &value_range.as_const_access()));
                 }
                 _ => {}
             }
@@ -478,7 +478,7 @@ pub fn generate<'a>(
         let mut token_stream = TokenStream::new();
         let mut random = *state.get_random();
         super::expression::with_tokenize_random(&mut random, || {
-            shader.tokenize(&var_manager, state, &mut token_stream)
+            shader.tokenize(&var_manager, state, &mut token_stream);
         });
         *state.get_random() = random;
 

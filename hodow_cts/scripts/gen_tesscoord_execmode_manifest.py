@@ -24,7 +24,11 @@ rust_module = "tessellation/coordinates_tests"
 """
 
 PRIMITIVES = [("triangles", "Triangles"), ("quads", "Quads"), ("isolines", "Isolines")]
-SPACINGS = [("equal_spacing", "SpacingEqual"), ("fractional_odd_spacing", "SpacingFractionalOdd"), ("fractional_even_spacing", "SpacingFractionalEven")]
+SPACINGS = [
+    ("equal_spacing", "SpacingEqual"),
+    ("fractional_odd_spacing", "SpacingFractionalOdd"),
+    ("fractional_even_spacing", "SpacingFractionalEven"),
+]
 
 
 def entry(prim, prim_mode, spacing, spacing_mode):

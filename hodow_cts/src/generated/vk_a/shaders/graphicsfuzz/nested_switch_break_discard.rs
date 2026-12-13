@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("nested_switch_break_discard.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("nested_switch_break_discard.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("nested_switch_break_discard.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_NESTED_SWITCH_BREAK_DISCARD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_NESTED_SWITCH_BREAK_DISCARD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 279);

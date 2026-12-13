@@ -11,7 +11,11 @@ use super::glw::Functions;
 /// `p` must be null or a pointer to a function with `F`'s signature.
 #[inline]
 unsafe fn cast<F>(p: *const c_void) -> Option<F> {
-    if p.is_null() { None } else { Some(unsafe { std::mem::transmute_copy(&p) }) }
+    if p.is_null() {
+        None
+    } else {
+        Some(unsafe { std::mem::transmute_copy(&p) })
+    }
 }
 
 impl Functions {
@@ -554,7 +558,8 @@ impl Functions {
         self.bind_image_texture = unsafe { cast(get("glBindImageTexture")) };
         self.draw_arrays_instanced_base_instance = unsafe { cast(get("glDrawArraysInstancedBaseInstance")) };
         self.draw_elements_instanced_base_instance = unsafe { cast(get("glDrawElementsInstancedBaseInstance")) };
-        self.draw_elements_instanced_base_vertex_base_instance = unsafe { cast(get("glDrawElementsInstancedBaseVertexBaseInstance")) };
+        self.draw_elements_instanced_base_vertex_base_instance =
+            unsafe { cast(get("glDrawElementsInstancedBaseVertexBaseInstance")) };
         self.draw_transform_feedback_instanced = unsafe { cast(get("glDrawTransformFeedbackInstanced")) };
         self.draw_transform_feedback_stream_instanced = unsafe { cast(get("glDrawTransformFeedbackStreamInstanced")) };
         self.get_active_atomic_counter_bufferiv = unsafe { cast(get("glGetActiveAtomicCounterBufferiv")) };
@@ -665,7 +670,8 @@ impl Functions {
         self.get_named_buffer_parameteriv = unsafe { cast(get("glGetNamedBufferParameteriv")) };
         self.get_named_buffer_pointerv = unsafe { cast(get("glGetNamedBufferPointerv")) };
         self.get_named_buffer_sub_data = unsafe { cast(get("glGetNamedBufferSubData")) };
-        self.get_named_framebuffer_attachment_parameteriv = unsafe { cast(get("glGetNamedFramebufferAttachmentParameteriv")) };
+        self.get_named_framebuffer_attachment_parameteriv =
+            unsafe { cast(get("glGetNamedFramebufferAttachmentParameteriv")) };
         self.get_named_framebuffer_parameteriv = unsafe { cast(get("glGetNamedFramebufferParameteriv")) };
         self.get_named_renderbuffer_parameteriv = unsafe { cast(get("glGetNamedRenderbufferParameteriv")) };
         self.get_query_buffer_objecti_64v = unsafe { cast(get("glGetQueryBufferObjecti64v")) };

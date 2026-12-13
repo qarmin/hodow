@@ -1,13 +1,13 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_aarch64_neon_vcvts_f32_s32() -> Result<Verdict, String> {
     unsafe {
@@ -60,7 +60,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_2() -> Result<Verdict, Strin
 pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_s32::<32>(1i32);
-        check_float_equality(result, 2.3283064e-10).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<32>(1i32)"))?;
+        check_float_equality(result, 2.3283064e-10)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<32>(1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_s32::<32>(rand::random::<i32>());
@@ -72,7 +73,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_32() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_s32::<31>(1i32);
-        check_float_equality(result, 4.656613e-10).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<31>(1i32)"))?;
+        check_float_equality(result, 4.656613e-10)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<31>(1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_s32::<31>(rand::random::<i32>());
@@ -84,7 +86,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_31() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_f32_s32_imm_16() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_s32::<16>(1i32);
-        check_float_equality(result, 1.5258789e-5).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<16>(1i32)"))?;
+        check_float_equality(result, 1.5258789e-5)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_s32::<16>(1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_s32::<16>(rand::random::<i32>());
@@ -120,7 +123,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_2() -> Result<Verdict, Strin
 pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_u32::<32>(1u32);
-        check_float_equality(result, 2.3283064e-10).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<32>(1u32)"))?;
+        check_float_equality(result, 2.3283064e-10)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<32>(1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_u32::<32>(rand::random::<u32>());
@@ -132,7 +136,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_32() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_u32::<31>(1u32);
-        check_float_equality(result, 4.656613e-10).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<31>(1u32)"))?;
+        check_float_equality(result, 4.656613e-10)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<31>(1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_u32::<31>(rand::random::<u32>());
@@ -144,7 +149,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_31() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_f32_u32_imm_16() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_f32_u32::<16>(1u32);
-        check_float_equality(result, 1.5258789e-5).map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<16>(1u32)"))?;
+        check_float_equality(result, 1.5258789e-5)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_f32_u32::<16>(1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_f32_u32::<16>(rand::random::<u32>());
@@ -180,7 +186,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_s32_f32_imm_2() -> Result<Verdict, Strin
 pub(super) fn test_aarch64_neon_vcvts_n_s32_f32_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_s32_f32::<32>(1.0f32);
-        check_int_equality(result, 2147483647).map_err(|e| crate::cpu::with_call(e, "vcvts_n_s32_f32::<32>(1.0f32)"))?;
+        check_int_equality(result, 2147483647)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_s32_f32::<32>(1.0f32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_s32_f32::<32>(rand::random::<f32>());
@@ -192,7 +199,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_s32_f32_imm_32() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_s32_f32_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_s32_f32::<31>(1.0f32);
-        check_int_equality(result, 2147483647).map_err(|e| crate::cpu::with_call(e, "vcvts_n_s32_f32::<31>(1.0f32)"))?;
+        check_int_equality(result, 2147483647)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_s32_f32::<31>(1.0f32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_s32_f32::<31>(rand::random::<f32>());
@@ -240,7 +248,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_u32_f32_imm_2() -> Result<Verdict, Strin
 pub(super) fn test_aarch64_neon_vcvts_n_u32_f32_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_u32_f32::<32>(1.0f32);
-        check_int_equality(result, 4294967295).map_err(|e| crate::cpu::with_call(e, "vcvts_n_u32_f32::<32>(1.0f32)"))?;
+        check_int_equality(result, 4294967295)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_u32_f32::<32>(1.0f32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_u32_f32::<32>(rand::random::<f32>());
@@ -252,7 +261,8 @@ pub(super) fn test_aarch64_neon_vcvts_n_u32_f32_imm_32() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vcvts_n_u32_f32_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vcvts_n_u32_f32::<31>(1.0f32);
-        check_int_equality(result, 2147483648).map_err(|e| crate::cpu::with_call(e, "vcvts_n_u32_f32::<31>(1.0f32)"))?;
+        check_int_equality(result, 2147483648)
+            .map_err(|e| crate::cpu::with_call(e, "vcvts_n_u32_f32::<31>(1.0f32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vcvts_n_u32_f32::<31>(rand::random::<f32>());

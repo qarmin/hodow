@@ -361,7 +361,7 @@ fn aspect_for(info: &FormatInfo, plane_ndx: usize) -> vk::ImageAspectFlags {
 }
 
 /// `uploadImage` of layer 0.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn upload_image(
     device: &Device,
     allocator: &SimpleAllocator,
@@ -386,7 +386,7 @@ pub fn upload_image(
 }
 
 /// `uploadImage` - one staging buffer per plane, copied in and left in `final_layout`; `array_layer` is the layer of the image written.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn upload_image_layer(
     device: &Device,
     allocator: &SimpleAllocator,
@@ -421,7 +421,7 @@ pub fn upload_image_layer(
 
     begin_command_buffer(device, *command_buffer)?;
     // plane_ndx indexes the staging buffers and the plane metadata together, as upstream does.
-    #[allow(clippy::needless_range_loop)]
+    #[expect(clippy::needless_range_loop)]
     for plane_ndx in 0..info.planes.len() {
         let aspect = aspect_for(&info, plane_ndx);
         let (w, h) = plane_extent(&info, data.size(), plane_ndx);
@@ -507,7 +507,7 @@ pub fn upload_image_layer(
 }
 
 /// `downloadImage` - the mirror of `upload_image`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn download_image(
     device: &Device,
     allocator: &SimpleAllocator,
@@ -540,7 +540,7 @@ pub fn download_image(
 
     begin_command_buffer(device, *command_buffer)?;
     // plane_ndx indexes the staging buffers and the plane metadata together, as upstream does.
-    #[allow(clippy::needless_range_loop)]
+    #[expect(clippy::needless_range_loop)]
     for plane_ndx in 0..info.planes.len() {
         let aspect = aspect_for(&info, plane_ndx);
         let (w, h) = plane_extent(&info, data.size(), plane_ndx);
@@ -603,7 +603,7 @@ pub fn download_image(
     submit_commands_and_wait(device, queue, *command_buffer)?;
 
     // plane_ndx indexes the staging buffers and the plane metadata together, as upstream does.
-    #[allow(clippy::needless_range_loop)]
+    #[expect(clippy::needless_range_loop)]
     for plane_ndx in 0..info.planes.len() {
         invalidate_alloc(device, staging[plane_ndx].get_allocation())?;
         let len = data.plane(plane_ndx).len();
@@ -614,7 +614,7 @@ pub fn download_image(
 }
 
 /// `fillImageMemory` of layer 0.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn fill_image_memory(
     device: &Device,
     queue: vk::Queue,
@@ -640,7 +640,7 @@ pub fn fill_image_memory(
 
 /// `fillImageMemory` - a linear image is written through its mapped memory rather than
 /// staged, so the driver's row pitch has to be respected per plane.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn fill_image_memory_layer(
     device: &Device,
     queue: vk::Queue,
@@ -825,7 +825,7 @@ pub fn check_image_support(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if features.sampler_ycbcr_conversion == vk::FALSE {

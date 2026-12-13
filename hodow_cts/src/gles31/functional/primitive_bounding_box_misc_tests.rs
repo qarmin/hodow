@@ -558,7 +558,7 @@ fn depth_draw_case(case: &mut ApiCase<'_>, depth_type: DepthType, state: BBoxSta
                 if has_tess { glw::GL_PATCHES } else { glw::GL_TRIANGLES },
                 0,
                 (DEPTH_GRID_SIZE * DEPTH_GRID_SIZE * 6) as i32,
-            )
+            );
         };
     }
 
@@ -601,7 +601,7 @@ fn depth_group() -> TestCaseGroup {
             ("per_primitive_bbox_larger", BBoxState::PerPrimitive, BBoxSize::Larger),
         ] {
             add_api_case(&mut sub, case_name, move |case: &mut ApiCase<'_>| {
-                depth_draw_case(case, depth_type, state, bbox_size)
+                depth_draw_case(case, depth_type, state, bbox_size);
             });
         }
         group.add_child(sub);
@@ -938,7 +938,7 @@ fn blit_fbo_group() -> TestCaseGroup {
         ("blit_fbo_to_fbo", BlitTarget::Fbo, BlitTarget::Fbo),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            blit_fbo_case(case, src, dst)
+            blit_fbo_case(case, src, dst);
         });
     }
 
@@ -1323,7 +1323,7 @@ fn clear_group() -> TestCaseGroup {
     ];
     for (name, flags) in cases {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            clear_case(case, name, flags)
+            clear_case(case, name, flags);
         });
     }
 
@@ -1520,10 +1520,10 @@ fn call_order_group() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("call_order");
 
     add_api_case(&mut group, "viewport_first_bbox_second", |case: &mut ApiCase<'_>| {
-        viewport_call_order_case(case, CallOrder::ViewportFirst)
+        viewport_call_order_case(case, CallOrder::ViewportFirst);
     });
     add_api_case(&mut group, "bbox_first_viewport_second", |case: &mut ApiCase<'_>| {
-        viewport_call_order_case(case, CallOrder::BBoxFirst)
+        viewport_call_order_case(case, CallOrder::BBoxFirst);
     });
 
     group

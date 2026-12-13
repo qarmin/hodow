@@ -669,7 +669,7 @@ impl TestInstance for ExactSamplingInstance<'_> {
                     full_screen_quad.as_ptr().cast::<u8>(),
                     vertex_buffer.get_allocation().get_host_ptr(),
                     vertex_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -952,7 +952,7 @@ enum LodBiasCase {
 }
 
 impl LodBiasCase {
-    const ALL: [LodBiasCase; 5] = [
+    const ALL: [Self; 5] = [
         Self::SamplerBias,
         Self::SamplerMinLod,
         Self::ShaderLod,
@@ -1252,7 +1252,7 @@ impl TestInstance for MaxSamplerLodBiasInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color,
                     &[level_range],
-                )
+                );
             };
         }
 
@@ -1366,7 +1366,7 @@ impl TestInstance for MaxSamplerLodBiasInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     vertex_buffer.get_allocation().get_host_ptr(),
                     vertex_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, vertex_buffer.get_allocation())?;
 

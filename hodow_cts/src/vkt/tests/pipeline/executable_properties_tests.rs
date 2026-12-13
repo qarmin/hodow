@@ -107,8 +107,8 @@ fn get_executable_properties(
         unsafe {
             entry_point(
                 device.handle(),
-                &pipeline_info,
-                &mut executable_count,
+                &raw const pipeline_info,
+                &raw mut executable_count,
                 std::ptr::null_mut(),
             )
         },
@@ -126,8 +126,8 @@ fn get_executable_properties(
         unsafe {
             entry_point(
                 device.handle(),
-                &pipeline_info,
-                &mut executable_count,
+                &raw const pipeline_info,
+                &raw mut executable_count,
                 props.as_mut_ptr(),
             )
         },
@@ -151,7 +151,14 @@ fn get_executable_statistics(
     let mut statistic_count = 0u32;
     let entry_point = device.commands().get_pipeline_executable_statistics_khr;
     check_result(
-        unsafe { entry_point(device.handle(), &info, &mut statistic_count, std::ptr::null_mut()) },
+        unsafe {
+            entry_point(
+                device.handle(),
+                &raw const info,
+                &raw mut statistic_count,
+                std::ptr::null_mut(),
+            )
+        },
         "vkGetPipelineExecutableStatisticsKHR",
     )?;
 
@@ -163,7 +170,14 @@ fn get_executable_statistics(
         .map(|_| vk::PipelineExecutableStatisticKHR::default())
         .collect();
     check_result(
-        unsafe { entry_point(device.handle(), &info, &mut statistic_count, statistics.as_mut_ptr()) },
+        unsafe {
+            entry_point(
+                device.handle(),
+                &raw const info,
+                &raw mut statistic_count,
+                statistics.as_mut_ptr(),
+            )
+        },
         "vkGetPipelineExecutableStatisticsKHR",
     )?;
     statistics.truncate(statistic_count as usize);
@@ -280,7 +294,14 @@ impl ExecutablePropertiesInstance<'_> {
 
         let mut ir_count = 0u32;
         check_result(
-            unsafe { entry_point(device.handle(), &info, &mut ir_count, std::ptr::null_mut()) },
+            unsafe {
+                entry_point(
+                    device.handle(),
+                    &raw const info,
+                    &raw mut ir_count,
+                    std::ptr::null_mut(),
+                )
+            },
             "vkGetPipelineExecutableInternalRepresentationsKHR",
         )?;
 
@@ -293,7 +314,7 @@ impl ExecutablePropertiesInstance<'_> {
             .collect();
         let mut ir_datas: Vec<Vec<u8>> = (0..ir_count).map(|_| Vec::new()).collect();
         check_result(
-            unsafe { entry_point(device.handle(), &info, &mut ir_count, irs.as_mut_ptr()) },
+            unsafe { entry_point(device.handle(), &raw const info, &raw mut ir_count, irs.as_mut_ptr()) },
             "vkGetPipelineExecutableInternalRepresentationsKHR",
         )?;
 
@@ -331,18 +352,13 @@ impl ExecutablePropertiesInstance<'_> {
         }
 
         check_result(
-            unsafe { entry_point(device.handle(), &info, &mut ir_count, irs.as_mut_ptr()) },
+            unsafe { entry_point(device.handle(), &raw const info, &raw mut ir_count, irs.as_mut_ptr()) },
             "vkGetPipelineExecutableInternalRepresentationsKHR",
         )?;
 
         for ir_ndx in 0..ir_count as usize {
             let data = &ir_datas[ir_ndx];
-            if irs[ir_ndx].is_text != vk::FALSE {
-                let as_chars: Vec<c_char> = data.iter().map(|&b| b as c_char).collect();
-                if !check_string(&as_chars) {
-                    return Ok(TestStatus::fail("Textual internal representation isn't a valid string"));
-                }
-            } else {
+            if irs[ir_ndx].is_text == vk::FALSE {
                 let mut matching_chunk_size = 0usize;
                 for (i, &byte) in data.iter().enumerate() {
                     if byte == (37usize.wrapping_mul(17 + i)) as u8 {
@@ -358,6 +374,11 @@ impl ExecutablePropertiesInstance<'_> {
                     return Ok(TestStatus::fail(
                         "Implementation didn't fill the whole internal representation data buffer",
                     ));
+                }
+            } else {
+                let as_chars: Vec<c_char> = data.iter().map(|&b| b as c_char).collect();
+                if !check_string(&as_chars) {
+                    return Ok(TestStatus::fail("Textual internal representation isn't a valid string"));
                 }
             }
         }
@@ -451,10 +472,10 @@ impl ExecutablePropertiesInstance<'_> {
     }
 
     /// `GraphicsExecutablePropertiesTestInstance`'s constructor and `preparePipelineWrapper`, monolithic.
-    fn build_graphics_pipelines<'b>(
-        &'b self,
+    fn build_graphics_pipelines(
+        &self,
         cache: vk::PipelineCache,
-    ) -> Result<(Vec<Unique<'b, vk::Pipeline>>, Unique<'b, vk::RenderPass>), TestError> {
+    ) -> Result<(Vec<Unique<'_, vk::Pipeline>>, Unique<'_, vk::RenderPass>), TestError> {
         let device = self.context.get_device();
         let color_format = vk::Format::R8G8B8A8_UNORM;
         let depth_format = vk::Format::D16_UNORM;

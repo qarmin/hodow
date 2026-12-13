@@ -73,10 +73,10 @@ impl SmallFloat {
     pub fn largest_normal(self, sign: i32) -> u32 {
         let s = u32::from(sign < 0) << self.sign_shift();
         let mantissa_mask = (1u32 << self.mantissa_bits) - 1;
-        if !self.no_infinity {
-            s | (((1u32 << self.exponent_bits) - 2) << self.mantissa_bits) | mantissa_mask
-        } else {
+        if self.no_infinity {
             s | (((1u32 << self.exponent_bits) - 1) << self.mantissa_bits) | (mantissa_mask - 1)
+        } else {
+            s | (((1u32 << self.exponent_bits) - 2) << self.mantissa_bits) | mantissa_mask
         }
     }
 
@@ -87,7 +87,7 @@ impl SmallFloat {
     )]
     pub fn from_f32(self, value: f32, rd: RoundingDirection) -> u32 {
         let sign: i32 = if value.is_sign_negative() { -1 } else { 1 };
-        let inf_value = if !self.no_infinity { self.inf(sign) } else { self.nan() };
+        let inf_value = if self.no_infinity { self.nan() } else { self.inf(sign) };
 
         if value.is_infinite() {
             return inf_value;
@@ -100,7 +100,7 @@ impl SmallFloat {
         }
 
         let e_min = 1 - self.exponent_bias;
-        let e_max = ((1i32 << self.exponent_bits) - if !self.no_infinity { 2 } else { 1 }) - self.exponent_bias;
+        let e_max = ((1i32 << self.exponent_bits) - if self.no_infinity { 1 } else { 2 }) - self.exponent_bias;
 
         let bits = value.to_bits();
         let s = ((bits >> 31) & 1) << self.sign_shift();
@@ -170,10 +170,10 @@ impl SmallFloat {
         let mantissa = bits & ((1 << self.mantissa_bits) - 1);
         let all_ones = (1u32 << self.exponent_bits) - 1;
 
-        let is_nan = if !self.no_infinity {
-            exponent == all_ones && mantissa != 0
-        } else {
+        let is_nan = if self.no_infinity {
             bits & ((1 << self.sign_shift()) - 1) == (1 << self.sign_shift()) - 1
+        } else {
+            exponent == all_ones && mantissa != 0
         };
         if is_nan {
             return f32::NAN;

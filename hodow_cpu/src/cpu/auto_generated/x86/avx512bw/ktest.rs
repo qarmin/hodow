@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_ktest_mask32_u8_impl() -> Result<Verdict, String> {
@@ -20,9 +20,17 @@ fn test_x86_avx512bw_ktest_mask32_u8_impl() -> Result<Verdict, String> {
         let _ = core::hint::black_box(&mut ptr_and_not);
         let out_and_not = core::ptr::read(ptr_and_not.0.as_ptr().cast::<[u8; 64]>());
         let result = (ret_value, out_and_not);
-        let expected = (0, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
-        check_int_equality(result.0, expected.0).map_err(|e| crate::cpu::with_call(e, "_ktest_mask32_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
-        check_array_equality(&result.1, &expected.1).map_err(|e| crate::cpu::with_call(e, "_ktest_mask32_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
+        let expected = (
+            0,
+            [
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        );
+        check_int_equality(result.0, expected.0)
+            .map_err(|e| crate::cpu::with_call(e, "_ktest_mask32_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
+        check_array_equality(&result.1, &expected.1)
+            .map_err(|e| crate::cpu::with_call(e, "_ktest_mask32_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -41,9 +49,17 @@ fn test_x86_avx512bw_ktest_mask64_u8_impl() -> Result<Verdict, String> {
         let _ = core::hint::black_box(&mut ptr_and_not);
         let out_and_not = core::ptr::read(ptr_and_not.0.as_ptr().cast::<[u8; 64]>());
         let result = (ret_value, out_and_not);
-        let expected = (0, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
-        check_int_equality(result.0, expected.0).map_err(|e| crate::cpu::with_call(e, "_ktest_mask64_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
-        check_array_equality(&result.1, &expected.1).map_err(|e| crate::cpu::with_call(e, "_ktest_mask64_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
+        let expected = (
+            0,
+            [
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        );
+        check_int_equality(result.0, expected.0)
+            .map_err(|e| crate::cpu::with_call(e, "_ktest_mask64_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
+        check_array_equality(&result.1, &expected.1)
+            .map_err(|e| crate::cpu::with_call(e, "_ktest_mask64_u8(a, b, ptr_and_not.0.as_mut_ptr())"))?;
         Ok(Verdict::Checked)
     }
 }

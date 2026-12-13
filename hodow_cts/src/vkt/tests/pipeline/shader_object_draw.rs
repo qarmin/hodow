@@ -87,7 +87,7 @@ impl<'a> ShaderObjectDraw<'a> {
         });
         let specialization_ptr: *const vk::SpecializationInfo = specialization_info
             .as_ref()
-            .map_or(std::ptr::null(), |info| info as *const vk::SpecializationInfo);
+            .map_or(std::ptr::null(), std::ptr::from_ref::<vk::SpecializationInfo>);
         let features = context.get_device_features();
         let linked = construction.is_shader_object_linked();
         let flags = if linked {
@@ -287,6 +287,9 @@ pub fn set_dynamic_states_from_pipeline_state(device: &Device, cmd: vk::CommandB
         if let Some(control_points) = state.patch_control_points {
             device.cmd_set_patch_control_points_ext(cmd, control_points);
         }
+        if let Some(domain_origin) = state.tessellation_domain_origin {
+            device.cmd_set_tessellation_domain_origin_ext(cmd, domain_origin);
+        }
 
         // Rasterization
         device.cmd_set_polygon_mode_ext(cmd, rasterization.polygon_mode);
@@ -441,7 +444,7 @@ pub fn begin_dynamic_rendering_with_load_op(
 }
 
 /// `begin_dynamic_rendering` with one load operation for the colour attachments and one for the depth and stencil ones.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn begin_dynamic_rendering_with_load_ops(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -555,7 +558,7 @@ pub fn make_shader_objects<'a>(
 /// Begins the render pass and binds the pipeline, or for shader objects moves the colour images to the attachment layout,
 /// begins dynamic rendering over `colors` (image and view; `clear_values[i]` is the clear value of the i-th) and binds the
 /// shaders with every state of `state`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn begin_draw(
     device: &Device,
     cmd: vk::CommandBuffer,

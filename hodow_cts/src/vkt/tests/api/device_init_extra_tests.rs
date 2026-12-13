@@ -72,7 +72,13 @@ fn query_global_priority_properties(
     let get_properties2 = instance.commands().get_physical_device_queue_family_properties2;
 
     let mut queue_family_property_count = 0u32;
-    unsafe { get_properties2(physical_device, &mut queue_family_property_count, std::ptr::null_mut()) };
+    unsafe {
+        get_properties2(
+            physical_device,
+            &raw mut queue_family_property_count,
+            std::ptr::null_mut(),
+        )
+    };
     if queue_family_property_count == 0 {
         return Err(TestError::Fail("queueFamilyPropertyCount > 0".to_string()));
     }
@@ -82,7 +88,7 @@ fn query_global_priority_properties(
     let mut queue_family_properties2: Vec<vk::QueueFamilyProperties2> = global_priority_properties
         .iter_mut()
         .map(|properties| vk::QueueFamilyProperties2 {
-            next: properties as *mut vk::QueueFamilyGlobalPriorityProperties as *mut c_void,
+            next: std::ptr::from_mut::<vk::QueueFamilyGlobalPriorityProperties>(properties).cast::<c_void>(),
             ..Default::default()
         })
         .collect();
@@ -91,9 +97,9 @@ fn query_global_priority_properties(
     unsafe {
         get_properties2(
             physical_device,
-            &mut written_count,
+            &raw mut written_count,
             queue_family_properties2.as_mut_ptr(),
-        )
+        );
     };
     if written_count != queue_family_property_count {
         return Err(TestError::Fail(
@@ -384,7 +390,7 @@ pub fn create_device_features2_test(context: &Context<'_>) -> TestOutcome {
     unsafe {
         custom
             .instance
-            .get_physical_device_features2(physical_device, &mut enabled_features)
+            .get_physical_device_features2(physical_device, &mut enabled_features);
     };
 
     let device_create_info = vk::DeviceCreateInfo::builder()
@@ -423,7 +429,7 @@ macro_rules! feature_accessors {
 }
 
 /// `createDeviceWithUnsupportedFeaturesTest` - every `VkPhysicalDeviceFeatures` member the device does not report must make
-/// vkCreateDevice fail with VK_ERROR_FEATURE_NOT_PRESENT when it is enabled.
+/// vkCreateDevice fail with `VK_ERROR_FEATURE_NOT_PRESENT` when it is enabled.
 pub fn create_device_with_unsupported_features_test(context: &Context<'_>) -> TestOutcome {
     let custom = create_custom_instance(context, &[])?;
     let physical_device = custom.physical_device;
@@ -535,7 +541,7 @@ pub fn check_protected_memory_support(context: &Context<'_>) -> Result<(), TestE
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if protected_memory_features.protected_memory == vk::FALSE {
@@ -559,7 +565,7 @@ pub fn create_device_queue2_test(context: &Context<'_>) -> TestOutcome {
     unsafe {
         custom
             .instance
-            .get_physical_device_features2(physical_device, &mut features2)
+            .get_physical_device_features2(physical_device, &mut features2);
     };
 
     let device_queue_create_infos = [vk::DeviceQueueCreateInfo::builder()
@@ -688,11 +694,11 @@ fn run_queue_creation_test_combination(
             };
             let queue = unsafe { device.0.get_device_queue2(&queue_info2) };
 
-            if queue != vk::Queue::null() {
+            if queue == vk::Queue::null() {
+                results.fail(format!("Unable to access the Queue. {message}"));
+            } else {
                 unsafe { device.0.queue_wait_idle(queue) }.vk_check("vkQueueWaitIdle")?;
                 results.add_result(TestResult::Pass, format!("Found Queue. {message}"));
-            } else {
-                results.fail(format!("Unable to access the Queue. {message}"));
             }
         }
     }
@@ -854,7 +860,7 @@ fn build_queue_configurations(
 }
 
 /// Runs every combination, then every combination in reverse order (so the unprotected queue creation info is at
-/// the start of the VkDeviceQueueCreateInfo vector).
+/// the start of the `VkDeviceQueueCreateInfo` vector).
 fn run_combinations_both_ways(
     context: &Context<'_>,
     results: &mut ResultCollector,
@@ -926,7 +932,7 @@ pub fn create_device_queue2_with_multiple_queue_combinations(context: &Context<'
         let mut item_indices = vec![0usize; queues_per_family.len()];
 
         // Calculate the max number of combinations.
-        let item_count: usize = queues_per_family.values().map(|configs| configs.len()).product();
+        let item_count: usize = queues_per_family.values().map(std::vec::Vec::len).product();
 
         // Extract queue families from queuesPerFamily map
         let queue_families_vect: Vec<u32> = queues_per_family.keys().copied().collect();
@@ -948,7 +954,7 @@ pub fn create_device_queue2_with_multiple_queue_combinations(context: &Context<'
             // here (std::map::operator[]), not by family index, and so does this.
             for ndx in 0..item_indices.len() {
                 item_indices[ndx] += 1;
-                if item_indices[ndx] < queues_per_family.get(&(ndx as u32)).map_or(0, |configs| configs.len()) {
+                if item_indices[ndx] < queues_per_family.get(&(ndx as u32)).map_or(0, std::vec::Vec::len) {
                     break;
                 }
 
@@ -1165,7 +1171,7 @@ unsafe extern "system" fn realloc_callback_func(
                         original.cast::<u8>(),
                         new_memory.cast::<u8>(),
                         requested_size.min(size),
-                    )
+                    );
                 };
                 tracked_free(tracker, original);
             }

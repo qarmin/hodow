@@ -58,8 +58,8 @@ impl Interpolation {
     /// `interpolationToString`
     fn name(self) -> &'static str {
         match self {
-            Interpolation::Smooth => "smooth",
-            Interpolation::NoPerspective => "noperspective",
+            Self::Smooth => "smooth",
+            Self::NoPerspective => "noperspective",
         }
     }
 }
@@ -75,9 +75,9 @@ impl AuxiliaryQualifier {
     /// `auxiliaryQualifierToString`
     fn name(self) -> &'static str {
         match self {
-            AuxiliaryQualifier::Centroid => "centroid",
-            AuxiliaryQualifier::Sample => "sample",
-            AuxiliaryQualifier::None => "",
+            Self::Centroid => "centroid",
+            Self::Sample => "sample",
+            Self::None => "",
         }
     }
 }
@@ -93,10 +93,10 @@ struct DrawParams {
 impl DrawParams {
     /// `getTestName`
     fn test_name(&self) -> String {
-        let aux = if self.auxiliary_storage != AuxiliaryQualifier::None {
-            format!("{}_", self.auxiliary_storage.name())
-        } else {
+        let aux = if self.auxiliary_storage == AuxiliaryQualifier::None {
             String::new()
+        } else {
+            format!("{}_", self.auxiliary_storage.name())
         };
         format!("{}_{}samples_{}", self.interpolation.name(), aux, self.samples.bits())
     }

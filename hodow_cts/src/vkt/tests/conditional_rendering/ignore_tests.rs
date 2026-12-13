@@ -71,7 +71,7 @@ fn common_check_support(context: &Context<'_>, data: &ConditionalData) -> Result
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if conditional_features.inherited_conditional_rendering == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -87,7 +87,7 @@ fn common_check_support(context: &Context<'_>, data: &ConditionalData) -> Result
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if nested_features.nested_command_buffer == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -156,7 +156,7 @@ fn memory_barrier(
             &[barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 
@@ -518,7 +518,7 @@ fn ray_tracing_check_support(context: &Context<'_>, cmd: GeneralCmd) -> Result<(
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if features.ray_tracing_pipeline == vk::FALSE {
         return Err(TestError::NotSupported(
@@ -637,7 +637,7 @@ fn ray_tracing_test(context: &Context<'_>, inverted: bool, rt_cmd: GeneralCmd) -
     unsafe {
         match rt_cmd {
             GeneralCmd::TraceRays => {
-                device.cmd_trace_rays_khr(cmd, &rgen_region, &no_region, &no_region, &no_region, 1, 1, 1)
+                device.cmd_trace_rays_khr(cmd, &rgen_region, &no_region, &no_region, &no_region, 1, 1, 1);
             }
             GeneralCmd::TraceRaysIndirect => device.cmd_trace_rays_indirect_khr(
                 cmd,
@@ -747,7 +747,7 @@ fn push_constant_test(context: &Context<'_>, inverted: bool) -> TestOutcome {
             shader_stage,
             std::mem::size_of::<u32>() as u32,
             &initial_values[0].to_ne_bytes(),
-        )
+        );
     };
     end_cr(device, cmd);
     unsafe {
@@ -1027,7 +1027,7 @@ fn single_image_test(context: &Context<'_>, inverted: bool, cmd_kind: GeneralCmd
                 vk::ImageLayout::GENERAL,
                 &vk::ClearColorValue { float32: src_color },
                 &[srr],
-            )
+            );
         };
         end_cr(device, cmd);
     } else if cmd_kind == GeneralCmd::ClearDepthStencilImage {
@@ -1044,7 +1044,7 @@ fn single_image_test(context: &Context<'_>, inverted: bool, cmd_kind: GeneralCmd
                 vk::ImageLayout::GENERAL,
                 &vk::ClearColorValue { float32: src_color },
                 &[srr],
-            )
+            );
         };
     }
 
@@ -1143,7 +1143,7 @@ fn buffer_copy_test(context: &Context<'_>, inverted: bool, to_image: bool) -> Te
                 src_image.get(),
                 vk::ImageLayout::GENERAL,
                 &[region],
-            )
+            );
         };
         end_cr(device, cmd);
 
@@ -1391,7 +1391,7 @@ fn graphics_bind_test<'a>(context: &'a Context<'a>, inverted: bool, bind_type: G
                 &[] as &[u32],
             ),
             GraphicsBindType::IndexBuffer => {
-                device.cmd_bind_index_buffer(cmd, good_index_buffer.get(), 0, vk::IndexType::UINT32)
+                device.cmd_bind_index_buffer(cmd, good_index_buffer.get(), 0, vk::IndexType::UINT32);
             }
             GraphicsBindType::Pipeline => device.cmd_bind_pipeline(cmd, bind_point, pipelines[1].get()),
             GraphicsBindType::Shaders => device.cmd_bind_shaders_ext(
@@ -1564,7 +1564,7 @@ impl TestInstance for IgnoreInstance<'_> {
 pub fn create_conditional_ignore_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("conditional_ignore");
 
-    for condition_data in TESTS_DATA.iter() {
+    for condition_data in &TESTS_DATA {
         if condition_data.clear_in_render_pass {
             continue;
         }

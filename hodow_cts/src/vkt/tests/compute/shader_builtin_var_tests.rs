@@ -76,7 +76,7 @@ use crate::{tcu_fail, tcu_not_ported};
 const S_PREFIX_PROGRAM_NAME: &str = "compute_";
 
 /// The slice of `glu::DataType` these tests use. Upstream's `genBuiltinVarSource`
-/// switch also handles UINT_VEC2 and UINT_VEC4; no builtin_var case selects them, so
+/// switch also handles `UINT_VEC2` and `UINT_VEC4`; no `builtin_var` case selects them, so
 /// they are left out per the on-demand rule for the framework layer.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum DataType {
@@ -377,7 +377,7 @@ impl TestInstance for ComputeBuiltinVarInstance<'_> {
                         stride.as_ptr().cast::<u8>(),
                         alloc.get_host_ptr(),
                         size_of_uniform_buffer as usize,
-                    )
+                    );
                 };
                 flush_alloc(m_vki, alloc)?;
             }
@@ -556,7 +556,7 @@ const NUM_PHYS_DEVICES: u32 = 1;
 /// A compute pipeline built with explicit `VkPipelineCreateFlags` /
 /// `VkPipelineCreateFlags2CreateInfo`.
 ///
-/// `ComputePipelineWrapper` has no `setPipelineCreateFlags`, and dispatch_base cannot
+/// `ComputePipelineWrapper` has no `setPipelineCreateFlags`, and `dispatch_base` cannot
 /// work without `VK_PIPELINE_CREATE_DISPATCH_BASE`. Everything else here is the same
 /// sequence `ComputePipelineWrapper::buildPipeline` runs.
 struct FlaggedComputePipeline<'a> {
@@ -627,7 +627,7 @@ impl<'a> FlaggedComputePipeline<'a> {
     fn bind(&self, cmd_buffer: vk::CommandBuffer) {
         unsafe {
             self.device
-                .cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::COMPUTE, *self.pipeline)
+                .cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::COMPUTE, *self.pipeline);
         };
     }
 }
@@ -1043,7 +1043,7 @@ impl TestInstance for DeviceIndexInstance<'_> {
                 usage: vk::BufferUsageFlags::STORAGE_BUFFER | vk::BufferUsageFlags::TRANSFER_SRC,
                 sharing_mode: vk::SharingMode::EXCLUSIVE,
                 queue_family_index_count: 1,
-                queue_family_indices: &m_queue_family_index,
+                queue_family_indices: &raw const m_queue_family_index,
             };
             let sbo_buffer = unsafe { vk.create_buffer(&sbo_buffer_params, None) }.vk_check("vkCreateBuffer")?;
             let sbo_buffer = Unique::new(vk, sbo_buffer);
@@ -1320,7 +1320,7 @@ fn get_shader_64bit_indexing_features_ext(context: &Context<'_>) -> vk::Physical
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -1337,7 +1337,7 @@ fn get_robustness2_features_ext(context: &Context<'_>) -> vk::PhysicalDeviceRobu
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     robustness2_features
 }

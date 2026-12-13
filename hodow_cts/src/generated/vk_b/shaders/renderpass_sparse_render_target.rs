@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::sparse_render_target_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_sparse_render_target.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_sparse_render_target.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_sparse_render_target.glsl")
+} else {
+    ""
+};
 
 static SPV_SPARSE_RT_R5G6B5_UNORM_PACK16_QUAD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 216);
 static SPV_SPARSE_RT_R5G6B5_UNORM_PACK16_QUAD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 216, 95);

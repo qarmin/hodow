@@ -74,7 +74,9 @@ def main() -> None:
             if type_name != "3d":
                 derived["frag_body"] = frag_body(dimension)
                 programs.append('{ name = "vert", template = "image/device_scope.vert", stage = "vert" }')
-                programs.append('{ name = "frag", template = "image/device_scope.frag", stage = "frag", spirv_version = "spirv1.3" }')
+                programs.append(
+                    '{ name = "frag", template = "image/device_scope.frag", stage = "frag", spirv_version = "spirv1.3" }'
+                )
             key = f"ds_{type_name}_{name.lower()}"
             program_text = ",\n    ".join(programs)
             derived_text = ", ".join(f"{k} = {py(v)}" for k, v in derived.items())

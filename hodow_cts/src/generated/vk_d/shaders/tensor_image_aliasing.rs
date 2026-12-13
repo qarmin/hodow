@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::image_aliasing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_image_aliasing.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_image_aliasing.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_image_aliasing.glsl")
+} else {
+    ""
+};
 
 static SPV_IA_R8_SINT_IMAGE_R1_IMAGE_TO_TENSOR: &[u32] = spirv_words(SPIRV_BLOB, 0, 508);
 static SPV_IA_R8_SINT_IMAGE_R1_TENSOR_TO_IMAGE: &[u32] = spirv_words(SPIRV_BLOB, 508, 429);

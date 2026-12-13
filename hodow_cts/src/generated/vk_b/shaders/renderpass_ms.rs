@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::multisample_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_ms.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_ms.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_ms.glsl")
+} else {
+    ""
+};
 
 static SPV_MS_PROGRAMS_QUAD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 224);
 static SPV_MS_PROGRAMS_QUAD_FRAG_DEPTH: &[u32] = spirv_words(SPIRV_BLOB, 224, 691);

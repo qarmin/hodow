@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BUILTIN_MASK_VAR_COMPUTE_SUBGROUPEQMASK_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 712);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_COMPUTE_SUBGROUPEQMASK: [ProgramBinary; 1] = [ProgramBinary {
@@ -147,11 +151,12 @@ pub static SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE),
 };
 
-static PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 4523, 523),
-}];
+static PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 4523, 523),
+    }];
 
 pub static SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/builtin_var/compute/subgroupsize_compute_requiredsubgroupsize",
@@ -171,11 +176,12 @@ pub static SG_BUILTIN_VAR_COMPUTE_SUBGROUPINVOCATIONID_COMPUTE: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPINVOCATIONID_COMPUTE),
 };
 
-static PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPINVOCATIONID_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 4523, 523),
-}];
+static PROGRAMS_SG_BUILTIN_VAR_COMPUTE_SUBGROUPINVOCATIONID_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BUILTIN_VAR_COMPUTE_SUBGROUPSIZE_COMPUTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 4523, 523),
+    }];
 
 pub static SG_BUILTIN_VAR_COMPUTE_SUBGROUPINVOCATIONID_COMPUTE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/builtin_var/compute/subgroupinvocationid_compute_requiredsubgroupsize",

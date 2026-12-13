@@ -232,7 +232,7 @@ impl<'a> DepthTarget<'a> {
         Ok(unsafe { std::slice::from_raw_parts(alloc.get_host_ptr(), size) })
     }
 
-    /// `vk::copyImageToBuffer` for the depth aspect of an image left in DEPTH_STENCIL_ATTACHMENT_OPTIMAL.
+    /// `vk::copyImageToBuffer` for the depth aspect of an image left in `DEPTH_STENCIL_ATTACHMENT_OPTIMAL`.
     fn record_copy(&self, device: &Device, cmd: vk::CommandBuffer) {
         let to_transfer = make_image_memory_barrier(
             vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_WRITE,
@@ -282,11 +282,11 @@ impl<'a> DepthTarget<'a> {
 }
 
 /// `makeRenderPass(vkd, device, colorFormat, depthFormat)`: both attachments cleared and stored.
-pub(super) fn make_color_depth_render_pass<'a>(
-    device: &'a Device,
+pub(super) fn make_color_depth_render_pass(
+    device: &Device,
     color_format: vk::Format,
     depth_format: vk::Format,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachments = [
         vk::AttachmentDescription::builder()
             .format(color_format)
@@ -529,7 +529,7 @@ impl MiscInstance<'_> {
         unsafe { device.cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::GRAPHICS, last_pipeline) };
         if let Some(preprocess_cmd_buffer) = &preprocess_cmd_buffer {
             unsafe {
-                device.cmd_preprocess_generated_commands_ext(preprocess_cmd_buffer.get(), cmds_info.get(), cmd_buffer)
+                device.cmd_preprocess_generated_commands_ext(preprocess_cmd_buffer.get(), cmds_info.get(), cmd_buffer);
             };
             preprocess_to_execute_barrier_ext(device, preprocess_cmd_buffer.get());
         }
@@ -555,7 +555,7 @@ impl MiscInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         let geom_colors: [Vec4; 2] = [[0.0, 0.0, 1.0, 1.0], [1.0, 0.0, 1.0, 1.0]];

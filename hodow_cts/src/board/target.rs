@@ -100,7 +100,7 @@ impl Run {
 }
 
 pub trait Board {
-    /// Runs `cases` in one hodow_cts process, stopping at the first fatal case.
+    /// Runs `cases` in one `hodow_cts` process, stopping at the first fatal case.
     fn run(&mut self, cases: &[String], opts: RunOpts, on_result: &mut dyn FnMut(&CaseResult)) -> Run;
 
     /// Whether a trivial case still runs, i.e. the driver survived whatever happened last.

@@ -1254,7 +1254,7 @@ impl ResolveImageInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_info,
+                buffer_info: &raw const buffer_info,
                 texel_buffer_view: std::ptr::null(),
             }];
             for (i, info) in image_infos.iter().enumerate() {
@@ -1456,7 +1456,7 @@ fn upload_vertices<'a>(
             vertices.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)

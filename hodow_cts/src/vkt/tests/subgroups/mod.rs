@@ -27,7 +27,7 @@ use std::collections::HashMap;
 use crate::vkt::{TestCase, TestCaseGroup};
 
 enum Node {
-    Group(String, Vec<Node>),
+    Group(String, Vec<Self>),
     Case(Box<dyn TestCase>),
 }
 

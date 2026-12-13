@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_intgeometry.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_intgeometry.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_intgeometry.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 0, 4008);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4008, 4032);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 4008);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4008, 4032);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -28,8 +32,9 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY: [
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_intgeometry",
-    spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_intgeometry",
+        spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_INTGEOMETRY),
+    };

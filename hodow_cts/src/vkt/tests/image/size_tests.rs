@@ -45,11 +45,8 @@ pub struct ImageSizePrograms {
     pub kind: &'static str,
     pub flags: u32,
     pub view_2d: bool,
-    #[allow(dead_code)]
     pub access: &'static str,
-    #[allow(dead_code)]
     pub glsl_type: &'static str,
-    #[allow(dead_code)]
     pub body: &'static str,
     pub programs: BinaryCollection,
 }
@@ -102,7 +99,7 @@ fn make_image_create_info(texture: &Texture, format: vk::Format, is_2d_view_of_3
     }
 }
 
-/// `readIVec3` - interpret the memory as an IVec3
+/// `readIVec3` - interpret the memory as an `IVec3`
 fn read_ivec3(data: *const u8) -> [i32; 3] {
     let p = data.cast::<i32>();
     unsafe { [*p, *p.add(1), *p.add(2)] }
@@ -171,7 +168,7 @@ impl TestCase for SizeTest {
                 )
             };
 
-            if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+            if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
                 return Err(TestError::NotSupported(
                     "Format not supported for the specified usage".to_string(),
                 ));
@@ -376,7 +373,7 @@ impl TestInstance for SizeTestInstance<'_> {
                 0,
                 &[*descriptor_set],
                 &[],
-            )
+            );
         };
 
         // `commandBeforeCompute` of the image variant
@@ -435,18 +432,18 @@ impl TestInstance for SizeTestInstance<'_> {
         let result_size = read_ivec3(buffer_alloc.get_host_ptr().cast_const());
         let expected_size = get_expected_image_size_result(&self.texture, self.is_2d_view_of_3d);
 
-        if result_size != expected_size {
+        if result_size == expected_size {
+            Ok(TestStatus::pass("Passed"))
+        } else {
             Ok(TestStatus::fail(format!(
                 "Incorrect imageSize(): expected ({}, {}, {}) but got ({}, {}, {})",
                 expected_size[0], expected_size[1], expected_size[2], result_size[0], result_size[1], result_size[2]
             )))
-        } else {
-            Ok(TestStatus::pass("Passed"))
         }
     }
 }
 
-/// `getCaseName` - build a case name, e.g. "readonly_writeonly_32x32"
+/// `getCaseName` - build a case name, e.g. "`readonly_writeonly_32x32`"
 fn get_case_name(texture: &Texture, flags: u32, is_2d_view_of_3d: bool) -> String {
     let mut name = String::new();
     if flags & FLAG_READONLY_IMAGE != 0 {

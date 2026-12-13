@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec3_i16_spec.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec3_i16_spec.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec3_i16_spec.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TESSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 449, 599);
@@ -42,7 +46,8 @@ pub static TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TESSE: TypeGraphics
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TESSE),
 };
 
-static SPV_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2542, 1099);
+static SPV_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2542, 1099);
 static PROGRAMS_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -66,8 +71,11 @@ static PROGRAMS_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART
     },
 ];
 
-pub static TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec3/i16/spec_constant_composite_initializer_test_high_part_zero_tesse",
-    spec: "vec=3;ty=i16;op=const;seed=193493013;skip=164140;w1=0;w2=0;vg=1;hp=1;rng=full;filt=none;n=10;bool=0;spv=OpSpecConstantComposite",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE),
-};
+pub static TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec3/i16/spec_constant_composite_initializer_test_high_part_zero_tesse",
+        spec: "vec=3;ty=i16;op=const;seed=193493013;skip=164140;w1=0;w2=0;vg=1;hp=1;rng=full;filt=none;n=10;bool=0;spv=OpSpecConstantComposite",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC3_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_TESSE,
+        ),
+    };

@@ -7,10 +7,16 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("g_16bit_storage_uniform_float_16.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("g_16bit_storage_uniform_float_16.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("g_16bit_storage_uniform_float_16.glsl")
+} else {
+    ""
+};
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 624);
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 624, 408);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 624);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 624, 408);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,15 +30,21 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1032, 449);
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 1481, 774);
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2255, 695);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1032, 449);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1481, 774);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2255, 695);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +68,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 2950, 599);
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3549, 870);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2950, 599);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3549, 870);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +104,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4419, 752);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4419, 752);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -112,13 +133,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5171, 583);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5171, 583);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -132,13 +157,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5754, 624);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5754, 624);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -152,13 +181,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 6378, 774);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 6378, 774);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -182,13 +213,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 7152, 870);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7152, 870);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -212,13 +245,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 8022, 752);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 8022, 752);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -237,13 +272,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8774, 583);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8774, 583);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -257,14 +294,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_FRAG),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9357, 624);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9357, 624);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT,
@@ -277,14 +317,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_4_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 9981, 774);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 9981, 774);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -307,14 +352,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_4_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 10755, 870);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 10755, 870);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -337,14 +387,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_4_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 11625, 752);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 11625, 752);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -362,14 +417,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_4_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 12377, 583);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 12377, 583);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -382,13 +442,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_4_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12960, 624);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12960, 624);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -402,13 +466,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 13584, 774);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 13584, 774);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -432,13 +500,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 14358, 870);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14358, 870);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -462,13 +534,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 15228, 752);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 15228, 752);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -487,13 +563,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 15980, 583);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 15980, 583);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -507,14 +587,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16563, 624);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16563, 624);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT,
@@ -527,14 +612,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_5_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 17187, 774);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 17187, 774);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -557,14 +647,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_5_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 17961, 870);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 17961, 870);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -587,14 +682,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_5_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 18831, 752);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 18831, 752);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -612,14 +712,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_5_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 19583, 583);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 19583, 583);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -632,13 +737,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_5_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20166, 624);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20166, 624);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -652,13 +761,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 20790, 774);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 20790, 774);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -682,13 +795,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 21564, 870);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21564, 870);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -712,13 +829,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 22434, 752);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 22434, 752);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -737,13 +858,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 23186, 583);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 23186, 583);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -757,14 +882,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 23769, 624);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 23769, 624);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT,
@@ -777,14 +907,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_6_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 24393, 774);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 24393, 774);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -807,14 +942,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_6_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 25167, 870);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 25167, 870);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -837,14 +977,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_6_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 26037, 752);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 26037, 752);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -862,14 +1007,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_6_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26789, 583);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 26789, 583);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -882,13 +1032,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_scalar_float_const_idx_6_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 27372, 624);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 27372, 624);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -902,13 +1056,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 27996, 774);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 27996, 774);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -932,13 +1090,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 28770, 870);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 28770, 870);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -962,13 +1124,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 29640, 752);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 29640, 752);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -987,13 +1153,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 30392, 583);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 30392, 583);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1007,13 +1177,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_scalar_float_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=scalar;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 30975, 628);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 30975, 628);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1027,13 +1201,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 31603, 778);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 31603, 778);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1057,13 +1235,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 32381, 874);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32381, 874);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1087,13 +1269,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 33255, 756);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 33255, 756);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1112,13 +1298,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34011, 587);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 34011, 587);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1132,13 +1322,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 34598, 628);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 34598, 628);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1152,13 +1346,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 35226, 778);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 35226, 778);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1182,13 +1378,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 36004, 874);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36004, 874);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1212,13 +1410,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 36878, 756);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 36878, 756);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1237,13 +1437,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37634, 587);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 37634, 587);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1257,14 +1459,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_FRAG),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 38221, 628);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 38221, 628);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT,
@@ -1277,14 +1482,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_4_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 38849, 778);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 38849, 778);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1307,14 +1517,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_4_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 39627, 874);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 39627, 874);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1337,14 +1552,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_4_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 40501, 756);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 40501, 756);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1362,14 +1582,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_4_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41257, 587);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 41257, 587);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1382,13 +1607,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_4_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=4;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 41844, 628);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 41844, 628);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1402,13 +1631,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 42472, 778);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 42472, 778);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1432,13 +1665,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 43250, 874);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43250, 874);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1462,13 +1699,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 44124, 756);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 44124, 756);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1487,13 +1728,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44880, 587);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 44880, 587);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1507,14 +1752,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=4;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 45467, 628);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 45467, 628);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT,
@@ -1527,14 +1777,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_5_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 46095, 778);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 46095, 778);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1557,14 +1812,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_5_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 46873, 874);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 46873, 874);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1587,14 +1847,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_5_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 47747, 756);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 47747, 756);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1612,14 +1877,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_5_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48503, 587);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 48503, 587);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1632,13 +1902,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_5_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=5;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 49090, 628);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 49090, 628);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1652,13 +1926,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 49718, 778);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 49718, 778);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1682,13 +1960,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 50496, 874);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 50496, 874);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1712,13 +1994,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 51370, 756);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 51370, 756);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1737,13 +2023,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 52126, 587);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 52126, 587);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1757,14 +2047,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=5;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 52713, 628);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 52713, 628);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT,
@@ -1777,14 +2072,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_6_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 53341, 778);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 53341, 778);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1807,14 +2107,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_6_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 54119, 874);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 54119, 874);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1837,14 +2142,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_6_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 54993, 756);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 54993, 756);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1862,14 +2172,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_6_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 55749, 587);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 55749, 587);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -1882,13 +2197,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_vector_float_const_idx_6_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=0;cidx=6;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 56336, 628);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 56336, 628);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1902,13 +2221,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 56964, 778);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 56964, 778);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1932,13 +2255,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 57742, 874);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 57742, 874);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1962,13 +2289,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 58616, 756);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 58616, 756);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1987,13 +2318,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 59372, 587);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 59372, 587);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2007,13 +2342,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_vector_float_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=vector;cap=1;cidx=6;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 59959, 727);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 59959, 727);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2027,13 +2366,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 60686, 877);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 60686, 877);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2057,13 +2400,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 61563, 973);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61563, 973);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2087,13 +2434,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 62536, 855);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 62536, 855);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2112,13 +2463,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 63391, 686);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 63391, 686);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2132,13 +2487,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_buffer_block_matrix_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=0;cidx=-1;vf32=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 64077, 727);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 64077, 727);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2152,13 +2511,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 64804, 877);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 64804, 877);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2182,13 +2543,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 65681, 973);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65681, 973);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2212,13 +2575,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 66654, 855);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 66654, 855);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2237,13 +2602,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 67509, 686);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 67509, 686);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2257,13 +2624,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_32/uniform_matrix_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap=1;cidx=-1;vf32=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_MATRIX_FLOAT_FRAG),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 68195, 629);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 68195, 629);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2277,13 +2646,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 68824, 779);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 68824, 779);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2307,13 +2680,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 69603, 875);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69603, 875);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2337,13 +2714,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 70478, 757);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 70478, 757);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2362,13 +2743,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 71235, 588);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 71235, 588);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2382,13 +2767,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 71823, 629);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 71823, 629);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2402,13 +2791,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 72452, 779);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 72452, 779);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2432,13 +2823,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 73231, 875);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 73231, 875);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2462,13 +2855,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 74106, 757);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 74106, 757);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2487,13 +2882,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 74863, 588);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 74863, 588);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2507,14 +2904,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_FRAG),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 75451, 629);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 75451, 629);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT,
@@ -2527,14 +2927,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_4_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 76080, 779);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 76080, 779);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2557,14 +2962,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_4_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 76859, 875);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 76859, 875);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2587,14 +2997,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_4_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 77734, 757);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 77734, 757);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2612,14 +3027,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_4_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 78491, 588);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 78491, 588);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2632,13 +3052,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_4_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_4_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 79079, 629);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 79079, 629);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2652,13 +3076,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 79708, 779);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 79708, 779);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2682,13 +3110,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 80487, 875);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80487, 875);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2712,13 +3144,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 81362, 757);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 81362, 757);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2737,13 +3173,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 82119, 588);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 82119, 588);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2757,14 +3197,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 82707, 629);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 82707, 629);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT,
@@ -2777,14 +3222,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_5_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 83336, 779);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 83336, 779);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2807,14 +3257,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_5_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 84115, 875);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 84115, 875);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2837,14 +3292,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_5_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 84990, 757);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 84990, 757);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2862,14 +3322,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_5_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 85747, 588);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 85747, 588);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -2882,13 +3347,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_5_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_5_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 86335, 629);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 86335, 629);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2902,13 +3371,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 86964, 779);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 86964, 779);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2932,13 +3405,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 87743, 875);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87743, 875);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2962,13 +3439,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 88618, 757);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 88618, 757);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2987,13 +3468,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 89375, 588);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 89375, 588);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3007,14 +3492,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 89963, 629);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 89963, 629);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT,
@@ -3027,14 +3517,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_6_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 90592, 779);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 90592, 779);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3057,14 +3552,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_6_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 91371, 875);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 91371, 875);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3087,14 +3587,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_6_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 92246, 757);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 92246, 757);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3112,14 +3617,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_6_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 93003, 588);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 93003, 588);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3132,13 +3642,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SC
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_scalar_float_const_idx_6_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_CONST_IDX_6_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 93591, 629);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 93591, 629);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3152,13 +3666,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 94220, 779);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 94220, 779);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3182,13 +3700,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 94999, 875);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94999, 875);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3212,13 +3734,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 95874, 757);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 95874, 757);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3237,13 +3763,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 96631, 588);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 96631, 588);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3257,13 +3787,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_scalar_float_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=scalar;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_SCALAR_FLOAT_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 97219, 637);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 97219, 637);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3277,13 +3811,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 97856, 787);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 97856, 787);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3307,13 +3845,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 98643, 883);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98643, 883);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3337,13 +3879,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 99526, 765);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 99526, 765);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3362,13 +3908,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 100291, 596);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 100291, 596);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3382,13 +3932,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100887, 637);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 100887, 637);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3402,13 +3956,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 101524, 787);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 101524, 787);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3432,13 +3988,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 102311, 883);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102311, 883);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3462,13 +4020,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 103194, 765);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 103194, 765);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3487,13 +4047,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 103959, 596);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 103959, 596);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3507,14 +4069,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_FRAG),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 104555, 637);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 104555, 637);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT,
@@ -3527,14 +4092,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_4_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 105192, 787);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 105192, 787);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3557,14 +4127,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_4_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 105979, 883);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 105979, 883);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3587,14 +4162,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_4_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 106862, 765);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 106862, 765);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3612,14 +4192,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_4_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 107627, 596);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 107627, 596);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3632,13 +4217,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_4_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=4;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_4_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 108223, 637);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 108223, 637);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3652,13 +4241,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 108860, 787);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 108860, 787);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3682,13 +4275,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 109647, 883);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 109647, 883);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3712,13 +4309,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 110530, 765);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 110530, 765);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3737,13 +4338,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 111295, 596);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 111295, 596);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3757,14 +4362,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=4;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 111891, 637);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 111891, 637);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT,
@@ -3777,14 +4387,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_5_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 112528, 787);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 112528, 787);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3807,14 +4422,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_5_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 113315, 883);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 113315, 883);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3837,14 +4457,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_5_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 114198, 765);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 114198, 765);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3862,14 +4487,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_5_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 114963, 596);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 114963, 596);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -3882,13 +4512,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_5_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=5;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_5_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 115559, 637);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 115559, 637);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3902,13 +4536,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 116196, 787);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 116196, 787);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3932,13 +4570,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 116983, 883);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116983, 883);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3962,13 +4604,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 117866, 765);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 117866, 765);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3987,13 +4633,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 118631, 596);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 118631, 596);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4007,14 +4657,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=5;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 119227, 637);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 119227, 637);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT,
@@ -4027,14 +4682,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_6_vert",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_VERT,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 119864, 787);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC:
+    &[u32] = spirv_words(SPIRV_BLOB, 119864, 787);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -4057,14 +4717,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_6_tessc",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSC,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 120651, 883);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE:
+    &[u32] = spirv_words(SPIRV_BLOB, 120651, 883);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE:
+    [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -4087,14 +4752,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_6_tesse",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_TESSE,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 121534, 765);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 121534, 765);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -4112,14 +4782,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_6_geom",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_GEOM,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 122299, 596);
-static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 122299, 596);
+static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG:
+    [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_TESSC_VERT,
@@ -4132,13 +4807,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG:
+    GraphicsFragmentsCase = GraphicsFragmentsCase {
     name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_vector_float_const_idx_6_frag",
     spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=0;cidx=6;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG),
+    programs: BinaryCollection::new(
+        &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_CONST_IDX_6_FRAG,
+    ),
 };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 122895, 637);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 122895, 637);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4152,13 +4831,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 123532, 787);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 123532, 787);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4182,13 +4865,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 124319, 883);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 124319, 883);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4212,13 +4899,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 125202, 765);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 125202, 765);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -4237,13 +4928,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 125967, 596);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 125967, 596);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4257,13 +4952,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CO
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_vector_float_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=vector;cap=1;cidx=6;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_VECTOR_FLOAT_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 126563, 736);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 126563, 736);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4277,13 +4976,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_VERT,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 127299, 886);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 127299, 886);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4307,13 +5010,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSC,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 128185, 982);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128185, 982);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4337,13 +5044,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_TESSE,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 129167, 864);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 129167, 864);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -4362,13 +5073,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_GEOM,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 130031, 695);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 130031, 695);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4382,13 +5097,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MA
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_buffer_block_matrix_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=0;cidx=-1;vf64=1;f64=1;sb16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_FRAG,
+        ),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 130726, 736);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 130726, 736);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4402,13 +5121,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 131462, 886);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 131462, 886);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4432,13 +5153,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 132348, 982);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132348, 982);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -4462,13 +5185,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 133330, 864);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 133330, 864);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -4487,13 +5212,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GE
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 134194, 695);
+static SPV_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 134194, 695);
 static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4507,8 +5234,9 @@ static PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FR
     },
 ];
 
-pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG),
-};
+pub static GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/uniform_float_16_to_64/uniform_matrix_float_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16f_16to64;seed=uniform_float_16_to_64;kind=matrix;cap=1;cidx=-1;vf64=1;f64=1;ub16=1;uin=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_UNIFORM_FLOAT_16_TO_64_UNIFORM_MATRIX_FLOAT_FRAG),
+    };

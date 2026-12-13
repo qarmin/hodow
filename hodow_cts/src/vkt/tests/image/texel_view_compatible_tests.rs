@@ -324,7 +324,7 @@ impl BasicTranscoding {
             size_to_rnd -= PATTERN.len();
         }
 
-        debug_assert!(size_to_rnd % 4 == 0);
+        debug_assert!(size_to_rnd.is_multiple_of(4));
         let seed = (layer << 24) ^ (level << 16) ^ (format.as_raw() as u32);
         let mut rnd = Random::new(seed);
         for chunk in to_fill[start..start + size_to_rnd].chunks_exact_mut(4) {
@@ -378,14 +378,14 @@ impl BasicTranscoding {
 }
 
 /// `makeImageView` with an optional `VkImageViewUsageCreateInfo` chained
-pub(super) fn make_view<'a>(
-    device: &'a Device,
+pub(super) fn make_view(
+    device: &Device,
     image: vk::Image,
     view_type: vk::ImageViewType,
     format: vk::Format,
     subresource_range: vk::ImageSubresourceRange,
     usage: Option<vk::ImageUsageFlags>,
-) -> Result<Unique<'a, vk::ImageView>, TestError> {
+) -> Result<Unique<'_, vk::ImageView>, TestError> {
     let mut usage_info = vk::ImageViewUsageCreateInfo::builder().usage(usage.unwrap_or_default());
     let mut info = vk::ImageViewCreateInfo::builder()
         .image(image)
@@ -422,7 +422,7 @@ pub(super) fn pipeline_barrier(
             &[] as &[vk::MemoryBarrier],
             buffer_barriers,
             image_barriers,
-        )
+        );
     };
 }
 
@@ -460,11 +460,11 @@ pub(super) fn make_descriptor_image_info(
     }
 }
 
-pub(super) fn make_compute_pipeline<'a>(
-    device: &'a Device,
+pub(super) fn make_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -823,7 +823,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                         image_data.get_image(image_ndx),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[copy_region],
-                    )
+                    );
                 };
                 offset += get_compressed_image_size_in_bytes(
                     parameters.format_compressed,
@@ -983,7 +983,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                         0,
                         &[descriptor_set.get()],
                         &[] as &[u32],
-                    )
+                    );
                 };
 
                 // For multilayer views the Z dimension handles the layers; the extent depth is only 1 in that case.
@@ -998,7 +998,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                         } else {
                             extent.depth
                         },
-                    )
+                    );
                 };
             }
         }
@@ -1084,7 +1084,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     image_buffer_result.get(),
                     &[copy_region],
-                )
+                );
             };
             pipeline_barrier(
                 device,
@@ -1555,7 +1555,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                             transfer_buffer.get(),
                             &[compressed_copy_region],
-                        )
+                        );
                     };
 
                     {
@@ -1591,7 +1591,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                             uncompressed_image.get(),
                             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                             &[copy_region],
-                        )
+                        );
                     };
 
                     unsafe {
@@ -1658,7 +1658,7 @@ impl<'a> BasicComputeTestInstance<'a> {
 
                     let push_bytes: Vec<u8> = push_data.iter().flat_map(|value| value.to_ne_bytes()).collect();
                     unsafe {
-                        device.cmd_push_constants(cmd, *pipeline_layout, vk::ShaderStageFlags::COMPUTE, 0, &push_bytes)
+                        device.cmd_push_constants(cmd, *pipeline_layout, vk::ShaderStageFlags::COMPUTE, 0, &push_bytes);
                     };
 
                     // For multilayer views the Z dimension iterates over the layers; the extent depth is 1 in that case.
@@ -1672,7 +1672,7 @@ impl<'a> BasicComputeTestInstance<'a> {
                             } else {
                                 extent_compressed.depth
                             },
-                        )
+                        );
                     };
 
                     {
@@ -1942,8 +1942,7 @@ impl TestCase for TexelViewCompatibleCase {
         ALL_SHARED_PROGRAM
             .iter()
             .find(|program| program.name == key)
-            .map(|program| program.programs)
-            .unwrap_or_else(|| BinaryCollection::new(&[]))
+            .map_or_else(|| BinaryCollection::new(&[]), |program| program.programs)
     }
 
     fn create_instance<'a>(&'a self, context: &'a Context<'a>) -> Box<dyn TestInstance + 'a> {
@@ -1975,7 +1974,7 @@ fn get_unnice_resolution(format: vk::Format, layers: u32) -> [u32; 3] {
     };
     let width = base_texture_width * width_multiplier;
     let height = base_texture_height * height_multiplier;
-    debug_assert!(width.ilog2() == height.ilog2());
+    debug_assert_eq!(width.ilog2(), height.ilog2());
     [width, height, layers]
 }
 

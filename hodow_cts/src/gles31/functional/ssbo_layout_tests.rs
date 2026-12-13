@@ -832,7 +832,7 @@ fn precision_of(ty: DataType) -> Option<Precision> {
 }
 
 /// `SSBOLayoutTests::init`
-#[allow(clippy::too_many_lines)]
+#[expect(clippy::too_many_lines)]
 pub fn create_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("layout");
 

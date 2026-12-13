@@ -293,42 +293,11 @@ impl TestInstance for EarlyDestroyTestInstance<'_> {
                     pipeline_layout.take();
                 }
 
-                if !params.destroy_layout {
-                    begin_command_buffer(device, *cmd_buffer)?;
-                    end_command_buffer(device, *cmd_buffer)?;
-                } else {
+                if params.destroy_layout {
                     begin_command_buffer(device, *cmd_buffer)?;
                     let clear_color = [0.2f32, 0.6, 0.8, 1.0];
 
-                    if !params.use_compute {
-                        let render_pass = render_pass.as_ref().expect("render pass");
-                        let framebuffer = framebuffer.as_ref().expect("framebuffer");
-                        let attachment = vk::ClearAttachment {
-                            aspect_mask: vk::ImageAspectFlags::COLOR,
-                            color_attachment: 0,
-                            clear_value: vk::ClearValue {
-                                color: vk::ClearColorValue { float32: clear_color },
-                            },
-                        };
-                        let render_area = rect_2d(WIDTH, HEIGHT);
-                        let rect = vk::ClearRect {
-                            rect: render_area,
-                            base_array_layer: 0,
-                            layer_count: 1,
-                        };
-                        let clear_values = [attachment.clear_value];
-                        let begin_info = vk::RenderPassBeginInfo::builder()
-                            .render_pass(**render_pass)
-                            .framebuffer(**framebuffer)
-                            .render_area(render_area)
-                            .clear_values(&clear_values);
-                        unsafe {
-                            device.cmd_begin_render_pass(*cmd_buffer, &begin_info, vk::SubpassContents::INLINE);
-                            device.cmd_clear_attachments(*cmd_buffer, &[attachment], &[rect]);
-                            device.cmd_end_render_pass(*cmd_buffer);
-                        }
-                        copy_image_to_buffer(device, *cmd_buffer, image.get(), buffer.get(), WIDTH, HEIGHT);
-                    } else {
+                    if params.use_compute {
                         let range = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
                         let pre_barrier = make_image_memory_barrier(
                             vk::AccessFlags::empty(),
@@ -358,6 +327,34 @@ impl TestInstance for EarlyDestroyTestInstance<'_> {
                             );
                         }
                         copy_general_image_to_buffer(device, *cmd_buffer, image.get(), buffer.get(), WIDTH, HEIGHT);
+                    } else {
+                        let render_pass = render_pass.as_ref().expect("render pass");
+                        let framebuffer = framebuffer.as_ref().expect("framebuffer");
+                        let attachment = vk::ClearAttachment {
+                            aspect_mask: vk::ImageAspectFlags::COLOR,
+                            color_attachment: 0,
+                            clear_value: vk::ClearValue {
+                                color: vk::ClearColorValue { float32: clear_color },
+                            },
+                        };
+                        let render_area = rect_2d(WIDTH, HEIGHT);
+                        let rect = vk::ClearRect {
+                            rect: render_area,
+                            base_array_layer: 0,
+                            layer_count: 1,
+                        };
+                        let clear_values = [attachment.clear_value];
+                        let begin_info = vk::RenderPassBeginInfo::builder()
+                            .render_pass(**render_pass)
+                            .framebuffer(**framebuffer)
+                            .render_area(render_area)
+                            .clear_values(&clear_values);
+                        unsafe {
+                            device.cmd_begin_render_pass(*cmd_buffer, &begin_info, vk::SubpassContents::INLINE);
+                            device.cmd_clear_attachments(*cmd_buffer, &[attachment], &[rect]);
+                            device.cmd_end_render_pass(*cmd_buffer);
+                        }
+                        copy_image_to_buffer(device, *cmd_buffer, image.get(), buffer.get(), WIDTH, HEIGHT);
                     }
                     end_command_buffer(device, *cmd_buffer)?;
 
@@ -378,6 +375,9 @@ impl TestInstance for EarlyDestroyTestInstance<'_> {
                             )));
                         }
                     }
+                } else {
+                    begin_command_buffer(device, *cmd_buffer)?;
+                    end_command_buffer(device, *cmd_buffer)?;
                 }
             } // End of pipeline scope
         }

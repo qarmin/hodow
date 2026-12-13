@@ -7,23 +7,34 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_vote_ext.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_vote_ext.glsl") } else { "" };
-
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 381);
-static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 492),
-}];
-
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_vertex",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX),
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_vote_ext.glsl")
+} else {
+    ""
 };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 381, 519);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 900, 539);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 381);
+static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 492),
+    }];
+
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_vertex",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_VERTEX,
+        ),
+    };
+
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 381, 519);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 900, 539);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -37,14 +48,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_U
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_tess_eval",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_tess_eval",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 1439, 572);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 2011, 605);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1439, 572);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2011, 605);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -58,14 +74,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_U
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_tess_control",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_tess_control",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 2616, 457);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 3073, 481);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 2616, 457);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3073, 481);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -79,14 +100,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_U
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_geometry",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsarb_uint_geometry",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSARB_UINT_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3554, 296);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 3850, 535);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3554, 296);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3850, 535);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -100,27 +126,37 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_U
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/allinvocationsarb_uint_fragment",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/allinvocationsarb_uint_fragment",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSARB_UINT_FRAGMENT,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 4385, 381);
-static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 4854, 490),
-}];
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 4385, 381);
+static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 4854, 490),
+    }];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_vertex",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_vertex",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_VERTEX,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 4766, 519);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 5285, 539);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4766, 519);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 5285, 539);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -134,14 +170,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UI
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_tess_eval",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_tess_eval",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 5824, 572);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 6396, 605);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 5824, 572);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6396, 605);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -155,14 +196,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UI
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_tess_control",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_tess_control",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 7001, 457);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 7458, 481);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 7001, 457);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7458, 481);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -176,13 +222,17 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UI
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_geometry",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/anyinvocationarb_uint_geometry",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ANYINVOCATIONARB_UINT_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 7939, 531);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7939, 531);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -196,27 +246,37 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UI
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/anyinvocationarb_uint_fragment",
-    spec: "feature=vote;type=u32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/anyinvocationarb_uint_fragment",
+        spec: "feature=vote;type=u32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ANYINVOCATIONARB_UINT_FRAGMENT,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8470, 620);
-static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 9504, 799),
-}];
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 8470, 620);
+static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 9504, 799),
+    }];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_vertex",
-    spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=zero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_vertex",
+        spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=vert;inputs=zero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_VERTEX,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 9090, 758);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 9848, 778);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9090, 758);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9848, 778);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -230,15 +290,21 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUAL
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_tess_eval",
-    spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=zero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_tess_eval",
+        spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tese;inputs=zero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 10626, 811);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 11437, 844);
-static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 10626, 811);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL_TEST_TESC_PS:
+    &[u32] = spirv_words(SPIRV_BLOB, 11437, 844);
+static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL_TEST_TESC,
@@ -251,14 +317,19 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUAL
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_tess_control",
     spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=tesc;inputs=zero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_TESS_CONTROL,
+    ),
 };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 12281, 700);
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 12981, 724);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 12281, 700);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12981, 724);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -272,13 +343,17 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUAL
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_geometry",
-    spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=zero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/framebuffer/allinvocationsequalarb_bool_geometry",
+        spec: "feature=vote;type=b32;comps=1;rss=0;check=0x1f;req=arbvote;stage=geom;inputs=zero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAMEBUFFER_ALLINVOCATIONSEQUALARB_BOOL_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 13705, 735);
+static SPV_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 13705, 735);
 static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -292,8 +367,11 @@ static PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUAL
     },
 ];
 
-pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/allinvocationsequalarb_bool_fragment",
-    spec: "feature=vote;type=b32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=zero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT),
-};
+pub static SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/ext_shader_subgroup_vote/frag_helper/allinvocationsequalarb_bool_fragment",
+        spec: "feature=vote;type=b32;comps=1;rss=0;check=0x0;req=arbvote;stage=frag;inputs=zero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_EXT_SHADER_SUBGROUP_VOTE_FRAG_HELPER_ALLINVOCATIONSEQUALARB_BOOL_FRAGMENT,
+        ),
+    };

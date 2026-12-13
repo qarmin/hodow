@@ -423,7 +423,7 @@ impl TestCase for FilteringCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if rgba10x6.format_rgba10x6_without_y_cb_cr_sampler == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -489,7 +489,7 @@ impl TestInstance for FilteringInstance<'_> {
             )?,
         ];
         if !params.mipmaps {
-            for texture in textures.iter_mut() {
+            for texture in &mut textures {
                 texture.truncate_levels(1);
             }
         }
@@ -791,7 +791,7 @@ impl TestCase for Filtering3DCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if rgba10x6.format_rgba10x6_without_y_cb_cr_sampler == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -1255,7 +1255,7 @@ impl TestCase for FilteringArrayCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if rgba10x6.format_rgba10x6_without_y_cb_cr_sampler == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -1730,7 +1730,7 @@ impl TestCase for FilteringCubeCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if rgba10x6.format_rgba10x6_without_y_cb_cr_sampler == vk::FALSE {
                 return Err(TestError::NotSupported(

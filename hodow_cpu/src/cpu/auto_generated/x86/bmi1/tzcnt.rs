@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "bmi1")]
 fn test_x86_bmi1_tzcnt_u16_impl() -> Result<Verdict, String> {

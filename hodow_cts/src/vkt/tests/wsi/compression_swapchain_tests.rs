@@ -45,7 +45,7 @@ fn check_swapchain_create_test(context: &Context<'_>) -> Result<(), TestError> {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if compression_control.image_compression_control == vk::FALSE {
@@ -112,8 +112,8 @@ fn swapchain_create_test(context: &Context<'_>, flags: vk::ImageCompressionFlags
         unsafe {
             get_formats(
                 helper.physical_device,
-                &surface_info,
-                &mut num_formats,
+                &raw const surface_info,
+                &raw mut num_formats,
                 std::ptr::null_mut(),
             );
         }
@@ -128,8 +128,8 @@ fn swapchain_create_test(context: &Context<'_>, flags: vk::ImageCompressionFlags
         let result = unsafe {
             get_formats(
                 helper.physical_device,
-                &surface_info,
-                &mut num_formats,
+                &raw const surface_info,
+                &raw mut num_formats,
                 formats.as_mut_ptr(),
             )
         };
@@ -179,7 +179,7 @@ fn swapchain_create_test(context: &Context<'_>, flags: vk::ImageCompressionFlags
                 image_usage: vk::ImageUsageFlags::COLOR_ATTACHMENT,
                 image_sharing_mode: vk::SharingMode::EXCLUSIVE,
                 queue_family_index_count: 1,
-                queue_family_indices: &queue_family_index,
+                queue_family_indices: &raw const queue_family_index,
                 pre_transform: caps.surface_capabilities.current_transform,
                 composite_alpha: vk::CompositeAlphaFlagsKHR::INHERIT,
                 present_mode: vk::PresentModeKHR::FIFO,

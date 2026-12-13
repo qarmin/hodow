@@ -61,7 +61,9 @@ def compute_source(op, fmt, itype, multi):
     if op == "image_load":
         pos = [
             "    highp int pos = int(gl_GlobalInvocationID.x);\n",
-            "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n" if multi else "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n",
+            "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n"
+            if multi
+            else "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n",
             "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n",
         ][idx]
         src += (
@@ -72,7 +74,9 @@ def compute_source(op, fmt, itype, multi):
     elif op == "texel_fetch":
         store = [
             "    imageStore(u_image1, pos.x, texelFetch(u_image0, pos.x, pos.z));\n",
-            "    imageStore(u_image1, pos, texelFetch(u_image0, pos, 0));\n" if multi else "    imageStore(u_image1, pos.xy, texelFetch(u_image0, pos.xy, pos.z));\n",
+            "    imageStore(u_image1, pos, texelFetch(u_image0, pos, 0));\n"
+            if multi
+            else "    imageStore(u_image1, pos.xy, texelFetch(u_image0, pos.xy, pos.z));\n",
             "    imageStore(u_image1, pos, texelFetch(u_image0, pos, pos.z));\n",
         ][idx]
         src += (
@@ -106,7 +110,9 @@ def compute_source(op, fmt, itype, multi):
     else:
         pos = [
             "    highp int pos = int(gl_GlobalInvocationID.x);\n",
-            "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n" if multi else "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n",
+            "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n"
+            if multi
+            else "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n",
             "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n",
         ][idx]
         src += (
@@ -141,7 +147,9 @@ def decompress_source(itype, ref_array, multi):
     ][idx]
     qual = VERIFY[1]
     src = (
-        VERSION + "\n" + LOCAL
+        VERSION
+        + "\n"
+        + LOCAL
         + f"layout (binding = 0) uniform {res_smp} compressed_result;\n"
         + f"layout (binding = 1) uniform {ref_smp} compressed_reference;\n"
         + f"layout (binding = 2, {qual}) writeonly uniform {out_img} decompressed_result;\n"
@@ -222,7 +230,10 @@ def verify_frag(itype):
         f"layout (binding = 1) uniform {smp} u_imageIn1;\n"
         f"layout (binding = 2, {q}) writeonly uniform {img} u_imageOut0;\n"
         f"layout (binding = 3, {q}) writeonly uniform {img} u_imageOut1;\n\n"
-        "void main (void)\n{\n" + pos0 + "    imageStore(u_imageOut0, out_pos, texture(u_imageIn0, in_pos0));\n\n" + pos1
+        "void main (void)\n{\n"
+        + pos0
+        + "    imageStore(u_imageOut0, out_pos, texture(u_imageIn0, in_pos0));\n\n"
+        + pos1
         + "    imageStore(u_imageOut1, out_pos, texture(u_imageIn1, in_pos1));\n}\n"
     )
 

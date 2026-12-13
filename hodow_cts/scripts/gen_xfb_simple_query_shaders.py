@@ -36,8 +36,20 @@ TOPOLOGIES = {
     "triangle_fan": (3, "triangles", "triangle_strip", "Triangles", "OutputTriangleStrip"),
     "line_list_with_adjacency": (2, "lines_adjacency", "line_strip", "InputLinesAdjacency", "OutputLineStrip"),
     "line_strip_with_adjacency": (2, "lines_adjacency", "line_strip", "InputLinesAdjacency", "OutputLineStrip"),
-    "triangle_list_with_adjacency": (3, "triangles_adjacency", "triangle_strip", "InputTrianglesAdjacency", "OutputTriangleStrip"),
-    "triangle_strip_with_adjacency": (3, "triangles_adjacency", "triangle_strip", "InputTrianglesAdjacency", "OutputTriangleStrip"),
+    "triangle_list_with_adjacency": (
+        3,
+        "triangles_adjacency",
+        "triangle_strip",
+        "InputTrianglesAdjacency",
+        "OutputTriangleStrip",
+    ),
+    "triangle_strip_with_adjacency": (
+        3,
+        "triangles_adjacency",
+        "triangle_strip",
+        "InputTrianglesAdjacency",
+        "OutputTriangleStrip",
+    ),
 }
 
 STREAMS = (0, 1, 3, 6, 14)
@@ -51,9 +63,7 @@ def vertex_shader(point_size: bool) -> str:
         "\n"
         "out gl_PerVertex\n"
         "{\n"
-        "    vec4  gl_Position;\n"
-        + ("    float gl_PointSize;\n" if point_size else "")
-        + "};\n"
+        "    vec4  gl_Position;\n" + ("    float gl_PointSize;\n" if point_size else "") + "};\n"
         "\n"
         "void main(void)\n"
         "{\n"
@@ -84,9 +94,7 @@ def geometry_shader_stream0(topology: str, point_size: bool, omit_write: bool) -
         "\n"
         f"layout({glsl_out}, max_vertices = {prim_size}) out;\n"
         "layout(xfb_buffer = 0, xfb_offset = 0, xfb_stride = 16, location = 0) out vec4 out0;\n"
-        "\n"
-        + per_vertex_blocks(point_size)
-        + "void main(void)\n"
+        "\n" + per_vertex_blocks(point_size) + "void main(void)\n"
         "{\n"
         "    gl_Position  = gl_in[0].gl_Position;\n"
         + ("    gl_PointSize = gl_in[0].gl_PointSize;\n" if point_size else "")
@@ -109,9 +117,7 @@ def geometry_shader_stream(topology: str, stream: int, point_size: bool) -> str:
         "\n"
         f"layout({glsl_out}, max_vertices = {prim_size}) out;\n"
         f"layout(stream = {stream}, xfb_buffer = 0, xfb_offset = 0, xfb_stride = 16, location = 0) out vec4 out0;\n"
-        "\n"
-        + per_vertex_blocks(point_size)
-        + "void main(void)\n"
+        "\n" + per_vertex_blocks(point_size) + "void main(void)\n"
         "{\n"
         "    gl_Position  = gl_in[0].gl_Position;\n"
         + ("    gl_PointSize = gl_in[0].gl_PointSize;\n" if point_size else "")
@@ -239,10 +245,25 @@ def main() -> int:
     for topology in TOPOLOGIES:
         for ps in (0, 1):
             for omit in (False, True):
-                emit(f"geom_s0_{topology}_ps{ps}" + ("_omit" if omit else ""), "geom", "geom", geometry_shader_stream0(topology, bool(ps), omit))
+                emit(
+                    f"geom_s0_{topology}_ps{ps}" + ("_omit" if omit else ""),
+                    "geom",
+                    "geom",
+                    geometry_shader_stream0(topology, bool(ps), omit),
+                )
             for stream in STREAMS[1:]:
-                emit(f"geom_s{stream}_{topology}_ps{ps}", "geom", "geom", geometry_shader_stream(topology, stream, bool(ps)))
-                emit(f"geom_asm_s{stream}_{topology}_ps{ps}", "asm", "asm", geometry_shader_asm(topology, stream, bool(ps)))
+                emit(
+                    f"geom_s{stream}_{topology}_ps{ps}",
+                    "geom",
+                    "geom",
+                    geometry_shader_stream(topology, stream, bool(ps)),
+                )
+                emit(
+                    f"geom_asm_s{stream}_{topology}_ps{ps}",
+                    "asm",
+                    "asm",
+                    geometry_shader_asm(topology, stream, bool(ps)),
+                )
 
     lines = [
         "# Shader manifest for the query, query_omit_write, query_copy, query_copy_stride_zero and host_query_reset cases of",

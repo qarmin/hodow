@@ -390,7 +390,7 @@ impl<'a> QueryTestBase<'a> {
         let mut rnd = Random::new(self.seed);
 
         // Fill vector with random bytes.
-        for byte in results.iter_mut() {
+        for byte in &mut results {
             *byte = rnd.get_int(1, 255) as u8; // Do not use zeros.
         }
 
@@ -415,7 +415,7 @@ impl<'a> QueryTestBase<'a> {
                 results_vector.as_ptr(),
                 buffer.get_allocation().get_host_ptr(),
                 results_vector.len(),
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
         Ok(buffer)
@@ -862,7 +862,7 @@ fn init_compute_state<'a>(context: &'a Context<'a>) -> Result<ComputeState<'a>, 
             data.as_ptr(),
             buffer.get_allocation().get_host_ptr(),
             buffer_size as usize,
-        )
+        );
     };
 
     let compute_finish_barrier = make_buffer_memory_barrier(

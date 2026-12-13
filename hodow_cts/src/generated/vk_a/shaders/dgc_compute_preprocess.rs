@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::compute_preprocess_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_compute_preprocess.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_compute_preprocess.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_compute_preprocess.glsl")
+} else {
+    ""
+};
 
 static SPV_PREPROCESS_STORE_PC_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 180);
 static PROGRAMS_PREPROCESS_STORE_PC: [ProgramBinary; 1] = [ProgramBinary {

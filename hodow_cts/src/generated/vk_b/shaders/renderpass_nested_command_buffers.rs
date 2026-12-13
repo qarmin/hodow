@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::nested_command_buffers_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_nested_command_buffers.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_nested_command_buffers.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_nested_command_buffers.glsl")
+} else {
+    ""
+};
 
 static SPV_NESTED_COMMAND_BUFFERS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 409);
 static SPV_NESTED_COMMAND_BUFFERS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 409, 236);

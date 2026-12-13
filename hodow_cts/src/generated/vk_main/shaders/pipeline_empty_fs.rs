@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::empty_fs_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_empty_fs.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_empty_fs.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_empty_fs.glsl")
+} else {
+    ""
+};
 
 static SPV_EMPTY_FS_VERT_NO_FS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 239);
 static PROGRAMS_EMPTY_FS_VERT_NO_FS: [ProgramBinary; 1] = [ProgramBinary {

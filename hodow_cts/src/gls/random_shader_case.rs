@@ -105,7 +105,7 @@ fn check_shader_limits(gl: &glw::Functions, shader: &Shader) -> Result<(), TestE
 
         // SAFETY: a current context and a valid out pointer.
         let error = unsafe {
-            gl.get_integerv(pname, &mut num_supported);
+            gl.get_integerv(pname, &raw mut num_supported);
             gl.get_error()
         };
         if error != glw::GL_NO_ERROR {
@@ -134,7 +134,7 @@ fn check_program_limits(
 
         // SAFETY: a current context and a valid out pointer.
         let error = unsafe {
-            gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut num_supported);
+            gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut num_supported);
             gl.get_error()
         };
         if error != glw::GL_NO_ERROR {
@@ -341,7 +341,7 @@ impl RandomShaderCase {
 
                 if is_position {
                     // Position attribute gets special interpolation handling.
-                    debug_assert!(num_components == 4);
+                    debug_assert_eq!(num_components, 4);
                     dst[0] = -1.0 + xf * 2.0;
                     dst[1] = 1.0 + yf * -2.0;
                     dst[2] = 0.0;
@@ -351,7 +351,7 @@ impl RandomShaderCase {
                         let min_val = value_range.get_min().component(comp_ndx as i32).as_float();
                         let max_val = value_range.get_max().component(comp_ndx as i32).as_float();
                         let (xd, yd) = get_vertex_interpolation_coords(xf, yf, comp_ndx as i32);
-                        let f = (xd + yd) / 2.0;
+                        let f = f32::midpoint(xd, yd);
 
                         *d = min_val + f * (max_val - min_val);
                     }
@@ -617,7 +617,7 @@ impl TestCase for RandomShaderCase {
 
             let src = read_buf.data();
             let mut dst_access = rendered.get_access();
-            #[allow(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
+            #[expect(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
             for (dst, src) in dst_access.raw_mut().chunks_exact_mut(3).zip(src.chunks_exact(4)) {
                 dst.copy_from_slice(&src[..3]);
             }

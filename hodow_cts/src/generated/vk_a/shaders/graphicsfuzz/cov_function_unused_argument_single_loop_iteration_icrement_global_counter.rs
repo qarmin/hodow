@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_unused_argument_single_loop_iteration_icrement_global_counter.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_unused_argument_single_loop_iteration_icrement_global_counter.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_unused_argument_single_loop_iteration_icrement_global_counter.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 417);
+static SPV_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 417);
 static PROGRAMS_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_
     },
 ];
 
-pub static GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-function-unused-argument-single-loop-iteration-icrement-global-counter",
-    passes: "32,32,0,0,0,255/0:u:01000000000000000000000000000000;1:u:0000803f000000000000000000000000/",
-    expects: "0,0,0,32,32,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER),
-};
+pub static GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-function-unused-argument-single-loop-iteration-icrement-global-counter",
+        passes: "32,32,0,0,0,255/0:u:01000000000000000000000000000000;1:u:0000803f000000000000000000000000/",
+        expects: "0,0,0,32,32,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_FUNCTION_UNUSED_ARGUMENT_SINGLE_LOOP_ITERATION_ICREMENT_GLOBAL_COUNTER,
+        ),
+    };

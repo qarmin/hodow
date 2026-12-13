@@ -256,7 +256,7 @@ fn split_barrier_reserved_shared_memory(context: &Context<'_>) -> u32 {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     unsafe { base.cast::<u32>().add(4).read() }
 }
@@ -314,7 +314,10 @@ fn tensor_layout_table(dim: u32) -> TensorLayoutTable {
 }
 
 fn tensor_layout_dim_of(test_type: TestType) -> u32 {
-    use TestType::*;
+    use TestType::{
+        TensorLayout1d, TensorLayout1dClip, TensorLayout2d, TensorLayout2dClip, TensorLayout3d, TensorLayout3dClip,
+        TensorLayout4d, TensorLayout4dClip,
+    };
     match test_type {
         TensorLayout1d | TensorLayout1dClip => 1,
         TensorLayout2d | TensorLayout2dClip => 2,
@@ -486,7 +489,7 @@ impl<'a> CooperativeMatrixInstance<'a> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             i64::from(properties.cooperative_matrix_workgroup_scope_reserved_shared_memory)
         } else {
@@ -1485,7 +1488,7 @@ impl<'a> CooperativeMatrixInstance<'a> {
         Ok(res)
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify(
         &self,
         dims: &[Dims; 4],
@@ -1715,7 +1718,7 @@ impl<'a> CooperativeMatrixInstance<'a> {
                         }
                         TestType::MulticomponentSave => {
                             let mut temp = 0u32;
-                            let temp_mem = Mem((&mut temp as *mut u32).cast());
+                            let temp_mem = Mem((&raw mut temp).cast());
                             set_data_float(temp_mem, data_types[3], 0, input_a)?;
                             let converted_input = get_data_float(temp_mem, data_types[3], 0)?;
                             if output != converted_input {
@@ -1782,7 +1785,7 @@ impl<'a> CooperativeMatrixInstance<'a> {
                                     reference += a_ik * b_kj;
                                     if is_split_barrier_looped {
                                         let mut temp = 0u32;
-                                        let temp_mem = Mem((&mut temp as *mut u32).cast());
+                                        let temp_mem = Mem((&raw mut temp).cast());
                                         set_data_float(temp_mem, data_types[0], 0, a_ik + 1.0)?;
                                         a_ik = get_data_float(temp_mem, data_types[0], 0)?;
                                         reference += a_ik * b_kj;
@@ -1994,7 +1997,7 @@ impl<'a> CooperativeMatrixInstance<'a> {
                                 reference = reference.wrapping_add(a_ik.wrapping_mul(b_kj));
                                 if is_split_barrier_looped {
                                     let mut temp = 0u32;
-                                    let temp_mem = Mem((&mut temp as *mut u32).cast());
+                                    let temp_mem = Mem((&raw mut temp).cast());
                                     set_data_int(temp_mem, data_types[0], 0, a_ik.wrapping_add(1))?;
                                     a_ik = get_data_int(temp_mem, data_types[0], 0)?;
                                     reference = reference.wrapping_add(a_ik.wrapping_mul(b_kj));

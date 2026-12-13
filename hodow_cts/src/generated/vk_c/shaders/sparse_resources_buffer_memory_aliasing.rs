@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::buffer_memory_aliasing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_buffer_memory_aliasing.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_buffer_memory_aliasing.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_buffer_memory_aliasing.glsl")
+} else {
+    ""
+};
 
 static SPV_SPARSE_ALIASING_2_10_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 333);
 static PROGRAMS_SPARSE_ALIASING_2_10: [ProgramBinary; 1] = [ProgramBinary {

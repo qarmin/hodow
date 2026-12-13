@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::push_constant_bank_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_push_constant_bank.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_push_constant_bank.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_push_constant_bank.glsl")
+} else {
+    ""
+};
 
 static SPV_PUSH_CONSTANT_BANK_COMPUTE_MAIN: &[u32] = spirv_words(SPIRV_BLOB, 0, 681);
 static PROGRAMS_PUSH_CONSTANT_BANK_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {

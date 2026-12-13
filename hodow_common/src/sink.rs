@@ -49,13 +49,16 @@ pub struct MemorySink(Mutex<Vec<Event>>);
 
 impl MemorySink {
     pub fn events(&self) -> Vec<Event> {
-        self.0.lock().unwrap_or_else(|e| e.into_inner()).clone()
+        self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone()
     }
 }
 
 impl Sink for MemorySink {
     fn emit(&self, event: &Event) {
-        self.0.lock().unwrap_or_else(|e| e.into_inner()).push(event.clone());
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .push(event.clone());
     }
 }
 
@@ -68,13 +71,16 @@ impl StateSink {
     }
 
     pub fn with<R>(&self, f: impl FnOnce(&RunState) -> R) -> R {
-        f(&self.0.lock().unwrap_or_else(|e| e.into_inner()))
+        f(&self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner))
     }
 }
 
 impl Sink for StateSink {
     fn emit(&self, event: &Event) {
-        self.0.lock().unwrap_or_else(|e| e.into_inner()).apply(event, now_ms());
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .apply(event, now_ms());
     }
 }
 

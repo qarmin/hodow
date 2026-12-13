@@ -30,8 +30,7 @@ pub enum FragmentSize {
 pub const FRAGMENT_SIZE_COUNT: usize = 3;
 
 impl FragmentSize {
-    pub const ALL: [FragmentSize; FRAGMENT_SIZE_COUNT] =
-        [FragmentSize::Size2x2, FragmentSize::Size2x1, FragmentSize::Size1x1];
+    pub const ALL: [Self; FRAGMENT_SIZE_COUNT] = [Self::Size2x2, Self::Size2x1, Self::Size1x1];
 }
 
 /// `getShadingRateSize`
@@ -79,7 +78,7 @@ pub fn mesh_shader_features(context: &Context<'_>) -> vk::PhysicalDeviceMeshShad
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -93,7 +92,7 @@ pub fn mesh_shader_properties(context: &Context<'_>) -> vk::PhysicalDeviceMeshSh
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -130,7 +129,7 @@ pub fn mesh_shader_features_nv(context: &Context<'_>) -> vk::PhysicalDeviceMeshS
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -144,7 +143,7 @@ pub fn mesh_shader_properties_nv(context: &Context<'_>) -> vk::PhysicalDeviceMes
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties

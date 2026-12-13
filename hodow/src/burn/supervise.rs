@@ -71,11 +71,7 @@ struct Running {
 
 /// Starts every worker at once and returns when all of them have an outcome. `tick` runs
 /// about ten times a second and may abort the lot.
-pub fn run_parts(
-    #[expect(clippy::needless_pass_by_value, reason = "the caller hands the specs over")] specs: Vec<WorkerSpec>,
-    hang_timeout: Duration,
-    mut tick: impl FnMut() -> Control,
-) -> Vec<PartOutcome> {
+pub fn run_parts(specs: &[WorkerSpec], hang_timeout: Duration, mut tick: impl FnMut() -> Control) -> Vec<PartOutcome> {
     let exe = std::env::current_exe().unwrap_or_else(|_| "hodow".into());
     let (tx, rx) = mpsc::channel::<(usize, Option<Msg>)>();
     let mut running: Vec<Running> = Vec::new();
@@ -122,7 +118,7 @@ pub fn run_parts(
         let tail = stderr.clone();
         std::thread::spawn(move || {
             for line in BufReader::new(pipe).lines().map_while(Result::ok) {
-                let mut tail = tail.lock().unwrap_or_else(|e| e.into_inner());
+                let mut tail = tail.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 if tail.len() == STDERR_TAIL {
                     tail.pop_front();
                 }
@@ -261,7 +257,7 @@ fn crashed(worker: &Running, status: ExitStatus) -> PartOutcome {
     result.samples = worker
         .stderr
         .lock()
-        .unwrap_or_else(|e| e.into_inner())
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
         .iter()
         .cloned()
         .collect();

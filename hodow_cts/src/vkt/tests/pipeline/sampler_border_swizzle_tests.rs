@@ -320,11 +320,7 @@ fn compare_pixels_to_color(
 
     match channel_class {
         TextureChannelClass::UnsignedFixedPoint | TextureChannelClass::SignedFixedPoint => {
-            let modifier = if channel_class == TextureChannelClass::UnsignedFixedPoint {
-                0
-            } else {
-                1
-            };
+            let modifier = i32::from(channel_class != TextureChannelClass::UnsignedFixedPoint);
             let mut relaxed = [0.0f64; 4];
             for i in 0..4 {
                 relaxed[i] = if bit_depth[i] > 0 {
@@ -565,8 +561,7 @@ impl TestCase for BorderSwizzleCase {
         ALL_SHARED_PROGRAM
             .iter()
             .find(|program| program.name == key)
-            .map(|program| program.programs)
-            .unwrap_or_else(|| BinaryCollection::new(&[]))
+            .map_or_else(|| BinaryCollection::new(&[]), |program| program.programs)
     }
 
     fn create_instance<'a>(&'a self, context: &'a Context<'a>) -> Box<dyn TestInstance + 'a> {
@@ -880,7 +875,7 @@ impl TestInstance for BorderSwizzleInstance<'_> {
         } else {
             let mut state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_STRIP)
                 .with_full_viewport(IMAGE_SIZE, IMAGE_SIZE);
-            state.specialization = Some((specialization_map.clone(), spec_data.clone()));
+            state.specialization = Some((specialization_map, spec_data.clone()));
             state.construction = params.construction;
             let stages = [
                 (
@@ -1236,13 +1231,13 @@ fn get_random_border_coordinates(rnd: &mut Random) -> [f32; 2] {
 }
 
 /// `getRandomClearColor`: a random clear color usable for the given format. All 4 components are generated, even when the format does not use
-/// them, which provides a little more coverage (and is what gives A8_UNORM its border alpha).
+/// them, which provides a little more coverage (and is what gives `A8_UNORM` its border alpha).
 fn get_random_clear_color(format: vk::Format, rnd: &mut Random, use_stencil: bool) -> ColorBits {
     let tcu_format = map_vk_format(format).expect("the format of a case has a texture format");
     let format_type = get_format_type(format, use_stencil);
     let mut color = [0u32; 4];
 
-    for component in color.iter_mut() {
+    for component in &mut color {
         if matches!(format_type, FormatType::SignedInt | FormatType::UnsignedInt) {
             let component_size = if use_stencil {
                 1

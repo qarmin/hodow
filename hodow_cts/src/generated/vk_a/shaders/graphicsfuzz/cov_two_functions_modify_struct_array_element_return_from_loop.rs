@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_two_functions_modify_struct_array_element_return_from_loop.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_two_functions_modify_struct_array_element_return_from_loop.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_two_functions_modify_struct_array_element_return_from_loop.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_TWO_FUNCTIONS_MODIFY_STRUCT_ARRAY_ELEMENT_RETURN_FROM_LOOP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_TWO_FUNCTIONS_MODIFY_STRUCT_ARRAY_ELEMENT_RETURN_FROM_LOOP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 753);
+static SPV_GFZ_COV_TWO_FUNCTIONS_MODIFY_STRUCT_ARRAY_ELEMENT_RETURN_FROM_LOOP_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_TWO_FUNCTIONS_MODIFY_STRUCT_ARRAY_ELEMENT_RETURN_FROM_LOOP_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 753);
 static PROGRAMS_GFZ_COV_TWO_FUNCTIONS_MODIFY_STRUCT_ARRAY_ELEMENT_RETURN_FROM_LOOP: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

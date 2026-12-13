@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::robustness_cache_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_robustness_cache.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_robustness_cache.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_robustness_cache.glsl")
+} else {
+    ""
+};
 
 static SPV_RC_VERTEX_INPUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 412);
 static SPV_RC_VERTEX_INPUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 412, 102);

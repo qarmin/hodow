@@ -92,7 +92,7 @@ impl TestCase for TextureGatherMinLodCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if robustness2_features.robust_image_access2 == vk::FALSE {
@@ -297,7 +297,7 @@ impl TestInstance for TextureGatherMinLodInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &combined_sampler_info,
+                image_info: &raw const combined_sampler_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             };
@@ -356,7 +356,7 @@ impl TestInstance for TextureGatherMinLodInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[pre_clear_barrier],
-            )
+            );
         };
 
         // Fill each texture mip level with a different pseudorandom nonzero color.
@@ -380,7 +380,7 @@ impl TestInstance for TextureGatherMinLodInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &vk::ClearColorValue { float32: [r, g, b, a] },
                     &[level_range],
-                )
+                );
             };
         }
 
@@ -402,7 +402,7 @@ impl TestInstance for TextureGatherMinLodInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[post_clear_barrier],
-            )
+            );
         };
 
         begin_render_pass(

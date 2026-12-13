@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_depth_mask.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_depth_mask.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_depth_mask.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_MASK_PDC0_SPF2_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_DEPTH_MASK_PDC0_SPF2_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 196);

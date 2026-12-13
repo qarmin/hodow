@@ -4,17 +4,18 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtsd_f64_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([1.0, 2.0, 3.0, 4.0]));
-        check_float_equality(result, 1.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([1.0, 2.0, 3.0, 4.0]))"))?;
+        check_float_equality(result, 1.0)
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([1.0, 2.0, 3.0, 4.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -31,7 +32,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64() -> Result<Verdict, String> {
 fn test_x86_avx_mm256_cvtsd_f64_normal2_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64]));
-        check_float_equality(result, 0.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64]))"))?;
+        check_float_equality(result, 0.0).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtsd_f64(create__m256d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -48,7 +54,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_normal2() -> Result<Verdict, String> 
 fn test_x86_avx_mm256_cvtsd_f64_normal3_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([100.0f64, 200.0f64, 300.0f64, 400.0f64]));
-        check_float_equality(result, 100.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([100.0f64, 200.0f64, 300.0f64, 400.0f64]))"))?;
+        check_float_equality(result, 100.0).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtsd_f64(create__m256d_from([100.0f64, 200.0f64, 300.0f64, 400.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -65,7 +76,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_normal3() -> Result<Verdict, String> 
 fn test_x86_avx_mm256_cvtsd_f64_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([f64::MIN, f64::MIN, f64::MIN, f64::MIN]));
-        check_float_equality(result, -1.7976931348623157e308).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([f64::MIN, f64::MIN, f64::MIN, f64::MIN]))"))?;
+        check_float_equality(result, -1.7976931348623157e308).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtsd_f64(create__m256d_from([f64::MIN, f64::MIN, f64::MIN, f64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -82,7 +98,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_boundary_min() -> Result<Verdict, Str
 fn test_x86_avx_mm256_cvtsd_f64_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([f64::MAX, f64::MAX, f64::MAX, f64::MAX]));
-        check_float_equality(result, 1.7976931348623157e308).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([f64::MAX, f64::MAX, f64::MAX, f64::MAX]))"))?;
+        check_float_equality(result, 1.7976931348623157e308).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtsd_f64(create__m256d_from([f64::MAX, f64::MAX, f64::MAX, f64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -99,7 +120,8 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_boundary_max() -> Result<Verdict, Str
 fn test_x86_avx_mm256_cvtsd_f64_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([0.0, 0.0, 0.0, 0.0]));
-        check_float_equality(result, 0.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([0.0, 0.0, 0.0, 0.0]))"))?;
+        check_float_equality(result, 0.0)
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -116,7 +138,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_boundary_zero() -> Result<Verdict, St
 fn test_x86_avx_mm256_cvtsd_f64_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtsd_f64(create__m256d_from([f64::NAN, f64::NAN, f64::NAN, f64::NAN]));
-        check_float_equality(result, f64::NAN).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([f64::NAN, f64::NAN, f64::NAN, f64::NAN]))"))?;
+        check_float_equality(result, f64::NAN).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtsd_f64(create__m256d_from([f64::NAN, f64::NAN, f64::NAN, f64::NAN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtsd_f64(create_random__m256d());
@@ -132,7 +159,12 @@ pub(super) fn test_x86_avx_mm256_cvtsd_f64_boundary_allones() -> Result<Verdict,
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtsd_f64_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtsd_f64(create__m256d_from([f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0]));
+        let result = _mm256_cvtsd_f64(create__m256d_from([
+            f64::INFINITY,
+            f64::NEG_INFINITY,
+            -0.0,
+            f64::MIN_POSITIVE / 2.0,
+        ]));
         check_float_equality(result, f64::INFINITY).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtsd_f64(create__m256d_from([f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {

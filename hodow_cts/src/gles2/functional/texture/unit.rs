@@ -536,7 +536,7 @@ impl FragmentShader for MultiTexShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(c[0], c[1], c[2], c[3])),
-                    )
+                    );
                 };
             }
         }
@@ -655,7 +655,7 @@ impl TextureUnitCase {
 
             let tex_width = if is_2d { TEXTURE_WIDTH_2D } else { TEXTURE_WIDTH_CUBE };
             let tex_height = if is_2d { TEXTURE_HEIGHT_2D } else { TEXTURE_HEIGHT_CUBE };
-            assert!(tex_width == tex_height);
+            assert_eq!(tex_width, tex_height);
             let mipmaps = (tex_width as u32).is_power_of_two() && (tex_height as u32).is_power_of_two();
             let num_levels = if mipmaps {
                 log2_floor(tex_width.max(tex_height)) + 1

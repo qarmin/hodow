@@ -45,7 +45,7 @@ type Vec4 = [f32; 4];
 struct SparseVboCase;
 
 impl TestCase for SparseVboCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sparse_vbo_token"
     }
 
@@ -154,7 +154,7 @@ impl TestInstance for SparseVboInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     vertex_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -239,7 +239,7 @@ impl TestInstance for SparseVboInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

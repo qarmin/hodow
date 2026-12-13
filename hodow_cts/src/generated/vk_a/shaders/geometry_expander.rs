@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::geometry::expander::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("geometry_expander.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("geometry_expander.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("geometry_expander.glsl")
+} else {
+    ""
+};
 
 static SPV_EXPANDER_000_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 175);
 static SPV_EXPANDER_000_GEOMETRY: &[u32] = spirv_words(SPIRV_BLOB, 175, 577);

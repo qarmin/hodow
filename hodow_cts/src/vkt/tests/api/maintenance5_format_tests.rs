@@ -147,7 +147,9 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
         match func_id {
             FuncId::DeviceFormatProps => {
                 let mut props2 = invalid_format_properties2();
-                unsafe { (commands.get_physical_device_format_properties)(dev, format, &mut props2.format_properties) };
+                unsafe {
+                    (commands.get_physical_device_format_properties)(dev, format, &raw mut props2.format_properties)
+                };
                 let props1 = props2.format_properties;
                 *verdict_slot =
                     format_properties_equal(&empty_props, &props1) || format_properties_equal(&invalid_props, &props1);
@@ -155,7 +157,7 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
 
             FuncId::DeviceFormatPropsSecond => {
                 let mut props2 = invalid_format_properties2();
-                unsafe { (commands.get_physical_device_format_properties2)(dev, format, &mut props2) };
+                unsafe { (commands.get_physical_device_format_properties2)(dev, format, &raw mut props2) };
                 let props1 = props2.format_properties;
                 *verdict_slot =
                     format_properties_equal(&empty_props, &props1) || format_properties_equal(&invalid_props, &props1);
@@ -171,7 +173,7 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                         tiling,
                         usage,
                         create_flags,
-                        &mut image_props2.image_format_properties,
+                        &raw mut image_props2.image_format_properties,
                     )
                 };
                 let image_props1 = image_props2.image_format_properties;
@@ -183,7 +185,11 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                 let mut image_props2 = invalid_image_format_properties2();
                 image_format_info.format = format;
                 res = unsafe {
-                    (commands.get_physical_device_image_format_properties2)(dev, &image_format_info, &mut image_props2)
+                    (commands.get_physical_device_image_format_properties2)(
+                        dev,
+                        &raw const image_format_info,
+                        &raw mut image_props2,
+                    )
                 };
                 let image_props1 = image_props2.image_format_properties;
                 *verdict_slot = image_format_properties_equal(&empty_img_props, &image_props1)
@@ -200,9 +206,9 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                         sampling,
                         usage,
                         tiling,
-                        &mut props_count,
+                        &raw mut props_count,
                         std::ptr::null_mut(),
-                    )
+                    );
                 };
                 *verdict_slot = props_count == 0;
             }
@@ -213,10 +219,10 @@ fn unsupported_format(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                 unsafe {
                     (commands.get_physical_device_sparse_image_format_properties2)(
                         dev,
-                        &sparse_format_info,
-                        &mut props_count,
+                        &raw const sparse_format_info,
+                        &raw mut props_count,
                         std::ptr::null_mut(),
-                    )
+                    );
                 };
                 *verdict_slot = props_count == 0;
             }
@@ -276,7 +282,7 @@ fn unsupported_flags(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                         tiling,
                         usage,
                         create_flags,
-                        &mut image_props2.image_format_properties,
+                        &raw mut image_props2.image_format_properties,
                     )
                 };
                 let image_props1 = image_props2.image_format_properties;
@@ -288,7 +294,11 @@ fn unsupported_flags(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                 let mut image_props2 = invalid_image_format_properties2();
                 image_format_info.usage = usage;
                 res = unsafe {
-                    (commands.get_physical_device_image_format_properties2)(dev, &image_format_info, &mut image_props2)
+                    (commands.get_physical_device_image_format_properties2)(
+                        dev,
+                        &raw const image_format_info,
+                        &raw mut image_props2,
+                    )
                 };
                 let image_props1 = image_props2.image_format_properties;
                 *verdict_slot = image_format_properties_equal(&empty_img_props, &image_props1)
@@ -305,9 +315,9 @@ fn unsupported_flags(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                         sampling,
                         usage,
                         tiling,
-                        &mut props_count,
+                        &raw mut props_count,
                         std::ptr::null_mut(),
-                    )
+                    );
                 };
                 // Some of the Implementations ignore wrong flags, so at this point we consider the test passed.
                 *verdict_slot = true;
@@ -319,10 +329,10 @@ fn unsupported_flags(context: &Context<'_>, func_id: FuncId) -> TestOutcome {
                 unsafe {
                     (commands.get_physical_device_sparse_image_format_properties2)(
                         dev,
-                        &sparse_format_info,
-                        &mut props_count,
+                        &raw const sparse_format_info,
+                        &raw mut props_count,
                         std::ptr::null_mut(),
-                    )
+                    );
                 };
                 // Some of the Implementations ignore wrong formats, so at this point we consider the test passed.
                 *verdict_slot = true;
@@ -356,7 +366,7 @@ impl TestCase for UnsupportedParametersMaintenance5Case {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if maintenance5_features.maintenance5 != vk::TRUE {

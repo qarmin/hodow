@@ -1,9 +1,9 @@
 use std::arch::s390x::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_s390x_vector_vec_add() -> Result<Verdict, String> {
     unsafe {
@@ -18,7 +18,10 @@ pub(super) fn test_s390x_vector_vec_add() -> Result<Verdict, String> {
 
 pub(super) fn test_s390x_vector_vec_add_u128() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(vec_add_u128(0 /* vector_unsigned_char */, 0 /* vector_unsigned_char */));
+        let _result = core::hint::black_box(vec_add_u128(
+            0, /* vector_unsigned_char */
+            0, /* vector_unsigned_char */
+        ));
 
         crate::cpu::fuzz(&mut || {
             let _ = vec_add_u128(0 /* vector_unsigned_char */, 0 /* vector_unsigned_char */);

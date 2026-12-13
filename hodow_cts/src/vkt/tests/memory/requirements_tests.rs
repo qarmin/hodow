@@ -75,7 +75,7 @@ fn get_buffer_memory_requirements2(
     };
     let mut req2 = vk::MemoryRequirements2::default();
     if let Some(next) = next {
-        req2.next = (next as *mut vk::MemoryDedicatedRequirements).cast();
+        req2.next = std::ptr::from_mut::<vk::MemoryDedicatedRequirements>(next).cast();
     }
 
     unsafe { vk.get_buffer_memory_requirements2(&info, &mut req2) };
@@ -107,7 +107,7 @@ fn get_buffer_create_info_memory_requirements_khr(
     let memory_info = vk::DeviceBufferMemoryRequirements {
         s_type: vk::StructureType::DEVICE_BUFFER_MEMORY_REQUIREMENTS,
         next: std::ptr::null(),
-        create_info: &create_info,
+        create_info: &raw const create_info,
     };
     let mut req2 = vk::MemoryRequirements2::default();
 
@@ -141,7 +141,7 @@ pub(super) fn valid_value_vk_bool32(value: vk::Bool32) -> bool {
 
 /// Whether `VK_KHR_get_memory_requirements2` / `VK_KHR_dedicated_allocation` is usable:
 /// both were promoted to 1.1, and `Context::require_device_functionality` has no entry for
-/// the first, so a 1.1+ device that dropped the string would be reported NotSupported where
+/// the first, so a 1.1+ device that dropped the string would be reported `NotSupported` where
 /// upstream runs the case.
 pub(super) fn require_promoted_to_1_1(context: &Context<'_>, extension: &str) -> Result<(), TestError> {
     if context.api_version() >= (1, 1, 0) {
@@ -675,7 +675,7 @@ fn test_vk_memory_property_flags(context: &Context<'_>) -> TestOutcome {
 struct MemoryPropertyFlagsCase;
 
 impl TestCase for MemoryPropertyFlagsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "check_all"
     }
 

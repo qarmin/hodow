@@ -106,10 +106,10 @@ pub struct ImageParms {
 impl ImageParms {
     /// `getArraySize`
     pub fn array_size(&self) -> u32 {
-        if self.image_type != vk::ImageType::_3D {
-            self.extent[2]
-        } else {
+        if self.image_type == vk::ImageType::_3D {
             1
+        } else {
+            self.extent[2]
         }
     }
 
@@ -126,10 +126,10 @@ impl ImageParms {
         let (bw, bh, bd) = self.texel_block_dimensions();
         vk::Extent3D {
             width: (self.extent[0] >> mip_level) * bw,
-            height: if self.image_type != vk::ImageType::_1D {
-                (self.extent[1] >> mip_level) * bh
-            } else {
+            height: if self.image_type == vk::ImageType::_1D {
                 1
+            } else {
+                (self.extent[1] >> mip_level) * bh
             },
             depth: if self.image_type == vk::ImageType::_3D {
                 (self.extent[2] >> mip_level) * bd
@@ -477,7 +477,6 @@ fn transfer_aspect(
 }
 
 /// `CopiesAndBlittingTestInstance::uploadImage`, one mip level.
-#[allow(clippy::too_many_arguments)]
 pub fn upload_image(
     context: &Context<'_>,
     src: &ConstPixelBufferAccess<'_>,
@@ -504,7 +503,7 @@ pub fn upload_image(
 /// Every level reads the staging buffer from offset zero, so a level is the top-left
 /// corner of the source rather than a downscale of it - which is what upstream does,
 /// and what the mipmap tests expect as a starting state.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn upload_image_mip_levels(
     context: &Context<'_>,
     src: &ConstPixelBufferAccess<'_>,
@@ -558,7 +557,7 @@ pub fn submit_commands_and_wait_with_transfer_sync(
 }
 
 /// `uploadImage` with the sparse bind semaphore of the image (`CopiesAndBlittingTestInstanceWithSparseSemaphore`).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn upload_image_mip_levels_sync(
     context: &Context<'_>,
     src: &ConstPixelBufferAccess<'_>,
@@ -717,7 +716,6 @@ pub fn read_image(
 }
 
 /// `CopiesAndBlittingTestInstance::readImage` at a chosen mip level.
-#[allow(clippy::too_many_arguments)]
 pub fn read_image_mip_level(
     context: &Context<'_>,
     image: vk::Image,
@@ -784,7 +782,7 @@ pub fn read_image_mip_level_in_layout(
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn read_image_impl(
     context: &Context<'_>,
     image: vk::Image,
@@ -873,7 +871,7 @@ fn read_image_impl(
                     staging.get_allocation().get_host_ptr().cast_const(),
                     dst.data_mut().as_mut_ptr(),
                     len,
-                )
+                );
             };
         } else {
             let mut level = TextureLevel::new(*aspect_format, w, h, d)?;
@@ -883,7 +881,7 @@ fn read_image_impl(
                     staging.get_allocation().get_host_ptr().cast_const(),
                     level.data_mut().as_mut_ptr(),
                     len,
-                )
+                );
             };
             transfer_aspect(dst, *aspect, &mut level, false);
         }
@@ -918,10 +916,10 @@ pub struct CopyBufferToImageCase {
     queue_selection: QueueSelection,
     general_layout: bool,
     /// Set when a region asks for `VK_REMAINING_ARRAY_LAYERS`, which only became legal
-    /// for a copy subresource with VK_KHR_maintenance5.
+    /// for a copy subresource with `VK_KHR_maintenance5`.
     needs_maintenance5: bool,
     /// Set for the relaxed buffer offset on a transfer-only queue, where the loosened
-    /// alignment rule comes from VK_KHR_maintenance11.
+    /// alignment rule comes from `VK_KHR_maintenance11`.
     needs_maintenance11: bool,
     /// `INDIRECT_COPY`: the copy goes through `vkCmdCopyMemoryToImageIndirectKHR` (the `memory_to_image_indirect` groups).
     indirect_copy: bool,
@@ -931,7 +929,7 @@ pub struct CopyBufferToImageCase {
 
 impl CopyBufferToImageCase {
     /// `CopyMemoryToImageIndirectTestCase`: a buffer to image case that runs as an indirect copy from a device-addressed buffer.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn memory_to_image(
         name: &str,
         src_buffer_size: u32,
@@ -1127,7 +1125,7 @@ impl TestInstance for CopyBufferToImageInstance<'_> {
                     source_level.data().as_ptr(),
                     buffer.get_allocation().get_host_ptr(),
                     source_level.data().len(),
-                )
+                );
             };
             flush_alloc(vk_device, buffer.get_allocation())?;
             Some(buffer)
@@ -1156,7 +1154,7 @@ impl TestInstance for CopyBufferToImageInstance<'_> {
                     source_level.data().as_ptr(),
                     source_alloc.get_host_ptr(),
                     source_level.data().len(),
-                )
+                );
             };
             flush_alloc(vk_device, &source_alloc)?;
             Some((source_buffer, source_alloc))
@@ -1272,7 +1270,7 @@ impl TestInstance for CopyBufferToImageInstance<'_> {
                         commands.as_ptr().cast::<u8>(),
                         buffer.get_allocation().get_host_ptr(),
                         std::mem::size_of_val(commands.as_slice()),
-                    )
+                    );
                 };
                 flush_alloc(vk_device, buffer.get_allocation())?;
                 Some((buffer, size, commands.len() as u32))
@@ -1360,7 +1358,7 @@ impl TestInstance for CopyBufferToImageInstance<'_> {
                         })
                         .collect();
                     let info = CopyDeviceMemoryImageInfo::new(destination.get(), &regions);
-                    (commands.copy_memory_to_image)(*cmd_buffer, &info);
+                    (commands.copy_memory_to_image)(*cmd_buffer, &raw const info);
                 } else if p.command_variant == CopyCommandVariant::CopyCommands2 {
                     let copies2: Vec<vk::BufferImageCopy2> = copies
                         .iter()
@@ -1571,8 +1569,8 @@ fn add_1d_buffer_to_image_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
     }
 }
 
-/// `add2dBufferToImageTests`'s format list. Longer than the 1D one: R8_UNORM covers
-/// the single-byte texel path and R64_UINT the 64-bit one.
+/// `add2dBufferToImageTests`'s format list. Longer than the 1D one: `R8_UNORM` covers
+/// the single-byte texel path and `R64_UINT` the 64-bit one.
 static RESTRICTED_FORMAT_LIST_2D: &[(vk::Format, vk::ImageTiling, &str)] = &[
     (vk::Format::R8G8B8A8_UNORM, vk::ImageTiling::OPTIMAL, ""),
     (vk::Format::R8_UNORM, vk::ImageTiling::OPTIMAL, "_r8_unorm"),
@@ -2203,7 +2201,7 @@ impl TestInstance for CopyImageToBufferInstance<'_> {
                 destination_level.data().as_ptr(),
                 destination_alloc.get_host_ptr(),
                 destination_level.data().len(),
-            )
+            );
         };
         flush_alloc(vk_device, &destination_alloc)?;
 
@@ -2277,7 +2275,7 @@ impl TestInstance for CopyImageToBufferInstance<'_> {
                     })
                     .collect();
                 let info = CopyDeviceMemoryImageInfo::new(source.get(), &regions);
-                (commands.copy_image_to_memory)(*cmd_buffer, &info);
+                (commands.copy_image_to_memory)(*cmd_buffer, &raw const info);
             } else if p.command_variant == CopyCommandVariant::CopyCommands2 {
                 let copies2: Vec<vk::BufferImageCopy2> = copies
                     .iter()
@@ -2334,7 +2332,7 @@ static IMAGE_TO_BUFFER_FORMATS_2D: &[vk::Format] = &[
 ];
 
 /// `getFormatCaseName` for the formats above - the enum name lowercased, minus the
-/// VK_FORMAT_ prefix.
+/// `VK_FORMAT`_ prefix.
 fn image_to_buffer_format_name(format: vk::Format) -> &'static str {
     match format {
         vk::Format::R8_UNORM => "r8_unorm",
@@ -2344,7 +2342,7 @@ fn image_to_buffer_format_name(format: vk::Format) -> &'static str {
     }
 }
 
-/// `add1dImageToBufferTests`, minus the compressed mip_copies cases.
+/// `add1dImageToBufferTests`, minus the compressed `mip_copies` cases.
 fn add_1d_image_to_buffer_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
     let format = vk::Format::R8G8B8A8_UNORM;
     let Some(tcu_format) = map_vk_format(format) else {
@@ -2453,8 +2451,8 @@ fn add_1d_image_to_buffer_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
     }
 }
 
-/// `add2dImageToBufferTests`, minus the compressed mip_copies cases and `padding_bytes`
-/// (which needs FILL_MODE_RANDOM_GRAY).
+/// `add2dImageToBufferTests`, minus the compressed `mip_copies` cases and `padding_bytes`
+/// (which needs `FILL_MODE_RANDOM_GRAY`).
 fn add_2d_image_to_buffer_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
     for &format in IMAGE_TO_BUFFER_FORMATS_2D {
         for tiling in [vk::ImageTiling::OPTIMAL, vk::ImageTiling::LINEAR] {
@@ -2989,13 +2987,13 @@ pub struct CopyImageToImageCase {
     queue_selection: QueueSelection,
     general_layout: bool,
     needs_maintenance5: bool,
-    /// Copying a 3D image into a 2D one needs VK_KHR_maintenance1.
+    /// Copying a 3D image into a 2D one needs `VK_KHR_maintenance1`.
     needs_maintenance1: bool,
     /// The `_separate_layouts` variants transition the two aspects independently.
     needs_separate_depth_stencil_layouts: bool,
     /// `TestParams::useSecondaryCmdBuffer` - the copy is recorded into a secondary command buffer the primary executes.
     use_secondary_cmd_buffer: bool,
-    /// `ImageParms::operationLayout` per side. The all_formats and dimensions groups
+    /// `ImageParms::operationLayout` per side. The `all_formats` and dimensions groups
     /// vary these independently, which is the whole of their `<src>_<dst>` name suffix;
     /// `None` means the default for that side, or GENERAL when the group asks for it.
     src_operation_layout: Option<vk::ImageLayout>,
@@ -3826,7 +3824,7 @@ fn add_image_to_image_3d_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
 }
 
 /// `addImageToImageArrayTests`, minus the mipmap cases (which need
-/// CopyImageToImageMipmap, a separate instance).
+/// `CopyImageToImageMipmap`, a separate instance).
 fn add_image_to_image_array_tests(group: &mut TestCaseGroup, gp: &GroupParams) {
     const ARRAY_LAYERS: u32 = 16;
     let extent = [DEFAULT_HALF_SIZE, DEFAULT_HALF_SIZE, ARRAY_LAYERS];
@@ -4235,8 +4233,8 @@ pub fn is_supported_by_framework(format: vk::Format) -> bool {
 
 /// `dedicatedAllocationImageToImageFormatsToTest` - the same fourteen formats the
 /// dimensions table uses. `isAllowedImageToImageAllFormatsColorSrcFormatTests` narrows
-/// the all_formats matrix to these whenever the allocation is dedicated, which is why
-/// the dedicated_allocation and copy_commands2 groups are a fraction of core's size.
+/// the `all_formats` matrix to these whenever the allocation is dedicated, which is why
+/// the `dedicated_allocation` and `copy_commands2` groups are a fraction of core's size.
 static DEDICATED_ALLOCATION_FORMATS: &[vk::Format] = &[
     vk::Format::R4G4_UNORM_PACK8,
     vk::Format::R8_SRGB,
@@ -4543,9 +4541,9 @@ struct AllFormatsBlock {
     dst_extent: [u32; 3],
     regions: Vec<ImageCopy>,
     /// Copying between different image types only became legal with
-    /// VK_KHR_maintenance5, so the mixed blocks carry the requirement.
+    /// `VK_KHR_maintenance5`, so the mixed blocks carry the requirement.
     needs_maintenance5: bool,
-    /// 3D-to-2D is the one pairing that predates it, under VK_KHR_maintenance1.
+    /// 3D-to-2D is the one pairing that predates it, under `VK_KHR_maintenance1`.
     needs_maintenance1: bool,
     /// `src.image.fillMode` - most blocks use white, the two 2D-source ones use the
     /// random-grey fill.
@@ -4670,7 +4668,7 @@ fn add_image_to_image_all_formats_block(group: &mut TestCaseGroup, gp: &GroupPar
 ///
 /// A combined format copies one region per aspect, and gets a `_separate_layouts`
 /// sibling on top - the layout pair is the same, but the aspects are transitioned
-/// independently, which needs VK_KHR_separate_depth_stencil_layouts.
+/// independently, which needs `VK_KHR_separate_depth_stencil_layouts`.
 fn add_image_to_image_all_formats_depth_stencil(group: &mut TestCaseGroup, gp: &GroupParams, block: &AllFormatsBlock) {
     const SRC_LAYOUTS: [vk::ImageLayout; 2] = [vk::ImageLayout::TRANSFER_SRC_OPTIMAL, vk::ImageLayout::GENERAL];
     const DST_LAYOUTS: [vk::ImageLayout; 2] = [vk::ImageLayout::TRANSFER_DST_OPTIMAL, vk::ImageLayout::GENERAL];
@@ -4790,7 +4788,7 @@ pub fn add_image_to_image_simple_secondary_group(
 }
 
 /// `addSparseCopyTests` / the sparse source of `image_to_image_transfer_sparse`: the image-to-image groups with a sparse
-/// residency source image; `simple_only` is `addCopyImageToImageTestsSimpleOnly`, otherwise all_formats and dimensions are left out.
+/// residency source image; `simple_only` is `addCopyImageToImageTestsSimpleOnly`, otherwise `all_formats` and dimensions are left out.
 pub fn add_image_to_image_sparse_groups(
     parent: &mut TestCaseGroup,
     name: &str,
@@ -4905,7 +4903,7 @@ pub fn add_image_to_image_groups(
 /// `mapCombinedToDepthTransferFormat`
 ///
 /// The packed depth-only layout a combined format's depth aspect travels in. Not the
-/// same as `get_depth_copy_format`: a 24_8_REV depth stays 24_8_REV here rather than
+/// same as `get_depth_copy_format`: a `24_8_REV` depth stays `24_8_REV` here rather than
 /// becoming a 24-bit unorm, because this one describes bytes on the wire.
 fn map_combined_to_depth_transfer_format(combined: tcu::TextureFormat) -> Option<tcu::TextureFormat> {
     use crate::tcu::texture::{ChannelOrder, ChannelType};
@@ -5076,7 +5074,7 @@ impl TestInstance for CopyBufferToDepthStencilInstance<'_> {
         let mut expected_level = TextureLevel::new(texture_format, p.dst.extent[0], p.dst.extent[1], p.dst.extent[2])?;
         expected_level.data_mut().copy_from_slice(destination_level.data());
         let depth_transfer_size = map_combined_to_depth_transfer_format(texture_format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .unwrap_or(texel_size as u32) as usize;
         for region in &p.regions {
             copy_ds_region_to_texture_level(
@@ -5135,7 +5133,7 @@ impl TestInstance for CopyBufferToDepthStencilInstance<'_> {
                 BufferWithMemory::new(vk_device, allocator, info, requirement)?
             };
             unsafe {
-                std::ptr::copy_nonoverlapping(packed.as_ptr(), buffer.get_allocation().get_host_ptr(), packed.len())
+                std::ptr::copy_nonoverlapping(packed.as_ptr(), buffer.get_allocation().get_host_ptr(), packed.len());
             };
             flush_alloc(vk_device, buffer.get_allocation())?;
             Some(buffer)
@@ -5242,7 +5240,7 @@ impl TestInstance for CopyBufferToDepthStencilInstance<'_> {
                         commands.as_ptr().cast::<u8>(),
                         buffer.get_allocation().get_host_ptr(),
                         std::mem::size_of_val(commands.as_slice()),
-                    )
+                    );
                 };
                 flush_alloc(vk_device, buffer.get_allocation())?;
                 Some((buffer, size, command_size))
@@ -5362,7 +5360,7 @@ impl TestInstance for CopyBufferToDepthStencilInstance<'_> {
                         })
                         .collect();
                     let info = CopyDeviceMemoryImageInfo::new(destination.get(), &regions);
-                    (commands.copy_memory_to_image)(*cmd_buffer, &info);
+                    (commands.copy_memory_to_image)(*cmd_buffer, &raw const info);
                 } else if p.command_variant == CopyCommandVariant::CopyCommands2 {
                     let copies2: Vec<vk::BufferImageCopy2> = batch
                         .iter()
@@ -5687,8 +5685,12 @@ impl TestInstance for CopyDepthStencilToBufferInstance<'_> {
 
         let depth_format = map_combined_to_depth_transfer_format(texture_format);
         let stencil_format = get_stencil_copy_format(p.src.format);
-        let depth_texel = depth_format.and_then(|f| f.pixel_size()).unwrap_or(1) as usize;
-        let stencil_texel = stencil_format.and_then(|f| f.pixel_size()).unwrap_or(1) as usize;
+        let depth_texel = depth_format
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
+            .unwrap_or(1) as usize;
+        let stencil_texel = stencil_format
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
+            .unwrap_or(1) as usize;
 
         // The destination is packed single-aspect runs, so a region's offset counts in
         // that aspect's texels, not the combined ones.

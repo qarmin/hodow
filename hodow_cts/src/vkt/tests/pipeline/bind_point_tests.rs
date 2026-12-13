@@ -153,12 +153,12 @@ fn zero_out_and_flush(
 }
 
 /// `makePoolAndSet` and `writeSetUpdate`: the set is declared before the pool so that it is freed first.
-fn make_written_set<'a>(
-    device: &'a Device,
+fn make_written_set(
+    device: &Device,
     layout: vk::DescriptorSetLayout,
     buffer: vk::Buffer,
     size: vk::DeviceSize,
-) -> Result<(UniqueDescriptorSet<'a>, Unique<'a, vk::DescriptorPool>), TestError> {
+) -> Result<(UniqueDescriptorSet<'_>, Unique<'_, vk::DescriptorPool>), TestError> {
     let pool = DescriptorPoolBuilder::new()
         .add_type(vk::DescriptorType::STORAGE_BUFFER, 1)
         .build(device, vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET, 1)?;

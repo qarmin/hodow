@@ -73,7 +73,7 @@ impl<C: ?Sized> TestCaseGroup<C> {
     }
 
     /// The first child group called `name`, for a case a later package adds to a group an earlier one made.
-    pub fn group_mut(&mut self, name: &str) -> Option<&mut TestCaseGroup<C>> {
+    pub fn group_mut(&mut self, name: &str) -> Option<&mut Self> {
         self.children.iter_mut().find_map(|node| match node {
             TestNode::Group(group) if group.name == name => Some(group),
             _ => None,

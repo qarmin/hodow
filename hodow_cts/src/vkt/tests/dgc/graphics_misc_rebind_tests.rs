@@ -311,7 +311,7 @@ impl TestInstance for RebindInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -335,7 +335,7 @@ impl TestInstance for RebindInstance<'_> {
         // Commands.
         let per_quadrant_vertices = 4u32;
         let clear_color: Vec4 = [0.0; 4];
-        let normal_seq_index: u32 = if use_execution_set { 0 } else { 1 }; // Make it different from the last DGC one.
+        let normal_seq_index: u32 = u32::from(!use_execution_set); // Make it different from the last DGC one.
 
         let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
         let cmd_buffer_owner = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;

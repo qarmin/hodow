@@ -134,7 +134,7 @@ impl Float32 {
         };
 
         debug_assert!(shorthand_zero || denorm_or_zero || (mantissa >> MANTISSA_BITS) == 1);
-        debug_assert!(exp >> EXPONENT_BITS == 0);
+        debug_assert_eq!(exp >> EXPONENT_BITS, 0);
 
         Self(s | (exp << MANTISSA_BITS) | (mantissa & ((1 << MANTISSA_BITS) - 1)))
     }
@@ -145,8 +145,8 @@ impl Float32 {
         let exponent_bits = (exponent + EXPONENT_BIAS) as u32;
 
         debug_assert!(sign == 1 || sign == -1);
-        debug_assert!(exponent_bits >> EXPONENT_BITS == 0);
-        debug_assert!(mantissa_bits >> MANTISSA_BITS == 0);
+        debug_assert_eq!(exponent_bits >> EXPONENT_BITS, 0);
+        debug_assert_eq!(mantissa_bits >> MANTISSA_BITS, 0);
 
         Self((sign_bit << (EXPONENT_BITS + MANTISSA_BITS)) | (exponent_bits << MANTISSA_BITS) | mantissa_bits)
     }
@@ -259,7 +259,7 @@ impl Float16 {
         };
 
         debug_assert!(shorthand_zero || denorm_or_zero || (mantissa >> F16_MANTISSA_BITS) == 1);
-        debug_assert!(exp >> F16_EXPONENT_BITS == 0);
+        debug_assert_eq!(exp >> F16_EXPONENT_BITS, 0);
 
         Self(s | (exp << F16_MANTISSA_BITS) | (mantissa & ((1 << F16_MANTISSA_BITS) - 1)))
     }
@@ -269,8 +269,8 @@ impl Float16 {
         let exponent_bits = (exponent + F16_EXPONENT_BIAS) as u16;
 
         debug_assert!(sign == 1 || sign == -1);
-        debug_assert!(exponent_bits >> F16_EXPONENT_BITS == 0);
-        debug_assert!(mantissa_bits >> F16_MANTISSA_BITS == 0);
+        debug_assert_eq!(exponent_bits >> F16_EXPONENT_BITS, 0);
+        debug_assert_eq!(mantissa_bits >> F16_MANTISSA_BITS, 0);
 
         Self(
             (sign_bit << (F16_EXPONENT_BITS + F16_MANTISSA_BITS))

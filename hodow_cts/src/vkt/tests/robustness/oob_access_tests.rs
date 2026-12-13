@@ -52,7 +52,7 @@ enum TexelBufferType {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[allow(dead_code)] // `None` is upstream's first value and what the level names are indexed from
+#[expect(dead_code)] // `None` is upstream's first value and what the level names are indexed from
 enum RobustnessLevel {
     None = 0,
     RobustBufferAccess,
@@ -101,7 +101,7 @@ fn common_check_support(context: &Context<'_>, params: &OobCommonParams) -> Resu
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -135,12 +135,12 @@ fn create_robustness_device(
 }
 
 /// A pipeline over one descriptor set layout and a compute push constant range, which `ComputePipelineWrapper` cannot build.
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     set_layout: vk::DescriptorSetLayout,
     push_constant_size: u32,
     module: vk::ShaderModule,
-) -> Result<(Unique<'a, vk::PipelineLayout>, Unique<'a, vk::Pipeline>), TestError> {
+) -> Result<(Unique<'_, vk::PipelineLayout>, Unique<'_, vk::Pipeline>), TestError> {
     let set_layouts = [set_layout];
     let push_constant_ranges = [vk::PushConstantRange {
         stage_flags: vk::ShaderStageFlags::COMPUTE,
@@ -204,7 +204,7 @@ fn buffer_barrier(
             &[] as &[vk::MemoryBarrier],
             &[barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 

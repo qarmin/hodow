@@ -29,9 +29,13 @@ def main():
         f'upstream_source = "{SOURCE}"\nrust_module = "subgroups/quad_control_tests"\n'
     ]
     for name, frags in CASES:
-        programs = [f'    {{ name = "vert", template = "{DIR}/quad_control.vert", stage = "vert", spirv_version = "spirv1.3" }},\n']
+        programs = [
+            f'    {{ name = "vert", template = "{DIR}/quad_control.vert", stage = "vert", spirv_version = "spirv1.3" }},\n'
+        ]
         for program, template in frags:
-            programs.append(f'    {{ name = "{program}", template = "{DIR}/{template}", stage = "frag", spirv_version = "spirv1.3" }},\n')
+            programs.append(
+                f'    {{ name = "{program}", template = "{DIR}/{template}", stage = "frag", spirv_version = "spirv1.3" }},\n'
+            )
         out.append(
             f'\n[[case]]\nname = "{name}"\nrust_const = "QUAD_CONTROL_{name.upper()}"\nrust_type = "QuadControlCase"\n'
             "programs = [\n" + "".join(programs) + "]\n"

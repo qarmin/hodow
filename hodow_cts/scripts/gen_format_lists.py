@@ -53,7 +53,7 @@ GROUP_ORDER = [
 
 
 def read_group(text: str, name: str) -> list[str]:
-    m = re.search(r"\b" + name + r"\b[^{]*\{(.*?)\}", text, re.S)
+    m = re.search(r"\b" + name + r"\b[^{]*\{(.*?)\}", text, re.DOTALL)
     if not m:
         raise SystemExit(f"could not find {name}")
     return re.findall(r"VK_FORMAT_(\w+)", m.group(1))
@@ -83,7 +83,6 @@ def case_name(enum_name: str) -> str:
     if ASTC_3D.match(enum_name):
         return enum_name.lower()
     return re.sub(r"_(khr|ext)$", "", enum_name.lower())
-
 
 
 def is_ycbcr(name: str) -> bool:
@@ -150,7 +149,7 @@ def main() -> int:
         for f in fmts:
             compressed = "true" if re.search(r"BLOCK|_2BPP|_4BPP", f) else "false"
             lines.append(
-                f'        CopyFormat {{ format: vk::Format::{rust_name(f)}, '
+                f"        CopyFormat {{ format: vk::Format::{rust_name(f)}, "
                 f'name: "{case_name(f)}", compressed: {compressed} }},'
             )
         lines.append("    ],")

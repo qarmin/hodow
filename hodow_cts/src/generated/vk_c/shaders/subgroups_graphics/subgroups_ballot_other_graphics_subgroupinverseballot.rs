@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_graphics_subgroupinverseballot.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_graphics_subgroupinverseballot.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_graphics_subgroupinverseballot.glsl")
 } else {
@@ -20,8 +22,10 @@ static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_LINES: &[u32]
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 2565, 588);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 3153, 718);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 3871, 730);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 4601, 620);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 5221, 616);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4601, 620);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 5221, 616);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 5837, 318);
 static PROGRAMS_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPINVERSEBALLOT: [ProgramBinary; 10] = [
     ProgramBinary {

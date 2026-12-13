@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::depth_bias_control_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_depth_bias_control.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_depth_bias_control.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_depth_bias_control.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_BIAS_CONTROL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 176);
 static SPV_DEPTH_BIAS_CONTROL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 176, 88);

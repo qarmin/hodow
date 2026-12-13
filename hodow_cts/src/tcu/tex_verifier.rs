@@ -508,7 +508,7 @@ impl Drop for AmbientReduction {
 }
 
 fn ambient_reduction() -> Option<ReductionMode> {
-    AMBIENT_REDUCTION.with(|ambient| ambient.get())
+    AMBIENT_REDUCTION.with(std::cell::Cell::get)
 }
 
 /// `isReductionValid` over the texels of one or two quads: the per-channel min or max of all of them
@@ -650,7 +650,6 @@ fn is_linear_range_valid(
 /// `y_bounds`. The coarse quad-bounds pre-check (`is_in_color_bounds`) is what makes
 /// this affordable - the search below is `O(1/search_step)`, and most results fail the
 /// pre-check instantly.
-#[allow(clippy::too_many_arguments)]
 fn is_bilinear_range_valid(
     prec: &LookupPrecision,
     quad: &ColorQuad,
@@ -681,7 +680,7 @@ fn is_bilinear_range_valid(
 /// lookup - see this module's own top doc comment for exactly what's narrowed out of
 /// upstream's full version (1D/3D/cube/array shapes, trilinear/mipmap blending). MIN/MAX
 /// reduction comes from `AmbientReduction`, for the level samples only (no blending of two levels).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_linear_sample_result_valid_2d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -762,7 +761,7 @@ fn is_color_valid(prec: &LookupPrecision, reference: [f32; 4], result: [f32; 4])
 /// `prec.color_threshold` through `is_color_valid` rather than an explicit `threshold`
 /// argument (unlike this file's older `is_nearest_sample_result_valid_float`, ported
 /// for the blit tests against a 3D level with `WrapMode::ClampToEdge` hardcoded).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_2d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -811,7 +810,7 @@ pub fn is_nearest_sample_result_valid_2d(
 /// level's own sample (not a mipmap blend) to the NEAREST or LINEAR check by the
 /// filter mode that applies *at this level* (`getLevelFilter` already resolves away
 /// the `*_MIPMAP_*` part before this is ever called with one of those).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_sample_result_valid_2d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -862,7 +861,7 @@ fn is_in_color_bounds_two_quads(
 /// deliberately asymmetric (the level-0 loop condition is `< bound + step`, the
 /// level-1 one is `<= bound`) - kept exactly as upstream has it, not "fixed", per this
 /// project's own rule for ported code.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_2d_trilinear_filter_result_valid(
     prec: &LookupPrecision,
     quad0: &ColorQuad,
@@ -923,7 +922,7 @@ fn is_2d_trilinear_filter_result_valid(
 /// NEAREST-within-level half of trilinear filtering (`NEAREST_MIPMAP_LINEAR`): each
 /// candidate texel pair (one per level) is checked as a plain two-colour line segment
 /// over the mip blend-factor window, no bilinear quad involved at either level.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_nearest_mipmap_linear_sample_result_valid_2d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -1009,7 +1008,7 @@ fn is_nearest_mipmap_linear_sample_result_valid_2d(
 /// imprecision: the two levels' candidate texel pairs are searched independently,
 /// which is "strictly not correct as coordinates between levels should be dependent"
 /// but is what every shipped driver is verified against regardless.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_linear_mipmap_linear_sample_result_valid_2d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -1131,7 +1130,7 @@ fn is_linear_mipmap_linear_sample_result_valid_2d(
 /// trilinear blend to the NEAREST- or LINEAR-within-level search by the already-resolved
 /// level filter (`getLevelFilter(sampler.minFilter)` upstream, `MinFilterMode::level_filter`
 /// here).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_mipmap_linear_sample_result_valid_2d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -1335,7 +1334,7 @@ pub fn compute_cube_lod_bounds_from_derivates(
 /// `lod_threshold` is `Sampler::lodThreshold` - the lod value at and below which the
 /// `mag_filter` applies instead of `min_filter` (upstream's own default is `0.0`, i.e.
 /// "minified" starts as soon as lod is positive).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_lookup_result_valid_2d(
     levels: &[ConstPixelBufferAccess<'_>],
     wrap_s: WrapMode,
@@ -1460,7 +1459,7 @@ fn compute_layer_range(num_layers: i32, num_coord_bits: i32, layer_coord: f32) -
 /// at `0` - confirmed by reading `tcuTexLookupVerifier.cpp`'s own
 /// `isLookupResultValid(Texture2DArrayView, ...)` directly rather than assumed from the
 /// 2D shape (this file's own prior doc comment specifically warned not to).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_lookup_result_valid_2d_array(
     levels: &[ConstPixelBufferAccess<'_>],
     num_layers: i32,
@@ -1581,7 +1580,7 @@ pub fn is_lookup_result_valid_2d_array(
 /// `IntLookupPrecision` siblings (`is_gather_offsets_result_valid_int`/`_uint`, further
 /// down this file) are the same shape with `is_color_valid_int`/`_uint` in place of
 /// `is_color_valid` and `lookup_int`/`_uint` in place of `lookup_float`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_gather_offsets_result_valid(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -1632,7 +1631,7 @@ fn is_gather_offsets_result_valid(
 }
 
 /// `isGatherOffsetsResultValid` for `Texture2DView`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d(
     texture: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -1665,7 +1664,7 @@ pub fn is_gather_offsets_result_valid_2d(
 /// doc comment) had to duplicate a *different* layer-range formula because the compare
 /// verifier's own single-level dispatch never otherwise needed `compute_layer_range` at
 /// all. This one does, so there is nothing to duplicate.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d_array(
     texture_level0: &ConstPixelBufferAccess<'_>,
     num_layers: i32,
@@ -1795,7 +1794,7 @@ pub fn is_gather_result_valid_cube(
 /// sample_result_valid_2d` shape with a third (`wrap_r`/depth) axis added, confirmed
 /// directly against upstream's own `Vec3`-coordinate overload rather than guessed by
 /// extrapolating the 2D one.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_3d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -1868,7 +1867,7 @@ pub fn is_nearest_sample_result_valid_3d(
 /// case of the independent-fraction search), but would also accept some values a
 /// shared-fraction search would correctly reject - porting this as its own function
 /// keeps the two lookup shapes exactly as strict as upstream has them.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_trilinear_range_valid(
     prec: &LookupPrecision,
     quad0: &ColorQuad,
@@ -1917,7 +1916,7 @@ fn is_trilinear_range_valid(
 /// level) and searches their shared in-plane blend fraction against the z blend-factor
 /// window via `is_trilinear_range_valid` - confirmed directly against upstream's own
 /// `Vec3`-coordinate overload of `isLinearSampleResultValid`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_linear_sample_result_valid_3d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -2016,7 +2015,7 @@ pub fn is_linear_sample_result_valid_3d(
 /// `isLevelSampleResultValid` (the `Vec3`-coordinate, 3D overload) - dispatches a
 /// single level's own sample to the NEAREST or LINEAR check by the filter mode that
 /// applies *at this level*, matching `is_level_sample_result_valid_2d`'s own role.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_sample_result_valid_3d(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -2070,7 +2069,7 @@ fn is_in_color_bounds_four_quads(
 /// the mip blend-factor window, no bilinear/trilinear quad involved at either level -
 /// confirmed directly against upstream's own `Vec3`-coordinate overload, the same shape
 /// as `is_nearest_mipmap_linear_sample_result_valid_2d` one axis wider.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_nearest_mipmap_linear_sample_result_valid_3d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -2180,7 +2179,7 @@ fn is_nearest_mipmap_linear_sample_result_valid_3d(
 /// `x0`/`y0`/`z0`, level-1 `x1`/`y1`/`z1`) use the same `< bound + search_step`
 /// condition, unlike `is_2d_trilinear_filter_result_valid`'s asymmetric level-0-vs-
 /// level-1 loop shape - kept exactly as upstream has it.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_3d_trilinear_filter_result_valid(
     prec: &LookupPrecision,
     quad00: &ColorQuad,
@@ -2263,7 +2262,7 @@ fn is_3d_trilinear_filter_result_valid(
 /// four quads' blend-factor windows against the mip blend-factor window `f_bounds`.
 /// Same "coordinates between levels should be dependent" imprecision upstream's own
 /// comment notes on every sibling of this shape.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_linear_mipmap_linear_sample_result_valid_3d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -2423,7 +2422,7 @@ fn is_linear_mipmap_linear_sample_result_valid_3d(
 /// the cross-mip-level trilinear blend to the NEAREST- or LINEAR-within-level search by
 /// the already-resolved level filter, matching `is_mipmap_linear_sample_result_valid_2d`'s
 /// own role.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_mipmap_linear_sample_result_valid_3d(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -2472,7 +2471,7 @@ fn is_mipmap_linear_sample_result_valid_3d(
 /// is now ported, including `NearestMipmapLinear`/`LinearMipmapLinear` (true trilinear
 /// *across mip levels*, via `is_mipmap_linear_sample_result_valid_3d`/
 /// `is_3d_trilinear_filter_result_valid`).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_lookup_result_valid_3d(
     levels: &[ConstPixelBufferAccess<'_>],
     wrap_s: WrapMode,
@@ -2659,7 +2658,6 @@ pub(crate) struct CubeFaceFloatCoords {
 /// is ported too, but as a direct call to `is_linear_sample_result_valid_2d` confined to
 /// `coords.face` at this function's own call site, not as a function in this file -
 /// see `is_cube_level_sample_result_valid`'s own doc comment for where that branch is.
-#[allow(clippy::too_many_arguments)]
 fn is_seamless_linear_sample_result_valid(
     faces: &[ConstPixelBufferAccess<'_>; 6],
     normalized_coords: bool,
@@ -2745,7 +2743,6 @@ fn is_seamless_linear_sample_result_valid(
 /// already ported for the ordinary (non-cube) 2D path; `coords.s`/`coords.t` are already
 /// in that one face's own pixel-space coordinates via `project_to_face`, so no further
 /// translation is needed to call it directly.
-#[allow(clippy::too_many_arguments)]
 fn is_cube_level_sample_result_valid(
     level: &ConstPixelBufferAccess<'_>,
     normalized_coords: bool,
@@ -2812,7 +2809,6 @@ fn is_cube_level_sample_result_valid(
 /// of its own. A texel pair that lands on a true corner (owned by no single neighbour,
 /// `remap_cube_edge_coords` returning `None`) makes the whole candidate quad undefined -
 /// upstream accepts unconditionally there, same as the plain seamless search.
-#[allow(clippy::too_many_arguments)]
 fn is_seamless_linear_mipmap_linear_sample_result_valid(
     faces0: &[ConstPixelBufferAccess<'_>; 6],
     faces1: &[ConstPixelBufferAccess<'_>; 6],
@@ -2941,7 +2937,7 @@ fn is_seamless_linear_mipmap_linear_sample_result_valid(
 /// face], ...)` is a plain two-level trilinear blend confined to one face, which is
 /// exactly `is_linear_mipmap_linear_sample_result_valid_2d` already ported for the
 /// ordinary 2D path.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_cube_mipmap_linear_sample_result_valid(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -3015,7 +3011,7 @@ fn is_cube_mipmap_linear_sample_result_valid(
 /// `seamless_cube_map` (`Sampler::seamless_cube_map`) - `false` takes the plain
 /// single-face `LINEAR` path described on `is_cube_level_sample_result_valid`'s own doc
 /// comment, for every one of those same filter combinations.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_lookup_result_valid_cube(
     levels: &[ConstPixelBufferAccess<'_>],
     normalized_coords: bool,
@@ -3125,7 +3121,7 @@ pub fn is_lookup_result_valid_cube(
 /// looped over `compute_layer_range`. `levels` holds one access per mip level, each with
 /// `num_layers * 6` depth slices; every layer is handed to the cube verifier as its own
 /// six-slice sub-access, which is exactly what upstream's `getCubeArrayLevelFaces` slices.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_lookup_result_valid_cube_array(
     levels: &[ConstPixelBufferAccess<'_>],
     normalized_coords: bool,
@@ -3183,19 +3179,19 @@ pub fn is_lookup_result_valid_cube_array(
 /// for every other `ScalarType` has none), otherwise the same in-bounds-texel-or-border
 /// shape as `lookup_float`.
 fn lookup_int(level: &ConstPixelBufferAccess<'_>, x: i32, y: i32, z: i32, border_color: [i32; 4]) -> [i32; 4] {
-    if !coords_in_bounds(level, x, y, z) {
-        border_color
-    } else {
+    if coords_in_bounds(level, x, y, z) {
         level.get_pixel_int(x as u32, y as u32, z as u32)
+    } else {
+        border_color
     }
 }
 
 /// `tcu::lookup<uint32_t>`
 fn lookup_uint(level: &ConstPixelBufferAccess<'_>, x: i32, y: i32, z: i32, border_color: [u32; 4]) -> [u32; 4] {
-    if !coords_in_bounds(level, x, y, z) {
-        border_color
-    } else {
+    if coords_in_bounds(level, x, y, z) {
         level.get_pixel_uint(x as u32, y as u32, z as u32)
+    } else {
+        border_color
     }
 }
 
@@ -3219,7 +3215,7 @@ fn is_color_valid_uint(prec: &IntLookupPrecision, reference: [u32; 4], result: [
 /// `lookup_int`/`is_color_valid_int` standing in for `lookup_float`/`is_color_valid`
 /// (which only ever take a `LookupPrecision` - these are a genuinely different
 /// template instantiation upstream, not an overload the existing function could take).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_2d_int(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3267,7 +3263,7 @@ pub fn is_nearest_sample_result_valid_2d_int(
 
 /// `tcu::isNearestSampleResultValid` (the `(Vec2, coordZ)` overload) instantiated for
 /// `IntLookupPrecision`/`uint32_t`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_2d_uint(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3316,7 +3312,7 @@ pub fn is_nearest_sample_result_valid_2d_uint(
 /// `tcu::isNearestSampleResultValid` (the `Vec3`, no-`coordZ` overload) instantiated for
 /// `IntLookupPrecision`/`int32_t` - the `is_nearest_sample_result_valid_3d` shape (float)
 /// with a third (`wrap_r`) axis, same as that function's own relationship to the 2D one.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_3d_int(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3376,7 +3372,7 @@ pub fn is_nearest_sample_result_valid_3d_int(
 
 /// `tcu::isNearestSampleResultValid` (the `Vec3`, no-`coordZ` overload) instantiated for
 /// `IntLookupPrecision`/`uint32_t`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_nearest_sample_result_valid_3d_uint(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3440,7 +3436,7 @@ pub fn is_nearest_sample_result_valid_3d_uint(
 /// both resolve to the same NEAREST search either way. Kept as its own named entry
 /// point purely to match upstream's public API shape - all the real logic is
 /// `is_nearest_sample_result_valid_2d_int` above.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_2d_lookup_result_valid_int(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3466,7 +3462,7 @@ pub fn is_level_2d_lookup_result_valid_int(
 }
 
 /// `isLevel2DLookupResultValid` for `IntLookupPrecision`/`UVec4`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_2d_lookup_result_valid_uint(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3494,7 +3490,7 @@ pub fn is_level_2d_lookup_result_valid_uint(
 /// `isLevel3DLookupResultValid` for `IntLookupPrecision`/`IVec4` - same relationship to
 /// `is_nearest_sample_result_valid_3d_int` as the 2D wrapper above has to its own
 /// NEAREST search.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_3d_lookup_result_valid_int(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3520,7 +3516,7 @@ pub fn is_level_3d_lookup_result_valid_int(
 }
 
 /// `isLevel3DLookupResultValid` for `IntLookupPrecision`/`UVec4`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_level_3d_lookup_result_valid_uint(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3548,7 +3544,7 @@ pub fn is_level_3d_lookup_result_valid_uint(
 /// `isGatherOffsetsResultValid` (the templated `(level, Vec2, coordZ)` shape)
 /// instantiated for `IntLookupPrecision`/`int32_t` - `is_gather_offsets_result_valid`'s
 /// (float) int sibling, same search shape with `lookup_int`/`is_color_valid_int`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_gather_offsets_result_valid_int(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3601,7 +3597,7 @@ fn is_gather_offsets_result_valid_int(
 
 /// `isGatherOffsetsResultValid` (the templated `(level, Vec2, coordZ)` shape)
 /// instantiated for `IntLookupPrecision`/`uint32_t`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_gather_offsets_result_valid_uint(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3653,7 +3649,7 @@ fn is_gather_offsets_result_valid_uint(
 }
 
 /// `isGatherOffsetsResultValid` for `Texture2DView`/`IntLookupPrecision`/`IVec4`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d_int(
     texture: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3682,7 +3678,7 @@ pub fn is_gather_offsets_result_valid_2d_int(
 }
 
 /// `isGatherOffsetsResultValid` for `Texture2DView`/`IntLookupPrecision`/`UVec4`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d_uint(
     texture: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -3713,7 +3709,7 @@ pub fn is_gather_offsets_result_valid_2d_uint(
 /// `isGatherOffsetsResultValid` for `Texture2DArrayView`/`IntLookupPrecision`/`IVec4` -
 /// the layer loop alone, same shape as `is_gather_offsets_result_valid_2d_array`'s own
 /// relationship to the float 2D gather helper.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d_array_int(
     texture_level0: &ConstPixelBufferAccess<'_>,
     num_layers: i32,
@@ -3750,7 +3746,7 @@ pub fn is_gather_offsets_result_valid_2d_array_int(
 }
 
 /// `isGatherOffsetsResultValid` for `Texture2DArrayView`/`IntLookupPrecision`/`UVec4`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_result_valid_2d_array_uint(
     texture_level0: &ConstPixelBufferAccess<'_>,
     num_layers: i32,

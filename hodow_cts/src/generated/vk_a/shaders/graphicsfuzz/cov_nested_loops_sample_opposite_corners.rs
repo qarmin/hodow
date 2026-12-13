@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_sample_opposite_corners.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_nested_loops_sample_opposite_corners.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_nested_loops_sample_opposite_corners.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_NESTED_LOOPS_SAMPLE_OPPOSITE_CORNERS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_NESTED_LOOPS_SAMPLE_OPPOSITE_CORNERS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1389);

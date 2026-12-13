@@ -364,7 +364,10 @@ fn channel_class(format: vk::Format) -> TextureChannelClass {
     match format {
         vk::Format::R64_SINT | vk::Format::R64G64B64A64_SINT => TextureChannelClass::SignedInteger,
         vk::Format::R64_UINT | vk::Format::R64G64B64A64_UINT => TextureChannelClass::UnsignedInteger,
-        _ => map_vk_format(format).map_or(TextureChannelClass::UnsignedFixedPoint, |f| f.channel_class()),
+        _ => map_vk_format(format).map_or(
+            TextureChannelClass::UnsignedFixedPoint,
+            hodow_cts_base::tcu::TextureFormat::channel_class,
+        ),
     }
 }
 

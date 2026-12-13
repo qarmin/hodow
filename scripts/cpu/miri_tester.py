@@ -20,25 +20,25 @@ pass --threads with a smaller number on a smaller machine rather than editing th
 constant (e.g. --threads 4).
 """
 
-import tomllib
 import re
 import subprocess
 import sys
 import threading
-from pathlib import Path
+import tomllib
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 # Pattern to match Miri error lines (both UB and unsupported operations)
-ERROR_RE = re.compile(r'^error: ((?:Undefined Behavior|unsupported operation):.+?)(?:\s*-->|$)')
+ERROR_RE = re.compile(r"^error: ((?:Undefined Behavior|unsupported operation):.+?)(?:\s*-->|$)")
 
 # Pattern to match test assertion failures from log output
 # Format: "ERROR test_name(arch::MODULE) failed: ..."  (with -d flag active)
-TEST_FAILURE_RE = re.compile(r'^ERROR\s+(test_\w+)\([^)]*\)\s+failed:\s+(.+)$')
+TEST_FAILURE_RE = re.compile(r"^ERROR\s+(test_\w+)\([^)]*\)\s+failed:\s+(.+)$")
 
 # Test function path in backtrace
 # Matches: "           1: hodow_cpu::cpu::auto_generated::x86_64::avx512f::part1::test_mm_cvtss_u64"
 # or:      "           1: hodow_cpu::cpu::x86_64::avx512f::part1::test_mm_cvtss_u64"
-TEST_FN_RE = re.compile(r'^\s*\d+:\s+hodow_cpu::cpu::(?:auto_generated::)?[\w:]+::(test_\w+)')
+TEST_FN_RE = re.compile(r"^\s*\d+:\s+hodow_cpu::cpu::(?:auto_generated::)?[\w:]+::(test_\w+)")
 
 # Debug mode flag
 DEBUG = False
@@ -52,7 +52,7 @@ THREADS_NUMBER = 24
 
 class FatalBatchError(Exception):
     """Raised inside test_batch when the run cannot continue and the whole script must abort."""
-    pass
+
 
 
 def load_excluded_functions(base: Path) -> set[str]:
@@ -66,11 +66,7 @@ def load_excluded_functions(base: Path) -> set[str]:
         return set()
     with open(policy_path, "rb") as f:
         policy = tomllib.load(f)
-    return {
-        name.lstrip("_")
-        for block in policy.get("exclude", [])
-        for name in block.get("functions", [])
-    }
+    return {name.lstrip("_") for block in policy.get("exclude", []) for name in block.get("functions", [])}
 
 
 def is_excluded(test_function: str, excluded: set[str]) -> bool:
@@ -222,10 +218,8 @@ def test_batch(
             # Parse errors from output
             errors = parse_errors(output)
 
-
-
             if not errors:
-                # Test failed but no error pattern matched — fatal, can't recover
+                # Test failed but no error pattern matched - fatal, can't recover
                 msg = (
                     f"\n✗ [Batch {batch_num}/{total_batches}] Command failed (exit {proc.returncode}) "
                     f"but no recognizable error pattern found in output.\n"
@@ -262,10 +256,9 @@ def test_batch(
                         remaining_tests.remove(test_name)
 
                     # Write to file immediately (file_lock already covers I/O)
-                    with file_lock:
-                        with open(out_path, 'a') as f:
-                            f.write(f"{test_name} -> {error_msg}\n")
-                            f.flush()
+                    with file_lock, open(out_path, "a") as f:
+                        f.write(f"{test_name} -> {error_msg}\n")
+                        f.flush()
 
                     print(f"    ✗ {test_name}: {error_msg[:100]}...")
 
@@ -276,7 +269,7 @@ def test_batch(
                 break
 
         except subprocess.TimeoutExpired:
-            print(f"  ✗ Batch timed out (>5 minutes)")
+            print("  ✗ Batch timed out (>5 minutes)")
             break
         except FatalBatchError:
             raise
@@ -368,7 +361,7 @@ def main() -> int:
     print(f"Testing {len(test_functions)} functions (after exclusions)")
 
     # Split into batches
-    batches = [test_functions[i:i + BATCH_SIZE] for i in range(0, len(test_functions), BATCH_SIZE)]
+    batches = [test_functions[i : i + BATCH_SIZE] for i in range(0, len(test_functions), BATCH_SIZE)]
     total_batches = len(batches)
 
     print(f"Split into {total_batches} batches")
@@ -385,8 +378,15 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=THREADS_NUMBER) as executor:
             futures = {
                 executor.submit(
-                    test_batch, base, batch, set(),  # each parallel batch uses its own empty skip set
-                    out_path, idx + 1, total_batches, all_errors, errors_lock
+                    test_batch,
+                    base,
+                    batch,
+                    set(),  # each parallel batch uses its own empty skip set
+                    out_path,
+                    idx + 1,
+                    total_batches,
+                    all_errors,
+                    errors_lock,
                 ): idx
                 for idx, batch in enumerate(batches)
             }
@@ -411,8 +411,7 @@ def main() -> int:
         for idx, batch in enumerate(batches):
             try:
                 passed, failed, errors = test_batch(
-                    base, batch, global_skip,
-                    out_path, idx + 1, total_batches, all_errors, errors_lock
+                    base, batch, global_skip, out_path, idx + 1, total_batches, all_errors, errors_lock
                 )
             except FatalBatchError as e:
                 print(str(e))
@@ -423,7 +422,7 @@ def main() -> int:
             global_skip.update(errors.keys())
 
     # Summary
-    print(f"\n{'='*80}")
+    print(f"\n{'=' * 80}")
     print(f"Final Results: {total_passed} passed, {total_failed} failed out of {len(test_functions)} tests")
 
     if total_failed > 0:
@@ -432,13 +431,11 @@ def main() -> int:
         for name, msg in sorted(all_errors.items()):
             print(f"  {name}: {msg[:100]}")
         return 1
-    else:
-        print("\n✓ All tests passed!")
-        if out_path.exists():
-            out_path.unlink()
-        return 0
+    print("\n✓ All tests passed!")
+    if out_path.exists():
+        out_path.unlink()
+    return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

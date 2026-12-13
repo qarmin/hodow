@@ -243,7 +243,7 @@ fn create_texture_2d(gl: &glw::Functions, gradient_min: [f32; 4], gradient_max: 
     let mut texture: GLuint = 0;
     // SAFETY: `level`'s backing storage holds exactly `TEXTURE2D_SIZE^2` RGBA8 texels.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -271,7 +271,7 @@ fn create_texture_3d(gl: &glw::Functions, gradient_min: [f32; 4], gradient_max: 
     let mut texture: GLuint = 0;
     // SAFETY: `level`'s backing storage holds exactly `TEXTURE3D_SIZE^3` RGBA8 texels.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
         gl.tex_image_3d(
             glw::GL_TEXTURE_3D,
@@ -301,7 +301,7 @@ fn create_texture_cube(
     let mut texture: GLuint = 0;
     // SAFETY: each face's backing storage holds exactly `CUBEMAP_SIZE^2` RGBA8 texels.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, texture);
         for face in 0..6u32 {
             let mut level = TextureLevel::new(format, CUBEMAP_SIZE, CUBEMAP_SIZE, 1)?;
@@ -448,7 +448,7 @@ impl TestCase for TextureSamplerCase {
             let sampler_ref = read_viewport(context, x, y)?;
 
             // SAFETY: `texture` was generated just above by this same block.
-            unsafe { gl.delete_textures(1, &texture) };
+            unsafe { gl.delete_textures(1, &raw const texture) };
             (texture_ref, sampler_ref)
         };
 
@@ -461,7 +461,7 @@ impl TestCase for TextureSamplerCase {
             // SAFETY: `texture`/`sampler` are freshly created below.
             unsafe {
                 gl.viewport(x, y, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-                gl.gen_samplers(1, &mut sampler);
+                gl.gen_samplers(1, &raw mut sampler);
                 gl.bind_sampler(0, sampler);
             }
             set_sampler_state(gl, sampler, &self.sampler_state);
@@ -479,8 +479,8 @@ impl TestCase for TextureSamplerCase {
 
             // SAFETY: both were generated just above by this same block.
             unsafe {
-                gl.delete_samplers(1, &sampler);
-                gl.delete_textures(1, &texture);
+                gl.delete_samplers(1, &raw const sampler);
+                gl.delete_textures(1, &raw const texture);
             }
             (texture_result, sampler_result)
         };
@@ -573,8 +573,8 @@ impl TestCase for MultiTextureSamplerCase {
 
             // SAFETY: `texture1`/`texture2` were generated just above by this same block.
             unsafe {
-                gl.delete_textures(1, &texture1);
-                gl.delete_textures(1, &texture2);
+                gl.delete_textures(1, &raw const texture1);
+                gl.delete_textures(1, &raw const texture2);
             }
             (texture_ref, sampler_ref)
         };
@@ -589,7 +589,7 @@ impl TestCase for MultiTextureSamplerCase {
             // SAFETY: `texture1`/`texture2`/`sampler` are freshly created here.
             unsafe {
                 gl.viewport(x, y, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-                gl.gen_samplers(1, &mut sampler);
+                gl.gen_samplers(1, &raw mut sampler);
                 gl.bind_sampler(0, sampler);
                 gl.bind_sampler(1, sampler);
             }
@@ -625,9 +625,9 @@ impl TestCase for MultiTextureSamplerCase {
                 gl.bind_texture(self.target, 0);
                 gl.active_texture(glw::GL_TEXTURE1);
                 gl.bind_texture(self.target, 0);
-                gl.delete_samplers(1, &sampler);
-                gl.delete_textures(1, &texture1);
-                gl.delete_textures(1, &texture2);
+                gl.delete_samplers(1, &raw const sampler);
+                gl.delete_textures(1, &raw const texture1);
+                gl.delete_textures(1, &raw const texture2);
             }
             (texture_result, sampler_result)
         };

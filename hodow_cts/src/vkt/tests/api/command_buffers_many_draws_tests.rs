@@ -174,10 +174,10 @@ fn copy_and_flush(
     let allocation = buffer.get_allocation();
     unsafe {
         std::ptr::copy_nonoverlapping(
-            vertices.as_ptr() as *const u8,
+            vertices.as_ptr().cast::<u8>(),
             allocation.get_host_ptr(),
             std::mem::size_of_val(vertices),
-        )
+        );
     };
     flush_alloc(device, allocation)
 }
@@ -606,13 +606,21 @@ fn run(context: &Context<'_>, params: ManyDrawsParams) -> TestOutcome {
     invalidate_alloc(device, test_data.stencil_check_buffer.get_allocation())?;
     let color_data = unsafe {
         std::slice::from_raw_parts(
-            test_data.color_check_buffer.get_allocation().get_host_ptr() as *const u8,
+            test_data
+                .color_check_buffer
+                .get_allocation()
+                .get_host_ptr()
+                .cast_const(),
             num_pixels as usize * 4,
         )
     };
     let stencil_data = unsafe {
         std::slice::from_raw_parts(
-            test_data.stencil_check_buffer.get_allocation().get_host_ptr() as *const u8,
+            test_data
+                .stencil_check_buffer
+                .get_allocation()
+                .get_host_ptr()
+                .cast_const(),
             num_pixels as usize,
         )
     };

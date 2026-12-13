@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::explicit_vertex_parameter_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_explicit_vertex_parameter.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_explicit_vertex_parameter.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_explicit_vertex_parameter.glsl")
+} else {
+    ""
+};
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 247);
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 247, 743);
@@ -26,14 +30,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1: [ProgramBinary;
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_1",
-    samples: 1u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_1",
+        samples: 1u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 990, 252);
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1242, 748);
@@ -50,14 +55,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1: [Program
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_1",
-    samples: 1u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_1",
+        samples: 1u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_1),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1990, 743);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2: [ProgramBinary; 2] = [
@@ -73,14 +79,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2: [ProgramBinary;
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_2",
-    samples: 2u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_2",
+        samples: 2u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2733, 252);
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 2985, 747);
@@ -97,14 +104,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2: [ProgramBinar
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_2",
-    samples: 2u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_2",
+        samples: 2u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3732, 250);
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 3982, 748);
@@ -121,14 +129,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2: [ProgramBin
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_2",
-    samples: 2u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_2",
+        samples: 2u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 4730, 748);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2: [ProgramBinary; 2] = [
@@ -144,14 +153,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2: [Program
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_2",
-    samples: 2u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_2",
+        samples: 2u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5478, 257);
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5735, 753);
@@ -168,14 +178,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2: [Progr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_2",
-    samples: 2u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_2",
+        samples: 2u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6488, 255);
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 6743, 753);
@@ -192,14 +203,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2: [Pro
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_2",
-    samples: 2u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_2",
+        samples: 2u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_2),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 7496, 747);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4: [ProgramBinary; 2] = [
@@ -215,14 +227,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4: [ProgramBinary;
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_4",
-    samples: 4u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_4",
+        samples: 4u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_4),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8243, 751);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4: [ProgramBinary; 2] = [
@@ -238,14 +251,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4: [ProgramBinar
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_4",
-    samples: 4u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_4",
+        samples: 4u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_4),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8994, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4: [ProgramBinary; 2] = [
@@ -261,14 +275,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4: [ProgramBin
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_4",
-    samples: 4u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_4",
+        samples: 4u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_4),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 9746, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4: [ProgramBinary; 2] = [
@@ -284,14 +299,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4: [Program
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_4",
-    samples: 4u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_4",
+        samples: 4u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_4),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 10498, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4: [ProgramBinary; 2] = [
@@ -307,16 +323,18 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4: [Progr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_4",
-    samples: 4u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_4",
+        samples: 4u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_4),
+    };
 
-static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 11255, 757);
+static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 11255, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -330,14 +348,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4: [Pro
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_4",
-    samples: 4u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_4",
+        samples: 4u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_4),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 12012, 747);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8: [ProgramBinary; 2] = [
@@ -353,14 +372,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8: [ProgramBinary;
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_8",
-    samples: 8u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_8",
+        samples: 8u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_8),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 12759, 751);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8: [ProgramBinary; 2] = [
@@ -376,14 +396,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8: [ProgramBinar
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_8",
-    samples: 8u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_8",
+        samples: 8u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_8),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 13510, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8: [ProgramBinary; 2] = [
@@ -399,14 +420,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8: [ProgramBin
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_8",
-    samples: 8u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_8",
+        samples: 8u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_8),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 14262, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8: [ProgramBinary; 2] = [
@@ -422,14 +444,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8: [Program
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_8",
-    samples: 8u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_8",
+        samples: 8u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_8),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 15014, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8: [ProgramBinary; 2] = [
@@ -445,16 +468,18 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8: [Progr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_8",
-    samples: 8u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_8",
+        samples: 8u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_8),
+    };
 
-static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 15771, 757);
+static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 15771, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -468,14 +493,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8: [Pro
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_8",
-    samples: 8u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_8",
+        samples: 8u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_8),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 16528, 743);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16: [ProgramBinary; 2] = [
@@ -491,14 +517,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16: [ProgramBinary
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_16",
-    samples: 16u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_16",
+        samples: 16u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_16),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 17271, 747);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16: [ProgramBinary; 2] = [
@@ -514,14 +541,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16: [ProgramBina
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_16",
-    samples: 16u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_16",
+        samples: 16u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_16),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 18018, 748);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16: [ProgramBinary; 2] = [
@@ -537,14 +565,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16: [ProgramBi
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_16",
-    samples: 16u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_16",
+        samples: 16u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_16),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 18766, 748);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16: [ProgramBinary; 2] = [
@@ -560,14 +589,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16: [Progra
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_16",
-    samples: 16u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_16",
+        samples: 16u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_16),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 19514, 753);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16: [ProgramBinary; 2] = [
@@ -583,16 +613,18 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16: [Prog
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_16",
-    samples: 16u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_16",
+        samples: 16u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_16),
+    };
 
-static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 20267, 753);
+static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 20267, 753);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -606,14 +638,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16: [Pr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_16",
-    samples: 16u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_16",
+        samples: 16u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_16),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 21020, 747);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32: [ProgramBinary; 2] = [
@@ -629,14 +662,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32: [ProgramBinary
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_32",
-    samples: 32u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_32",
+        samples: 32u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_32),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 21767, 751);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32: [ProgramBinary; 2] = [
@@ -652,14 +686,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32: [ProgramBina
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_32",
-    samples: 32u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_32",
+        samples: 32u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_32),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 22518, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32: [ProgramBinary; 2] = [
@@ -675,14 +710,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32: [ProgramBi
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_32",
-    samples: 32u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_32",
+        samples: 32u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_32),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 23270, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32: [ProgramBinary; 2] = [
@@ -698,14 +734,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32: [Progra
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_32",
-    samples: 32u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_32",
+        samples: 32u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_32),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 24022, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32: [ProgramBinary; 2] = [
@@ -721,16 +758,18 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32: [Prog
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_32",
-    samples: 32u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_32",
+        samples: 32u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_32),
+    };
 
-static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 24779, 757);
+static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 24779, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -744,14 +783,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32: [Pr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_32",
-    samples: 32u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_32",
+        samples: 32u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_32),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 25536, 747);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64: [ProgramBinary; 2] = [
@@ -767,14 +807,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64: [ProgramBinary
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_none_samples_64",
-    samples: 64u32,
-    qualifier: "smooth",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordSmoothAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_none_samples_64",
+        samples: 64u32,
+        qualifier: "smooth",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordSmoothAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_64),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26283, 751);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64: [ProgramBinary; 2] = [
@@ -790,14 +831,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64: [ProgramBina
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_sample_samples_64",
-    samples: 64u32,
-    qualifier: "smooth",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordSmoothSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_sample_samples_64",
+        samples: 64u32,
+        qualifier: "smooth",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordSmoothSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_SAMPLE_SAMPLES_64),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 27034, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64: [ProgramBinary; 2] = [
@@ -813,14 +855,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64: [ProgramBi
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "smooth_centroid_samples_64",
-    samples: 64u32,
-    qualifier: "smooth",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordSmoothCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "smooth_centroid_samples_64",
+        samples: 64u32,
+        qualifier: "smooth",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordSmoothCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_SMOOTH_CENTROID_SAMPLES_64),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 27786, 752);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64: [ProgramBinary; 2] = [
@@ -836,14 +879,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64: [Progra
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_none_samples_64",
-    samples: 64u32,
-    qualifier: "noperspective",
-    auxqualifier: "",
-    barycoord: "gl_BaryCoordNoPerspAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_none_samples_64",
+        samples: 64u32,
+        qualifier: "noperspective",
+        auxqualifier: "",
+        barycoord: "gl_BaryCoordNoPerspAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_NONE_SAMPLES_64),
+    };
 
 static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 28538, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64: [ProgramBinary; 2] = [
@@ -859,16 +903,18 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64: [Prog
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_sample_samples_64",
-    samples: 64u32,
-    qualifier: "noperspective",
-    auxqualifier: "sample",
-    barycoord: "gl_BaryCoordNoPerspSampleAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_sample_samples_64",
+        samples: 64u32,
+        qualifier: "noperspective",
+        auxqualifier: "sample",
+        barycoord: "gl_BaryCoordNoPerspSampleAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_SAMPLE_SAMPLES_64),
+    };
 
-static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 29295, 757);
+static SPV_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 29295, 757);
 static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -882,14 +928,15 @@ static PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64: [Pr
     },
 ];
 
-pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64: ExplicitVertexParameterPrograms = ExplicitVertexParameterPrograms {
-    name: "noperspective_centroid_samples_64",
-    samples: 64u32,
-    qualifier: "noperspective",
-    auxqualifier: "centroid",
-    barycoord: "gl_BaryCoordNoPerspCentroidAMD",
-    programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64),
-};
+pub static EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64: ExplicitVertexParameterPrograms =
+    ExplicitVertexParameterPrograms {
+        name: "noperspective_centroid_samples_64",
+        samples: 64u32,
+        qualifier: "noperspective",
+        auxqualifier: "centroid",
+        barycoord: "gl_BaryCoordNoPerspCentroidAMD",
+        programs: BinaryCollection::new(&PROGRAMS_EXPLICIT_VERTEX_PARAMETER_NOPERSPECTIVE_CENTROID_SAMPLES_64),
+    };
 
 pub static ALL_EXPLICIT_VERTEX_PARAMETER_PROGRAMS: [&ExplicitVertexParameterPrograms; 38] = [
     &EXPLICIT_VERTEX_PARAMETER_SMOOTH_NONE_SAMPLES_1,

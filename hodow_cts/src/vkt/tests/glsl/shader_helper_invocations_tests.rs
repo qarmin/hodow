@@ -159,11 +159,11 @@ struct HelperInvocationsInstance<'a> {
 }
 
 /// `HelperInvocationsTestInstance::setupRenderPass`
-fn setup_render_pass<'a>(
-    device: &'a Device,
+fn setup_render_pass(
+    device: &Device,
     color_format: vk::Format,
     using_second_subpass: bool,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachment = vk::AttachmentDescription::builder()
         .format(color_format)
         .samples(vk::SampleCountFlags::_1)
@@ -217,15 +217,15 @@ fn setup_render_pass<'a>(
     Ok(Unique::new(device, render_pass))
 }
 
-/// `makeGraphicsPipeline` for the read pass: `make_graphics_pipeline` always builds subpass 0, and the output_variables read pipeline belongs to subpass 1
-fn make_read_pipeline<'a>(
-    device: &'a Device,
+/// `makeGraphicsPipeline` for the read pass: `make_graphics_pipeline` always builds subpass 0, and the `output_variables` read pipeline belongs to subpass 1
+fn make_read_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     vertex: vk::ShaderModule,
     fragment: vk::ShaderModule,
     render_pass: vk::RenderPass,
     subpass: u32,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entry = c"main";
     let stages = [
         vk::PipelineShaderStageCreateInfo::builder()

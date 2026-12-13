@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_framebuffer_subgroupquadswapdiagonal.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_quad_framebuffer_subgroupquadswapdiagonal.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_framebuffer_subgroupquadswapdiagonal.glsl")
 } else {
     ""
 };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 628);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 628);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_vertex",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_vertex",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 628, 762);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1390, 782);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 628, 762);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1390, 782);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_tess_eval",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_tess_eval",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2172, 815);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 2987, 848);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2172, 815);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2987, 848);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_tess_control",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_tess_control",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 3835, 700);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4535, 728);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 3835, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4535, 728);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,27 +95,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_geometry",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int8_t_geometry",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5263, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5263, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 6081, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_vertex",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_vertex",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 5903, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 6677, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5903, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6677, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +134,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_tess_eval",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_tess_eval",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 7471, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 8298, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 7471, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8298, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +158,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_tess_control",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_tess_control",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 9158, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 9870, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 9158, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9870, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +182,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_geometry",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec2_geometry",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10610, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10610, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 12162, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_vertex",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_vertex",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 11250, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 12024, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11250, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12024, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +221,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_tess_eval",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_tess_eval",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 12818, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 13645, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 12818, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 13645, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +245,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_tess_control",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_tess_control",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 14505, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 15217, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 14505, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 15217, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,27 +269,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_geometry",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec3_geometry",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15957, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15957, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 18243, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_vertex",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_vertex",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 16597, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 17371, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16597, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 17371, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -269,14 +308,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_tess_eval",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_tess_eval",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 18165, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 18992, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 18165, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 18992, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +332,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_tess_control",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_tess_control",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 19852, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 20564, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 19852, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 20564, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -311,27 +356,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_geometry",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i8vec4_geometry",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 21304, 654);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 21304, 654);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 24324, 852),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_vertex",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_vertex",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 21958, 788);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 22746, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21958, 788);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 22746, 808);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +395,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_tess_eval",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_tess_eval",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 23554, 841);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 24395, 874);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 23554, 841);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 24395, 874);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +419,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_tess_control",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_tess_control",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 25269, 726);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 25995, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 25269, 726);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 25995, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,27 +445,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_geometry",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int8_t_geometry",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 26749, 628);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 26749, 628);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 30832, 793),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_vertex",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_vertex",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 27377, 762);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 28139, 782);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27377, 762);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 28139, 782);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -421,14 +484,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_tess_eval",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_tess_eval",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 28921, 815);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 29736, 848);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 28921, 815);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 29736, 848);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +508,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_tess_control",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_tess_control",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 30584, 700);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 31284, 728);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 30584, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 31284, 728);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -463,27 +532,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_geometry",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint8_t_geometry",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 32012, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 32012, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 36927, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_vertex",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_vertex",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 32652, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 33426, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32652, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 33426, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -497,14 +571,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_tess_eval",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_tess_eval",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 34220, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 35047, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 34220, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 35047, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +595,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_tess_control",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_tess_control",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 35907, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 36619, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 35907, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 36619, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -539,27 +619,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_geometry",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec2_geometry",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 37359, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 37359, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 43008, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_vertex",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_vertex",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 37999, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 38773, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 37999, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 38773, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -573,14 +658,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_tess_eval",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_tess_eval",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 39567, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 40394, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 39567, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 40394, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +682,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_tess_control",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_tess_control",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 41254, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 41966, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 41254, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 41966, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -615,27 +706,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_geometry",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec3_geometry",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 42706, 640);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 42706, 640);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 49089, 791),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_vertex",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_vertex",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 43346, 774);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 44120, 794);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43346, 774);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 44120, 794);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -649,14 +745,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_tess_eval",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_tess_eval",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 44914, 827);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 45741, 860);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 44914, 827);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 45741, 860);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +769,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_tess_control",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_tess_control",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 46601, 712);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 47313, 740);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 46601, 712);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 47313, 740);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -691,27 +793,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_geometry",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u8vec4_geometry",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 48053, 654);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 55170, 854),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 48053, 654);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 55170, 854),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_vertex",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_vertex",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 48707, 788);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 49495, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48707, 788);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 49495, 808);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,14 +833,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_tess_eval",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_tess_eval",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 50303, 841);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 51144, 874);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 50303, 841);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 51144, 874);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -746,14 +857,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_tess_control",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_tess_control",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 52018, 726);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 52744, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 52018, 726);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 52744, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,27 +883,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_geometry",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint8_t_geometry",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 53498, 621);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 53498, 621);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 61692, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_vertex",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_vertex",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 54119, 755);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 54874, 775);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54119, 755);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 54874, 775);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -801,14 +922,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_tess_eval",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_tess_eval",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 55649, 808);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 56457, 841);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 55649, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 56457, 841);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +946,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_tess_control",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_tess_control",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 57298, 693);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 57991, 721);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 57298, 693);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 57991, 721);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -843,27 +970,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_geometry",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int16_t_geometry",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 58712, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 58712, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 67794, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_vertex",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_vertex",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 59345, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 60112, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59345, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 60112, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -877,14 +1009,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_tess_eval",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_tess_eval",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 60899, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 61719, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 60899, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 61719, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -898,14 +1033,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_tess_control",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_tess_control",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 62572, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 63277, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 62572, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 63277, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -919,27 +1057,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_geometry",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec2_geometry",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 64010, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 64010, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 73896, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_vertex",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_vertex",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 64643, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 65410, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 64643, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 65410, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -953,14 +1096,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_tess_eval",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_tess_eval",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 66197, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 67017, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 66197, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 67017, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -974,14 +1120,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_tess_control",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_tess_control",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 67870, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 68575, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 67870, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 68575, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -995,27 +1144,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_geometry",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec3_geometry",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 69308, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 69308, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 79998, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_vertex",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_vertex",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 69941, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 70708, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69941, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 70708, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1029,14 +1183,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_tess_eval",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_tess_eval",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 71495, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 72315, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 71495, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 72315, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1050,14 +1207,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_tess_control",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_tess_control",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 73168, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 73873, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 73168, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 73873, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1071,27 +1231,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_geometry",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i16vec4_geometry",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 74606, 647);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 86100, 855),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 74606, 647);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 86100, 855),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_vertex",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_vertex",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 75253, 781);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 76034, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75253, 781);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 76034, 801);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1105,14 +1271,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_tess_eval",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_tess_eval",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 76835, 834);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 77669, 867);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 76835, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 77669, 867);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1126,14 +1295,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_tess_control",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_tess_control",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 78536, 719);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 79255, 747);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 78536, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 79255, 747);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1147,27 +1321,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_geometry",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int16_t_geometry",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 80002, 621);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 80002, 621);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 92629, 796),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_vertex",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_vertex",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 80623, 755);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 81378, 775);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80623, 755);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 81378, 775);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1181,14 +1360,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_tess_eval",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_tess_eval",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 82153, 808);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 82961, 841);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 82153, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 82961, 841);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1202,14 +1384,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_tess_control",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_tess_control",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 83802, 693);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 84495, 721);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 83802, 693);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 84495, 721);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1223,27 +1408,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_geometry",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint16_t_geometry",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 85216, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 85216, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 98745, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_vertex",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_vertex",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 85849, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 86616, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85849, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 86616, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1257,14 +1447,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_tess_eval",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_tess_eval",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 87403, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 88223, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 87403, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 88223, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1278,14 +1471,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_tess_control",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_tess_control",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 89076, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 89781, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 89076, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 89781, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1299,27 +1495,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_geometry",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec2_geometry",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 90514, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 90514, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 104847, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_vertex",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_vertex",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 91147, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 91914, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91147, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 91914, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1333,14 +1534,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_tess_eval",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_tess_eval",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 92701, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 93521, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 92701, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 93521, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1354,14 +1558,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_tess_control",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_tess_control",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 94374, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 95079, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 94374, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 95079, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1375,27 +1582,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_geometry",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec3_geometry",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 95812, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 95812, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 110949, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_vertex",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_vertex",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 96445, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 97212, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 96445, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 97212, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1409,14 +1621,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_tess_eval",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_tess_eval",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 97999, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 98819, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 97999, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 98819, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1430,14 +1645,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_tess_control",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_tess_control",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 99672, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 100377, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 99672, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 100377, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1451,27 +1669,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_geometry",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u16vec4_geometry",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 101110, 647);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 117051, 857),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 101110, 647);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 117051, 857),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_vertex",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_vertex",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 101757, 781);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 102538, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101757, 781);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 102538, 801);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1485,14 +1709,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_tess_eval",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_tess_eval",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 103339, 834);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 104173, 867);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 103339, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 104173, 867);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1506,14 +1733,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_tess_control",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_tess_control",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 105040, 719);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 105759, 747);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 105040, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 105759, 747);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1527,13 +1759,15 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_geometry",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint16_t_geometry",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 106506, 588);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 106506, 588);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX_TEST_VERT,
@@ -1546,8 +1780,10 @@ pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_VERTEX),
 };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 107094, 722);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 107816, 742);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107094, 722);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 107816, 742);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1561,14 +1797,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_tess_eval",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_tess_eval",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 108558, 775);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 109333, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 108558, 775);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 109333, 808);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1582,14 +1821,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_tess_control",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_tess_control",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 110141, 660);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 110801, 688);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 110141, 660);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 110801, 688);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1603,27 +1845,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY: [Prog
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_geometry",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int_geometry",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 111489, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 111489, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 129192, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_vertex",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_vertex",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 112089, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 112823, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112089, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 112823, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1637,14 +1884,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_tess_eval",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_tess_eval",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 113577, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 114364, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 113577, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 114364, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1658,14 +1908,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_tess_control",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_tess_control",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 115184, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 115856, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 115184, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 115856, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1679,27 +1932,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_geometry",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec2_geometry",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 116556, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 116556, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 134818, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_vertex",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_vertex",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 117156, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 117890, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117156, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 117890, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1713,14 +1971,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_tess_eval",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_tess_eval",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 118644, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 119431, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 118644, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 119431, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1734,14 +1995,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_tess_control",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_tess_control",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 120251, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 120923, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 120251, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 120923, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1755,27 +2019,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_geometry",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec3_geometry",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 121623, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 121623, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 140444, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_vertex",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_vertex",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 122223, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 122957, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 122223, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 122957, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1789,14 +2058,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_tess_eval",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_tess_eval",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 123711, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 124498, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 123711, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 124498, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1810,14 +2082,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_tess_control",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_tess_control",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 125318, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 125990, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 125318, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 125990, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1831,27 +2106,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_geometry",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_ivec4_geometry",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_IVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 126690, 614);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 126690, 614);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 146070, 783),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_vertex",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_vertex",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 127304, 748);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 128052, 768);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127304, 748);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 128052, 768);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1865,14 +2145,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_tess_eval",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_tess_eval",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 128820, 801);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 129621, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 128820, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 129621, 834);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1886,14 +2169,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_tess_control",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_tess_control",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 130455, 686);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 131141, 714);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 130455, 686);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 131141, 714);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1907,27 +2193,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_geometry",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int_geometry",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 131855, 584);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 131855, 584);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 152095, 724),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_vertex",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_vertex",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 132439, 718);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 133157, 738);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132439, 718);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 133157, 738);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1941,14 +2232,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_tess_eval",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_tess_eval",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 133895, 771);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 134666, 804);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 133895, 771);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 134666, 804);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1962,14 +2256,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_tess_control",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_tess_control",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 135470, 656);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 136126, 684);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 135470, 656);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 136126, 684);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1983,27 +2280,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_geometry",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint_geometry",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 136810, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 136810, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 157707, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_vertex",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_vertex",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 137410, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 138144, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 137410, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 138144, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2017,14 +2319,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_tess_eval",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_tess_eval",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 138898, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 139685, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 138898, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 139685, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2038,14 +2343,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_tess_control",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_tess_control",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 140505, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 141177, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 140505, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 141177, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2059,27 +2367,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_geometry",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec2_geometry",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 141877, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 141877, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 163333, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_vertex",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_vertex",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 142477, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 143211, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 142477, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 143211, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2093,14 +2406,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_tess_eval",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_tess_eval",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 143965, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 144752, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 143965, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 144752, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2114,14 +2430,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_tess_control",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_tess_control",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 145572, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 146244, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 145572, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 146244, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2135,27 +2454,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_geometry",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec3_geometry",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 146944, 592);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 146944, 592);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 168959, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_vertex",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_vertex",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 147536, 726);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 148262, 746);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 147536, 726);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 148262, 746);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2169,14 +2493,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_tess_eval",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_tess_eval",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 149008, 779);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 149787, 812);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 149008, 779);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 149787, 812);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2190,14 +2517,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_tess_control",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_tess_control",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 150599, 664);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 151263, 692);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 150599, 664);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 151263, 692);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2211,27 +2541,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_geometry",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uvec4_geometry",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 151955, 614);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 151955, 614);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 174585, 785),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_vertex",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_vertex",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 152569, 748);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 153317, 768);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 152569, 748);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 153317, 768);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2245,14 +2580,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_tess_eval",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_tess_eval",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 154085, 801);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 154886, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 154085, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 154886, 834);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2266,14 +2604,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONT
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_tess_control",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_tess_control",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 155720, 686);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 156406, 714);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 155720, 686);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 156406, 714);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2287,27 +2628,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_geometry",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint_geometry",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 157120, 619);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 157120, 619);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 180624, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_vertex",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_vertex",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 157739, 753);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 158492, 773);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 157739, 753);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 158492, 773);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2321,14 +2667,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_tess_eval",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_tess_eval",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 159265, 806);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 160071, 839);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 159265, 806);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 160071, 839);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2342,14 +2691,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_tess_control",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_tess_control",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 160910, 691);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 161601, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 160910, 691);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 161601, 719);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2363,27 +2715,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_geometry",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_int64_t_geometry",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 162320, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 162320, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 186726, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_vertex",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_vertex",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 162951, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 163716, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 162951, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 163716, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2397,14 +2754,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_tess_eval",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_tess_eval",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 164501, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 165319, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 164501, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 165319, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2418,14 +2778,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_tess_control",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_tess_control",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 166170, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 166873, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 166170, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 166873, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2439,27 +2802,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_geometry",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec2_geometry",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 167604, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 167604, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 192828, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_vertex",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_vertex",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 168235, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 169000, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 168235, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 169000, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2473,14 +2841,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_tess_eval",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_tess_eval",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 169785, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 170603, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 169785, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 170603, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2494,14 +2865,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_tess_control",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_tess_control",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 171454, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 172157, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 171454, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 172157, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2515,27 +2889,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_geometry",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec3_geometry",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 172888, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 172888, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 198930, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_vertex",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_vertex",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 173519, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 174284, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 173519, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 174284, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2549,14 +2928,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_tess_eval",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_tess_eval",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 175069, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 175887, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 175069, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 175887, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2570,14 +2952,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_tess_control",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_tess_control",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 176738, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 177441, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 176738, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 177441, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2591,27 +2976,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_geometry",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_i64vec4_geometry",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_I64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 178172, 645);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 205032, 855),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 178172, 645);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 205032, 855),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_vertex",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_vertex",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 178817, 779);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 179596, 799);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 178817, 779);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 179596, 799);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2625,14 +3016,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_tess_eval",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_tess_eval",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 180395, 832);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 181227, 865);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 180395, 832);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 181227, 865);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2646,14 +3040,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_tess_control",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_tess_control",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 182092, 717);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 182809, 745);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 182092, 717);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 182809, 745);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2667,27 +3066,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_geometry",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_int64_t_geometry",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 183554, 619);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 183554, 619);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 211561, 796),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_vertex",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_vertex",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 184173, 753);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 184926, 773);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 184173, 753);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 184926, 773);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2701,14 +3105,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_tess_eval",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_tess_eval",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 185699, 806);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 186505, 839);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 185699, 806);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 186505, 839);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2722,14 +3129,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_tess_control",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_tess_control",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 187344, 691);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 188035, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 187344, 691);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 188035, 719);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2743,27 +3153,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_geometry",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_uint64_t_geometry",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_UINT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 188754, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 188754, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 217677, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_vertex",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_vertex",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 189385, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 190150, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 189385, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 190150, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2777,14 +3192,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_tess_eval",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_tess_eval",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 190935, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 191753, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 190935, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 191753, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2798,14 +3216,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_tess_control",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_tess_control",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 192604, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 193307, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 192604, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 193307, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2819,27 +3240,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_geometry",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec2_geometry",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 194038, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 194038, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 223779, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_vertex",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_vertex",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 194669, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 195434, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 194669, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 195434, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2853,14 +3279,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_tess_eval",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_tess_eval",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 196219, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 197037, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 196219, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 197037, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2874,14 +3303,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_tess_control",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_tess_control",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 197888, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 198591, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 197888, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 198591, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2895,27 +3327,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_geometry",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec3_geometry",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 199322, 631);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 199322, 631);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 229881, 794),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_vertex",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_vertex",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 199953, 765);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 200718, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 199953, 765);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 200718, 785);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2929,14 +3366,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_tess_eval",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_tess_eval",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 201503, 818);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 202321, 851);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 201503, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 202321, 851);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2950,14 +3390,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_tess_control",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_tess_control",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 203172, 703);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 203875, 731);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 203172, 703);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 203875, 731);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2971,27 +3414,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_geometry",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_u64vec4_geometry",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_U64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 204606, 645);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 235983, 857),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 204606, 645);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 235983, 857),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_vertex",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_vertex",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 205251, 779);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 206030, 799);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 205251, 779);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 206030, 799);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3005,14 +3454,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_tess_eval",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_tess_eval",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 206829, 832);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 207661, 865);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 206829, 832);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 207661, 865);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3026,14 +3478,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_tess_control",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_tess_control",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 208526, 717);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 209243, 745);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 208526, 717);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 209243, 745);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3047,27 +3504,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_geometry",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_uint64_t_geometry",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_UINT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 209988, 621);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 209988, 621);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 242526, 800),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_vertex",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_vertex",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 210609, 755);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 211364, 775);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 210609, 755);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 211364, 775);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3081,14 +3543,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_tess_eval",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_tess_eval",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 212139, 808);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 212947, 841);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 212139, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 212947, 841);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3102,14 +3567,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONT
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_tess_control",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_tess_control",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 213788, 693);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 214481, 721);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 213788, 693);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 214481, 721);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3123,27 +3591,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_geometry",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float16_t_geometry",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 215202, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 215202, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 248670, 796),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_vertex",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_vertex",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 215835, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 216602, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 215835, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 216602, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3157,14 +3630,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_tess_eval",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_tess_eval",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 217389, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 218209, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 217389, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 218209, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3178,14 +3654,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_tess_control",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_tess_control",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 219062, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 219767, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 219062, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 219767, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3199,27 +3678,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_geometry",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec2_geometry",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 220500, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 220500, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 254786, 796),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_vertex",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_vertex",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 221133, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 221900, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 221133, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 221900, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3233,14 +3717,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_tess_eval",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_tess_eval",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 222687, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 223507, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 222687, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 223507, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3254,14 +3741,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_tess_control",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_tess_control",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 224360, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 225065, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 224360, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 225065, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3275,27 +3765,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_geometry",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec3_geometry",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 225798, 633);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 225798, 633);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 260902, 796),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_vertex",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_vertex",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 226431, 767);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 227198, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 226431, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 227198, 787);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3309,14 +3804,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_tess_eval",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_tess_eval",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 227985, 820);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 228805, 853);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 227985, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 228805, 853);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3330,14 +3828,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_tess_control",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_tess_control",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 229658, 705);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 230363, 733);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 229658, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 230363, 733);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3351,27 +3852,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_geometry",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_f16vec4_geometry",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_F16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 231096, 647);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 267018, 861),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 231096, 647);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 267018, 861),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_vertex",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_vertex",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 231743, 781);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 232524, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 231743, 781);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 232524, 801);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3385,14 +3892,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_tess_eval",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_tess_eval",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 233325, 834);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 234159, 867);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 233325, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 234159, 867);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3406,14 +3918,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_tess_control",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_tess_control",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 235026, 719);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 235745, 747);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 235026, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 235745, 747);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3427,27 +3944,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOM
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_geometry",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float16_t_geometry",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 236492, 588);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 236492, 588);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 273589, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_vertex",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_vertex",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 237080, 722);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 237802, 742);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 237080, 722);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 237802, 742);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3461,14 +3983,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_tess_eval",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_tess_eval",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 238544, 775);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 239319, 808);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 238544, 775);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 239319, 808);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3482,14 +4007,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_tess_control",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_tess_control",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 240127, 660);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 240787, 688);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 240127, 660);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 240787, 688);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3503,27 +4031,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_geometry",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_float_geometry",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_FLOAT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 241475, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 241475, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 279215, 724),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_vertex",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_vertex",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 242075, 734);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 242809, 754);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 242075, 734);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 242809, 754);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3537,14 +4070,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_tess_eval",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_tess_eval",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 243563, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 244350, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 243563, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 244350, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3558,14 +4094,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_tess_control",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_tess_control",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 245170, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 245842, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 245170, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 245842, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3579,27 +4118,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_geometry",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec2_geometry",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 246542, 600);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 246542, 600);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 284827, 724),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_vertex",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_vertex",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 247142, 730);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 247872, 750);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 247142, 730);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 247872, 750);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3613,14 +4157,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_tess_eval",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_tess_eval",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 248622, 787);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 249409, 820);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 248622, 787);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 249409, 820);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3634,14 +4181,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_tess_control",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_tess_control",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 250229, 672);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 250901, 700);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 250229, 672);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 250901, 700);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3655,27 +4205,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_geometry",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec3_geometry",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 251601, 596);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 251601, 596);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 290439, 724),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_vertex",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_vertex",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 252197, 730);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 252927, 750);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 252197, 730);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 252927, 750);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3689,14 +4244,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_tess_eval",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_tess_eval",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 253677, 783);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 254460, 816);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 253677, 783);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 254460, 816);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3710,14 +4268,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_tess_control",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_tess_control",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 255276, 668);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 255944, 696);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 255276, 668);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 255944, 696);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3731,27 +4292,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_geometry",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec4_geometry",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 256640, 614);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 256640, 614);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 296051, 787),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_vertex",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_vertex",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 257254, 748);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 258002, 768);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 257254, 748);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 258002, 768);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3765,14 +4331,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_tess_eval",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_tess_eval",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 258770, 801);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 259571, 834);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 258770, 801);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 259571, 834);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3786,14 +4355,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_tess_control",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_tess_control",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 260405, 686);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 261091, 714);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 260405, 686);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 261091, 714);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3807,27 +4379,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_geometry",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_float_geometry",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_FLOAT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 261805, 593);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 261805, 593);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 302104, 728),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_vertex",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_vertex",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 262398, 727);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 263125, 747);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 262398, 727);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 263125, 747);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3841,14 +4418,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL: [
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_tess_eval",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_tess_eval",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 263872, 780);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 264652, 813);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 263872, 780);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 264652, 813);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3862,14 +4442,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_tess_control",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_tess_control",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 265465, 665);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 266130, 693);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 265465, 665);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 266130, 693);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3883,27 +4466,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_geometry",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_double_geometry",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DOUBLE_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 266823, 605);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 266823, 605);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 307744, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_vertex",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_vertex",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 267428, 739);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 268167, 759);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 267428, 739);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 268167, 759);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3917,14 +4505,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_tess_eval",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_tess_eval",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 268926, 792);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 269718, 825);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 268926, 792);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 269718, 825);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3938,14 +4529,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_tess_control",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_tess_control",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 270543, 677);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 271220, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 270543, 677);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 271220, 705);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3959,27 +4553,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_geometry",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec2_geometry",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 271925, 605);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 271925, 605);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 313370, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_vertex",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_vertex",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 272530, 739);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 273269, 759);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 272530, 739);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 273269, 759);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3993,14 +4592,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_tess_eval",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_tess_eval",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 274028, 792);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 274820, 825);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 274028, 792);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 274820, 825);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4014,14 +4616,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_tess_control",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_tess_control",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 275645, 677);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 276322, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 275645, 677);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 276322, 705);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4035,27 +4640,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_geometry",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec3_geometry",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 277027, 605);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 277027, 605);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 318996, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_vertex",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_vertex",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 277632, 739);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 278371, 759);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 277632, 739);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 278371, 759);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4069,14 +4679,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_tess_eval",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_tess_eval",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 279130, 792);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 279922, 825);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 279130, 792);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 279922, 825);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4090,14 +4703,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_tess_control",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_tess_control",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 280747, 677);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 281424, 705);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 280747, 677);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 281424, 705);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4111,27 +4727,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_geometry",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_dvec4_geometry",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_DVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 282129, 619);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 282129, 619);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 324622, 789),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_vertex",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_vertex",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 282748, 753);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 283501, 773);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 282748, 753);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 283501, 773);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4145,14 +4766,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_tess_eval",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_tess_eval",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 284274, 806);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 285080, 839);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 284274, 806);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 285080, 839);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4166,14 +4790,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_tess_control",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_tess_control",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 285919, 691);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 286610, 719);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 285919, 691);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 286610, 719);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4187,27 +4816,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_geometry",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_double_geometry",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_DOUBLE_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 287329, 598);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 287329, 598);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 330689, 724),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_vertex",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_vertex",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 287927, 732);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 288659, 752);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 287927, 732);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 288659, 752);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4221,14 +4855,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_tess_eval",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_tess_eval",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 289411, 785);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 290196, 818);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 289411, 785);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 290196, 818);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4242,14 +4879,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL: 
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_tess_control",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_tess_control",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 291014, 670);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 291684, 698);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 291014, 670);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 291684, 698);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4263,27 +4903,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_geometry",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bool_geometry",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BOOL_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 292382, 615);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 292382, 615);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 336301, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_vertex",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_vertex",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 292997, 749);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 293746, 769);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 292997, 749);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 293746, 769);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4297,14 +4942,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_tess_eval",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_tess_eval",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 294515, 802);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 295317, 835);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 294515, 802);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 295317, 835);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4318,14 +4966,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_tess_control",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_tess_control",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 296152, 687);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 296839, 715);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 296152, 687);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 296839, 715);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4339,27 +4990,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_geometry",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec2_geometry",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 297554, 616);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 297554, 616);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 341927, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_vertex",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_vertex",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 298170, 750);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 298920, 770);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 298170, 750);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 298920, 770);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4373,14 +5029,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_tess_eval",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_tess_eval",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 299690, 803);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 300493, 836);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 299690, 803);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 300493, 836);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4394,14 +5053,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_tess_control",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_tess_control",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 301329, 688);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 302017, 716);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 301329, 688);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 302017, 716);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4415,27 +5077,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_geometry",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec3_geometry",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 302733, 613);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 302733, 613);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 347553, 726),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_vertex",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_vertex",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 303346, 747);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 304093, 767);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 303346, 747);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 304093, 767);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4449,14 +5116,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL: [P
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_tess_eval",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_tess_eval",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 304860, 800);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 305660, 833);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 304860, 800);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 305660, 833);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4470,14 +5140,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_tess_control",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_tess_control",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 306493, 685);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 307178, 713);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 306493, 685);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 307178, 713);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4491,27 +5164,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_geometry",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_bvec4_geometry",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_BVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 307891, 635);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 307891, 635);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 353179, 785),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_vertex",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_vertex",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 308526, 769);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 309295, 789);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 308526, 769);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 309295, 789);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4525,14 +5203,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_tess_eval",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_tess_eval",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 310084, 822);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 310906, 855);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 310084, 822);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 310906, 855);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4546,14 +5227,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONT
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_tess_control",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_tess_control",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 311761, 707);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 312468, 735);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 311761, 707);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 312468, 735);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4567,8 +5251,9 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_geometry",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadswapdiagonal_vec8_bool_geometry",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADSWAPDIAGONAL_VEC8_BOOL_GEOMETRY),
+    };

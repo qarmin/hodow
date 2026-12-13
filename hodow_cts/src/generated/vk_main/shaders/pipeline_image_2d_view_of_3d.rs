@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::image_2d_view_of_3d_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_image_2d_view_of_3d.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_image_2d_view_of_3d.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_image_2d_view_of_3d.glsl")
+} else {
+    ""
+};
 
 static SPV_VIEW_2D_COMP_STORAGE_S0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static PROGRAMS_VIEW_2D_COMP_STORAGE_S0: [ProgramBinary; 1] = [ProgramBinary {

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::geometry::instanced_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("geometry_instanced.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("geometry_instanced.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("geometry_instanced.glsl")
+} else {
+    ""
+};
 
 static SPV_INSTANCED_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_INSTANCED_1_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 126, 516);
@@ -157,4 +161,11 @@ pub static INSTANCED_127: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_INSTANCED_127),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [&INSTANCED_1, &INSTANCED_2, &INSTANCED_8, &INSTANCED_32, &INSTANCED_64, &INSTANCED_127];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [
+    &INSTANCED_1,
+    &INSTANCED_2,
+    &INSTANCED_8,
+    &INSTANCED_32,
+    &INSTANCED_64,
+    &INSTANCED_127,
+];

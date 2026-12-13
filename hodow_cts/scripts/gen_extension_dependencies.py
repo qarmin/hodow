@@ -6,6 +6,7 @@ The C++ functions `check_<extension>(v, vIEP, vDEP)` are boolean expressions ove
 
 Run from hodow_cts/:  python3 scripts/gen_extension_dependencies.py
 """
+
 import re
 from pathlib import Path
 
@@ -48,17 +49,24 @@ def translate_function(body):
 
 def main():
     text = (GENERATED / "vkApiExtensionDependencyInfo.inl").read_text()
-    functions = re.findall(r"bool (check_\w+)\(const tcu::UVec2& v, const ExtPropVect& vIEP, const ExtPropVect& vDEP\)\n\{\n(.*?)\n\}\n", text, re.S)
+    functions = re.findall(
+        r"bool (check_\w+)\(const tcu::UVec2& v, const ExtPropVect& vIEP, const ExtPropVect& vDEP\)\n\{\n(.*?)\n\}\n",
+        text,
+        re.DOTALL,
+    )
     tables = {}
     for kind in ("instanceExtensionDependencies", "deviceExtensionDependencies"):
-        block = re.search(r"static const DependencyCheckVect " + kind + r"\s*\{(.*?)\n\};", text, re.S).group(1)
+        block = re.search(r"static const DependencyCheckVect " + kind + r"\s*\{(.*?)\n\};", text, re.DOTALL).group(1)
         tables[kind] = re.findall(r'std::make_pair\("(\w+)",\s*&(check_\w+)\)', block)
 
-    versions = re.findall(r"std::make_tuple\(\d+, (\d+), (\d+), (\d+)\)", re.search(r"releasedApiVersions\[\]\s*=\s*\{(.*?)\};", text, re.S).group(1))
+    versions = re.findall(
+        r"std::make_tuple\(\d+, (\d+), (\d+), (\d+)\)",
+        re.search(r"releasedApiVersions\[\]\s*=\s*\{(.*?)\};", text, re.DOTALL).group(1),
+    )
 
     entry_points = (GENERATED / "vkEntryPointValidation.inl").read_text()
     inst_ext_device_fun = []
-    for name, body in re.findall(r'\{ "(\w+)",\s*\{(.*?)\}\s*\}', entry_points, re.S):
+    for name, body in re.findall(r'\{ "(\w+)",\s*\{(.*?)\}\s*\}', entry_points, re.DOTALL):
         inst_ext_device_fun.append((name, re.findall(r'"(\w+)"', body)))
 
     out = [
@@ -81,7 +89,8 @@ def main():
         "}",
         "",
         "/// `releasedApiVersions`, newest first",
-        "pub const RELEASED_API_VERSIONS: [(u32, u32); %d] = [%s];" % (len(versions), ", ".join(f"({a}, {b})" for _, a, b in versions)),
+        "pub const RELEASED_API_VERSIONS: [(u32, u32); %d] = [%s];"
+        % (len(versions), ", ".join(f"({a}, {b})" for _, a, b in versions)),
         "",
         "/// `instExtDeviceFun`: the device level entry points an instance extension adds",
         "pub const INSTANCE_EXTENSION_DEVICE_FUNCTIONS: &[(&str, &[&str])] = &[",
@@ -97,14 +106,26 @@ def main():
         out.append("}")
         out.append("")
 
-    for kind, const in (("instanceExtensionDependencies", "INSTANCE_EXTENSION_DEPENDENCIES"), ("deviceExtensionDependencies", "DEVICE_EXTENSION_DEPENDENCIES")):
+    for kind, const in (
+        ("instanceExtensionDependencies", "INSTANCE_EXTENSION_DEPENDENCIES"),
+        ("deviceExtensionDependencies", "DEVICE_EXTENSION_DEPENDENCIES"),
+    ):
         out.append(f"/// `{kind}`")
         out.append(f"pub const {const}: &[(&str, IsSupportedFun)] = &[")
         for extension, function in tables[kind]:
             out.append(f'    ("{extension}", {function.lower()}),')
         out += ["];", ""]
     OUT.write_text("\n".join(out))
-    print(len(functions), "functions,", len(tables["instanceExtensionDependencies"]), "instance and", len(tables["deviceExtensionDependencies"]), "device entries,", len(inst_ext_device_fun), "extensions with device entry points")
+    print(
+        len(functions),
+        "functions,",
+        len(tables["instanceExtensionDependencies"]),
+        "instance and",
+        len(tables["deviceExtensionDependencies"]),
+        "device entries,",
+        len(inst_ext_device_fun),
+        "extensions with device entry points",
+    )
 
 
 if __name__ == "__main__":

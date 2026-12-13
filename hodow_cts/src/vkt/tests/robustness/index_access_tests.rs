@@ -82,7 +82,7 @@ struct TestParams {
     use_device_address_commands: bool,
     use_pipeline_robustness: bool,
     use_starting_index_offset: bool,
-    /// Used by the EXT_pipeline_robustness cases.
+    /// Used by the `EXT_pipeline_robustness` cases.
     used_stages: UsedStages,
     index_type: vk::IndexType,
     first_index: u32,
@@ -272,7 +272,7 @@ fn pipeline_barrier_image(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[barrier],
-        )
+        );
     };
 }
 
@@ -293,7 +293,7 @@ fn copy_image_to_buffer(device: &Device, cmd: vk::CommandBuffer, image: vk::Imag
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             buffer,
             &[copy_region],
-        )
+        );
     };
 }
 
@@ -324,7 +324,7 @@ fn copy_image_to_memory(
         },
     )];
     let info = CopyDeviceMemoryImageInfo::new(image, &regions);
-    unsafe { (commands.copy_image_to_memory)(cmd, &info) };
+    unsafe { (commands.copy_image_to_memory)(cmd, &raw const info) };
 }
 
 /// The device addresses and sizes of the buffers a case binds through `VK_KHR_device_address_commands`.
@@ -344,7 +344,7 @@ fn addressed(device: &Device, buffer: &BufferWithMemory<'_>, size: vk::DeviceSiz
 }
 
 /// The commands that replace the bind and draw calls when `useDeviceAddressCommands` is set.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_device_address_draw(
     commands: &Commands,
     cmd: vk::CommandBuffer,
@@ -368,7 +368,7 @@ fn record_device_address_draw(
             },
         )
     };
-    unsafe { (commands.bind_vertex_buffers3)(cmd, 0, 1, &vertex_info) };
+    unsafe { (commands.bind_vertex_buffers3)(cmd, 0, 1, &raw const vertex_info) };
 
     let index_info = BindIndexBuffer3Info {
         address_flags,
@@ -380,7 +380,7 @@ fn record_device_address_draw(
             params.index_type,
         )
     };
-    unsafe { (commands.bind_index_buffer3)(cmd, &index_info) };
+    unsafe { (commands.bind_index_buffer3)(cmd, &raw const index_info) };
 
     match params.mode {
         TestMode::DrawIndexed => unsafe { device.cmd_draw_indexed(cmd, index_count, 1, params.first_index, 0, 0) },
@@ -396,7 +396,7 @@ fn record_device_address_draw(
                     1,
                 )
             };
-            unsafe { (commands.draw_indexed_indirect2)(cmd, &info) };
+            unsafe { (commands.draw_indexed_indirect2)(cmd, &raw const info) };
         }
         TestMode::DrawIndexedIndirectCount => {
             let draw_indexed_indirect_count2 = commands.draw_indexed_indirect_count2.ok_or_else(|| {
@@ -414,7 +414,7 @@ fn record_device_address_draw(
                     1,
                 )
             };
-            unsafe { draw_indexed_indirect_count2(cmd, &info) };
+            unsafe { draw_indexed_indirect_count2(cmd, &raw const info) };
         }
         TestMode::DrawMultiIndexed => {
             return Err(TestError::InternalError(
@@ -531,8 +531,13 @@ fn run_draw_indexed(context: &Context<'_>, params: TestParams) -> TestOutcome {
     )?;
 
     // create output buffer that will be used to read rendered image
-    let output_buffer_size =
-        u64::from(render_size * render_size * map_vk_format(color_format).and_then(|f| f.pixel_size()).unwrap_or(4));
+    let output_buffer_size = u64::from(
+        render_size
+            * render_size
+            * map_vk_format(color_format)
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
+                .unwrap_or(4),
+    );
     let output_buffer = host_buffer(
         device,
         context,
@@ -812,20 +817,13 @@ fn run_draw_indexed(context: &Context<'_>, params: TestParams) -> TestOutcome {
             if (0..4).all(|c| pixel[c].abs_diff(expected_value[c]) < 2) {
                 if fragment_found {
                     log::info!(
-                        "Expected single fragment with: {:?} color, got more, second at ({}, {})",
-                        expected_value,
-                        x,
-                        y
+                        "Expected single fragment with: {expected_value:?} color, got more, second at ({x}, {y})"
                     );
                     return Ok(TestStatus::fail("Fail"));
                 } else if y < 3 && x > 5 && x < 10 {
                     fragment_found = true;
                 } else {
-                    log::info!(
-                        "Expected fragment in the middle-top of the image, got at: ({}, {})",
-                        x,
-                        y
-                    );
+                    log::info!("Expected fragment in the middle-top of the image, got at: ({x}, {y})");
                     return Ok(TestStatus::fail("Fail"));
                 }
             }
@@ -870,7 +868,7 @@ fn check_draw_indexed_support(context: &Context<'_>, params: &TestParams) -> Res
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -910,7 +908,7 @@ fn check_draw_indexed_support(context: &Context<'_>, params: &TestParams) -> Res
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if index_type_uint8_features.index_type_uint8 == vk::FALSE {
@@ -1111,7 +1109,7 @@ fn run_bind_index_buffer2(context: &Context<'_>, params: TestParams) -> TestOutc
 
     // create output buffer that will be used to read rendered image
     let pixel_size = map_vk_format(color_format)
-        .and_then(|f| f.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .ok_or_else(|| TestError::InternalError("no pixel size".to_string()))?;
     let output_buffer_size = u64::from(render_size * render_size * pixel_size);
     let output_buffer = host_buffer(
@@ -1433,7 +1431,7 @@ pub fn create_cmd_bind_index_buffer2_tests() -> TestCaseGroup {
                 oo_type: OoType::Size,
                 mode,
                 index_type,
-                use_starting_index_offset: (mode as u32) % 2 == 0,
+                use_starting_index_offset: (mode as u32).is_multiple_of(2),
                 ..Default::default()
             };
 

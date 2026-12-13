@@ -115,7 +115,7 @@ fn dynamic_scissor(first_scissor: u32, scissors: Vec<vk::Rect2D>) -> Command {
 impl Command {
     /// `getVertices`
     fn get_vertices(&self) -> Vec<[f32; 8]> {
-        let Command::QuadDraw(quad) = self else {
+        let Self::QuadDraw(quad) = self else {
             return Vec::new();
         };
         let scale_width = 2.0 / WIDTH as f32;
@@ -171,8 +171,8 @@ impl Command {
     /// `addCommands`; `offset` is the index of the command's first vertex in the vertex buffer.
     fn add_commands(&self, device: &Device, cmd_buffer: vk::CommandBuffer, offset: u32) {
         match self {
-            Command::QuadDraw(_) => unsafe { device.cmd_draw(cmd_buffer, 6, 1, offset, 0) },
-            Command::RectClear(quad) => {
+            Self::QuadDraw(_) => unsafe { device.cmd_draw(cmd_buffer, 6, 1, offset, 0) },
+            Self::RectClear(quad) => {
                 let attachment = vk::ClearAttachment {
                     aspect_mask: vk::ImageAspectFlags::COLOR,
                     color_attachment: 0,
@@ -185,7 +185,7 @@ impl Command {
                 };
                 unsafe { device.cmd_clear_attachments(cmd_buffer, &[attachment], &[rect]) };
             }
-            Command::DynamicScissor {
+            Self::DynamicScissor {
                 first_scissor,
                 scissors,
             } => unsafe { device.cmd_set_scissor(cmd_buffer, *first_scissor, scissors) },
@@ -195,7 +195,7 @@ impl Command {
     /// `getMaxScissor`
     fn get_max_scissor(&self) -> u32 {
         match self {
-            Command::DynamicScissor {
+            Self::DynamicScissor {
                 first_scissor,
                 scissors,
             } => first_scissor + scissors.len() as u32,
@@ -206,14 +206,14 @@ impl Command {
     /// `getQuad`
     fn get_quad(&self) -> Option<ColorQuad> {
         match self {
-            Command::QuadDraw(quad) | Command::RectClear(quad) => Some(*quad),
-            Command::DynamicScissor { .. } => None,
+            Self::QuadDraw(quad) | Self::RectClear(quad) => Some(*quad),
+            Self::DynamicScissor { .. } => None,
         }
     }
 
     /// `updateScissors`
     fn update_scissors(&self, mut scissors: Vec<vk::Rect2D>) -> Vec<vk::Rect2D> {
-        if let Command::DynamicScissor {
+        if let Self::DynamicScissor {
             first_scissor,
             scissors: updates,
         } = self
@@ -230,7 +230,7 @@ impl Command {
 
     /// `isScissored`
     fn is_scissored(&self) -> bool {
-        matches!(self, Command::QuadDraw(_))
+        matches!(self, Self::QuadDraw(_))
     }
 }
 
@@ -512,7 +512,7 @@ impl TestInstance for ScissorTestInstance<'_> {
                     color_target.buffer.get(),
                     WIDTH,
                     HEIGHT,
-                )
+                );
             },
         )?;
 

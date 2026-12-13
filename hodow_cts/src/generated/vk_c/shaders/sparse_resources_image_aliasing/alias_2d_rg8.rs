@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::sparse_resources::image_memory_aliasing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("alias_2d_rg8.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("alias_2d_rg8.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("alias_2d_rg8.glsl")
+} else {
+    ""
+};
 
 static SPV_ALIAS_2D_RG8_512_256_1_M0_COMP0: &[u32] = spirv_words(SPIRV_BLOB, 0, 487);
 static PROGRAMS_ALIAS_2D_RG8_512_256_1_M0: [ProgramBinary; 1] = [ProgramBinary {

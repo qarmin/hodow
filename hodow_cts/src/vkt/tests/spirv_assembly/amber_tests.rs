@@ -183,7 +183,7 @@ fn make_case(case: &AmberCase, leaf: &str) -> Box<dyn TestCase> {
     spec.extensions = tokens
         .iter()
         .filter(|token| token.starts_with("VK_"))
-        .map(|token| token.to_string())
+        .map(std::string::ToString::to_string)
         .collect();
     spec.spirv_1_3 = tokens.contains(&"VK_KHR_spirv_1_4");
 
@@ -300,12 +300,11 @@ pub fn create_spirv1p4_group() -> TestCaseGroup {
     let mut sub_groups: Vec<(&'static str, TestCaseGroup)> = Vec::new();
     for (segments, case) in all_cases().filter(|(groups, _)| groups.first() == Some(&"spirv1p4")) {
         let sub_group_name = segments[1];
-        let index = match sub_groups.iter().position(|(name, _)| *name == sub_group_name) {
-            Some(index) => index,
-            None => {
-                sub_groups.push((sub_group_name, TestCaseGroup::new(sub_group_name)));
-                sub_groups.len() - 1
-            }
+        let index = if let Some(index) = sub_groups.iter().position(|(name, _)| *name == sub_group_name) {
+            index
+        } else {
+            sub_groups.push((sub_group_name, TestCaseGroup::new(sub_group_name)));
+            sub_groups.len() - 1
         };
         sub_groups[index].1.add_child(case);
     }

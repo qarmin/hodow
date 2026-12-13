@@ -7,10 +7,16 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("g_16bit_storage_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("g_16bit_storage_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("g_16bit_storage_struct.glsl")
+} else {
+    ""
+};
 
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1360);
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1360, 408);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 1360);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 1360, 408);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,15 +30,19 @@ static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT: 
     },
 ];
 
-pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/struct_mixed_types/uniform_buffer_block_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT),
-};
+pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/struct_mixed_types/uniform_buffer_block_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_VERT),
+    };
 
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1768, 449);
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 2217, 1510);
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3727, 695);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1768, 449);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2217, 1510);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3727, 695);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +66,17 @@ static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC:
     },
 ];
 
-pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/struct_mixed_types/uniform_buffer_block_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC),
-};
+pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/struct_mixed_types/uniform_buffer_block_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSC),
+    };
 
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 4422, 599);
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 5021, 1606);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 4422, 599);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5021, 1606);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +100,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE:
     },
 ];
 
-pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/struct_mixed_types/uniform_buffer_block_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE),
-};
+pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/struct_mixed_types/uniform_buffer_block_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_TESSE),
+    };
 
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 6627, 1488);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 6627, 1488);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -112,13 +127,15 @@ static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM: 
     },
 ];
 
-pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/struct_mixed_types/uniform_buffer_block_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM),
-};
+pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/struct_mixed_types/uniform_buffer_block_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_GEOM),
+    };
 
-static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8115, 1319);
+static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8115, 1319);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -132,11 +149,12 @@ static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG: 
     },
 ];
 
-pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "16bit_storage/struct_mixed_types/uniform_buffer_block_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG),
-};
+pub static GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "16bit_storage/struct_mixed_types/uniform_buffer_block_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_16bit_storage;gen=s16mix;seed=struct_mixed_types;cap=0;sb16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_BUFFER_BLOCK_FRAG),
+    };
 
 static SPV_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9434, 1362);
 static PROGRAMS_GFX_16BIT_STORAGE_STRUCT_MIXED_TYPES_UNIFORM_VERT: [ProgramBinary; 2] = [

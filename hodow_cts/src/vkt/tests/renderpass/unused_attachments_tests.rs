@@ -83,7 +83,7 @@ fn choose_alt_ds_format(chosen_format: vk::Format) -> vk::Format {
 struct TestParams {
     /// Number of attachments specified in the pipeline and framebuffer (VUID-vkCmdDraw-colorAttachmentCount-06179).
     pipe_fb_attachment_count: u32,
-    /// Frag shader outputs. Needs to be >= pipe_fb_attachment_count.
+    /// Frag shader outputs. Needs to be >= `pipe_fb_attachment_count`.
     frag_attachment_count: u32,
 
     /// Image layers.
@@ -93,16 +93,16 @@ struct TestParams {
     /// Manual or "automatic" layer handling.
     multi_view: bool,
 
-    /// Which attachments will have VK_FORMAT_UNDEFINED in the pipeline (0 for undefined, 1 for defined).
+    /// Which attachments will have `VK_FORMAT_UNDEFINED` in the pipeline (0 for undefined, 1 for defined).
     format_mask: u32,
-    /// Which attachments will be VK_NULL_HANDLE in the framebuffer (0 for null, 1 for valid handle).
+    /// Which attachments will be `VK_NULL_HANDLE` in the framebuffer (0 for null, 1 for valid handle).
     framebuffer_mask: u32,
 
     /// Create the pipeline with a depth attachment or not.
     depth_present: bool,
-    /// Make the depth attachment have VK_FORMAT_UNDEFINED in the pipeline or not.
+    /// Make the depth attachment have `VK_FORMAT_UNDEFINED` in the pipeline or not.
     depth_defined: bool,
-    /// Make the depth attachment be VK_NULL_HANDLE in the framebuffer or not.
+    /// Make the depth attachment be `VK_NULL_HANDLE` in the framebuffer or not.
     depth_valid_handle: bool,
 
     stencil_present: bool,
@@ -111,12 +111,12 @@ struct TestParams {
 
     /// Use secondary command buffers inside the render pass.
     use_secondaries: bool,
-    /// Use the wrong format value if the image view handle is VK_NULL_HANDLE.
+    /// Use the wrong format value if the image view handle is `VK_NULL_HANDLE`.
     wrong_format_with_null_views: bool,
-    /// Ignore VUID-vkCmdDraw-colorAttachmentCount-06179 and make VkPipelineRenderingCreateInfo::colorAttachmentCount larger than
-    /// VkRenderingInfo::colorAttachmentCount.
+    /// Ignore VUID-vkCmdDraw-colorAttachmentCount-06179 and make `VkPipelineRenderingCreateInfo::colorAttachmentCount` larger than
+    /// `VkRenderingInfo::colorAttachmentCount`.
     large_pipe_att_count: bool,
-    /// make VkRenderingInfo::colorAttachmentCount larger than VkPipelineRenderingCreateInfo::colorAttachmentCount.
+    /// make `VkRenderingInfo::colorAttachmentCount` larger than `VkPipelineRenderingCreateInfo::colorAttachmentCount`.
     large_render_att_count: bool,
     extra_att_is_unused: bool,
 }
@@ -127,7 +127,7 @@ const EXTRA_PIPELINE_ATT_COUNT: u32 = 4; // Used when large_pipe_att_count is tr
 const EXTRA_RENDER_ATT_COUNT: u32 = 4; // Used when large_render_att_count is true.
 
 impl TestParams {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         pipe_fb_attachment_count: u32,
         frag_attachment_count: u32,
@@ -765,7 +765,7 @@ impl TestInstance for DynamicUnusedAttachmentsInstance<'_> {
         }
 
         if params.wrong_format_with_null_views {
-            assert!(rendering_att_infos.len() == color_pipeline_formats.len());
+            assert_eq!(rendering_att_infos.len(), color_pipeline_formats.len());
 
             // Use wrong formats when the image view is VK_NULL_HANDLE.
             for (info, format) in rendering_att_infos.iter().zip(color_pipeline_formats.iter_mut()) {
@@ -919,7 +919,7 @@ impl TestInstance for DynamicUnusedAttachmentsInstance<'_> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_color,
                         &[color_srr],
-                    )
+                    );
                 };
             }
             if let Some(image) = &ds_image {
@@ -931,7 +931,7 @@ impl TestInstance for DynamicUnusedAttachmentsInstance<'_> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_depth_stencil,
                         &[ds_srr],
-                    )
+                    );
                 };
             }
         }
@@ -1075,7 +1075,7 @@ impl TestInstance for DynamicUnusedAttachmentsInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     image.buffer.get(),
                     &[copy_region(color_srl)],
-                )
+                );
             };
         }
         if let (Some(image), Some(depth_buffer), Some(stencil_buffer)) =
@@ -1224,7 +1224,7 @@ impl TestInstance for DynamicUnusedAttachmentsInstance<'_> {
 }
 
 /// A graphics pipeline over `PipelineRenderingCreateInfo`, with no vertex input; `dynamic_states` may be left out.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn create_pipeline<'a>(
     device: &'a Device,
     layout: vk::PipelineLayout,
@@ -1465,7 +1465,9 @@ impl TestInstance for UsedThenUnusedInstance<'_> {
         )?;
 
         // The depth-enabled pipeline, if needed, does not have dynamic state, and has the depth test enabled.
-        let depth_pipeline = if !params.dynamic_depth_enable {
+        let depth_pipeline = if params.dynamic_depth_enable {
+            None
+        } else {
             Some(create_pipeline(
                 device,
                 *pipeline_layout,
@@ -1477,8 +1479,6 @@ impl TestInstance for UsedThenUnusedInstance<'_> {
                 None,
                 &mut depth_rendering_create_info,
             )?)
-        } else {
-            None
         };
 
         // Rendering information for both render passes.

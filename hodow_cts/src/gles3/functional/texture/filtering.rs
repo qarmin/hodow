@@ -81,7 +81,7 @@ fn check_format_support(context: &Context, internal_format: u32) -> Result<(), T
 }
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 fn scale_bias(v: [f32; 4], scale: [f32; 4], bias: [f32; 4]) -> [f32; 4] {

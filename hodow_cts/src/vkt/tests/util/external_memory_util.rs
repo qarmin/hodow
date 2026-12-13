@@ -614,7 +614,7 @@ pub fn create_external_buffer(
 }
 
 /// `createExternalImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn create_external_image(
     device: &Device,
     queue_family_index: u32,

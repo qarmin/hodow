@@ -682,7 +682,9 @@ impl EmptyFsInstance<'_> {
         };
 
         // create descriptor set and the compute pipeline that reads each sample
-        let compute_objects = if !test_primitive_discard {
+        let compute_objects = if test_primitive_discard {
+            None
+        } else {
             let compute_descriptor_set_layout = DescriptorSetLayoutBuilder::new()
                 .add_single_binding(vk::DescriptorType::SAMPLED_IMAGE, vk::ShaderStageFlags::COMPUTE)
                 .add_single_binding(vk::DescriptorType::STORAGE_BUFFER, vk::ShaderStageFlags::COMPUTE)
@@ -747,8 +749,6 @@ impl EmptyFsInstance<'_> {
                 compute_descriptor_set_layout,
                 comp_module,
             ))
-        } else {
-            None
         };
 
         // create query object

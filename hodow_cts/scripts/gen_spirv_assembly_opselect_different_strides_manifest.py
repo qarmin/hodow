@@ -19,7 +19,7 @@ VAR = "${SPV_*_physical_storage_buffer}"
 
 def main():
     text = (CRATE / "upstream" / SOURCE).read_text(encoding="utf-8")
-    spvasm = re.search(r'R"spirv\((.*?)\)spirv"', text, flags=re.S).group(1)
+    spvasm = re.search(r'R"spirv\((.*?)\)spirv"', text, flags=re.DOTALL).group(1)
     assert VAR in spvasm
     ext = spvasm.replace(VAR, "SPV_EXT_physical_storage_buffer")
     khr = spvasm.replace(VAR, "SPV_KHR_physical_storage_buffer")

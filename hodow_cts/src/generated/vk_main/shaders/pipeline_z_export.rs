@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::z_export_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_z_export.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_z_export.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_z_export.glsl")
+} else {
+    ""
+};
 
 static SPV_Z_EXPORT_DEPTH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 282);
 static SPV_Z_EXPORT_DEPTH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 282, 198);

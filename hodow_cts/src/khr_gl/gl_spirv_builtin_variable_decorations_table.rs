@@ -32,65 +32,145 @@ pub(super) struct Validation {
 pub(super) const VALIDATIONS: &[Validation] = &[
     Validation {
         function: ValidationFunction::Compute,
-        stages: &[
-            ValidationStage { stage: ShaderType::Compute, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/00.comp"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/00_comp.spv") },
-        ],
-        outputs: &[
-        ],
+        stages: &[ValidationStage {
+            stage: ShaderType::Compute,
+            glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/00.comp"),
+            spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/00_comp.spv"),
+        }],
+        outputs: &[],
     },
     Validation {
         function: ValidationFunction::PerVertexFrag,
         stages: &[
-            ValidationStage { stage: ShaderType::Vertex, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/10.vert"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/10_vert.spv") },
-            ValidationStage { stage: ShaderType::Fragment, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/11.frag"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/11_frag.spv") },
+            ValidationStage {
+                stage: ShaderType::Vertex,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/10.vert"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/10_vert.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Fragment,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/11.frag"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/11_frag.spv"),
+            },
         ],
-        outputs: &[
-            ValidationOutput { x: 32, y: 32, z: 0, value: 0xFF000000 },
-        ],
+        outputs: &[ValidationOutput {
+            x: 32,
+            y: 32,
+            z: 0,
+            value: 0xFF000000,
+        }],
     },
     Validation {
         function: ValidationFunction::PerVertexFrag,
         stages: &[
-            ValidationStage { stage: ShaderType::Vertex, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/20.vert"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/20_vert.spv") },
-            ValidationStage { stage: ShaderType::Fragment, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/21.frag"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/21_frag.spv") },
+            ValidationStage {
+                stage: ShaderType::Vertex,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/20.vert"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/20_vert.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Fragment,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/21.frag"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/21_frag.spv"),
+            },
         ],
-        outputs: &[
-            ValidationOutput { x: 32, y: 32, z: 0, value: 0xFF7F7F00 },
-        ],
+        outputs: &[ValidationOutput {
+            x: 32,
+            y: 32,
+            z: 0,
+            value: 0xFF7F7F00,
+        }],
     },
     Validation {
         function: ValidationFunction::PerVertexPoint,
         stages: &[
-            ValidationStage { stage: ShaderType::Vertex, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/30.vert"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/30_vert.spv") },
-            ValidationStage { stage: ShaderType::Fragment, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/31.frag"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/31_frag.spv") },
+            ValidationStage {
+                stage: ShaderType::Vertex,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/30.vert"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/30_vert.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Fragment,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/31.frag"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/31_frag.spv"),
+            },
         ],
         outputs: &[
-            ValidationOutput { x: 64, y: 64, z: 0, value: 0xFF3F0055 },
-            ValidationOutput { x: 45, y: 45, z: 0, value: 0xFF3F0000 },
-            ValidationOutput { x: 83, y: 83, z: 0, value: 0xFF3F00AA },
+            ValidationOutput {
+                x: 64,
+                y: 64,
+                z: 0,
+                value: 0xFF3F0055,
+            },
+            ValidationOutput {
+                x: 45,
+                y: 45,
+                z: 0,
+                value: 0xFF3F0000,
+            },
+            ValidationOutput {
+                x: 83,
+                y: 83,
+                z: 0,
+                value: 0xFF3F00AA,
+            },
         ],
     },
     Validation {
         function: ValidationFunction::TessellationGeometry,
         stages: &[
-            ValidationStage { stage: ShaderType::Vertex, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/40.vert"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/40_vert.spv") },
-            ValidationStage { stage: ShaderType::TessControl, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/41.tesc"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/41_tesc.spv") },
-            ValidationStage { stage: ShaderType::TessEvaluation, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/42.tese"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/42_tese.spv") },
-            ValidationStage { stage: ShaderType::Geometry, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/43.geom"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/43_geom.spv") },
-            ValidationStage { stage: ShaderType::Fragment, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/44.frag"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/44_frag.spv") },
+            ValidationStage {
+                stage: ShaderType::Vertex,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/40.vert"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/40_vert.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::TessControl,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/41.tesc"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/41_tesc.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::TessEvaluation,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/42.tese"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/42_tese.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Geometry,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/43.geom"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/43_geom.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Fragment,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/44.frag"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/44_frag.spv"),
+            },
         ],
-        outputs: &[
-            ValidationOutput { x: 48, y: 32, z: 1, value: 0xFF00FFFF },
-        ],
+        outputs: &[ValidationOutput {
+            x: 48,
+            y: 32,
+            z: 1,
+            value: 0xFF00FFFF,
+        }],
     },
     Validation {
         function: ValidationFunction::MultiSampling,
         stages: &[
-            ValidationStage { stage: ShaderType::Vertex, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/50.vert"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/50_vert.spv") },
-            ValidationStage { stage: ShaderType::Fragment, glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/51.frag"), spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/51_frag.spv") },
+            ValidationStage {
+                stage: ShaderType::Vertex,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/50.vert"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/50_vert.spv"),
+            },
+            ValidationStage {
+                stage: ShaderType::Fragment,
+                glsl: include_str!("../../shaders/gl_spirv/builtin_variable_decorations/51.frag"),
+                spirv: include_bytes!("../../shaders/gl_spirv/builtin_variable_decorations/51_frag.spv"),
+            },
         ],
-        outputs: &[
-            ValidationOutput { x: 16, y: 16, z: 0, value: 0xFF00BC00 },
-        ],
+        outputs: &[ValidationOutput {
+            x: 16,
+            y: 16,
+            z: 0,
+            value: 0xFF00BC00,
+        }],
     },
 ];

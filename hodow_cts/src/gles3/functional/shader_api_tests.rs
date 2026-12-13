@@ -83,7 +83,7 @@ impl<'gl> Shader<'gl> {
         // SAFETY: one GLint out for this struct's own name.
         unsafe {
             self.gl
-                .get_shaderiv(self.shader, glw::GL_COMPILE_STATUS, &raw mut status)
+                .get_shaderiv(self.shader, glw::GL_COMPILE_STATUS, &raw mut status);
         };
         status == GLint::from(glw::TRUE)
     }
@@ -134,7 +134,7 @@ fn compile_shader_case(case: &mut ApiCase<'_>, shader_type: ShaderType) {
     // SAFETY: one GLint out for a name this case owns.
     unsafe {
         case.gl()
-            .get_shaderiv(shader_object, glw::GL_COMPILE_STATUS, &raw mut compile_status)
+            .get_shaderiv(shader_object, glw::GL_COMPILE_STATUS, &raw mut compile_status);
     };
     if compile_status != GLint::from(glw::TRUE) {
         case.fail("Compilation failed".to_string(), "Compilation failed");
@@ -285,7 +285,7 @@ fn shader_source_replace_case(case: &mut ApiCase<'_>, shader_type: ShaderType) {
             shader.get_shader(),
             glw::GL_SHADER_SOURCE_LENGTH,
             &raw mut source_length,
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -297,7 +297,7 @@ fn shader_source_replace_case(case: &mut ApiCase<'_>, shader_type: ShaderType) {
             buffer.len() as GLsizei,
             std::ptr::null_mut(),
             buffer.as_mut_ptr(),
-        )
+        );
     };
 
     let bytes: Vec<u8> = buffer.iter().take_while(|b| **b != 0).map(|b| *b as u8).collect();
@@ -504,7 +504,7 @@ fn program_info(gl: &glw::Functions, program: GLuint) -> ProgramInfo {
                 buffer.len() as GLsizei,
                 std::ptr::null_mut(),
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         let bytes: Vec<u8> = buffer.iter().take_while(|b| **b != 0).map(|b| *b as u8).collect();
         info_log = String::from_utf8_lossy(&bytes).into_owned();
@@ -690,7 +690,7 @@ fn load_program_binary(case: &mut ApiCase<'_>, binary: &ProgramBinary, program: 
             binary.format,
             binary.data.as_ptr().cast(),
             binary.data.len() as GLsizei,
-        )
+        );
     };
     case.expect_no_error("Failed to load program binary.");
 }

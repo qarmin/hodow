@@ -1,13 +1,13 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_aarch64_neon_vslid_n_s64() -> Result<Verdict, String> {
     unsafe {
@@ -48,7 +48,8 @@ pub(super) fn test_aarch64_neon_vslid_n_s64_imm_63() -> Result<Verdict, String> 
 pub(super) fn test_aarch64_neon_vslid_n_s64_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vslid_n_s64::<31>(1i64, 2i64);
-        check_int_equality(result, 4294967297).map_err(|e| crate::cpu::with_call(e, "vslid_n_s64::<31>(1i64, 2i64)"))?;
+        check_int_equality(result, 4294967297)
+            .map_err(|e| crate::cpu::with_call(e, "vslid_n_s64::<31>(1i64, 2i64)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vslid_n_s64::<31>(rand::random::<i64>(), rand::random::<i64>());
@@ -60,7 +61,8 @@ pub(super) fn test_aarch64_neon_vslid_n_s64_imm_31() -> Result<Verdict, String> 
 pub(super) fn test_aarch64_neon_vslid_n_s64_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vslid_n_s64::<32>(1i64, 2i64);
-        check_int_equality(result, 8589934593).map_err(|e| crate::cpu::with_call(e, "vslid_n_s64::<32>(1i64, 2i64)"))?;
+        check_int_equality(result, 8589934593)
+            .map_err(|e| crate::cpu::with_call(e, "vslid_n_s64::<32>(1i64, 2i64)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vslid_n_s64::<32>(rand::random::<i64>(), rand::random::<i64>());
@@ -108,7 +110,8 @@ pub(super) fn test_aarch64_neon_vslid_n_u64_imm_63() -> Result<Verdict, String> 
 pub(super) fn test_aarch64_neon_vslid_n_u64_imm_31() -> Result<Verdict, String> {
     unsafe {
         let result = vslid_n_u64::<31>(1u64, 2u64);
-        check_int_equality(result, 4294967297).map_err(|e| crate::cpu::with_call(e, "vslid_n_u64::<31>(1u64, 2u64)"))?;
+        check_int_equality(result, 4294967297)
+            .map_err(|e| crate::cpu::with_call(e, "vslid_n_u64::<31>(1u64, 2u64)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vslid_n_u64::<31>(rand::random::<u64>(), rand::random::<u64>());
@@ -120,7 +123,8 @@ pub(super) fn test_aarch64_neon_vslid_n_u64_imm_31() -> Result<Verdict, String> 
 pub(super) fn test_aarch64_neon_vslid_n_u64_imm_32() -> Result<Verdict, String> {
     unsafe {
         let result = vslid_n_u64::<32>(1u64, 2u64);
-        check_int_equality(result, 8589934593).map_err(|e| crate::cpu::with_call(e, "vslid_n_u64::<32>(1u64, 2u64)"))?;
+        check_int_equality(result, 8589934593)
+            .map_err(|e| crate::cpu::with_call(e, "vslid_n_u64::<32>(1u64, 2u64)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vslid_n_u64::<32>(rand::random::<u64>(), rand::random::<u64>());

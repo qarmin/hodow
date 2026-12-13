@@ -13,7 +13,8 @@ from dataclasses import dataclass, field
 
 import de_random
 import ubo_cases as uc
-from ubo_cases import TYPES, VarType, array, basic, struct as struct_type
+from ubo_cases import TYPES, VarType, array, basic
+from ubo_cases import struct as struct_type
 
 MASK32 = 0xFFFFFFFF
 
@@ -62,7 +63,17 @@ FEATURE_64B = 1 << 18
 
 PREC_NAMES = {0: "", uc.PRECISION_LOW: "lowp", uc.PRECISION_MEDIUM: "mediump", uc.PRECISION_HIGH: "highp"}
 
-SCALAR_KIND = {"float": 0, "int": 1, "uint": 2, "bool": 3, "int8_t": 4, "uint8_t": 5, "int16_t": 6, "uint16_t": 7, "float16_t": 8}
+SCALAR_KIND = {
+    "float": 0,
+    "int": 1,
+    "uint": 2,
+    "bool": 3,
+    "int8_t": 4,
+    "uint8_t": 5,
+    "int16_t": 6,
+    "uint16_t": 7,
+    "float16_t": 8,
+}
 
 
 def align32(value: int, alignment: int) -> int:
@@ -237,7 +248,16 @@ def ref_layout_type(layout: Layout, block_ndx: int, base_offset: int, prefix: st
 
     if t.is_basic:
         dt = TYPES[t.basic]
-        entry = VarEntry(name=prefix, type=t.basic, array_size=1, array_stride=0, matrix_stride=0, top_size=1, top_stride=0, block_ndx=block_ndx)
+        entry = VarEntry(
+            name=prefix,
+            type=t.basic,
+            array_size=1,
+            array_stride=0,
+            matrix_stride=0,
+            top_size=1,
+            top_stride=0,
+            block_ndx=block_ndx,
+        )
         if dt.is_matrix:
             row_major = bool(flags & L_ROW_MAJOR)
             vec_size = dt.cols if row_major else dt.rows
@@ -261,7 +281,17 @@ def ref_layout_type(layout: Layout, block_ndx: int, base_offset: int, prefix: st
         elem = t.elem
         if elem.is_basic and not TYPES[elem.basic].is_matrix:
             stride = byte_size(elem.basic) if flags & L_SCALAR else base_align
-            entry = VarEntry(name=prefix + "[0]", type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=t.size, array_stride=stride, matrix_stride=0, top_size=1, top_stride=0)
+            entry = VarEntry(
+                name=prefix + "[0]",
+                type=elem.basic,
+                block_ndx=block_ndx,
+                offset=cur_offset,
+                array_size=t.size,
+                array_stride=stride,
+                matrix_stride=0,
+                top_size=1,
+                top_stride=0,
+            )
             cur_offset += stride * t.size
             layout.vars.append(entry)
         elif elem.is_basic:
@@ -271,8 +301,18 @@ def ref_layout_type(layout: Layout, block_ndx: int, base_offset: int, prefix: st
             vec_type = uc.FLOAT_VEC[vec_size]
             num_vecs = dt.rows if row_major else dt.cols
             vec_stride = byte_size(vec_type) if flags & L_SCALAR else base_align
-            entry = VarEntry(name=prefix + "[0]", type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=t.size, array_stride=vec_stride * num_vecs, matrix_stride=vec_stride,
-                             row_major=row_major, top_size=1, top_stride=0)
+            entry = VarEntry(
+                name=prefix + "[0]",
+                type=elem.basic,
+                block_ndx=block_ndx,
+                offset=cur_offset,
+                array_size=t.size,
+                array_stride=vec_stride * num_vecs,
+                matrix_stride=vec_stride,
+                row_major=row_major,
+                top_size=1,
+                top_stride=0,
+            )
             cur_offset += entry.array_stride * t.size
             layout.vars.append(entry)
         else:
@@ -287,7 +327,9 @@ def ref_layout_type(layout: Layout, block_ndx: int, base_offset: int, prefix: st
     return cur_offset - base_offset
 
 
-def ref_layout_var(layout: Layout, block_ndx: int, block_prefix: str, base_offset: int, var: BufferVar, block_flags: int) -> int:
+def ref_layout_var(
+    layout: Layout, block_ndx: int, block_prefix: str, base_offset: int, var: BufferVar, block_flags: int
+) -> int:
     t = var.type
     combined = merge_layout_flags(block_flags, var.flags)
     if t.is_array:
@@ -308,8 +350,24 @@ def ref_layout_var(layout: Layout, block_ndx: int, block_prefix: str, base_offse
 
         if elem.is_basic and not TYPES[elem.basic].is_matrix:
             elem_align = byte_alignment(elem.basic)
-            stride = byte_size(elem.basic) if block_flags & L_SCALAR else (align32(elem_align, vec4) if is_std140 else elem_align)
-            layout.vars.append(VarEntry(name=prefix, top_size=1, top_stride=0, type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=top_size, array_stride=stride, matrix_stride=0))
+            stride = (
+                byte_size(elem.basic)
+                if block_flags & L_SCALAR
+                else (align32(elem_align, vec4) if is_std140 else elem_align)
+            )
+            layout.vars.append(
+                VarEntry(
+                    name=prefix,
+                    top_size=1,
+                    top_stride=0,
+                    type=elem.basic,
+                    block_ndx=block_ndx,
+                    offset=cur_offset,
+                    array_size=top_size,
+                    array_stride=stride,
+                    matrix_stride=0,
+                )
+            )
             cur_offset += stride * top_size
         elif elem.is_basic:
             dt = TYPES[elem.basic]
@@ -318,9 +376,23 @@ def ref_layout_var(layout: Layout, block_ndx: int, block_prefix: str, base_offse
             num_vecs = dt.rows if row_major else dt.cols
             vec_type = uc.FLOAT_VEC[vec_size]
             vec_align = byte_alignment(vec_type)
-            stride = byte_size(vec_type) if block_flags & L_SCALAR else (align32(vec_align, vec4) if is_std140 else vec_align)
-            entry = VarEntry(name=prefix, top_size=1, top_stride=0, type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=top_size, array_stride=stride * num_vecs,
-                             matrix_stride=stride, row_major=row_major)
+            stride = (
+                byte_size(vec_type)
+                if block_flags & L_SCALAR
+                else (align32(vec_align, vec4) if is_std140 else vec_align)
+            )
+            entry = VarEntry(
+                name=prefix,
+                top_size=1,
+                top_stride=0,
+                type=elem.basic,
+                block_ndx=block_ndx,
+                offset=cur_offset,
+                array_size=top_size,
+                array_stride=stride * num_vecs,
+                matrix_stride=stride,
+                row_major=row_major,
+            )
             layout.vars.append(entry)
             cur_offset += entry.array_stride * top_size
         else:
@@ -406,8 +478,28 @@ class Rnd(uc.Rnd):
     pass
 
 
-FMT = {"float": "<f", "int": "<i", "uint": "<I", "bool": "<I", "int8_t": "<b", "uint8_t": "<B", "int16_t": "<h", "uint16_t": "<H", "float16_t": "<H"}
-COMP_BYTES = {"float": 4, "int": 4, "uint": 4, "bool": 4, "int8_t": 1, "uint8_t": 1, "int16_t": 2, "uint16_t": 2, "float16_t": 2}
+FMT = {
+    "float": "<f",
+    "int": "<i",
+    "uint": "<I",
+    "bool": "<I",
+    "int8_t": "<b",
+    "uint8_t": "<B",
+    "int16_t": "<h",
+    "uint16_t": "<H",
+    "float16_t": "<H",
+}
+COMP_BYTES = {
+    "float": 4,
+    "int": 4,
+    "uint": 4,
+    "bool": 4,
+    "int8_t": 1,
+    "uint8_t": 1,
+    "int16_t": 2,
+    "uint16_t": 2,
+    "float16_t": 2,
+}
 
 
 def f16_bits(value: float) -> int:
@@ -464,10 +556,14 @@ def copy_var_data(entry: VarEntry, dst: bytearray, src: bytearray, unsized: int)
             if dt.is_matrix:
                 for col in range(dt.cols):
                     for row in range(dt.rows):
-                        off = elem_off + (row * entry.matrix_stride + col * comp if entry.row_major else col * entry.matrix_stride + row * comp)
-                        dst[off:off + comp] = src[off:off + comp]
+                        off = elem_off + (
+                            row * entry.matrix_stride + col * comp
+                            if entry.row_major
+                            else col * entry.matrix_stride + row * comp
+                        )
+                        dst[off : off + comp] = src[off : off + comp]
             else:
-                dst[elem_off:elem_off + dt.size * comp] = src[elem_off:elem_off + dt.size * comp]
+                dst[elem_off : elem_off + dt.size * comp] = src[elem_off : elem_off + dt.size * comp]
 
 
 def copy_non_written(layout: Layout, src: list, dst: list, unsized: list) -> None:
@@ -484,7 +580,11 @@ def copy_non_written(layout: Layout, src: list, dst: list, unsized: list) -> Non
 
 COMPARE_BOOL = {}
 for _name, _src in uc.COMPARE_FUNCS.items():
-    _s = _src.replace("mediump float compare", "bool compare", 1).replace(" ? 1.0 : 0.0", "").replace(")*compare_", ")&&compare_")
+    _s = (
+        _src.replace("mediump float compare", "bool compare", 1)
+        .replace(" ? 1.0 : 0.0", "")
+        .replace(")*compare_", ")&&compare_")
+    )
     COMPARE_BOOL[_name] = _s
 
 
@@ -500,7 +600,13 @@ def generate_compare_funcs(interface: Interface) -> str:
 
 
 def layout_flags_fmt(flags: int) -> str:
-    bits = [(L_STD140, "std140"), (L_STD430, "std430"), (L_SCALAR, "scalar"), (L_ROW_MAJOR, "row_major"), (L_COLUMN_MAJOR, "column_major")]
+    bits = [
+        (L_STD140, "std140"),
+        (L_STD430, "std430"),
+        (L_SCALAR, "scalar"),
+        (L_ROW_MAJOR, "row_major"),
+        (L_COLUMN_MAJOR, "column_major"),
+    ]
     return ", ".join(token for bit, token in bits if flags & bit)
 
 
@@ -572,7 +678,9 @@ def read_scalar(scalar: str, data: bytes, off: int):
     return struct.unpack_from(FMT[scalar], data, off)[0]
 
 
-def imm_matrix_full(basic_type: str, matrix_stride: int, row_major: bool, single_col: bool, col_number: int, data: bytes, off: int) -> str:
+def imm_matrix_full(
+    basic_type: str, matrix_stride: int, row_major: bool, single_col: bool, col_number: int, data: bytes, off: int
+) -> str:
     dt = TYPES[basic_type]
     name = uc.FLOAT_VEC[dt.rows] if single_col else basic_type
     out = name + "("
@@ -589,7 +697,9 @@ def imm_matrix_full(basic_type: str, matrix_stride: int, row_major: bool, single
     return out + ")"
 
 
-def imm_matrix_components(basic_type: str, matrix_stride: int, row_major: bool, data: bytes, off: int, result_var: str, shader_name: str) -> str:
+def imm_matrix_components(
+    basic_type: str, matrix_stride: int, row_major: bool, data: bytes, off: int, result_var: str, shader_name: str
+) -> str:
     dt = TYPES[basic_type]
     out = ""
     for col in range(dt.cols):
@@ -690,14 +800,22 @@ class Gen:
     def array_len(self, t: VarType, block: BufferBlock, instance_ndx: int) -> int:
         return block.last_unsized[instance_ndx] if t.size == UNSIZED else t.size
 
-    def walk_compare(self, res: str, block, instance_ndx, block_ndx, var, t: VarType, path: list, matrix_load: int) -> str:
+    def walk_compare(
+        self, res: str, block, instance_ndx, block_ndx, var, t: VarType, path: list, matrix_load: int
+    ) -> str:
         if self.compare_limit < 1:
             return ""
         if t.is_array:
             n = self.array_len(t, block, instance_ndx)
-            return "".join(self.walk_compare(res, block, instance_ndx, block_ndx, var, t.elem, path + [("e", e)], LOAD_FULL_MATRIX) for e in range(first_elem_to_compare(n), n))
+            return "".join(
+                self.walk_compare(res, block, instance_ndx, block_ndx, var, t.elem, path + [("e", e)], LOAD_FULL_MATRIX)
+                for e in range(first_elem_to_compare(n), n)
+            )
         if t.is_struct:
-            return "".join(self.walk_compare(res, block, instance_ndx, block_ndx, var, m.type, path + [("m", i)], LOAD_FULL_MATRIX) for i, m in enumerate(t.struct.members))
+            return "".join(
+                self.walk_compare(res, block, instance_ndx, block_ndx, var, m.type, path + [("m", i)], LOAD_FULL_MATRIX)
+                for i, m in enumerate(t.struct.members)
+            )
         self.compare_limit -= 1
         entry = self.layout.vars[self.layout.var_index(api_name(block, var, path))]
         sname = shader_name(block, instance_ndx, var, path)
@@ -715,9 +833,15 @@ class Gen:
     def walk_write(self, block, instance_ndx, block_ndx, var, t: VarType, path: list, store: int) -> str:
         if t.is_array:
             n = self.array_len(t, block, instance_ndx)
-            return "".join(self.walk_write(block, instance_ndx, block_ndx, var, t.elem, path + [("e", e)], store) for e in range(first_elem_to_compare(n), n))
+            return "".join(
+                self.walk_write(block, instance_ndx, block_ndx, var, t.elem, path + [("e", e)], store)
+                for e in range(first_elem_to_compare(n), n)
+            )
         if t.is_struct:
-            return "".join(self.walk_write(block, instance_ndx, block_ndx, var, m.type, path + [("m", i)], store) for i, m in enumerate(t.struct.members))
+            return "".join(
+                self.walk_write(block, instance_ndx, block_ndx, var, m.type, path + [("m", i)], store)
+                for i, m in enumerate(t.struct.members)
+            )
         entry = self.layout.vars[self.layout.var_index(api_name(block, var, path))]
         sname = shader_name(block, instance_ndx, var, path)
         data = self.write_data[block_ndx]
@@ -763,7 +887,16 @@ class Gen:
         return out
 
 
-def generate_compute_shader(interface: Interface, layout: Layout, compare_data: list, write_data: list, unsized: list, matrix_load: int, store: int, phys: bool) -> str:
+def generate_compute_shader(
+    interface: Interface,
+    layout: Layout,
+    compare_data: list,
+    write_data: list,
+    unsized: list,
+    matrix_load: int,
+    store: int,
+    phys: bool,
+) -> str:
     gen = Gen(interface, layout, compare_data, write_data, unsized)
     src = "#version 450\n"
     src += "#extension GL_EXT_shader_16bit_storage : enable\n"
@@ -805,7 +938,9 @@ def generate_compute_shader(interface: Interface, layout: Layout, compare_data: 
 
 
 class Case:
-    def __init__(self, path: list, buffer_mode: int, matrix_load: int, matrix_store: int, phys: bool, big: bool = False):
+    def __init__(
+        self, path: list, buffer_mode: int, matrix_load: int, matrix_store: int, phys: bool, big: bool = False
+    ):
         self.path = path
         self.buffer_mode = buffer_mode
         self.matrix_load = matrix_load
@@ -841,7 +976,9 @@ class Case:
         generate_values(self.layout, init, self.unsized_sizes, seed ^ 0xAD2F7214)
         generate_values(self.layout, write, self.unsized_sizes, seed ^ 0x25CA4E7)
         copy_non_written(self.layout, init, write, self.unsized_sizes)
-        self.program = generate_compute_shader(self.interface, self.layout, init, write, self.unsized_sizes, self.matrix_load, self.matrix_store, self.phys)
+        self.program = generate_compute_shader(
+            self.interface, self.layout, init, write, self.unsized_sizes, self.matrix_load, self.matrix_store, self.phys
+        )
 
     def uses(self, flag: int) -> bool:
         return self.interface.uses(flag)
@@ -870,7 +1007,9 @@ def prec_flags(name: str) -> int:
     return uc.PRECISION_HIGH if uc.supports_precision(name) else 0
 
 
-def block_basic_type_case(path, type_: VarType, layout_flags: int, num_instances: int, load: int, store: int, phys: bool, readonly: bool) -> Case:
+def block_basic_type_case(
+    path, type_: VarType, layout_flags: int, num_instances: int, load: int, store: int, phys: bool, readonly: bool
+) -> Case:
     case = Case(path, BUFFERMODE_PER_BLOCK, load, store, phys)
     layout_flags = type_flags(type_, layout_flags)
     block = case.interface.alloc_block("Block")
@@ -885,7 +1024,9 @@ def block_basic_type_case(path, type_: VarType, layout_flags: int, num_instances
     return case
 
 
-def block_basic_unsized_array_case(path, element_type: VarType, array_size: int, layout_flags: int, load: int, store: int, phys: bool, readonly: bool) -> Case:
+def block_basic_unsized_array_case(
+    path, element_type: VarType, array_size: int, layout_flags: int, load: int, store: int, phys: bool, readonly: bool
+) -> Case:
     case = Case(path, BUFFERMODE_PER_BLOCK, load, store, phys)
     block = case.interface.alloc_block("Block")
     block.add_member(BufferVar("var", array(element_type, UNSIZED), ACCESS_READ | (0 if readonly else ACCESS_WRITE)))
@@ -976,7 +1117,7 @@ def single_nested_struct_array_case(path, flags, mode, num_instances, load, stor
 
 def _unsized_lengths(block: BufferBlock, num_instances: int, seed: int) -> None:
     rnd = Rnd(seed)
-    for ndx in range(num_instances if num_instances else 1):
+    for ndx in range(num_instances or 1):
         block.last_unsized[ndx] = rnd.get_int(1, 5)
 
 
@@ -1148,7 +1289,7 @@ class RandomCase(Case):
         if num_vars > 0:
             last_type = block.vars[-1].type
             if last_type.is_array and last_type.size == UNSIZED:
-                for instance_ndx in range(num_instances if num_instances else 1):
+                for instance_ndx in range(num_instances or 1):
                     block.last_unsized[instance_ndx] = rnd.get_int(1, self.max_array_length)
         self.block_ndx += 1
 
@@ -1178,7 +1319,9 @@ class RandomCase(Case):
             member_types = []
             num_members = rnd.get_int(1, self.max_struct_members)
             for _ in range(num_members):
-                member_types.append(self.generate_type(rnd, struct_depth + 1, array_depth, array_depth < self.max_array_depth, False))
+                member_types.append(
+                    self.generate_type(rnd, struct_depth + 1, array_depth, array_depth < self.max_array_depth, False)
+                )
             st = self.interface.alloc_struct("s" + gen_name("A", "Z", self.struct_ndx))
             self.struct_ndx += 1
             for ndx in range(num_members):
@@ -1195,9 +1338,32 @@ class RandomCase(Case):
         if self.features & FEATURE_8BIT_STORAGE:
             names += ["uint8_t", "int8_t"]
         if self.features & FEATURE_VECTORS:
-            names += ["vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "uvec2", "uvec3", "uvec4", "bvec2", "bvec3", "bvec4"]
+            names += [
+                "vec2",
+                "vec3",
+                "vec4",
+                "ivec2",
+                "ivec3",
+                "ivec4",
+                "uvec2",
+                "uvec3",
+                "uvec4",
+                "bvec2",
+                "bvec3",
+                "bvec4",
+            ]
             if self.features & FEATURE_16BIT_STORAGE:
-                names += ["f16vec2", "f16vec3", "f16vec4", "i16vec2", "i16vec3", "i16vec4", "u16vec2", "u16vec3", "u16vec4"]
+                names += [
+                    "f16vec2",
+                    "f16vec3",
+                    "f16vec4",
+                    "i16vec2",
+                    "i16vec3",
+                    "i16vec4",
+                    "u16vec2",
+                    "u16vec3",
+                    "u16vec4",
+                ]
             if self.features & FEATURE_8BIT_STORAGE:
                 names += ["i8vec2", "i8vec3", "i8vec4", "u8vec2", "u8vec3", "u8vec4"]
         if self.features & FEATURE_MATRICES:
@@ -1214,9 +1380,53 @@ class RandomCase(Case):
 # Tree
 # ---------------------------------------------------------------------------------------------------------------------
 
-BASIC_TYPES = ["float", "vec2", "vec3", "vec4", "int", "ivec2", "ivec3", "ivec4", "uint", "uvec2", "uvec3", "uvec4", "bool", "bvec2", "bvec3", "bvec4", "mat2", "mat3", "mat4", "mat2x3",
-               "mat2x4", "mat3x2", "mat3x4", "mat4x2", "mat4x3", "uint8_t", "u8vec2", "u8vec3", "u8vec4", "int8_t", "i8vec2", "i8vec3", "i8vec4", "uint16_t", "u16vec2", "u16vec3", "u16vec4",
-               "int16_t", "i16vec2", "i16vec3", "i16vec4", "float16_t", "f16vec2", "f16vec3", "f16vec4"]
+BASIC_TYPES = [
+    "float",
+    "vec2",
+    "vec3",
+    "vec4",
+    "int",
+    "ivec2",
+    "ivec3",
+    "ivec4",
+    "uint",
+    "uvec2",
+    "uvec3",
+    "uvec4",
+    "bool",
+    "bvec2",
+    "bvec3",
+    "bvec4",
+    "mat2",
+    "mat3",
+    "mat4",
+    "mat2x3",
+    "mat2x4",
+    "mat3x2",
+    "mat3x4",
+    "mat4x2",
+    "mat4x3",
+    "uint8_t",
+    "u8vec2",
+    "u8vec3",
+    "u8vec4",
+    "int8_t",
+    "i8vec2",
+    "i8vec3",
+    "i8vec4",
+    "uint16_t",
+    "u16vec2",
+    "u16vec3",
+    "u16vec4",
+    "int16_t",
+    "i16vec2",
+    "i16vec3",
+    "i16vec4",
+    "float16_t",
+    "f16vec2",
+    "f16vec3",
+    "f16vec4",
+]
 BASIC_TYPES_FEW = ["uint", "uvec3", "mat2x4", "uint8_t", "i8vec3"]
 LAYOUTS = [("std140", L_STD140), ("std430", L_STD430), ("scalar", L_SCALAR)]
 MATRIX_FLAGS = [("row_major", L_ROW_MAJOR), ("column_major", L_COLUMN_MAJOR)]
@@ -1245,36 +1455,106 @@ def layout_group_cases(prefix: list, phys: bool, readonly: bool) -> list:
         for tname in BASIC_TYPES:
             dt = TYPES[tname]
             if not uc.supports_precision(tname):
-                add(block_basic_type_case(path + [tname], basic(tname), lflags, 0, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+                add(
+                    block_basic_type_case(
+                        path + [tname], basic(tname), lflags, 0, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly
+                    )
+                )
             else:
                 for pname, prec in PRECISIONS:
-                    add(block_basic_type_case(path + [f"{pname}_{tname}"], basic(tname, prec), lflags, 0, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+                    add(
+                        block_basic_type_case(
+                            path + [f"{pname}_{tname}"],
+                            basic(tname, prec),
+                            lflags,
+                            0,
+                            LOAD_FULL_MATRIX,
+                            STORE_FULL_MATRIX,
+                            phys,
+                            readonly,
+                        )
+                    )
             if dt.is_matrix:
                 for mat_name, mat_flag in MATRIX_FLAGS:
                     for pname, prec in PRECISIONS:
                         for load_name, load in LOAD_TYPES:
                             for store_name, store in STORE_TYPES:
-                                add(block_basic_type_case(path + [f"{mat_name}_{pname}_{tname}{load_name}{store_name}"], basic(tname, prec), lflags | mat_flag, 0, load, store, phys, readonly))
+                                add(
+                                    block_basic_type_case(
+                                        path + [f"{mat_name}_{pname}_{tname}{load_name}{store_name}"],
+                                        basic(tname, prec),
+                                        lflags | mat_flag,
+                                        0,
+                                        load,
+                                        store,
+                                        phys,
+                                        readonly,
+                                    )
+                                )
 
     # single_basic_array
     for lname, lflags in LAYOUTS:
         path = prefix + ["single_basic_array", lname]
         for tname in BASIC_TYPES:
             dt = TYPES[tname]
-            add(block_basic_type_case(path + [tname], array(basic(tname, prec_flags(tname)), 3), lflags, 0, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+            add(
+                block_basic_type_case(
+                    path + [tname],
+                    array(basic(tname, prec_flags(tname)), 3),
+                    lflags,
+                    0,
+                    LOAD_FULL_MATRIX,
+                    STORE_FULL_MATRIX,
+                    phys,
+                    readonly,
+                )
+            )
             if dt.is_matrix:
                 for mat_name, mat_flag, load_name, load, store_name, store in matrix_variants():
-                    add(block_basic_type_case(path + [f"{mat_name}_{tname}{load_name}{store_name}"], array(basic(tname, H), 3), lflags | mat_flag, 0, load, store, phys, readonly))
+                    add(
+                        block_basic_type_case(
+                            path + [f"{mat_name}_{tname}{load_name}{store_name}"],
+                            array(basic(tname, H), 3),
+                            lflags | mat_flag,
+                            0,
+                            load,
+                            store,
+                            phys,
+                            readonly,
+                        )
+                    )
 
     # basic_unsized_array
     for lname, lflags in LAYOUTS:
         path = prefix + ["basic_unsized_array", lname]
         for tname in BASIC_TYPES:
             dt = TYPES[tname]
-            add(block_basic_unsized_array_case(path + [tname], basic(tname, prec_flags(tname)), 19, lflags, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+            add(
+                block_basic_unsized_array_case(
+                    path + [tname],
+                    basic(tname, prec_flags(tname)),
+                    19,
+                    lflags,
+                    LOAD_FULL_MATRIX,
+                    STORE_FULL_MATRIX,
+                    phys,
+                    readonly,
+                )
+            )
             if dt.is_matrix:
                 for mat_name, mat_flag, load_name, load, store_name, store in matrix_variants():
-                    add(block_basic_unsized_array_case(path + [f"{mat_name}_{tname}{load_name}{store_name}"], basic(tname, H), 19, lflags | mat_flag, load, store, phys, readonly))
+                    add(
+                        block_basic_unsized_array_case(
+                            path + [f"{mat_name}_{tname}{load_name}{store_name}"],
+                            basic(tname, H),
+                            19,
+                            lflags | mat_flag,
+                            load,
+                            store,
+                            phys,
+                            readonly,
+                        )
+                    )
 
     # basic_unsized_array_64b
     for lname, lflags in LAYOUTS:
@@ -1295,20 +1575,57 @@ def layout_group_cases(prefix: list, phys: bool, readonly: bool) -> list:
                             t = array(t, size)
                         return t
 
-                    add(block_basic_type_case(path + [tname], full_type(prec_flags(tname)), lflags, 0, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+                    add(
+                        block_basic_type_case(
+                            path + [tname],
+                            full_type(prec_flags(tname)),
+                            lflags,
+                            0,
+                            LOAD_FULL_MATRIX,
+                            STORE_FULL_MATRIX,
+                            phys,
+                            readonly,
+                        )
+                    )
                     if dt.is_matrix:
                         for mat_name, mat_flag, load_name, load, store_name, store in matrix_variants():
-                            add(block_basic_type_case(path + [f"{mat_name}_{tname}{load_name}{store_name}"], full_type(prec_flags(tname)), lflags | mat_flag, 0, load, store, phys, readonly))
+                            add(
+                                block_basic_type_case(
+                                    path + [f"{mat_name}_{tname}{load_name}{store_name}"],
+                                    full_type(prec_flags(tname)),
+                                    lflags | mat_flag,
+                                    0,
+                                    load,
+                                    store,
+                                    phys,
+                                    readonly,
+                                )
+                            )
 
         for lname, lflags in LAYOUTS:
             path = prefix + ["3_level_unsized_array", lname]
             for tname in BASIC_TYPES:
                 dt = TYPES[tname]
                 child = array(array(basic(tname, prec_flags(tname)), 2), 4)
-                add(block_basic_unsized_array_case(path + [tname], child, 3, lflags, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+                add(
+                    block_basic_unsized_array_case(
+                        path + [tname], child, 3, lflags, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly
+                    )
+                )
                 if dt.is_matrix:
                     for mat_name, mat_flag, load_name, load, store_name, store in matrix_variants():
-                        add(block_basic_unsized_array_case(path + [f"{mat_name}_{tname}{load_name}{store_name}"], child, 3, lflags | mat_flag, load, store, phys, readonly))
+                        add(
+                            block_basic_unsized_array_case(
+                                path + [f"{mat_name}_{tname}{load_name}{store_name}"],
+                                child,
+                                3,
+                                lflags | mat_flag,
+                                load,
+                                store,
+                                phys,
+                                readonly,
+                            )
+                        )
 
     # struct families
     def struct_family(group, factory, with_readonly=False, only_not_readonly=True):
@@ -1324,7 +1641,18 @@ def layout_group_cases(prefix: list, phys: bool, readonly: bool) -> list:
                     for load_name, load in LOAD_TYPES:
                         for store_name, store in STORE_TYPES:
                             extra = (readonly,) if with_readonly else ()
-                            add(factory(path + [base + load_name + store_name], lflags, mode, 3 if is_array else 0, load, store, phys, *extra))
+                            add(
+                                factory(
+                                    path + [base + load_name + store_name],
+                                    lflags,
+                                    mode,
+                                    3 if is_array else 0,
+                                    load,
+                                    store,
+                                    phys,
+                                    *extra,
+                                )
+                            )
 
     struct_family("single_struct", single_struct_case, with_readonly=True, only_not_readonly=False)
     struct_family("single_struct_array", single_struct_array_case)
@@ -1339,12 +1667,37 @@ def layout_group_cases(prefix: list, phys: bool, readonly: bool) -> list:
             path = prefix + ["instance_array_basic_type", lname]
             for tname in BASIC_TYPES:
                 dt = TYPES[tname]
-                add(block_basic_type_case(path + [tname], basic(tname, prec_flags(tname)), lflags, 3, LOAD_FULL_MATRIX, STORE_FULL_MATRIX, phys, readonly))
+                add(
+                    block_basic_type_case(
+                        path + [tname],
+                        basic(tname, prec_flags(tname)),
+                        lflags,
+                        3,
+                        LOAD_FULL_MATRIX,
+                        STORE_FULL_MATRIX,
+                        phys,
+                        readonly,
+                    )
+                )
                 if dt.is_matrix:
                     for mat_name, mat_flag, load_name, load, store_name, store in matrix_variants():
-                        add(block_basic_type_case(path + [f"{mat_name}_{tname}{load_name}{store_name}"], basic(tname, H), lflags | mat_flag, 3, load, store, phys, readonly))
+                        add(
+                            block_basic_type_case(
+                                path + [f"{mat_name}_{tname}{load_name}{store_name}"],
+                                basic(tname, H),
+                                lflags | mat_flag,
+                                3,
+                                load,
+                                store,
+                                phys,
+                                readonly,
+                            )
+                        )
 
-        for group, factory in (("multi_basic_types", multi_basic_types_case), ("multi_nested_struct", multi_nested_struct_case)):
+        for group, factory in (
+            ("multi_basic_types", multi_basic_types_case),
+            ("multi_nested_struct", multi_nested_struct_case),
+        ):
             for mode_name, mode in BUFFER_MODES:
                 path = prefix + [group, mode_name]
                 for lname, lflags in LAYOUTS:
@@ -1352,13 +1705,35 @@ def layout_group_cases(prefix: list, phys: bool, readonly: bool) -> list:
                         base = lname + ("_instance_array" if is_array else "")
                         for load_name, load in LOAD_TYPES:
                             for store_name, store in STORE_TYPES:
-                                add(factory(path + [base + load_name + store_name], lflags, lflags, mode, 3 if is_array else 0, load, store, phys))
+                                add(
+                                    factory(
+                                        path + [base + load_name + store_name],
+                                        lflags,
+                                        lflags,
+                                        mode,
+                                        3 if is_array else 0,
+                                        load,
+                                        store,
+                                        phys,
+                                    )
+                                )
                 if group == "multi_basic_types":
                     for is_array in (0, 1):
                         base = "relaxed_block" + ("_instance_array" if is_array else "")
                         for load_name, load in LOAD_TYPES:
                             for store_name, store in STORE_TYPES:
-                                add(factory(path + [base + load_name + store_name], L_RELAXED, L_RELAXED, mode, 3 if is_array else 0, load, store, phys))
+                                add(
+                                    factory(
+                                        path + [base + load_name + store_name],
+                                        L_RELAXED,
+                                        L_RELAXED,
+                                        mode,
+                                        3 if is_array else 0,
+                                        load,
+                                        store,
+                                        phys,
+                                    )
+                                )
 
         add_random(prefix, phys, cases)
     return cases
@@ -1375,10 +1750,34 @@ def add_random(prefix: list, phys: bool, cases: list) -> None:
     unsized = FEATURE_UNSIZED_ARRAYS
     mat_flags = FEATURE_MATRIX_LAYOUT
     everything = (1 << 19) - 1
-    all_but_relaxed = everything & ~FEATURE_RELAXED_LAYOUT & ~FEATURE_16BIT_STORAGE & ~FEATURE_8BIT_STORAGE & ~FEATURE_SCALAR_LAYOUT & ~FEATURE_DESCRIPTOR_INDEXING & ~FEATURE_64B
+    all_but_relaxed = (
+        everything
+        & ~FEATURE_RELAXED_LAYOUT
+        & ~FEATURE_16BIT_STORAGE
+        & ~FEATURE_8BIT_STORAGE
+        & ~FEATURE_SCALAR_LAYOUT
+        & ~FEATURE_DESCRIPTOR_INDEXING
+        & ~FEATURE_64B
+    )
     all_relaxed = FEATURE_VECTORS | FEATURE_RELAXED_LAYOUT | FEATURE_INSTANCE_ARRAYS
-    all_scalar = everything & ~FEATURE_RELAXED_LAYOUT & ~all_std & ~FEATURE_16BIT_STORAGE & ~FEATURE_8BIT_STORAGE & ~FEATURE_DESCRIPTOR_INDEXING & ~FEATURE_64B
-    descriptor_indexing = all_std | FEATURE_RELAXED_LAYOUT | FEATURE_SCALAR_LAYOUT | FEATURE_DESCRIPTOR_INDEXING | all_basic | unused | mat_flags
+    all_scalar = (
+        everything
+        & ~FEATURE_RELAXED_LAYOUT
+        & ~all_std
+        & ~FEATURE_16BIT_STORAGE
+        & ~FEATURE_8BIT_STORAGE
+        & ~FEATURE_DESCRIPTOR_INDEXING
+        & ~FEATURE_64B
+    )
+    descriptor_indexing = (
+        all_std
+        | FEATURE_RELAXED_LAYOUT
+        | FEATURE_SCALAR_LAYOUT
+        | FEATURE_DESCRIPTOR_INDEXING
+        | all_basic
+        | unused
+        | mat_flags
+    )
     pb = BUFFERMODE_PER_BLOCK
 
     for i in range(3):
@@ -1397,9 +1796,21 @@ def add_random(prefix: list, phys: bool, cases: list) -> None:
             ("arrays_of_arrays", pb, full | unsized | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS, 25, 950),
             ("basic_instance_arrays", pb, full | unsized | FEATURE_INSTANCE_ARRAYS, 25, 75),
             ("nested_structs", pb, full | unsized | FEATURE_STRUCTS, 25, 100),
-            ("nested_structs_arrays", pb, full | unsized | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS, 25, 150),
+            (
+                "nested_structs_arrays",
+                pb,
+                full | unsized | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS,
+                25,
+                150,
+            ),
             ("nested_structs_instance_arrays", pb, full | unsized | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS, 25, 125),
-            ("nested_structs_arrays_instance_arrays", pb, full | unsized | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS | FEATURE_INSTANCE_ARRAYS, 25, 175),
+            (
+                "nested_structs_arrays_instance_arrays",
+                pb,
+                full | unsized | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS | FEATURE_INSTANCE_ARRAYS,
+                25,
+                175,
+            ),
             ("all_per_block_buffers", pb, s8 | s16 | all_but_relaxed, 50, 200),
             ("all_shared_buffer", BUFFERMODE_SINGLE, s8 | s16 | all_but_relaxed, 50, 250),
             ("relaxed", BUFFERMODE_SINGLE, s8 | s16 | all_relaxed, 100, de_int32_hash(313)),

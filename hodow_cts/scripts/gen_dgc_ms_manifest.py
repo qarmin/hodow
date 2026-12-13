@@ -127,13 +127,7 @@ def sample_id_frag(use_sample_id):
     )
 
 
-SPARSE_VERT = (
-    "#version 460\n"
-    "layout (location=0) in vec4 inPos;\n"
-    "void main (void) {\n"
-    "    gl_Position = inPos;\n"
-    "}\n"
-)
+SPARSE_VERT = "#version 460\nlayout (location=0) in vec4 inPos;\nvoid main (void) {\n    gl_Position = inPos;\n}\n"
 
 SPARSE_FRAG = (
     "#version 460\n"
@@ -153,7 +147,14 @@ ROBUST_VERT = (
     "}\n"
 )
 
-FILES = {"ms_robust_vert.vert": ROBUST_VERT, "ms_sparse_vert.vert": SPARSE_VERT, "ms_sparse_frag.frag": SPARSE_FRAG, "ms_vert.vert": VERT, "ms_sample_id_fragN.frag": sample_id_frag(False), "ms_sample_id_fragY.frag": sample_id_frag(True)}
+FILES = {
+    "ms_robust_vert.vert": ROBUST_VERT,
+    "ms_sparse_vert.vert": SPARSE_VERT,
+    "ms_sparse_frag.frag": SPARSE_FRAG,
+    "ms_vert.vert": VERT,
+    "ms_sample_id_fragN.frag": sample_id_frag(False),
+    "ms_sample_id_fragY.frag": sample_id_frag(True),
+}
 CASES = []
 
 

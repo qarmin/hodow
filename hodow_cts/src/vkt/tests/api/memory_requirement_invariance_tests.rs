@@ -61,7 +61,7 @@ enum TestType {
 }
 
 /// `formats::allFormats`, in upstream's order: the core formats, with the two
-/// VK_KHR_maintenance5 ones slotted in after `A1R5G5B5_UNORM_PACK16`, then the YCbCr formats,
+/// `VK_KHR_maintenance5` ones slotted in after `A1R5G5B5_UNORM_PACK16`, then the YCbCr formats,
 /// the ASTC HDR formats, the YCbCr 2-plane 444 formats and the 4444 formats.
 pub fn all_formats() -> Vec<vk::Format> {
     let mut formats = Vec::new();
@@ -450,7 +450,11 @@ impl<'a> TestInstance for InvarianceInstance<'a> {
         );
         log::info!(
             "Using memory types: {}",
-            memory_types.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(" ")
+            memory_types
+                .iter()
+                .map(std::string::ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(" ")
         );
 
         if memory_types.is_empty() {
@@ -556,7 +560,7 @@ fn make_buffer<'a>(vk: &'a Device, create_info: &vk::BufferCreateInfo) -> Result
     Ok(Unique::new(vk, buffer))
 }
 
-/// `vkGetDeviceBufferMemoryRequirements`, from core 1.3 or from VK_KHR_maintenance4 as the device has it.
+/// `vkGetDeviceBufferMemoryRequirements`, from core 1.3 or from `VK_KHR_maintenance4` as the device has it.
 fn get_device_buffer_memory_requirements(
     context: &Context<'_>,
     info: &vk::DeviceBufferMemoryRequirements,
@@ -570,7 +574,7 @@ fn get_device_buffer_memory_requirements(
     }
 }
 
-/// `vkGetDeviceImageMemoryRequirements`, from core 1.3 or from VK_KHR_maintenance4 as the device has it.
+/// `vkGetDeviceImageMemoryRequirements`, from core 1.3 or from `VK_KHR_maintenance4` as the device has it.
 fn get_device_image_memory_requirements(
     context: &Context<'_>,
     info: &vk::DeviceImageMemoryRequirements,
@@ -696,7 +700,7 @@ impl TestInstance for AlignmentMatchingInstance<'_> {
             let buffer_mem_info = vk::DeviceBufferMemoryRequirements {
                 s_type: vk::StructureType::DEVICE_BUFFER_MEMORY_REQUIREMENTS,
                 next: std::ptr::null(),
-                create_info: &buffer_create_info,
+                create_info: &raw const buffer_create_info,
             };
             get_device_buffer_memory_requirements(context, &buffer_mem_info, &mut requirements2[1]);
 
@@ -751,7 +755,7 @@ impl TestInstance for AlignmentMatchingInstance<'_> {
             let image_mem_info = vk::DeviceImageMemoryRequirements {
                 s_type: vk::StructureType::DEVICE_IMAGE_MEMORY_REQUIREMENTS,
                 next: std::ptr::null(),
-                create_info: &image_create_info,
+                create_info: &raw const image_create_info,
                 plane_aspect: vk::ImageAspectFlags::empty(),
             };
             get_device_image_memory_requirements(context, &image_mem_info, &mut requirements2[1]);

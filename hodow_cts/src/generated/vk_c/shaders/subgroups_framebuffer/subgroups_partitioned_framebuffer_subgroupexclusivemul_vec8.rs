@@ -6,28 +6,35 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_framebuffer_subgroupexclusivemul_vec8.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_partitioned_framebuffer_subgroupexclusivemul_vec8.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_framebuffer_subgroupexclusivemul_vec8.glsl")
 } else {
     ""
 };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1964);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 3025),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 1964);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 3025),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_vertex",
-    spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_vertex",
+        spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 1964, 2098);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 4062, 2118);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1964, 2098);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4062, 2118);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +48,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_tess_eval",
-    spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_tess_eval",
+        spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 6180, 2151);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 8331, 2184);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 6180, 2151);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8331, 2184);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +74,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_tess_control",
-    spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_tess_control",
+        spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 10515, 2040);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 12555, 2064);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 10515, 2040);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12555, 2064);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,27 +100,33 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOM
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_geometry",
-    spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int8_t_geometry",
+        spec: "feature=partitioned;type=i8;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14619, 1944);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 21719, 3044),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14619, 1944);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 21719, 3044),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_vertex",
-    spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_vertex",
+        spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 16563, 2078);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 18641, 2098);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16563, 2078);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 18641, 2098);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +140,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_tess_eval",
-    spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_tess_eval",
+        spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 20739, 2131);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 22870, 2164);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 20739, 2131);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 22870, 2164);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +166,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_tess_control",
-    spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_tess_control",
+        spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 25034, 2020);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 27054, 2044);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 25034, 2020);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 27054, 2044);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +192,35 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEO
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_geometry",
-    spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint8_t_geometry",
+        spec: "feature=partitioned;type=u8;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT8_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 29098, 1957);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 43571, 3045),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 29098, 1957);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 43571, 3045),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_vertex",
-    spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_vertex",
+        spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 31055, 2091);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 33146, 2111);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31055, 2091);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 33146, 2111);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +234,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_tess_eval",
-    spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_tess_eval",
+        spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 35257, 2144);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 37401, 2177);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 35257, 2144);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 37401, 2177);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +260,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_tess_control",
-    spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_tess_control",
+        spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 39578, 2033);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 41611, 2057);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 39578, 2033);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 41611, 2057);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,27 +286,35 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEO
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_geometry",
-    spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int16_t_geometry",
+        spec: "feature=partitioned;type=i16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 43668, 1937);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 65430, 3064),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 43668, 1937);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 65430, 3064),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_vertex",
-    spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_vertex",
+        spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 45605, 2071);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 47676, 2091);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45605, 2071);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 47676, 2091);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -269,14 +328,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_tess_eval",
-    spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_tess_eval",
+        spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 49767, 2124);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 51891, 2157);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 49767, 2124);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 51891, 2157);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +354,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_tess_control",
-    spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_tess_control",
+        spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 54048, 2013);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 56061, 2037);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 54048, 2013);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 56061, 2037);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -311,27 +380,34 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_geometry",
-    spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint16_t_geometry",
+        spec: "feature=partitioned;type=u16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 58098, 1900);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 58098, 1900);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 87422, 2905),
 }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_vertex",
-    spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_vertex",
+        spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 59998, 2034);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 62032, 2054);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59998, 2034);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 62032, 2054);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +421,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EV
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_tess_eval",
-    spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_tess_eval",
+        spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_EVAL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 64086, 2087);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 66173, 2120);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 64086, 2087);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 66173, 2120);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +445,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CO
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_tess_control",
-    spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_tess_control",
+        spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 68293, 1976);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 70269, 2000);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 68293, 1976);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 70269, 2000);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,27 +471,33 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETR
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_geometry",
-    spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int_geometry",
+        spec: "feature=partitioned;type=i32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT_GEOMETRY),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 72269, 1884);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 108301, 2924),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 72269, 1884);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 108301, 2924),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_vertex",
-    spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_vertex",
+        spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 74153, 2018);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 76171, 2038);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74153, 2018);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 76171, 2038);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -421,14 +511,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_E
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_tess_eval",
-    spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_tess_eval",
+        spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 78209, 2071);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 80280, 2104);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 78209, 2071);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 80280, 2104);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +535,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_C
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_tess_control",
-    spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_tess_control",
+        spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 82384, 1960);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 84344, 1984);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 82384, 1960);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 84344, 1984);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -463,27 +561,33 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMET
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_geometry",
-    spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint_geometry",
+        spec: "feature=partitioned;type=u32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT_GEOMETRY),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 86328, 1956);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 129313, 3045),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 86328, 1956);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 129313, 3045),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_vertex",
-    spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_vertex",
+        spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 88284, 2090);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 90374, 2110);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88284, 2090);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 90374, 2110);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -497,14 +601,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_tess_eval",
-    spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_tess_eval",
+        spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 92484, 2143);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 94627, 2176);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 92484, 2143);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 94627, 2176);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +627,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TES
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_tess_control",
-    spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_tess_control",
+        spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 96803, 2032);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 98835, 2056);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 96803, 2032);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 98835, 2056);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -539,27 +653,35 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEO
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_geometry",
-    spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_int64_t_geometry",
+        spec: "feature=partitioned;type=i64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_INT64_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100891, 1936);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 151172, 3064),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 100891, 1936);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 151172, 3064),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_vertex",
-    spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_vertex",
+        spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 102827, 2070);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 104897, 2090);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102827, 2070);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 104897, 2090);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -573,14 +695,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_tess_eval",
-    spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_tess_eval",
+        spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 106987, 2123);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 109110, 2156);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 106987, 2123);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 109110, 2156);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +721,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_tess_control",
-    spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_tess_control",
+        spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 111266, 2012);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 113278, 2036);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 111266, 2012);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 113278, 2036);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -615,27 +747,37 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GE
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_geometry",
-    spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_uint64_t_geometry",
+        spec: "feature=partitioned;type=u64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_UINT64_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 115314, 2271);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 173164, 3533),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 115314, 2271);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 173164, 3533),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_vertex",
-    spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_vertex",
+        spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 117585, 2405);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 119990, 2425);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117585, 2405);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 119990, 2425);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -649,14 +791,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_T
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_tess_eval",
-    spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_tess_eval",
+        spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 122415, 2458);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 124873, 2491);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 122415, 2458);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 124873, 2491);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +817,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_T
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_tess_control",
-    spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_tess_control",
+        spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 127364, 2347);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 129711, 2371);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 127364, 2347);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 129711, 2371);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -691,27 +843,35 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_G
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_geometry",
-    spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float16_t_geometry",
+        spec: "feature=partitioned;type=f16;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 132082, 2206);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 198439, 3426),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 132082, 2206);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 198439, 3426),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_vertex",
-    spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_vertex",
+        spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 134288, 2344);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 136632, 2364);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134288, 2344);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 136632, 2364);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,14 +885,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_tess_eval",
-    spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_tess_eval",
+        spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_EVAL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 138996, 2393);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 141389, 2426);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 138996, 2393);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 141389, 2426);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -746,14 +909,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_tess_control",
-    spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_tess_control",
+        spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 143815, 2286);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 146101, 2310);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 143815, 2286);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 146101, 2310);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,27 +935,33 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOME
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_geometry",
-    spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_float_geometry",
+        spec: "feature=partitioned;type=f32;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_FLOAT_GEOMETRY),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 148411, 2244);
-static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 222965, 3452),
-}];
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 148411, 2244);
+static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 222965, 3452),
+    }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_vertex",
-    spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_vertex",
+        spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 150655, 2378);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 153033, 2398);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 150655, 2378);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 153033, 2398);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -801,14 +975,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_tess_eval",
-    spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_tess_eval",
+        spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 155431, 2431);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 157862, 2464);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 155431, 2431);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 157862, 2464);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +1001,19 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_tess_control",
-    spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_tess_control",
+        spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 160326, 2320);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 162646, 2344);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 160326, 2320);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 162646, 2344);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -843,8 +1027,9 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOM
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_geometry",
-    spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemul_vec8_double_geometry",
+        spec: "feature=partitioned;type=f64;comps=8;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMUL_VEC8_DOUBLE_GEOMETRY),
+    };

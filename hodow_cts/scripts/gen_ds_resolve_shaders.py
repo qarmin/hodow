@@ -81,13 +81,7 @@ FRAG_DEPTH = (
 )
 
 FRAG_STENCIL_SAMPLE_MASK = (
-    "#version 450\n"
-    "precision highp float;\n"
-    "precision highp int;\n"
-    "void main (void)\n"
-    "{\n"
-    "  gl_FragDepth = 0.5;\n"
-    "}\n"
+    "#version 450\nprecision highp float;\nprecision highp int;\nvoid main (void)\n{\n  gl_FragDepth = 0.5;\n}\n"
 )
 
 FRAG_STENCIL = (
@@ -170,7 +164,9 @@ def main() -> int:
         ]
         for name, stage, source in programs:
             (SRC_DIR / f"{case_name}_{name}.{stage}").write_text(source)
-            lines.append(f'    {{ name = "{name}", template = "renderpass/generated/{case_name}_{name}.{stage}", stage = "{stage}" }},')
+            lines.append(
+                f'    {{ name = "{name}", template = "renderpass/generated/{case_name}_{name}.{stage}", stage = "{stage}" }},'
+            )
         lines += ["]"]
         total += len(programs)
     lines += [""]

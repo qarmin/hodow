@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::bfloat16_constant_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_bfloat16_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_bfloat16_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_bfloat16_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_COMPUTEBF16_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 574);
 static PROGRAMS_COMPUTEBF16: [ProgramBinary; 1] = [ProgramBinary {

@@ -26,7 +26,7 @@ CASES = [
 
 def main():
     text = (CRATE / "upstream" / SOURCE).read_text(encoding="utf-8")
-    programs = re.findall(r'R"\((.*?)\)"\)', text, flags=re.S)
+    programs = re.findall(r'R"\((.*?)\)"\)', text, flags=re.DOTALL)
     assert len(programs) == 3, len(programs)
     out = [
         "# Shader manifest for dEQP-VK.spirv_assembly.instruction.compute.physical_storage_buffer.*\n#\n"

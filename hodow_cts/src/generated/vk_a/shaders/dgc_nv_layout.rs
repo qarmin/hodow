@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::nv_compute_layout_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_nv_layout.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_nv_layout.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_nv_layout.glsl")
+} else {
+    ""
+};
 
 static SPV_NV_LAYOUT_PUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 512);
 static PROGRAMS_NV_LAYOUT_PUSH: [ProgramBinary; 1] = [ProgramBinary {

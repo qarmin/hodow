@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::legacy_vertex_attributes_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_legacy_vertex_attributes.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_legacy_vertex_attributes.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_legacy_vertex_attributes.glsl")
+} else {
+    ""
+};
 
 static SPV_LEGACY_ATTR_FLOAT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 221);
 static SPV_LEGACY_ATTR_FLOAT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 221, 245);

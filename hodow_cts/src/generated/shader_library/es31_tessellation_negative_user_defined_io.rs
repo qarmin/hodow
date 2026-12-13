@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -152,7 +155,20 @@ static C1: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S1), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S1),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -168,7 +184,20 @@ static C2: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S5), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S5),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -184,7 +213,20 @@ static C3: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S6), (ShaderType::TessEvaluation, S7), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S6),
+                (ShaderType::TessEvaluation, S7),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -200,7 +242,20 @@ static C4: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S8), (ShaderType::TessEvaluation, S7), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S8),
+                (ShaderType::TessEvaluation, S7),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -216,7 +271,20 @@ static C5: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S9), (ShaderType::TessEvaluation, S10), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S9),
+                (ShaderType::TessEvaluation, S10),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -228,4 +296,7 @@ static ROOT_CHILDREN: [Node; 5] = [
     Node::Case(&C5),
 ];
 
-pub static ROOT: Group = Group { name: r#"es31"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"es31"#,
+    children: &ROOT_CHILDREN,
+};

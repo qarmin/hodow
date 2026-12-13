@@ -9,7 +9,10 @@ reported group counts as not ported. Groups ported since the report was taken ca
 
 Usage: vk_static_gap.py [--cov tmp/cov.txt] [--extra <file>] [--range a-m] [--depth 3] [--out tmp/vk_gap_A.md]
 """
-import argparse, collections, re
+
+import argparse
+import collections
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -51,41 +54,48 @@ for f in sorted(MP.rglob("*.txt")):
             cases.append(l)
 
 lo, hi = a.range.split("-")
+
+
 def in_range(top):
     return lo <= top[0] <= hi
+
 
 total = collections.Counter()
 zero = collections.Counter()
 for c in cases:
     parts = c.split(".")
-    key = ".".join(parts[:1 + a.depth])
+    key = ".".join(parts[: 1 + a.depth])
     total[key] += 1
 covered_in = collections.Counter()
 for g, (p, t) in cov.items():
     parts = g.split(".")
-    covered_in[".".join(parts[:1 + a.depth])] += p
+    covered_in[".".join(parts[: 1 + a.depth])] += p
 for g, n in extra.items():
-    covered_in[".".join(g.split(".")[:1 + a.depth])] += n
+    covered_in[".".join(g.split(".")[: 1 + a.depth])] += n
 
-top_tot = collections.Counter(); top_port = collections.Counter()
+top_tot = collections.Counter()
+top_port = collections.Counter()
 rows = []
 for k, t in total.items():
     top = k.split(".")[1]
     p = min(covered_in.get(k, 0), t)
-    top_tot[top] += t; top_port[top] += p
+    top_tot[top] += t
+    top_port[top] += p
     if in_range(top):
         rows.append((t - p, t, p, k))
 rows.sort(reverse=True)
 out = []
-all_t = sum(top_tot.values()); all_p = sum(top_port.values())
-rt = sum(v for k, v in top_tot.items() if in_range(k)); rp = sum(v for k, v in top_port.items() if in_range(k))
+all_t = sum(top_tot.values())
+all_p = sum(top_port.values())
+rt = sum(v for k, v in top_tot.items() if in_range(k))
+rp = sum(v for k, v in top_port.items() if in_range(k))
 out.append(f"# dEQP-VK gap (cov report {a.cov}, extra credits {len(extra)})\n")
-out.append(f"overall ported {all_p}/{all_t} = {100*all_p/all_t:.2f}%")
-out.append(f"partition [{a.range}] ported {rp}/{rt} = {100*rp/max(rt,1):.2f}%, missing {rt-rp}\n")
+out.append(f"overall ported {all_p}/{all_t} = {100 * all_p / all_t:.2f}%")
+out.append(f"partition [{a.range}] ported {rp}/{rt} = {100 * rp / max(rt, 1):.2f}%, missing {rt - rp}\n")
 out.append("## per top-level group\n")
 for k in sorted(top_tot):
     if in_range(k):
-        out.append(f"- {k}: {top_port[k]}/{top_tot[k]} missing {top_tot[k]-top_port[k]}")
+        out.append(f"- {k}: {top_port[k]}/{top_tot[k]} missing {top_tot[k] - top_port[k]}")
 out.append(f"\n## per depth-{a.depth} group, sorted by missing\n")
 for m, t, p, k in rows:
     if m > 0:

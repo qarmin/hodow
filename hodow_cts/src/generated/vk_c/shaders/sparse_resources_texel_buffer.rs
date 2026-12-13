@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::buffer_texel_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_texel_buffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_texel_buffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_texel_buffer.glsl")
+} else {
+    ""
+};
 
 static SPV_TEXEL_UNIFORM_SPARSE_FETCH_R32_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 257);
 static PROGRAMS_TEXEL_UNIFORM_SPARSE_FETCH_R32: [ProgramBinary; 1] = [ProgramBinary {

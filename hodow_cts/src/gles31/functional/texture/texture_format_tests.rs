@@ -66,7 +66,7 @@ pub(super) fn cube_face_from_ndx(ndx: i32) -> CubeFace {
 }
 
 /// The quad program `TextureRenderer::renderQuad` builds for `TEXTURETYPE_CUBE_ARRAY`.
-pub(super) fn cube_array_quad_program<'gl>(context: &'gl Context, sampler_type: SamplerType) -> ShaderProgram<'gl> {
+pub(super) fn cube_array_quad_program(context: &Context, sampler_type: SamplerType) -> ShaderProgram<'_> {
     let (prefix, conversion) = match sampler_type {
         SamplerType::Int => ("i", "vec4"),
         SamplerType::Uint => ("u", "vec4"),
@@ -406,7 +406,7 @@ fn unsized_group() -> TestCaseGroup {
             let case_name = format!("{name_base}_cube_array_{suffix}");
             let seed_name = case_name.clone();
             add_api_case(&mut group, case_name, move |case: &mut ApiCase<'_>| {
-                cube_array_format_case(case, &seed_name, format, Some(data_type))
+                cube_array_format_case(case, &seed_name, format, Some(data_type));
             });
         }
     }
@@ -482,7 +482,7 @@ fn sized_cube_array_group() -> TestCaseGroup {
             let case_name = format!("{name_base}_{suffix}");
             let seed_name = case_name.clone();
             add_api_case(&mut group, case_name, move |case: &mut ApiCase<'_>| {
-                cube_array_format_case(case, &seed_name, internal_format, None)
+                cube_array_format_case(case, &seed_name, internal_format, None);
             });
         }
     }
@@ -525,7 +525,7 @@ const BUFFER_COLOR_FORMATS: [(&str, GLenum); 27] = [
 ];
 
 /// The quad program `TextureRenderer::renderQuad` builds for `TEXTURETYPE_BUFFER`.
-fn buffer_quad_program<'gl>(context: &'gl Context, sampler_type: SamplerType) -> ShaderProgram<'gl> {
+fn buffer_quad_program(context: &Context, sampler_type: SamplerType) -> ShaderProgram<'_> {
     let (prefix, conversion) = match sampler_type {
         SamplerType::FetchInt => ("i", "vec4"),
         SamplerType::FetchUint => ("u", "vec4"),
@@ -608,7 +608,7 @@ fn texture_buffer_format_case(case: &mut ApiCase<'_>, name: &str, internal_forma
 
     let mut max_texture_buffer_size = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_BUFFER_SIZE, &mut max_texture_buffer_size) };
+    unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_BUFFER_SIZE, &raw mut max_texture_buffer_size) };
     if max_texture_buffer_size <= 0 {
         case.not_supported("GL_MAX_TEXTURE_BUFFER_SIZE > 0 required");
         return;
@@ -757,7 +757,7 @@ fn buffer_group() -> TestCaseGroup {
             let case_name = format!("{name_base}_{suffix}");
             let seed_name = case_name.clone();
             add_api_case(&mut group, case_name, move |case: &mut ApiCase<'_>| {
-                texture_buffer_format_case(case, &seed_name, internal_format, width)
+                texture_buffer_format_case(case, &seed_name, internal_format, width);
             });
         }
     }

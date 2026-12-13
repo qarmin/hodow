@@ -113,7 +113,7 @@ fn create_vertex_buffer<'a>(
             data.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -575,7 +575,7 @@ impl TestCase for BindVertexBuffers2Case {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 robust_buffer_access = features2.features.robust_buffer_access;
             }
@@ -673,7 +673,7 @@ impl<'a> BindVertexBuffers2Instance<'a> {
                 colors.as_ptr().cast::<u8>(),
                 clr_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(colors.as_slice()),
-            )
+            );
         };
         flush_alloc(context.get_device(), clr_buffer.get_allocation())?;
 
@@ -745,7 +745,7 @@ impl<'a> BindVertexBuffers2Instance<'a> {
                     points.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of_val(points.as_slice()),
-                )
+                );
             };
             flush_alloc(context.get_device(), buffer.get_allocation())?;
 

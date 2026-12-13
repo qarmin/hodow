@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import de_string_hash  # noqa: E402,F401
+from de_random import de_string_hash  # noqa: F401
 
 CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_dot_product.toml"
@@ -27,15 +27,26 @@ TEMPLATE = "spirv_assembly/source.asm"
 NUM_ELEMENTS = 200
 
 PACKING = [  # (packed, signedLHS, signedRHS)
-    (False, False, False), (False, False, True), (False, True, False), (False, True, True),
-    (True, True, True), (True, True, False), (True, False, True), (True, False, False),
+    (False, False, False),
+    (False, False, True),
+    (False, True, False),
+    (False, True, True),
+    (True, True, True),
+    (True, True, False),
+    (True, False, True),
+    (True, False, False),
 ]
 VECTORS = {8: [(8, 2), (8, 3), (8, 4)], 16: [(16, 2), (16, 3), (16, 4)], 32: [(32, 2), (32, 3), (32, 4)]}
 
 
 def preamble(capabilities, extensions):
     return (
-        "OpCapability Shader\n" + capabilities + extensions + "OpMemoryModel Logical GLSL450\n" + 'OpEntryPoint GLCompute %main "main" %id \n' + "OpExecutionMode %main LocalSize 1 1 1\n"
+        "OpCapability Shader\n"
+        + capabilities
+        + extensions
+        + "OpMemoryModel Logical GLSL450\n"
+        + 'OpEntryPoint GLCompute %main "main" %id \n'
+        + "OpExecutionMode %main LocalSize 1 1 1\n"
     )
 
 
@@ -137,7 +148,9 @@ def dot_product_code(packing, vector, out_size, signed_lhs_and_result, signed_rh
     else:
         input_capability = "DotProductInput4x8BitKHR"
 
-    capabilities = output_capability + element_capability + "OpCapability " + input_capability + "\nOpCapability DotProductKHR\n"
+    capabilities = (
+        output_capability + element_capability + "OpCapability " + input_capability + "\nOpCapability DotProductKHR\n"
+    )
     extensions = 'OpExtension "SPV_KHR_integer_dot_product"\n'
 
     out_type = ("i" if signed_lhs_and_result else "u") + str(out_size)
@@ -161,7 +174,11 @@ def dot_product_code(packing, vector, out_size, signed_lhs_and_result, signed_rh
     text += 'OpName %main           "main"\n'
     text += 'OpName %id             "gl_GlobalInvocationID"\n'
     text += "OpDecorate %id BuiltIn GlobalInvocationId\n"
-    text += "OpDecorate %bufin BufferBlock\n" if signedness_matches else "OpDecorate %buflhs BufferBlock\nOpDecorate %bufrhs BufferBlock\n"
+    text += (
+        "OpDecorate %bufin BufferBlock\n"
+        if signedness_matches
+        else "OpDecorate %buflhs BufferBlock\nOpDecorate %bufrhs BufferBlock\n"
+    )
     text += "OpDecorate %bufout BufferBlock\n"
     text += "OpDecorate %indatalhs DescriptorSet 0\n"
     text += "OpDecorate %indatalhs Binding 0\n"
@@ -171,7 +188,11 @@ def dot_product_code(packing, vector, out_size, signed_lhs_and_result, signed_rh
         text += "OpDecorate %indataacc DescriptorSet 0\nOpDecorate %indataacc Binding 2\n"
     text += "OpDecorate %outdata DescriptorSet 0\n"
     text += "OpDecorate %outdata Binding " + ("3" if acc else "2") + "\n" + stride_decors
-    text += "OpMemberDecorate %bufin 0 Offset 0\n" if signedness_matches else "OpMemberDecorate %buflhs 0 Offset 0\nOpMemberDecorate %bufrhs 0 Offset 0\n"
+    text += (
+        "OpMemberDecorate %bufin 0 Offset 0\n"
+        if signedness_matches
+        else "OpMemberDecorate %buflhs 0 Offset 0\nOpMemberDecorate %bufrhs 0 Offset 0\n"
+    )
     text += "OpMemberDecorate %bufout 0 Offset 0\n"
     text += COMMON_TYPES + type_decls
 
@@ -196,7 +217,12 @@ def dot_product_code(packing, vector, out_size, signed_lhs_and_result, signed_rh
     text += f"%invalrhs  = OpLoad %{rhs_vec_type} %inlocrhs\n"
     if acc:
         text += f"%inlocacc  = OpAccessChain %{out_type}ptr %indataacc %zero %x\n%invalacc  = OpLoad %{out_type} %inlocacc\n"
-    text += f"%res       = {insn_name} %{out_type} %invallhs %invalrhs" + (" %invalacc" if acc else "") + opt_format_param + "\n"
+    text += (
+        f"%res       = {insn_name} %{out_type} %invallhs %invalrhs"
+        + (" %invalacc" if acc else "")
+        + opt_format_param
+        + "\n"
+    )
     text += f"%outloc    = OpAccessChain %{out_type}ptr %outdata %zero %x\n"
     text += "             OpStore %outloc %res\n             OpReturn\n             OpFunctionEnd\n"
     return text
@@ -240,13 +266,19 @@ class Group:
                         askip = self.position
                         self.position += NUM_ELEMENTS
                     test_name = (
-                        case_name + ("_packed_" if packed else "_") + ("s" if packing_signed_lhs else "u") + ("s" if packing_signed_rhs else "u") + f"_v{length}i{elem}_out{out_size}"
+                        case_name
+                        + ("_packed_" if packed else "_")
+                        + ("s" if packing_signed_lhs else "u")
+                        + ("s" if packing_signed_rhs else "u")
+                        + f"_v{length}i{elem}_out{out_size}"
                     )
                     spec = (
                         f"seed={self.name};op={self.op};bits={elem};ls={int(self.signed_lhs_and_result)};rs={int(self.signed_rhs)};len={length};out={out_size};"
                         f"lmin={lhs_range[0]};lmax={lhs_range[1]};rmin={rhs_range[0]};rmax={rhs_range[1]};skip={skip};askip={askip};maxadd={int(use_max_addend)};packed={int(packed)}"
                     )
-                    assembly = dot_product_code(packing, vector, out_size, self.signed_lhs_and_result, self.signed_rhs, self.acc)
+                    assembly = dot_product_code(
+                        packing, vector, out_size, self.signed_lhs_and_result, self.signed_rhs, self.acc
+                    )
                     CASES.append((f"{self.name}/{test_name}", spec, assembly))
 
 

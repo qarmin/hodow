@@ -45,23 +45,15 @@ def shaders(input_components: int) -> tuple[str, str]:
 
     vertex = (
         "#version 450\n"
-        "layout(location = 0) in highp vec4 a_position;\n"
-        + varying_out
-        + "void main (void)\n"
+        "layout(location = 0) in highp vec4 a_position;\n" + varying_out + "void main (void)\n"
         "{\n"
-        "    gl_Position = a_position;\n"
-        + varying_decl
-        + "}\n"
+        "    gl_Position = a_position;\n" + varying_decl + "}\n"
     )
     fragment = (
         "#version 450\n"
-        "layout(location = 0) out highp vec4 o_color;\n"
-        + varying_in
-        + "void main (void)\n"
+        "layout(location = 0) out highp vec4 o_color;\n" + varying_in + "void main (void)\n"
         "{\n"
-        "    int errorCount = 0;\n"
-        + verify
-        + "\n"
+        "    int errorCount = 0;\n" + verify + "\n"
         "    if (errorCount == 0)\n"
         "        o_color = vec4(0.0, 1.0, 0.0, 1.0);\n"
         "    else\n"

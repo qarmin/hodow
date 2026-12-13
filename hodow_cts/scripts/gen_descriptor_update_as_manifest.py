@@ -3,6 +3,7 @@
 
 A pure text generator: no glslang and no cargo.   Run from hodow_cts/:  python3 scripts/gen_descriptor_update_as_manifest.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,8 +17,14 @@ FIXED_POINT_DIVISOR = 1024 * 1024
 
 V = "#version 460\n"
 
-MISS_PASS = V + "#extension GL_EXT_ray_tracing : require\n\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\nvoid main()\n{\n}\n"
-HIT_PASS = V + "#extension GL_EXT_ray_tracing : require\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\nvoid main()\n{\n}\n"
+MISS_PASS = (
+    V
+    + "#extension GL_EXT_ray_tracing : require\n\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\nvoid main()\n{\n}\n"
+)
+HIT_PASS = (
+    V
+    + "#extension GL_EXT_ray_tracing : require\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\nvoid main()\n{\n}\n"
+)
 GRAPHICS_PASS = V + "\nvoid main(void)\n{\n}\n"
 VERTEX_PASS = V + "\nlayout(location = 0) in vec4 in_position;\n\nvoid main(void)\n{\n  gl_Position = in_position;\n}\n"
 
@@ -114,13 +121,21 @@ def rq_graphics(stage: str) -> list[tuple[str, str, str]]:
     gl_pervertex_in = "in gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[];\n"
     gl_pervertex_out = "out gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_out[];\n"
     tesc_plain = (
-        V + "#extension GL_EXT_tessellation_shader : require\n\n" + gl_pervertex_in + "layout(vertices = 3) out;\n" + gl_pervertex_out + "\n"
+        V
+        + "#extension GL_EXT_tessellation_shader : require\n\n"
+        + gl_pervertex_in
+        + "layout(vertices = 3) out;\n"
+        + gl_pervertex_out
+        + "\n"
         "void main(void)\n{\n"
         "  gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n"
         "  gl_TessLevelInner[0] = 1;\n  gl_TessLevelInner[1] = 1;\n  gl_TessLevelOuter[gl_InvocationID] = 1;\n}\n"
     )
     tese_plain = (
-        V + "#extension GL_EXT_tessellation_shader : require\nlayout(triangles, equal_spacing, ccw) in;\n\n" + gl_pervertex_in + "\n"
+        V
+        + "#extension GL_EXT_tessellation_shader : require\nlayout(triangles, equal_spacing, ccw) in;\n\n"
+        + gl_pervertex_in
+        + "\n"
         "void main(void)\n{\n  gl_Position = gl_in[0].gl_Position;\n}\n"
     )
     vert_in = (
@@ -129,8 +144,14 @@ def rq_graphics(stage: str) -> list[tuple[str, str, str]]:
     )
     if stage == "tesc":
         text = (
-            V + "#extension GL_EXT_tessellation_shader : require\n#extension GL_EXT_ray_query : require\n\n" + BINDINGS + "\n"
-            + gl_pervertex_in + "layout(vertices = 3) out;\n" + gl_pervertex_out + "\n"
+            V
+            + "#extension GL_EXT_tessellation_shader : require\n#extension GL_EXT_ray_query : require\n\n"
+            + BINDINGS
+            + "\n"
+            + gl_pervertex_in
+            + "layout(vertices = 3) out;\n"
+            + gl_pervertex_out
+            + "\n"
             "void testFunc(ivec3 pos, ivec3 size)\n{\n" + body + "}\n\n"
             "void main(void)\n{\n\n"
             "  if (gl_InvocationID == 0)\n  {\n"
@@ -148,7 +169,10 @@ def rq_graphics(stage: str) -> list[tuple[str, str, str]]:
         ]
     if stage == "tese":
         text = (
-            V + "#extension GL_EXT_tessellation_shader : require\n#extension GL_EXT_ray_query : require\n\n" + BINDINGS + "\n"
+            V
+            + "#extension GL_EXT_tessellation_shader : require\n#extension GL_EXT_ray_query : require\n\n"
+            + BINDINGS
+            + "\n"
             "layout(triangles, equal_spacing, ccw) in;\n" + gl_pervertex_in + "\n"
             "void testFunc(ivec3 pos, ivec3 size)\n{\n" + body + "}\n\n"
             "void main(void)\n{\n"
@@ -164,7 +188,10 @@ def rq_graphics(stage: str) -> list[tuple[str, str, str]]:
         ]
     if stage == "geom":
         text = (
-            V + "#extension GL_EXT_ray_query : require\n\nlayout(triangles) in;\nlayout(points, max_vertices = 1) out;\n\n" + BINDINGS + "\n"
+            V
+            + "#extension GL_EXT_ray_query : require\n\nlayout(triangles) in;\nlayout(points, max_vertices = 1) out;\n\n"
+            + BINDINGS
+            + "\n"
             "void testFunc(ivec3 pos, ivec3 size)\n{\n" + body + "}\n\n"
             "void main(void)\n{\n"
             "  const int   posId    = int(gl_PrimitiveIDIn);\n"
@@ -198,33 +225,94 @@ def rq_rt(stage: str) -> list[tuple[str, str, str]]:
 
     ext = "#extension GL_EXT_ray_tracing : require\n#extension GL_EXT_ray_query : require\n"
     if stage == "rgen":
-        text = V + "#extension GL_EXT_ray_tracing : require\n#extension GL_EXT_ray_query : require\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "}\n"
+        text = (
+            V
+            + "#extension GL_EXT_ray_tracing : require\n#extension GL_EXT_ray_query : require\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "}\n"
+        )
         return [("rgen", add("rq_rgen.rgen", text), "rgen")]
     if stage == "ahit":
         text = (
-            V + ext + "\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "}\n"
+            V
+            + ext
+            + "\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "}\n"
         )
-        return [prog("rgen", rgen_common), ("ahit", add("rq_ahit.rahit", text), "ahit"), prog("chit", chit_p), prog("miss", miss_p)]
+        return [
+            prog("rgen", rgen_common),
+            ("ahit", add("rq_ahit.rahit", text), "ahit"),
+            prog("chit", chit_p),
+            prog("miss", miss_p),
+        ]
     if stage == "chit":
         text = (
-            V + ext + "\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\nhitAttributeEXT vec3 attribs;\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "}\n"
+            V
+            + ext
+            + "\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\nhitAttributeEXT vec3 attribs;\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "}\n"
         )
-        return [prog("rgen", rgen_common), ("chit", add("rq_chit.rchit", text), "chit"), prog("ahit", ahit_p), prog("miss", miss_p)]
+        return [
+            prog("rgen", rgen_common),
+            ("chit", add("rq_chit.rchit", text), "chit"),
+            prog("ahit", ahit_p),
+            prog("miss", miss_p),
+        ]
     if stage == "sect":
         text = (
-            V + ext + "hitAttributeEXT vec3 hitAttribute;\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "  hitAttribute = vec3(0.0f, 0.0f, 0.0f);\n  reportIntersectionEXT(1.0f, 0);\n}\n"
+            V
+            + ext
+            + "hitAttributeEXT vec3 hitAttribute;\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "  hitAttribute = vec3(0.0f, 0.0f, 0.0f);\n  reportIntersectionEXT(1.0f, 0);\n}\n"
         )
-        return [prog("rgen", rgen_common), ("sect", add("rq_sect.rint", text), "isec"), prog("ahit", ahit_p), prog("chit", chit_p), prog("miss", miss_p)]
+        return [
+            prog("rgen", rgen_common),
+            ("sect", add("rq_sect.rint", text), "isec"),
+            prog("ahit", ahit_p),
+            prog("chit", chit_p),
+            prog("miss", miss_p),
+        ]
     if stage == "miss":
-        text = V + ext + "layout(location = 0) rayPayloadInEXT vec3 hitValue;\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "}\n"
-        return [prog("rgen", rgen_common), ("miss", add("rq_miss.rmiss", text), "miss"), prog("ahit", ahit_p), prog("chit", chit_p)]
+        text = (
+            V
+            + ext
+            + "layout(location = 0) rayPayloadInEXT vec3 hitValue;\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "}\n"
+        )
+        return [
+            prog("rgen", rgen_common),
+            ("miss", add("rq_miss.rmiss", text), "miss"),
+            prog("ahit", ahit_p),
+            prog("chit", chit_p),
+        ]
     if stage == "call":
         rgen = (
             V + "\n" + ext + "\nlayout(location = 0) callableDataEXT float dummy;"
             "layout(set = 2, binding = 0) uniform accelerationStructureEXT topLevelAS;\n\nvoid main()\n{\n  executeCallableEXT(0, 0);\n}\n"
         )
         call = (
-            V + "\n" + ext + "layout(location = 0) callableDataInEXT float dummy;\n\n" + BINDINGS + "\nvoid main()\n{\n" + test_body + "}\n"
+            V
+            + "\n"
+            + ext
+            + "layout(location = 0) callableDataInEXT float dummy;\n\n"
+            + BINDINGS
+            + "\nvoid main()\n{\n"
+            + test_body
+            + "}\n"
         )
         return [
             ("rgen", add("rq_call.rgen", rgen), "rgen"),
@@ -237,14 +325,23 @@ def rq_rt(stage: str) -> list[tuple[str, str, str]]:
 
 
 def rq_compute() -> list[tuple[str, str, str]]:
-    text = V + "#extension GL_EXT_ray_query : require\n\n" + BINDINGS + "\nvoid main()\n{\n" + COMPUTE_PREFIX + RQ_BODY + "}\n"
+    text = (
+        V
+        + "#extension GL_EXT_ray_query : require\n\n"
+        + BINDINGS
+        + "\nvoid main()\n{\n"
+        + COMPUTE_PREFIX
+        + RQ_BODY
+        + "}\n"
+    )
     return [("comp", add("rq_comp.comp", text), "comp")]
 
 
 def rt_programs(stage: str) -> list[tuple[str, str, str]]:
     test_body = RT_PREFIX + RT_BODY
     out_chit0 = (
-        V + "\n#extension GL_EXT_ray_tracing : require\n\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n"
+        V
+        + "\n#extension GL_EXT_ray_tracing : require\n\nhitAttributeEXT vec3 attribs;\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n"
         "layout(set = 1, binding = 0, r32i) uniform iimage3D result;\n\nvoid main()\n{\n" + test_body + "}\n"
     )
     in_fragment = (
@@ -279,18 +376,29 @@ def rt_programs(stage: str) -> list[tuple[str, str, str]]:
         return base + [("rgen", add("rt_rgen.rgen", text), "rgen"), chit_p, ahit_p, miss_p]
     if stage == "chit":
         text = (
-            V + "\n#extension GL_EXT_ray_tracing : require\n\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\nhitAttributeEXT vec3 attribs;\n\n"
+            V
+            + "\n#extension GL_EXT_ray_tracing : require\n\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\nhitAttributeEXT vec3 attribs;\n\n"
             "layout(set = 0, binding = 0) uniform accelerationStructureEXT topLevelAS;\n"
             "layout(set = 1, binding = 0, r32i) uniform iimage3D result;\n\nvoid main()\n{\n" + in_fragment + "}\n"
         )
-        return base + [("rgen", add("rt_common.rgen", common_rgen), "rgen"), ("chit", add("rt_chit.rchit", text), "chit"), ahit_p, miss_p]
+        return base + [
+            ("rgen", add("rt_common.rgen", common_rgen), "rgen"),
+            ("chit", add("rt_chit.rchit", text), "chit"),
+            ahit_p,
+            miss_p,
+        ]
     if stage == "miss":
         text = (
             V + "\n#extension GL_EXT_ray_tracing : require\nlayout(location = 0) rayPayloadInEXT vec3 hitValue;\n\n"
             "layout(set = 0, binding = 0) uniform accelerationStructureEXT topLevelAS;\n"
             "layout(set = 1, binding = 0, r32i) uniform iimage3D result;\n\nvoid main()\n{\n" + in_fragment + "}\n"
         )
-        return base + [("rgen", add("rt_common.rgen", common_rgen), "rgen"), ("miss", add("rt_miss.rmiss", text), "miss"), ahit_p, chit_p]
+        return base + [
+            ("rgen", add("rt_common.rgen", common_rgen), "rgen"),
+            ("miss", add("rt_miss.rmiss", text), "miss"),
+            ahit_p,
+            chit_p,
+        ]
     raise ValueError(stage)
 
 
@@ -317,9 +425,17 @@ lines = [
     "",
 ]
 for const, programs in cases:
-    lines += ["[[case]]", f'name = "{const.lower()}"', f'rust_const = "{const}"', 'rust_type = "SharedProgram"', "programs = ["]
+    lines += [
+        "[[case]]",
+        f'name = "{const.lower()}"',
+        f'rust_const = "{const}"',
+        'rust_type = "SharedProgram"',
+        "programs = [",
+    ]
     for pname, template, stage in programs:
-        lines.append(f'    {{ name = "{pname}", template = "{template}", stage = "{stage}", spirv_version = "spirv1.4" }},')
+        lines.append(
+            f'    {{ name = "{pname}", template = "{template}", stage = "{stage}", spirv_version = "spirv1.4" }},'
+        )
     lines += ["]", ""]
 MANIFEST.write_text("\n".join(lines))
 print(f"{len(files)} shader files, {len(cases)} cases")

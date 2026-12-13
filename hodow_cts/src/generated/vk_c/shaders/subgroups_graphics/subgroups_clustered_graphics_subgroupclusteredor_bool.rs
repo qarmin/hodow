@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_clustered_graphics_subgroupclusteredor_bool.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_clustered_graphics_subgroupclusteredor_bool.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_clustered_graphics_subgroupclusteredor_bool.glsl")
 } else {
@@ -17,11 +19,14 @@ static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_VERT: &[u32] = spirv_w
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3727, 3822);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_TESE: &[u32] = spirv_words(SPIRV_BLOB, 7549, 3851);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_LINES: &[u32] = spirv_words(SPIRV_BLOB, 11400, 3733);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 15133, 3733);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_POINTS: &[u32] =
+    spirv_words(SPIRV_BLOB, 15133, 3733);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 18866, 3855);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 22721, 3875);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 26596, 3761);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 30357, 3761);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 26596, 3761);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 30357, 3761);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 34118, 3477);
 static PROGRAMS_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDOR_BOOL: [ProgramBinary; 10] = [
     ProgramBinary {

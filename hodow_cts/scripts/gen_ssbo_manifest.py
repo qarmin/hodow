@@ -30,8 +30,13 @@ upstream_source = "external/vulkancts/modules/vulkan/ssbo/{source}"
 rust_module = "{module}"
 """
 
-REQUIREMENTS = [(sc.L_16BIT, "REQ_16BIT_STORAGE", 1 << 0), (sc.L_8BIT, "REQ_8BIT_STORAGE", 1 << 1), (sc.L_SCALAR, "REQ_SCALAR", 1 << 2), (sc.L_RELAXED, "REQ_RELAXED", 1 << 3),
-                (sc.L_DESCRIPTOR_INDEXING, "REQ_DESCRIPTOR_INDEXING", 1 << 4)]
+REQUIREMENTS = [
+    (sc.L_16BIT, "REQ_16BIT_STORAGE", 1 << 0),
+    (sc.L_8BIT, "REQ_8BIT_STORAGE", 1 << 1),
+    (sc.L_SCALAR, "REQ_SCALAR", 1 << 2),
+    (sc.L_RELAXED, "REQ_RELAXED", 1 << 3),
+    (sc.L_DESCRIPTOR_INDEXING, "REQ_DESCRIPTOR_INDEXING", 1 << 4),
+]
 REQ_PHYS = 1 << 5
 
 UNSIZED_ARRAY_LENGTH_CASES = [
@@ -71,8 +76,10 @@ def unsized_length_shader(variable_pointers: bool, length64: bool) -> str:
 def var_row(entry: sc.VarEntry) -> str:
     dt = sc.TYPES[entry.type]
     num_vecs = (dt.rows if entry.row_major else dt.cols) if dt.is_matrix else 1
-    return (f"v({sc.SCALAR_KIND[dt.scalar]}, {dt.size}, {num_vecs}, {entry.offset}, {entry.array_size}, {entry.array_stride}, {entry.top_size}, {entry.top_stride}, "
-            f"{entry.matrix_stride}, {str(entry.row_major).lower()}, {str(entry.written).lower()})")
+    return (
+        f"v({sc.SCALAR_KIND[dt.scalar]}, {dt.size}, {num_vecs}, {entry.offset}, {entry.array_size}, {entry.array_stride}, {entry.top_size}, {entry.top_stride}, "
+        f"{entry.matrix_stride}, {str(entry.row_major).lower()}, {str(entry.written).lower()})"
+    )
 
 
 def main() -> None:
@@ -110,7 +117,9 @@ def main() -> None:
                     name = f"VARS_{len(var_lists)}"
                     var_lists[var_rows] = name
                     var_statics.append(f"const {name}: &[VarDef] = &[{var_rows}];")
-                block_rows.append(f"BlockDef {{ binding: {block.decl_ndx + 1}, instance: {block.instance_ndx}, size: {case.sizes[block_ndx]}, last_unsized: {case.unsized_sizes[block_ndx]}, vars: {var_lists[var_rows]} }}")
+                block_rows.append(
+                    f"BlockDef {{ binding: {block.decl_ndx + 1}, instance: {block.instance_ndx}, size: {case.sizes[block_ndx]}, last_unsized: {case.unsized_sizes[block_ndx]}, vars: {var_lists[var_rows]} }}"
+                )
         block_signature = ", ".join(block_rows)
         if block_signature not in block_lists:
             name = f"BLOCKS_{len(block_lists)}"
@@ -126,11 +135,16 @@ def main() -> None:
         num_blocks = sum(b.array_size if b.is_array else 1 for b in case.interface.blocks)
         rows.append(
             f'    SsboCaseDef {{ name: "{".".join(case.path)}", per_block_buffer: {str(case.buffer_mode == sc.BUFFERMODE_PER_BLOCK).lower()}, big: {str(case.big).lower()}, '
-            f'requirements: {requirements}, num_blocks: {num_blocks}, blocks: {block_lists[block_signature]}, programs: {program} }},'
+            f"requirements: {requirements}, num_blocks: {num_blocks}, blocks: {block_lists[block_signature]}, programs: {program} }},"
         )
 
     MANIFEST.write_text(
-        HEADER.format(what="{layout,readonly.layout,phys.layout}", how="`SSBOLayoutCase::delayedInit`, one entry per distinct compute shader.", source="vktSSBOLayoutCase.cpp", module="ssbo")
+        HEADER.format(
+            what="{layout,readonly.layout,phys.layout}",
+            how="`SSBOLayoutCase::delayedInit`, one entry per distinct compute shader.",
+            source="vktSSBOLayoutCase.cpp",
+            module="ssbo",
+        )
         + "".join(entries)
     )
 
@@ -148,7 +162,12 @@ def main() -> None:
             f'programs = [{{ name = "comp", template = "ssbo/src_length.glsl", stage = "comp", spirv_version = "{version}" }}]\nderived = {{ src_length = {py(unsized_length_shader(varptr, length64))} }}\n'
         )
     LENGTH_MANIFEST.write_text(
-        HEADER.format(what="unsized_array_length", how="`createUnsizedArrayLengthProgs`, one entry per (variablePointers, length64).", source="vktSSBOLayoutTests.cpp", module="ssbo")
+        HEADER.format(
+            what="unsized_array_length",
+            how="`createUnsizedArrayLengthProgs`, one entry per (variablePointers, length64).",
+            source="vktSSBOLayoutTests.cpp",
+            module="ssbo",
+        )
         + "".join(length_entries)
     )
 
@@ -157,7 +176,7 @@ def main() -> None:
         bind = "u64::MAX" if bind_length is None else str(bind_length)
         length_rows.append(
             f'    UnsizedArrayLengthDef {{ name: "{name}", element_size: {element_size}, buffer_size: {buffer_size}, use_min_buffer_offset: {str(use_min_offset).lower()}, '
-            f'buffer_bind_length: {bind}, variable_pointers: {str(varptr).lower()}, length64: {str(length64).lower()}, programs: &{shaders[(varptr, length64)]} }},'
+            f"buffer_bind_length: {bind}, variable_pointers: {str(varptr).lower()}, length64: {str(length64).lower()}, programs: &{shaders[(varptr, length64)]} }},"
         )
 
     lines = [
@@ -174,7 +193,16 @@ def main() -> None:
         lines.append(f"pub const {name}: u32 = {bit};")
     lines.append(f"pub const REQ_PHYS: u32 = {REQ_PHYS};")
     lines.append("")
-    lines += var_statics + [""] + block_statics + ["", "pub static SSBO_CASES: &[SsboCaseDef] = &["] + rows + ["];", "", "pub static UNSIZED_ARRAY_LENGTH_CASES: &[UnsizedArrayLengthDef] = &["] + length_rows + ["];"]
+    lines += (
+        var_statics
+        + [""]
+        + block_statics
+        + ["", "pub static SSBO_CASES: &[SsboCaseDef] = &["]
+        + rows
+        + ["];", "", "pub static UNSIZED_ARRAY_LENGTH_CASES: &[UnsizedArrayLengthDef] = &["]
+        + length_rows
+        + ["];"]
+    )
     CASE_TABLE.parent.mkdir(parents=True, exist_ok=True)
     CASE_TABLE.write_text("\n".join(lines) + "\n")
     print(f"{len(cases)} cases, {len(entries)} program sets -> {MANIFEST}")

@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_clustered_framebuffer_subgroupclusteredmax_ivec4.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_clustered_framebuffer_subgroupclusteredmax_ivec4.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_clustered_framebuffer_subgroupclusteredmax_ivec4.glsl")
 } else {
     ""
 };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 3436);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 3436);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 6759),
 }];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_vertex",
-    spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_vertex",
+        spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_VERTEX),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 3436, 3566);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 7002, 3586);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3436, 3566);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7002, 3586);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL: [
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_tess_eval",
-    spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_tess_eval",
+        spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 10588, 3619);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 14207, 3652);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 10588, 3619);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14207, 3652);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_tess_control",
-    spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_tess_control",
+        spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 17859, 3512);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 21371, 3536);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 17859, 3512);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 21371, 3536);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +95,9 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY: [P
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_geometry",
-    spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredmax_ivec4_geometry",
+        spec: "feature=clustered;type=i32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDMAX_IVEC4_GEOMETRY),
+    };

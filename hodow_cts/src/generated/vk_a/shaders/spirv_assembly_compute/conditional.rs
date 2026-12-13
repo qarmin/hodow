@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("conditional.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("conditional.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("conditional.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_CONDITIONAL_BRANCH_SAME_LABELS_TRUE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 187);
 static PROGRAMS_SPVASM_CONDITIONAL_BRANCH_SAME_LABELS_TRUE: [ProgramBinary; 1] = [ProgramBinary {

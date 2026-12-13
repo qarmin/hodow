@@ -37,14 +37,14 @@ impl TexStorage2DBaseLevelFboCase {
         }
     }
 
-    #[allow(clippy::manual_clamp)]
+    #[expect(clippy::manual_clamp)]
     fn run(&self, context: &Context) -> Result<TestStatus, TestError> {
         let gl = context.gl();
         let internal_format = glw::GL_RGBA8;
 
         let mut max_tex_size = 0i32;
         // SAFETY: a current context is guaranteed by `Context`; the pointer is to a live local.
-        unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &mut max_tex_size) };
+        unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &raw mut max_tex_size) };
         if self.width > max_tex_size || self.height > max_tex_size {
             return Err(TestError::NotSupported("Texture size not supported".to_string()));
         }
@@ -62,8 +62,8 @@ impl TexStorage2DBaseLevelFboCase {
             let mut fbo = 0u32;
             // SAFETY: a current context is guaranteed by `Context`; every pointer is to a live local or buffer.
             let result = unsafe {
-                gl.gen_textures(1, &mut tex);
-                gl.gen_framebuffers(1, &mut fbo);
+                gl.gen_textures(1, &raw mut tex);
+                gl.gen_framebuffers(1, &raw mut fbo);
                 self.iteration(
                     gl,
                     tex,
@@ -78,8 +78,8 @@ impl TexStorage2DBaseLevelFboCase {
             };
             // SAFETY: as above.
             unsafe {
-                gl.delete_framebuffers(1, &fbo);
-                gl.delete_textures(1, &tex);
+                gl.delete_framebuffers(1, &raw const fbo);
+                gl.delete_textures(1, &raw const tex);
             }
             result?;
         }
@@ -93,7 +93,7 @@ impl TexStorage2DBaseLevelFboCase {
     ///
     /// # Safety
     /// A current context, and `data` large enough for a `sub_w` x `sub_h` upload.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     unsafe fn iteration(
         &self,
         gl: &glw::Functions,
@@ -169,7 +169,7 @@ impl TexStorage2DBaseLevelFboCase {
                 format,
                 data_type,
                 data.as_ptr().cast(),
-            )
+            );
         };
         glu::expect_no_error(gl, "glTexSubImage2D failed")?;
 

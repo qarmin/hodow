@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::creation_cache_control_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_creation_cache_control.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_creation_cache_control.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_creation_cache_control.glsl")
+} else {
+    ""
+};
 
 static SPV_CACHE_CONTROL_GRAPHICS_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 182);
 static SPV_CACHE_CONTROL_GRAPHICS_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 182, 157);

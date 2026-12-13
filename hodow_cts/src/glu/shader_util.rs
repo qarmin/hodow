@@ -127,7 +127,18 @@ pub enum DataType {
     UintSampler2DMultisampleArray,
 }
 
-use DataType::*;
+use DataType::{
+    Bool, BoolVec2, BoolVec3, BoolVec4, Float, FloatMat2, FloatMat2x3, FloatMat2x4, FloatMat3, FloatMat3x2,
+    FloatMat3x4, FloatMat4, FloatMat4x2, FloatMat4x3, FloatVec2, FloatVec3, FloatVec4, Image2D, Image2DArray, Image3D,
+    ImageCube, Int, IntImage2D, IntImage2DArray, IntImage3D, IntImageCube, IntSampler2D, IntSampler2DArray,
+    IntSampler2DMultisample, IntSampler2DMultisampleArray, IntSampler3D, IntSamplerBuffer, IntSamplerCube,
+    IntSamplerCubeArray, IntVec2, IntVec3, IntVec4, Invalid, Sampler2D, Sampler2DArray, Sampler2DArrayShadow,
+    Sampler2DMultisample, Sampler2DMultisampleArray, Sampler2DShadow, Sampler3D, SamplerBuffer, SamplerCube,
+    SamplerCubeArray, SamplerCubeArrayShadow, SamplerCubeShadow, Uint, UintAtomicCounter, UintImage2D,
+    UintImage2DArray, UintImage3D, UintImageCube, UintSampler2D, UintSampler2DArray, UintSampler2DMultisample,
+    UintSampler2DMultisampleArray, UintSampler3D, UintSamplerBuffer, UintSamplerCube, UintSamplerCubeArray, UintVec2,
+    UintVec3, UintVec4,
+};
 
 /// The types `s_testDataTypes`-style tables iterate over, in declaration order.
 pub const ALL_DATA_TYPES: [DataType; 55] = [
@@ -282,7 +293,7 @@ impl DataType {
     }
 
     /// `glu::getDataTypeScalarType`
-    pub fn scalar_type(self) -> DataType {
+    pub fn scalar_type(self) -> Self {
         match self {
             Float | FloatVec2 | FloatVec3 | FloatVec4 => Float,
             FloatMat2 | FloatMat2x3 | FloatMat2x4 | FloatMat3x2 | FloatMat3 | FloatMat3x4 | FloatMat4x2

@@ -35,7 +35,16 @@ CASES = [
     (4, "tcs_writes0_inner_all"),
     (7, "tcs_writes0_outer_inner"),
 ]
-READS_OUTER, READS_INNER, READS_OUTER_INNER, WRITES0_INNER_1, WRITES0_INNER_ALL, WRITES0_OUTER_1, WRITES0_OUTER_ALL, WRITES0_OUTER_INNER = range(8)
+(
+    READS_OUTER,
+    READS_INNER,
+    READS_OUTER_INNER,
+    WRITES0_INNER_1,
+    WRITES0_INNER_ALL,
+    WRITES0_OUTER_1,
+    WRITES0_OUTER_ALL,
+    WRITES0_OUTER_INNER,
+) = range(8)
 
 READ_OUTER = (
     "    float varOuter0 = gl_TessLevelOuter[0];\n"

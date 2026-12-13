@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::shader_object::misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_object_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_object_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_object_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_MISC_BLEND_INPUTVERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 248);
 static SPV_MISC_BLEND_MULTIFRAG: &[u32] = spirv_words(SPIRV_BLOB, 248, 167);

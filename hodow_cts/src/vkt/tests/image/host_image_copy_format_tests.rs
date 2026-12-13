@@ -142,7 +142,7 @@ struct SparseImage<'a> {
     image: Unique<'a, vk::Image>,
     semaphore: Unique<'a, vk::Semaphore>,
     fence: Option<Unique<'a, vk::Fence>>,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     allocations: Vec<Allocation<'a>>,
 }
 
@@ -320,7 +320,7 @@ impl TestCase for HostImageCopyCase {
                 physical_device,
                 p.image_sampled_format,
                 &mut format_properties2,
-            )
+            );
         };
         if p.sampled_tiling == vk::ImageTiling::LINEAR
             && !format_properties3
@@ -429,7 +429,7 @@ impl HostImageCopyInstance<'_> {
     }
 
     /// `copyMemoryToImage`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn copy_memory_to_image(
         &self,
         test_data: &[u8],
@@ -936,7 +936,7 @@ impl TestInstance for HostImageCopyInstance<'_> {
                     test_data.as_ptr(),
                     sampled_buffer.get_allocation().get_host_ptr(),
                     sampled_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, sampled_buffer.get_allocation())?;
 
@@ -959,7 +959,7 @@ impl TestInstance for HostImageCopyInstance<'_> {
                 image_extent: mip_image_size,
             };
             unsafe {
-                device.cmd_copy_buffer_to_image(cmd, sampled_buffer.get(), sampled_image, p.dst_layout, &[copy_region])
+                device.cmd_copy_buffer_to_image(cmd, sampled_buffer.get(), sampled_image, p.dst_layout, &[copy_region]);
             };
             {
                 let barrier = make_image_memory_barrier(
@@ -1028,7 +1028,7 @@ impl TestInstance for HostImageCopyInstance<'_> {
                 src_image: sampled_image,
                 src_image_layout: vk::ImageLayout::GENERAL,
                 region_count: 1,
-                regions: &region,
+                regions: &raw const region,
             };
             unsafe { device.copy_image_to_memory_ext(&copy_image_to_memory_info) }
                 .vk_check("vkCopyImageToMemoryEXT")?;
@@ -1060,7 +1060,7 @@ impl TestInstance for HostImageCopyInstance<'_> {
                 dst_image: sampled_image_copy,
                 dst_image_layout: p.dst_layout,
                 region_count: 1,
-                regions: &to_image_region,
+                regions: &raw const to_image_region,
             };
             unsafe { device.copy_memory_to_image_ext(&copy_memory_to_image_info) }
                 .vk_check("vkCopyMemoryToImageEXT")?;
@@ -1253,7 +1253,7 @@ impl TestInstance for HostImageCopyInstance<'_> {
                 p.src_layout,
                 color_output_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
         let post_buffer_barrier = make_buffer_memory_barrier(
             vk::AccessFlags::TRANSFER_WRITE,

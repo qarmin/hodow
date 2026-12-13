@@ -174,8 +174,7 @@ fn proc_state(pid: u32) -> String {
     status
         .lines()
         .find_map(|line| line.strip_prefix("State:"))
-        .map(|s| s.trim().to_string())
-        .unwrap_or_else(|| "unknown".to_string())
+        .map_or_else(|| "unknown".to_string(), |s| s.trim().to_string())
 }
 
 fn read_proc(pid: u32, what: &str) -> Option<String> {

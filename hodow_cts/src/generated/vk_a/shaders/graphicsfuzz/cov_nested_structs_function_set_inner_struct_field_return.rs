@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_structs_function_set_inner_struct_field_return.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_structs_function_set_inner_struct_field_return.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_structs_function_set_inner_struct_field_return.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_NESTED_STRUCTS_FUNCTION_SET_INNER_STRUCT_FIELD_RETURN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_STRUCTS_FUNCTION_SET_INNER_STRUCT_FIELD_RETURN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 446);
+static SPV_GFZ_COV_NESTED_STRUCTS_FUNCTION_SET_INNER_STRUCT_FIELD_RETURN_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 446);
 static PROGRAMS_GFZ_COV_NESTED_STRUCTS_FUNCTION_SET_INNER_STRUCT_FIELD_RETURN: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

@@ -221,7 +221,7 @@ impl<'a> ConditionalInstance<'a> {
         {
             let alloc = condition_buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping((&condition_value as *const u32).cast::<u8>(), alloc.get_host_ptr(), 4)
+                std::ptr::copy_nonoverlapping((&raw const condition_value).cast::<u8>(), alloc.get_host_ptr(), 4);
             };
             flush_alloc(device, alloc)?;
         }
@@ -335,7 +335,7 @@ impl<'a> ConditionalInstance<'a> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -377,11 +377,7 @@ impl<'a> ConditionalInstance<'a> {
             )?;
             let alloc = buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping(
-                    (&actual_sequence_count as *const u32).cast::<u8>(),
-                    alloc.get_host_ptr(),
-                    4,
-                )
+                std::ptr::copy_nonoverlapping((&raw const actual_sequence_count).cast::<u8>(), alloc.get_host_ptr(), 4);
             };
             flush_alloc(device, alloc)?;
             Some(buffer)
@@ -445,10 +441,10 @@ impl<'a> ConditionalInstance<'a> {
         let output_value = unsafe { std::ptr::read_unaligned(output_alloc.get_host_ptr().cast::<u32>()) };
 
         // Note the expected value is a logical xor of the condition value and the inverted flag.
-        let expected_value = if params.condition_value != params.inverted {
-            PC_VALUE
-        } else {
+        let expected_value = if params.condition_value == params.inverted {
             0
+        } else {
+            PC_VALUE
         };
 
         drop(execution_set_manager);
@@ -510,7 +506,7 @@ impl<'a> ConditionalInstance<'a> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -700,10 +696,10 @@ impl<'a> ConditionalInstance<'a> {
         invalidate_alloc(device, output_alloc)?;
         let output_value = unsafe { std::ptr::read_unaligned(output_alloc.get_host_ptr().cast::<u32>()) };
 
-        let expected_value = if params.inverted != params.condition_value {
-            PC_VALUE
-        } else {
+        let expected_value = if params.inverted == params.condition_value {
             0
+        } else {
+            PC_VALUE
         };
         if output_value != expected_value {
             return Ok(TestStatus::fail(format!(

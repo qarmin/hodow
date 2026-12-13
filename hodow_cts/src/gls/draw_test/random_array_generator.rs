@@ -266,7 +266,7 @@ trait IndexStorage: Copy {
 impl IndexStorage for u8 {
     const SIZE: usize = 1;
     fn truncate(value: u32) -> Self {
-        value as u8
+        value as Self
     }
     fn write_ne(self, dst: &mut [u8]) {
         dst[0] = self;
@@ -275,7 +275,7 @@ impl IndexStorage for u8 {
 impl IndexStorage for u16 {
     const SIZE: usize = 2;
     fn truncate(value: u32) -> Self {
-        value as u16
+        value as Self
     }
     fn write_ne(self, dst: &mut [u8]) {
         dst[..2].copy_from_slice(&self.to_ne_bytes());
@@ -446,7 +446,7 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
+    #[expect(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
     fn generate_indices_stays_within_min_max_after_index_base() {
         let bytes = generate_indices(5, 50, IndexType::Short, 0, 2, 10, 100);
         assert_eq!(bytes.len(), 100);
@@ -457,7 +457,7 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
+    #[expect(clippy::chunks_exact_to_as_chunks)] // `as_chunks` is nightly-unstable
     fn generate_indices_stays_in_range_over_many_elements() {
         // Upstream's own comment is honest that the anti-repeat compensation is best
         // effort, not a guarantee, when the range is small relative to the element

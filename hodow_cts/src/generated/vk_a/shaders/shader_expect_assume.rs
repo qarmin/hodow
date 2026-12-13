@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_expect_assume_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_expect_assume.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_expect_assume.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_expect_assume.glsl")
+} else {
+    ""
+};
 
 static SPV_SEA_EXPECT_CONSTANT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 321);
 static PROGRAMS_SEA_EXPECT_CONSTANT: [ProgramBinary; 1] = [ProgramBinary {

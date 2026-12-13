@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_graphics_subgroupmax_u8vec3.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_partitioned_graphics_subgroupmax_u8vec3.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_graphics_subgroupmax_u8vec3.glsl")
 } else {

@@ -245,7 +245,7 @@ struct MultipleClearsTest<'a> {
     params: TestParams,
 }
 
-/// R8G8B8A8_UNORM / R8G8B8A8_SNORM texel to floats
+/// `R8G8B8A8_UNORM` / `R8G8B8A8_SNORM` texel to floats
 fn decode_color(format: vk::Format, texel: &[u8]) -> [f32; 4] {
     let mut color = [0.0f32; 4];
     for (channel, byte) in color.iter_mut().zip(texel) {
@@ -420,7 +420,7 @@ impl TestInstance for MultipleClearsTest<'_> {
                 layout: vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
             }];
             let depth_attachment_reference = vk::AttachmentReference {
-                attachment: if has_color { 1 } else { 0 },
+                attachment: u32::from(has_color),
                 layout: vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
             };
             let mut subpass = vk::SubpassDescription::builder().pipeline_bind_point(vk::PipelineBindPoint::GRAPHICS);
@@ -824,7 +824,7 @@ impl TestInstance for MultipleClearsTest<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     color_buffer.get(),
                     &[copy_region],
-                )
+                );
             };
         }
         if let Some(image) = &depth_target_image {
@@ -852,7 +852,7 @@ impl TestInstance for MultipleClearsTest<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     depth_buffer.get(),
                     &[copy_region],
-                )
+                );
             };
         }
         unsafe {

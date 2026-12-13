@@ -1,7 +1,7 @@
 //! `.tflite` models written directly, so benchmarking an NPU needs no TensorFlow and no
-//! model files: a minimal FlatBuffers writer and the two graphs the bench times.
+//! model files: a minimal `FlatBuffers` writer and the two graphs the bench times.
 //!
-//! The writer lays every object after whatever refers to it, which is all FlatBuffers asks
+//! The writer lays every object after whatever refers to it, which is all `FlatBuffers` asks
 //! of an offset (it must point forward); a vtable sits right before its table.
 
 use super::data::gaussian_weights;
@@ -206,12 +206,11 @@ impl Graph {
     }
 
     fn op(&mut self, code: i32, inputs: Vec<i32>, output: i32, options_type: u8, options: Table) {
-        let index = match self.codes.iter().position(|&c| c == code) {
-            Some(i) => i,
-            None => {
-                self.codes.push(code);
-                self.codes.len() - 1
-            }
+        let index = if let Some(i) = self.codes.iter().position(|&c| c == code) {
+            i
+        } else {
+            self.codes.push(code);
+            self.codes.len() - 1
         };
         self.operators.push(
             Table::default()
@@ -303,7 +302,7 @@ fn pseudo(i: usize, seed: u32) -> u8 {
 }
 
 /// A small uint8 network over a size x size RGB image, the shape a NPU is built for: a
-/// strided 3x3 convolution and three depthwise-separable blocks, ReLU throughout.
+/// strided 3x3 convolution and three depthwise-separable blocks, `ReLU` throughout.
 pub fn cnn(size: u32) -> Vec<u8> {
     let s = size as i32;
     let mut g = Graph::new();

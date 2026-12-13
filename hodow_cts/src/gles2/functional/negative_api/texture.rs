@@ -118,12 +118,12 @@ fn bindtexture_type_mismatch(case: &mut ApiCase<'_>) {
     let mut texture = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, texture);
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 // --- glCompressedTexImage2D --------------------------------------------------------
@@ -204,7 +204,7 @@ fn compressedteximage2d_neg_width_height_tex2d(case: &mut ApiCase<'_>) {
                 0,
                 0,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -241,7 +241,7 @@ fn compressedteximage2d_width_height_max_tex2d(case: &mut ApiCase<'_>) {
                 0,
                 0,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -397,7 +397,7 @@ fn copyteximage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     let mut fbo = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
         gl.copy_tex_image_2d(glw::GL_TEXTURE_2D, 0, glw::GL_RGB, 0, 0, 64, 64, 0);
@@ -409,7 +409,7 @@ fn copyteximage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     }
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -427,7 +427,7 @@ impl SubImageTexture {
         let mut name = 0;
         // SAFETY: the image has no data pointer, so nothing is read.
         unsafe {
-            gl.gen_textures(1, &mut name);
+            gl.gen_textures(1, &raw mut name);
             gl.bind_texture(glw::GL_TEXTURE_2D, name);
             gl.tex_image_2d(
                 glw::GL_TEXTURE_2D,
@@ -449,7 +449,7 @@ impl SubImageTexture {
         let mut name = 0;
         // SAFETY: as above, for all six faces.
         unsafe {
-            gl.gen_textures(1, &mut name);
+            gl.gen_textures(1, &raw mut name);
             gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, name);
             for target in CUBE_FACE_TARGETS {
                 gl.tex_image_2d(
@@ -470,7 +470,7 @@ impl SubImageTexture {
 
     fn delete(self, case: &ApiCase<'_>) {
         // SAFETY: the name is this helper's own and is deleted exactly once.
-        unsafe { case.gl().delete_textures(1, &self.name) };
+        unsafe { case.gl().delete_textures(1, &raw const self.name) };
     }
 }
 
@@ -603,7 +603,7 @@ fn copytexsubimage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_NO_ERROR);
 
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -621,7 +621,7 @@ fn copytexsubimage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
 
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
         gl.delete_textures(2, texture.as_ptr());
     }
 }
@@ -641,13 +641,13 @@ fn deletetextures_invalid_number_bind(case: &mut ApiCase<'_>) {
     let mut texture = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     unsafe { gl.delete_textures(-1, std::ptr::null()) };
     case.expect_error(glw::GL_INVALID_VALUE);
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn gentextures_invalid_size(case: &mut ApiCase<'_>) {
@@ -688,7 +688,7 @@ fn generatemipmap_npot_wdt_hgt(case: &mut ApiCase<'_>) {
     // SAFETY: as above; the images have no data pointer.
     unsafe {
         gl.active_texture(glw::GL_TEXTURE0);
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
     for (width, height) in [(256, 257), (257, 256), (257, 257)] {
@@ -708,7 +708,7 @@ fn generatemipmap_npot_wdt_hgt(case: &mut ApiCase<'_>) {
         }
         case.expect_error(glw::GL_INVALID_OPERATION);
     }
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn generatemipmap_incomplete_cube(case: &mut ApiCase<'_>) {
@@ -716,7 +716,7 @@ fn generatemipmap_incomplete_cube(case: &mut ApiCase<'_>) {
     let mut texture = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, texture);
     }
 
@@ -751,7 +751,7 @@ fn generatemipmap_incomplete_cube(case: &mut ApiCase<'_>) {
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn generatemipmap_zero_level_array_compressed(case: &mut ApiCase<'_>) {
@@ -783,7 +783,7 @@ fn generatemipmap_zero_level_array_compressed(case: &mut ApiCase<'_>) {
     let mut texture = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 
@@ -795,7 +795,7 @@ fn generatemipmap_zero_level_array_compressed(case: &mut ApiCase<'_>) {
     unsafe { gl.generate_mipmap(glw::GL_TEXTURE_2D) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 // --- glPixelStorei -----------------------------------------------------------------
@@ -840,7 +840,7 @@ fn teximage2d_invalid_target(case: &mut ApiCase<'_>) {
             glw::GL_RGB,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
@@ -860,7 +860,7 @@ fn teximage2d_invalid_format(case: &mut ApiCase<'_>) {
             0,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
@@ -880,7 +880,7 @@ fn teximage2d_invalid_type(case: &mut ApiCase<'_>) {
             glw::GL_RGB,
             0,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
@@ -901,7 +901,7 @@ fn teximage2d_inequal_width_height_cube(case: &mut ApiCase<'_>) {
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -923,7 +923,7 @@ fn teximage2d_neg_level(case: &mut ApiCase<'_>, targets: &[GLenum]) {
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -946,7 +946,7 @@ fn teximage2d_level_max(case: &mut ApiCase<'_>, targets: &[GLenum], limit: GLenu
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -967,7 +967,7 @@ fn teximage2d_invalid_internalformat(case: &mut ApiCase<'_>) {
             glw::GL_RGB,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
@@ -988,7 +988,7 @@ fn teximage2d_neg_width_height(case: &mut ApiCase<'_>, target: GLenum) {
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1011,7 +1011,7 @@ fn teximage2d_width_height_max(case: &mut ApiCase<'_>, target: GLenum, limit: GL
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1033,7 +1033,7 @@ fn teximage2d_invalid_border(case: &mut ApiCase<'_>) {
                 glw::GL_RGB,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1054,7 +1054,7 @@ fn teximage2d_format_mismatch(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 }
@@ -1075,7 +1075,7 @@ fn teximage2d_type_format_mismatch(case: &mut ApiCase<'_>) {
                 glw::GL_RGB,
                 gl_type,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_OPERATION);
     }
@@ -1107,7 +1107,7 @@ fn texsubimage2d_invalid_format(case: &mut ApiCase<'_>) {
             0,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
     texture.delete(case);
@@ -1139,7 +1139,7 @@ fn texsubimage2d_neg_level_tex2d(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
     texture.delete(case);
@@ -1162,7 +1162,7 @@ fn texsubimage2d_neg_level_cube(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1186,7 +1186,7 @@ fn texsubimage2d_level_max_tex2d(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
     texture.delete(case);
@@ -1210,7 +1210,7 @@ fn texsubimage2d_level_max_cube(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1234,7 +1234,7 @@ fn texsubimage2d_neg_offset(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1260,7 +1260,7 @@ fn texsubimage2d_offset_allowed(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1284,7 +1284,7 @@ fn texsubimage2d_neg_wdt_hgt(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 std::ptr::null(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
     }
@@ -1330,7 +1330,7 @@ const COMPRESSED_TEX_SUB_IMAGE_2D_FORMATS: [i32; 6] = [
 /// answers with "Skipping unknown format". So on every driver in existence the outcome
 /// is one of exactly two things, and this port reproduces both:
 ///
-///   - none of the six formats advertised -> NotSupported, "No suitable compressed
+///   - none of the six formats advertised -> `NotSupported`, "No suitable compressed
 ///     formats found";
 ///   - at least one advertised -> Pass, having tested nothing.
 ///
@@ -1362,7 +1362,7 @@ fn compressedtexsubimage2d_body(case: &mut ApiCase<'_>) -> TestOutcome {
 // --- glTexParameter* ---------------------------------------------------------------
 
 /// The seven (target, pname, param) triples every `texparameter*` case walks, each of
-/// which must produce GL_INVALID_ENUM.
+/// which must produce `GL_INVALID_ENUM`.
 const TEX_PARAMETER_CASES: [(GLenum, GLenum, GLenum); 7] = [
     (0, glw::GL_TEXTURE_MIN_FILTER, glw::GL_LINEAR),
     (glw::GL_TEXTURE_2D, 0, glw::GL_LINEAR),
@@ -1381,13 +1381,13 @@ fn with_optional_texture(case: &mut ApiCase<'_>, bind: bool, body: impl FnOnce(&
     if bind {
         // SAFETY: as above.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         }
     }
     body(case);
     if bind {
-        unsafe { gl.delete_textures(1, &texture) };
+        unsafe { gl.delete_textures(1, &raw const texture) };
     }
 }
 
@@ -1448,7 +1448,7 @@ fn texparameterfv(case: &mut ApiCase<'_>, bind: bool) {
 /// One of the nine `compressedtexsubimage2d_*` cases.
 ///
 /// A plain `TestCase` rather than an `ApiCase` because its verdict can be
-/// NotSupported, which an API case - always Pass unless an error mismatched - cannot
+/// `NotSupported`, which an API case - always Pass unless an error mismatched - cannot
 /// express.
 struct CompressedTexSubImage2DCase {
     name: &'static str,

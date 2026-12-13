@@ -49,13 +49,13 @@ impl TestCase for LimitQueryCase {
             Requirement::Int(min) => {
                 let mut value = -1;
                 // SAFETY: every limit here is a single integer.
-                unsafe { gl.get_integerv(self.limit, &mut value) };
+                unsafe { gl.get_integerv(self.limit, &raw mut value) };
                 (format!("{value}"), value >= min)
             }
             Requirement::Boolean(min) => {
                 let mut value = glw::FALSE;
                 // SAFETY: a single boolean.
-                unsafe { gl.get_booleanv(self.limit, &mut value) };
+                unsafe { gl.get_booleanv(self.limit, &raw mut value) };
                 let reported = value != glw::FALSE;
                 (
                     if reported {

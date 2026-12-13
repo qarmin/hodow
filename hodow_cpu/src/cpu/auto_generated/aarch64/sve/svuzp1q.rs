@@ -1,22 +1,30 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_f32_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svfloat32_t_to_f32_array(svuzp1q_f32(create_svfloat32_t_from(1.0f32), create_svfloat32_t_from(2.0f32)));
-        check_float_array_equality(&result, &[2.0]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_f32(create_svfloat32_t_from(1.0f32), create_svfloat32_t_from(2.0f32))"))?;
+        let result = unpack_svfloat32_t_to_f32_array(svuzp1q_f32(
+            create_svfloat32_t_from(1.0f32),
+            create_svfloat32_t_from(2.0f32),
+        ));
+        check_float_array_equality(&result, &[2.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_f32(create_svfloat32_t_from(1.0f32), create_svfloat32_t_from(2.0f32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_f32(create_random_svfloat32_t(), create_random_svfloat32_t());
@@ -31,12 +39,20 @@ pub(super) fn test_aarch64_sve_svuzp1q_f32() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_f64_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svfloat64_t_to_f64_array(svuzp1q_f64(create_svfloat64_t_from(1.0f64), create_svfloat64_t_from(2.0f64)));
-        check_float_array_equality(&result, &[2.0]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_f64(create_svfloat64_t_from(1.0f64), create_svfloat64_t_from(2.0f64))"))?;
+        let result = unpack_svfloat64_t_to_f64_array(svuzp1q_f64(
+            create_svfloat64_t_from(1.0f64),
+            create_svfloat64_t_from(2.0f64),
+        ));
+        check_float_array_equality(&result, &[2.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_f64(create_svfloat64_t_from(1.0f64), create_svfloat64_t_from(2.0f64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_f64(create_random_svfloat64_t(), create_random_svfloat64_t());
@@ -51,12 +67,14 @@ pub(super) fn test_aarch64_sve_svuzp1q_f64() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_s8_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
         let result = unpack_svint8_t_to_i8_array(svuzp1q_s8(create_svint8_t_from(1i8), create_svint8_t_from(2i8)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_s8(create_svint8_t_from(1i8), create_svint8_t_from(2i8))"))?;
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(e, "svuzp1q_s8(create_svint8_t_from(1i8), create_svint8_t_from(2i8))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_s8(create_random_svint8_t(), create_random_svint8_t());
@@ -71,12 +89,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_s8() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_s16_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svint16_t_to_i16_array(svuzp1q_s16(create_svint16_t_from(1i16), create_svint16_t_from(2i16)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_s16(create_svint16_t_from(1i16), create_svint16_t_from(2i16))"))?;
+        let result =
+            unpack_svint16_t_to_i16_array(svuzp1q_s16(create_svint16_t_from(1i16), create_svint16_t_from(2i16)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_s16(create_svint16_t_from(1i16), create_svint16_t_from(2i16))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_s16(create_random_svint16_t(), create_random_svint16_t());
@@ -91,12 +115,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_s16() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_s32_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svint32_t_to_i32_array(svuzp1q_s32(create_svint32_t_from(1i32), create_svint32_t_from(2i32)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_s32(create_svint32_t_from(1i32), create_svint32_t_from(2i32))"))?;
+        let result =
+            unpack_svint32_t_to_i32_array(svuzp1q_s32(create_svint32_t_from(1i32), create_svint32_t_from(2i32)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_s32(create_svint32_t_from(1i32), create_svint32_t_from(2i32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_s32(create_random_svint32_t(), create_random_svint32_t());
@@ -111,12 +141,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_s32() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_s64_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svint64_t_to_i64_array(svuzp1q_s64(create_svint64_t_from(1i64), create_svint64_t_from(2i64)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_s64(create_svint64_t_from(1i64), create_svint64_t_from(2i64))"))?;
+        let result =
+            unpack_svint64_t_to_i64_array(svuzp1q_s64(create_svint64_t_from(1i64), create_svint64_t_from(2i64)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_s64(create_svint64_t_from(1i64), create_svint64_t_from(2i64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_s64(create_random_svint64_t(), create_random_svint64_t());
@@ -131,12 +167,14 @@ pub(super) fn test_aarch64_sve_svuzp1q_s64() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_u8_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svuzp1q_u8(create_svuint8_t_from(1u8), create_svuint8_t_from(2u8)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_u8(create_svuint8_t_from(1u8), create_svuint8_t_from(2u8))"))?;
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(e, "svuzp1q_u8(create_svuint8_t_from(1u8), create_svuint8_t_from(2u8))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_u8(create_random_svuint8_t(), create_random_svuint8_t());
@@ -151,12 +189,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_u8() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_u16_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svuzp1q_u16(create_svuint16_t_from(1u16), create_svuint16_t_from(2u16)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_u16(create_svuint16_t_from(1u16), create_svuint16_t_from(2u16))"))?;
+        let result =
+            unpack_svuint16_t_to_u16_array(svuzp1q_u16(create_svuint16_t_from(1u16), create_svuint16_t_from(2u16)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_u16(create_svuint16_t_from(1u16), create_svuint16_t_from(2u16))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_u16(create_random_svuint16_t(), create_random_svuint16_t());
@@ -171,12 +215,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_u16() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_u32_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svuzp1q_u32(create_svuint32_t_from(1u32), create_svuint32_t_from(2u32)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_u32(create_svuint32_t_from(1u32), create_svuint32_t_from(2u32))"))?;
+        let result =
+            unpack_svuint32_t_to_u32_array(svuzp1q_u32(create_svuint32_t_from(1u32), create_svuint32_t_from(2u32)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_u32(create_svuint32_t_from(1u32), create_svuint32_t_from(2u32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_u32(create_random_svuint32_t(), create_random_svuint32_t());
@@ -191,12 +241,18 @@ pub(super) fn test_aarch64_sve_svuzp1q_u32() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svuzp1q_u64_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
-            return Ok(Verdict::Skipped("f64mm not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("f64mm")) {
+        return Ok(Verdict::Skipped("f64mm not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svuzp1q_u64(create_svuint64_t_from(1u64), create_svuint64_t_from(2u64)));
-        check_array_equality(&result, &[2]).map_err(|e| crate::cpu::with_call(e, "svuzp1q_u64(create_svuint64_t_from(1u64), create_svuint64_t_from(2u64))"))?;
+        let result =
+            unpack_svuint64_t_to_u64_array(svuzp1q_u64(create_svuint64_t_from(1u64), create_svuint64_t_from(2u64)));
+        check_array_equality(&result, &[2]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svuzp1q_u64(create_svuint64_t_from(1u64), create_svuint64_t_from(2u64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svuzp1q_u64(create_random_svuint64_t(), create_random_svuint64_t());

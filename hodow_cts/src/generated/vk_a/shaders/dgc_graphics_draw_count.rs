@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_draw_count_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_graphics_draw_count.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_graphics_draw_count.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_graphics_draw_count.glsl")
+} else {
+    ""
+};
 
 static SPV_DRAW_COUNT_NOES_NODP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 316);
 static SPV_DRAW_COUNT_NOES_NODP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 316, 194);
@@ -163,4 +167,9 @@ pub static DRAW_COUNT_ES_DP: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_DRAW_COUNT_ES_DP),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&DRAW_COUNT_NOES_NODP, &DRAW_COUNT_NOES_DP, &DRAW_COUNT_ES_NODP, &DRAW_COUNT_ES_DP];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &DRAW_COUNT_NOES_NODP,
+    &DRAW_COUNT_NOES_DP,
+    &DRAW_COUNT_ES_NODP,
+    &DRAW_COUNT_ES_DP,
+];

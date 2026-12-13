@@ -20,7 +20,6 @@ use crate::glu::info_tests;
 /// order (`info`, then `functional`; `capability`, `accuracy`, `performance` and
 /// `stress` are not ported).
 pub fn create_tests() -> TestCaseGroup {
-    #[allow(unused_mut)]
     let mut root = TestCaseGroup::new("dEQP-GLES2");
     #[cfg(feature = "gles")]
     {

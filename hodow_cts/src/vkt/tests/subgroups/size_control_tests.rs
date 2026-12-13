@@ -319,7 +319,7 @@ impl SizeControl {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
         let (max_work_group_size, max_invocations) = if stage == vk::ShaderStageFlags::MESH_EXT {
             (
@@ -409,7 +409,7 @@ impl SizeControl {
 struct SubgroupSizePropertiesCase;
 
 impl TestCase for SubgroupSizePropertiesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "subgroup_size_properties"
     }
 
@@ -445,7 +445,7 @@ impl TestInstance for SubgroupSizePropertiesInstance<'_> {
         unsafe {
             self.context
                 .get_instance()
-                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2);
         };
 
         if subgroup.subgroup_size > size_control.max_subgroup_size
@@ -461,6 +461,7 @@ impl TestInstance for SubgroupSizePropertiesInstance<'_> {
 }
 
 /// The `size_control` group of the subgroups tree: the cases in `real` (by full dotted path) run, the rest of the mustpass names are gated.
+#[expect(clippy::implicit_hasher, reason = "the registry is always the default hasher")]
 pub fn create_size_control_tests(real: &mut HashMap<String, Box<dyn TestCase>>) -> TestCaseGroup {
     real.insert(
         "size_control.generic.subgroup_size_properties".to_string(),

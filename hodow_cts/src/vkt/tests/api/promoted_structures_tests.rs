@@ -66,7 +66,7 @@ fn create_device_with_promoted11_structures(context: &Context<'_>) -> TestOutcom
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     create_device_with!(context, features2)
@@ -111,7 +111,7 @@ fn create_device_with_promoted12_structures(context: &Context<'_>) -> TestOutcom
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     create_device_with!(context, features2)
@@ -158,7 +158,7 @@ fn create_device_with_promoted13_structures(context: &Context<'_>) -> TestOutcom
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     create_device_with!(context, features2)
@@ -201,7 +201,7 @@ fn create_device_with_promoted14_structures(context: &Context<'_>) -> TestOutcom
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     create_device_with!(context, features2)

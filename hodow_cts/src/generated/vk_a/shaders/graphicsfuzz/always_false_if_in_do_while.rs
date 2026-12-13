@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("always_false_if_in_do_while.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("always_false_if_in_do_while.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("always_false_if_in_do_while.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_ALWAYS_FALSE_IF_IN_DO_WHILE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_ALWAYS_FALSE_IF_IN_DO_WHILE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 291);

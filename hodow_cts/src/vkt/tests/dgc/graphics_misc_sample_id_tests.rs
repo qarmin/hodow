@@ -69,14 +69,14 @@ enum ConstructionType {
 impl ConstructionType {
     fn pipeline_construction(self) -> Construction {
         match self {
-            ConstructionType::Monolithic | ConstructionType::ShaderObjectUnlinkedSpirv => Construction::Monolithic,
-            ConstructionType::FastLinked => Construction::FastLinked,
-            ConstructionType::LinkTimeOptimized => Construction::LinkTimeOptimized,
+            Self::Monolithic | Self::ShaderObjectUnlinkedSpirv => Construction::Monolithic,
+            Self::FastLinked => Construction::FastLinked,
+            Self::LinkTimeOptimized => Construction::LinkTimeOptimized,
         }
     }
 
     fn is_shader_object(self) -> bool {
-        self == ConstructionType::ShaderObjectUnlinkedSpirv
+        self == Self::ShaderObjectUnlinkedSpirv
     }
 }
 
@@ -432,7 +432,7 @@ impl TestInstance for SampleIdStateInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

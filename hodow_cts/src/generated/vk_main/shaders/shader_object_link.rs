@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::shader_object::link_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_object_link.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_object_link.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_object_link.glsl")
+} else {
+    ""
+};
 
 static SPV_SHADER_OBJECT_LINK_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 275);
 static SPV_SHADER_OBJECT_LINK_TESC: &[u32] = spirv_words(SPIRV_BLOB, 275, 443);

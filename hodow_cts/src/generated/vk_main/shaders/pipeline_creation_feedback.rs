@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::creation_feedback_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_creation_feedback.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_creation_feedback.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_creation_feedback.glsl")
+} else {
+    ""
+};
 
 static SPV_CF_VERT_FRAG_COLOR_VERT_1: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_CF_VERT_FRAG_COLOR_VERT_2: &[u32] = spirv_words(SPIRV_BLOB, 173, 221);
@@ -121,4 +125,5 @@ pub static CF_COMPUTE: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_CF_COMPUTE),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&CF_VERT_FRAG, &CF_VERT_GEOM_FRAG, &CF_VERT_TESS_FRAG, &CF_COMPUTE];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&CF_VERT_FRAG, &CF_VERT_GEOM_FRAG, &CF_VERT_TESS_FRAG, &CF_COMPUTE];

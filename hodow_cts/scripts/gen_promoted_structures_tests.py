@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_vulkan_feature_consistency_tests import CRATE_DIR, rust_struct, snake, vulkanalia_structs  # noqa: E402
+from gen_vulkan_feature_consistency_tests import CRATE_DIR, rust_struct, snake, vulkanalia_structs
 
 INL = CRATE_DIR / "upstream/external/vulkancts/framework/vulkan/generated/vulkan/vkDeviceFeatures2.inl"
 OUT = CRATE_DIR / "src/vkt/tests/api/promoted_structures_tests.rs"
@@ -56,14 +56,14 @@ def main() -> int:
         "        let queue_priorities = [1.0f32];",
         "        let queue_infos = [vk::DeviceQueueCreateInfo::builder().queue_family_index(0).queue_priorities(&queue_priorities).build()];",
         "        let info = vk::DeviceCreateInfo::builder().queue_create_infos(&queue_infos).push_next(&mut $features2);",
-        "        let device = unsafe { instance.create_device(physical_device, &info, None) }.vk_check(\"vkCreateDevice\")?;",
+        '        let device = unsafe { instance.create_device(physical_device, &info, None) }.vk_check("vkCreateDevice")?;',
         "        let result = unsafe {",
         "            let queue = device.get_device_queue(0, 0);",
         "            device.queue_wait_idle(queue)",
         "        };",
         "        unsafe { device.destroy_device(None) };",
-        "        result.vk_check(\"vkQueueWaitIdle\")?;",
-        "        Ok(TestStatus::pass(\"Pass\"))",
+        '        result.vk_check("vkQueueWaitIdle")?;',
+        '        Ok(TestStatus::pass("Pass"))',
         "    }};",
         "}",
         "",
@@ -82,7 +82,14 @@ def main() -> int:
             variables[var] = rust_struct(structs, c_type)[0]
             chain.append(var)
         major, minor = version[0], version[1]
-        out += [f"fn create_device_with_promoted{version}_structures(context: &Context<'_>) -> TestOutcome {{", f"    let (major, minor, _) = context.api_version();", f"    if (major, minor) < ({major}, {minor}) {{", f'        return Err(TestError::NotSupported("Vulkan {major}.{minor} is not supported".to_string()));', "    }", ""]
+        out += [
+            f"fn create_device_with_promoted{version}_structures(context: &Context<'_>) -> TestOutcome {{",
+            "    let (major, minor, _) = context.api_version();",
+            f"    if (major, minor) < ({major}, {minor}) {{",
+            f'        return Err(TestError::NotSupported("Vulkan {major}.{minor} is not supported".to_string()));',
+            "    }",
+            "",
+        ]
         out += [f"    let mut {snake(v)} = vk::{variables[v]}::default();" for v in chain]
         pushes = "".join(f".push_next(&mut {snake(v)})" for v in chain)
         out += [
@@ -95,8 +102,14 @@ def main() -> int:
         ]
         names.append(version)
 
-    out += ["/// The four cases, added to the `features` group of `get_physical_device_properties2`.", "pub fn add_promoted_structures_cases(group: &mut TestCaseGroup) {"]
-    out += [f'    add_function_case_no_support(group, "create_device_with_promoted{v}_structures", create_device_with_promoted{v}_structures);' for v in names]
+    out += [
+        "/// The four cases, added to the `features` group of `get_physical_device_properties2`.",
+        "pub fn add_promoted_structures_cases(group: &mut TestCaseGroup) {",
+    ]
+    out += [
+        f'    add_function_case_no_support(group, "create_device_with_promoted{v}_structures", create_device_with_promoted{v}_structures);'
+        for v in names
+    ]
     out += ["}", ""]
     OUT.write_text("\n".join(out))
     print(f"wrote {OUT.relative_to(CRATE_DIR.parent)}")

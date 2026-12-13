@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_vote_frag.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_vote_frag.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_vote_frag.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT8_T_FRAGMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 296);
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT8_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 296, 806);
@@ -90,7 +94,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I8VEC4_FRAGMENT: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I8VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 3627, 877);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3627, 877);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -104,11 +109,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int8_t_fragment",
-    spec: "feature=vote;type=i8;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int8_t_fragment",
+        spec: "feature=vote;type=i8;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT8_T_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT8_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 4504, 794);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT8_T_FRAGMENT: [ProgramBinary; 2] = [
@@ -190,7 +196,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U8VEC4_FRAGMENT: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U8VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 7787, 865);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7787, 865);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -204,11 +211,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint8_t_fragment",
-    spec: "feature=vote;type=u8;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint8_t_fragment",
+        spec: "feature=vote;type=u8;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT8_T_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 8652, 799);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT16_T_FRAGMENT: [ProgramBinary; 2] = [
@@ -290,7 +298,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I16VEC4_FRAGMENT: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I16VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 11955, 870);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 11955, 870);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -304,13 +313,15 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int16_t_fragment",
-    spec: "feature=vote;type=i16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int16_t_fragment",
+        spec: "feature=vote;type=i16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT16_T_FRAGMENT),
+    };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 12825, 787);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT16_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12825, 787);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT16_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -390,7 +401,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U16VEC4_FRAGMENT: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U16VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 16080, 858);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16080, 858);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -404,11 +416,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint16_t_fragment",
-    spec: "feature=vote;type=u16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint16_t_fragment",
+        spec: "feature=vote;type=u16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT16_T_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 16938, 756);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_INT_FRAGMENT: [ProgramBinary; 2] = [
@@ -490,7 +503,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_IVEC4_FRAGMENT: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_IVEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 20069, 821);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20069, 821);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -630,7 +644,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UVEC4_FRAGMENT: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UVEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 25027, 813);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 25027, 813);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -730,7 +745,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I64VEC4_FRAGMENT: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_I64VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 29139, 869);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 29139, 869);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -744,13 +760,15 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int64_t_fragment",
-    spec: "feature=vote;type=i64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_int64_t_fragment",
+        spec: "feature=vote;type=i64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_INT64_T_FRAGMENT),
+    };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT64_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 30008, 786);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT64_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 30008, 786);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_UINT64_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -830,7 +848,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U64VEC4_FRAGMENT: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_U64VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 33259, 857);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 33259, 857);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -844,13 +863,15 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint64_t_fragment",
-    spec: "feature=vote;type=u64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_uint64_t_fragment",
+        spec: "feature=vote;type=u64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_UINT64_T_FRAGMENT),
+    };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_FLOAT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 34116, 787);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_FLOAT16_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 34116, 787);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_FLOAT16_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -930,7 +951,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_F16VEC4_FRAGMENT: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_F16VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 37371, 858);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 37371, 858);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -944,11 +966,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT: [P
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_float16_t_fragment",
-    spec: "feature=vote;type=f16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_float16_t_fragment",
+        spec: "feature=vote;type=f16;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_FLOAT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 38229, 752);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_FLOAT_FRAGMENT: [ProgramBinary; 2] = [
@@ -1030,7 +1053,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC4_FRAGMENT: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 41332, 813);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 41332, 813);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1044,11 +1068,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_float_fragment",
-    spec: "feature=vote;type=f32;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_float_fragment",
+        spec: "feature=vote;type=f32;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_FLOAT_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_DOUBLE_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 42145, 760);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_DOUBLE_FRAGMENT: [ProgramBinary; 2] = [
@@ -1130,7 +1155,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_DVEC4_FRAGMENT: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_DVEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 45292, 831);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 45292, 831);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1144,11 +1170,12 @@ static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/frag_helper/subgroupallequal_vec8_double_fragment",
-    spec: "feature=vote;type=f64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT),
-};
+pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/frag_helper/subgroupallequal_vec8_double_fragment",
+        spec: "feature=vote;type=f64;comps=8;rss=0;check=0x0;req=;stage=frag;inputs=zero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_DOUBLE_FRAGMENT),
+    };
 
 static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_BOOL_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 46123, 733);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_BOOL_FRAGMENT: [ProgramBinary; 2] = [
@@ -1230,7 +1257,8 @@ pub static SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_BVEC4_FRAGMENT: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_BVEC4_FRAGMENT),
 };
 
-static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_BOOL_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 49222, 834);
+static SPV_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_BOOL_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 49222, 834);
 static PROGRAMS_SG_VOTE_FRAG_HELPER_SUBGROUPALLEQUAL_VEC8_BOOL_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

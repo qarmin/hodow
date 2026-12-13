@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_clock_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_clock.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_clock.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_clock.glsl")
+} else {
+    ""
+};
 
 static SPV_SHADER_CLOCK_CLOCKARB_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 312);
 static PROGRAMS_SHADER_CLOCK_CLOCKARB: [ProgramBinary; 1] = [ProgramBinary {

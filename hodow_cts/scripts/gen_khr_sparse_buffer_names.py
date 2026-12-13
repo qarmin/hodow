@@ -3,12 +3,16 @@
 
 Upstream builds each name at run time from `testCase->getName()` plus loop indices (gl4cSparseBufferTests.cpp, `addBufferStorageTests`); the Khronos mustpass list is the record of what that code produces, so the names are read from it instead of being re-derived. `--check` fails when the committed file differs from what this script would write.
 """
+
 import argparse
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DEFAULT_MUSTPASS = ROOT / "tmp/cts-openglcts/src/external/openglcts/data/gl_cts/data/mustpass/gl/khronos_mustpass/4.6.1.x/gl43-main.txt"
+DEFAULT_MUSTPASS = (
+    ROOT
+    / "tmp/cts-openglcts/src/external/openglcts/data/gl_cts/data/mustpass/gl/khronos_mustpass/4.6.1.x/gl43-main.txt"
+)
 OUT = ROOT / "hodow_cts/src/khr_gl/sparse_buffer_tests/names.rs"
 PREFIX = "KHR-GL43.sparse_buffer_tests."
 
@@ -41,8 +45,8 @@ def main():
 
     names = []
     for line in pathlib.Path(args.mustpass).read_text().splitlines():
-        if line.startswith(PREFIX) and line[len(PREFIX):].startswith("BufferStorageTest_"):
-            names.append(line[len(PREFIX):])
+        if line.startswith(PREFIX) and line[len(PREFIX) :].startswith("BufferStorageTest_"):
+            names.append(line[len(PREFIX) :])
 
     if not names:
         sys.exit("no BufferStorageTest names found")

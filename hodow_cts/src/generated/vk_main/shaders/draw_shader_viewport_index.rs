@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::shader_viewport_index_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_shader_viewport_index.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_shader_viewport_index.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_shader_viewport_index.glsl")
+} else {
+    ""
+};
 
 static SPV_SHADER_VIEWPORT_INDEX_VERTEX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 289);
 static SPV_SHADER_VIEWPORT_INDEX_VERTEX_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 289, 279);

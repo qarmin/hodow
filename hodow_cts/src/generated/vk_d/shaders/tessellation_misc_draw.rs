@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::misc_draw_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_misc_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_misc_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_misc_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_MD_FILL_COVER_TRIANGLES_EQUAL_SPACING_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 94);
 static SPV_MD_FILL_COVER_TRIANGLES_EQUAL_SPACING_TESC: &[u32] = spirv_words(SPIRV_BLOB, 94, 529);
@@ -607,7 +611,8 @@ pub static SW_SWITCH_DOMAIN_ORIGIN_UPPER_LEFT_TO_LOWER_LEFT: SharedProgram = Sha
     programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_DOMAIN_ORIGIN_UPPER_LEFT_TO_LOWER_LEFT),
 };
 
-static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_TESE1: &[u32] = spirv_words(SPIRV_BLOB, 15983, 465);
+static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_TESE1: &[u32] =
+    spirv_words(SPIRV_BLOB, 15983, 465);
 static PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING: [ProgramBinary; 6] = [
     ProgramBinary {
         name: "vert",
@@ -646,8 +651,10 @@ pub static SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING: Share
     programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING),
 };
 
-static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_TESC0: &[u32] = spirv_words(SPIRV_BLOB, 16448, 349);
-static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_TESE1: &[u32] = spirv_words(SPIRV_BLOB, 16797, 465);
+static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_TESC0: &[u32] =
+    spirv_words(SPIRV_BLOB, 16448, 349);
+static SPV_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_TESE1: &[u32] =
+    spirv_words(SPIRV_BLOB, 16797, 465);
 static PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING: [ProgramBinary; 6] = [
     ProgramBinary {
         name: "vert",
@@ -1127,10 +1134,13 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_W
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_equal_spacing_to_fractional_odd_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_equal_spacing_to_fractional_odd_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
 static PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
     ProgramBinary {
@@ -1170,10 +1180,13 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_equal_spacing_to_fractional_even_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_equal_spacing_to_fractional_even_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_EQUAL_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
 static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
     ProgramBinary {
@@ -1213,12 +1226,16 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_W
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_fractional_odd_spacing_to_equal_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_fractional_odd_spacing_to_equal_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
-static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
+static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER:
+    [ProgramBinary; 7] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_SW_SWITCH_PRIMITIVE_TRIANGLES_TO_QUADS_VERT,
@@ -1256,10 +1273,13 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_fractional_odd_spacing_to_fractional_even_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_fractional_odd_spacing_to_fractional_even_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_ODD_SPACING_TO_FRACTIONAL_EVEN_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
 static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
     ProgramBinary {
@@ -1299,12 +1319,16 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_fractional_even_spacing_to_equal_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_fractional_even_spacing_to_equal_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_EQUAL_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
-static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
+static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER:
+    [ProgramBinary; 7] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_SW_SWITCH_PRIMITIVE_TRIANGLES_TO_QUADS_VERT,
@@ -1342,10 +1366,13 @@ static PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD
     },
 ];
 
-pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER: SharedProgram = SharedProgram {
-    name: "switch_spacing_mode_fractional_even_spacing_to_fractional_odd_spacing_with_geom_shader",
-    programs: BinaryCollection::new(&PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER),
-};
+pub static SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER: SharedProgram =
+    SharedProgram {
+        name: "switch_spacing_mode_fractional_even_spacing_to_fractional_odd_spacing_with_geom_shader",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SW_SWITCH_SPACING_MODE_FRACTIONAL_EVEN_SPACING_TO_FRACTIONAL_ODD_SPACING_WITH_GEOM_SHADER,
+        ),
+    };
 
 static PROGRAMS_SW_SWITCH_OUT_VERTICES_3_TO_4_WITH_GEOM_SHADER: [ProgramBinary; 7] = [
     ProgramBinary {

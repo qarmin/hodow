@@ -64,7 +64,7 @@ impl TestCase for HelperInvocationLoadCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
         if !subgroup_properties
             .supported_stages

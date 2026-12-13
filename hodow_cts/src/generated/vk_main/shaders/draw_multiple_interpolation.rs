@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::multiple_interpolation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_multiple_interpolation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_multiple_interpolation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_multiple_interpolation.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTIPLE_INTERPOLATION_SEP_NOSAMPLE_VERT_MULTI: &[u32] = spirv_words(SPIRV_BLOB, 0, 279);
 static SPV_MULTIPLE_INTERPOLATION_SEP_NOSAMPLE_FRAG_MULTI: &[u32] = spirv_words(SPIRV_BLOB, 279, 270);

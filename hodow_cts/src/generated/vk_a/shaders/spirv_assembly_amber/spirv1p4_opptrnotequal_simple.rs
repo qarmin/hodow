@@ -7,14 +7,20 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_opptrnotequal_simple.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_opptrnotequal_simple.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_opptrnotequal_simple.glsl")
+} else {
+    ""
+};
 
-static SPV_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 419);
-static PROGRAMS_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 5467),
-}];
+static SPV_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 419);
+static PROGRAMS_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 5467),
+    }];
 
 pub static AMBER_SPIRV1P4_OPPTRNOTEQUAL_SIMPLE_VARIABLE_POINTERS_PTR_NOT_EQUAL: AmberCase = AmberCase {
     name: "spirv1p4/opptrnotequal/simple_variable_pointers_ptr_not_equal",

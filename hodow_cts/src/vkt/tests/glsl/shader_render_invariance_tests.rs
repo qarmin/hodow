@@ -129,7 +129,7 @@ impl TestInstance for InvarianceInstance<'_> {
                     color.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of::<[f32; 4]>(),
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
 
@@ -218,7 +218,7 @@ impl TestInstance for InvarianceInstance<'_> {
 /// `createShaderInvarianceTests` and `createShaderPreciseTests`: the `invariance` and `precise` groups of `glsl`.
 pub fn create_invariance_and_precise_tests() -> Vec<TestCaseGroup> {
     let mut roots: Vec<TestCaseGroup> = Vec::new();
-    for &(path, name, key) in INVARIANCE_CASES.iter() {
+    for &(path, name, key) in &INVARIANCE_CASES {
         let segments: Vec<&str> = path.split('/').collect();
         if !roots.iter().any(|root| root.name() == segments[0]) {
             roots.push(TestCaseGroup::new(segments[0]));

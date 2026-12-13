@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import generate_tests as gen  # noqa: E402
+import generate_tests as gen
 
 # keep the regex for exact matches as a fallback, but we'll also match more loosely
-ALIGNMENT_RE = re.compile(r"undefined behavior: accessing memory with alignment \d+, but alignment \d+ is required", re.IGNORECASE)
+ALIGNMENT_RE = re.compile(
+    r"undefined behavior: accessing memory with alignment \d+, but alignment \d+ is required", re.IGNORECASE
+)
 
 
 def build_test_to_func_map() -> dict[str, str]:
@@ -39,7 +41,10 @@ def canonical_message(msg: str) -> str:
         return "Undefined Behavior: accessing memory with alignment"
     if "can't call foreign function" in s or "unsupported operation: can't call foreign function" in s:
         return "unsupported operation: can't call foreign function"
-    if "requires unavailable target features" in s or "calling a function that requires unavailable target features" in s:
+    if (
+        "requires unavailable target features" in s
+        or "calling a function that requires unavailable target features" in s
+    ):
         return "Undefined Behavior: calling a function that requires unavailable target features"
     if "memory access failed" in s or "attempting to access" in s:
         return "Undefined Behavior: memory access failed"
@@ -90,15 +95,15 @@ def print_group(key: str, tests: list, first: bool, test_to_func: dict[str, str]
         func = test_to_func.get(test)
         if func is not None:
             functions.append(func)
-        elif test.startswith('test_'):
+        elif test.startswith("test_"):
             # Unknown test name (e.g. signatures.txt changed since); fall back to the old
             # naive strip so the tool still produces *something* usable, flagged for review.
-            functions.append('_' + test[5:] + "  # UNRECOGNIZED - verify manually")
+            functions.append("_" + test[5:] + "  # UNRECOGNIZED - verify manually")
         else:
             functions.append(test)
 
     if not first:
-        print("")
+        print()
     print(color_header("#" + key))
     for func in functions:
         print(func)

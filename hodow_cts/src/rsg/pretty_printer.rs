@@ -182,25 +182,14 @@ fn format_glsl_float(value: f32) -> String {
         .parse()
         .expect("Rust's `{:e}` exponent is always a plain base-10 integer");
     let negative = mantissa_part.starts_with('-');
-    let digits: Vec<char> = mantissa_part.chars().filter(|c| c.is_ascii_digit()).collect();
+    let digits: Vec<char> = mantissa_part.chars().filter(char::is_ascii_digit).collect();
     debug_assert_eq!(
         digits.len(),
         6,
         "format_glsl_float: `{{:.5e}}` always yields exactly 1 + 5 significant digits"
     );
 
-    let body = if !(-4..6).contains(&exponent) {
-        // %g's scientific branch.
-        let frac: String = digits[1..].iter().collect();
-        let frac_trimmed = frac.trim_end_matches('0');
-        let mantissa_str = if frac_trimmed.is_empty() {
-            digits[0].to_string()
-        } else {
-            format!("{}.{}", digits[0], frac_trimmed)
-        };
-        let exp_sign = if exponent < 0 { '-' } else { '+' };
-        format!("{mantissa_str}e{exp_sign}{:02}", exponent.abs())
-    } else {
+    let body = if (-4..6).contains(&exponent) {
         // %g's fixed branch - rebuild the fixed-point digit string directly from
         // the already-rounded `digits` (see this function's own doc comment for
         // why), rather than re-formatting `v` at a different precision.
@@ -216,6 +205,17 @@ fn format_glsl_float(value: f32) -> String {
         };
         let trimmed = fixed_digits.trim_end_matches('0');
         trimmed.trim_end_matches('.').to_string()
+    } else {
+        // %g's scientific branch.
+        let frac: String = digits[1..].iter().collect();
+        let frac_trimmed = frac.trim_end_matches('0');
+        let mantissa_str = if frac_trimmed.is_empty() {
+            digits[0].to_string()
+        } else {
+            format!("{}.{}", digits[0], frac_trimmed)
+        };
+        let exp_sign = if exponent < 0 { '-' } else { '+' };
+        format!("{mantissa_str}e{exp_sign}{:02}", exponent.abs())
     };
 
     let mut result = if negative { format!("-{body}") } else { body };

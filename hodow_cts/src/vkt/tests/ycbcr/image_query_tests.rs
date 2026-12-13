@@ -147,10 +147,10 @@ impl<'a> TestImage<'a> {
         };
         let view_info = vk::ImageViewCreateInfo {
             s_type: vk::StructureType::IMAGE_VIEW_CREATE_INFO,
-            next: if conversion != vk::SamplerYcbcrConversion::null() {
-                (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast()
-            } else {
+            next: if conversion == vk::SamplerYcbcrConversion::null() {
                 std::ptr::null()
+            } else {
+                (&raw const sampler_conversion_info).cast()
             },
             flags: vk::ImageViewCreateFlags::empty(),
             image: *image,
@@ -238,7 +238,7 @@ impl TestCase for ImageQueryCase {
                     context.get_physical_device(),
                     params.format,
                     &mut format_properties,
-                )
+                );
             };
             // VUID-VkSamplerYcbcrConversionCreateInfo-xChromaOffset-01652
             if !format_properties
@@ -312,7 +312,7 @@ impl TestInstance for ImageQueryInstance<'_> {
         let sampler_info = vk::SamplerCreateInfo {
             s_type: vk::StructureType::SAMPLER_CREATE_INFO,
             next: if is_ycbcr_image {
-                (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast()
+                (&raw const sampler_conversion_info).cast()
             } else {
                 std::ptr::null()
             },
@@ -425,7 +425,7 @@ impl TestInstance for ImageQueryInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             };
@@ -484,10 +484,10 @@ impl TestInstance for ImageQueryInstance<'_> {
 fn query_formats() -> Vec<vk::Format> {
     let mut formats = vec![vk::Format::R8G8B8A8_UNORM];
     // VK_YCBCR_FORMAT_FIRST .. VK_YCBCR_FORMAT_LAST
-    for raw in vk::Format::G8B8G8R8_422_UNORM.as_raw()..vk::Format::G16_B16_R16_3PLANE_444_UNORM.as_raw() + 1 {
+    for raw in vk::Format::G8B8G8R8_422_UNORM.as_raw()..=vk::Format::G16_B16_R16_3PLANE_444_UNORM.as_raw() {
         formats.push(vk::Format::from_raw(raw));
     }
-    for raw in vk::Format::G8_B8R8_2PLANE_444_UNORM.as_raw()..vk::Format::G16_B16R16_2PLANE_444_UNORM.as_raw() + 1 {
+    for raw in vk::Format::G8_B8R8_2PLANE_444_UNORM.as_raw()..=vk::Format::G16_B16R16_2PLANE_444_UNORM.as_raw() {
         formats.push(vk::Format::from_raw(raw));
     }
     formats

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_simplify_not_less_than_neg.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_simplify_not_less_than_neg.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_simplify_not_less_than_neg.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_SIMPLIFY_NOT_LESS_THAN_NEG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_SIMPLIFY_NOT_LESS_THAN_NEG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 259);

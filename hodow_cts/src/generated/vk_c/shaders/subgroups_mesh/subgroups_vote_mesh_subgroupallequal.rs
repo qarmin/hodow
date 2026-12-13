@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_vote_mesh_subgroupallequal.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_vote_mesh_subgroupallequal.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_vote_mesh_subgroupallequal.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_INT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 806);
 static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_INT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -279,11 +283,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 9674, 1331),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 9674, 1331),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_int8_t_requiredsubgroupsize_mesh",
@@ -599,11 +604,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 21710, 1338),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 21710, 1338),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_uint8_t_requiredsubgroupsize_mesh",
@@ -919,11 +925,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 33810, 1339),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 33810, 1339),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_int16_t_requiredsubgroupsize_mesh",
@@ -983,11 +990,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 36416, 1230),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 36416, 1230),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_uint16_t_requiredsubgroupsize_mesh",
@@ -1239,11 +1247,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 45926, 1346),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 45926, 1346),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_uint16_t_requiredsubgroupsize_mesh",
@@ -1559,11 +1568,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 57390, 1247),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 57390, 1247),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_int_requiredsubgroupsize_mesh",
@@ -1879,11 +1889,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 68670, 1254),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 68670, 1254),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_uint_requiredsubgroupsize_mesh",
@@ -2199,11 +2210,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 80602, 1339),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 80602, 1339),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_int64_t_requiredsubgroupsize_mesh",
@@ -2263,11 +2275,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 83208, 1230),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 83208, 1230),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_uint64_t_requiredsubgroupsize_mesh",
@@ -2519,11 +2532,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 92718, 1346),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 92718, 1346),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_uint64_t_requiredsubgroupsize_mesh",
@@ -2583,11 +2597,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 95338, 1239),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 95338, 1239),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_float16_t_requiredsubgroupsize_mesh",
@@ -2839,17 +2854,21 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 104878, 1355),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 104878, 1355),
+    }];
 
-pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/vote/mesh/subgroupallequal_vec8_float16_t_requiredsubgroupsize_mesh",
-    spec: "feature=vote;type=f16;comps=8;rss=1;check=0x1f;req=;stage=mesh;inputs=zero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/vote/mesh/subgroupallequal_vec8_float16_t_requiredsubgroupsize_mesh",
+        spec: "feature=vote;type=f16;comps=8;rss=1;check=0x1f;req=;stage=mesh;inputs=zero:std430:f16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 72540, 847);
 static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TASK: [ProgramBinary; 2] = [
@@ -2884,11 +2903,14 @@ static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/vote/mesh/subgroupallequal_vec8_float16_t_requiredsubgroupsize_task",
-    spec: "feature=vote;type=f16;comps=8;rss=1;check=0x1f;req=;stage=task;inputs=zero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/vote/mesh/subgroupallequal_vec8_float16_t_requiredsubgroupsize_task",
+        spec: "feature=vote;type=f16;comps=8;rss=1;check=0x1f;req=;stage=task;inputs=zero:std430:f16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 73387, 752);
 static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_FLOAT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -3159,11 +3181,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 116346, 1261),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 116346, 1261),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_float_requiredsubgroupsize_mesh",
@@ -3479,11 +3502,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 127682, 1268),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 127682, 1268),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_double_requiredsubgroupsize_mesh",
@@ -3799,11 +3823,12 @@ pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_MESH),
 };
 
-static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 138502, 1181),
-}];
+static PROGRAMS_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 138502, 1181),
+    }];
 
 pub static SG_VOTE_MESH_SUBGROUPALLEQUAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/vote/mesh/subgroupallequal_vec8_bool_requiredsubgroupsize_mesh",

@@ -38,7 +38,15 @@ FORMATS = [
 USAGES = ["transfer_src", "sampled", "storage"]
 STAGES = ["xfer", "comp", "frag"]
 SIZES = [(1, 1), (4, 4), (53, 92), (512, 512)]
-DEPTH_FORMATS = ["d16_unorm", "x8_d24_unorm_pack32", "d32_sfloat", "s8_uint", "d16_unorm_s8_uint", "d24_unorm_s8_uint", "d32_sfloat_s8_uint"]
+DEPTH_FORMATS = [
+    "d16_unorm",
+    "x8_d24_unorm_pack32",
+    "d32_sfloat",
+    "s8_uint",
+    "d16_unorm_s8_uint",
+    "d24_unorm_s8_uint",
+    "d32_sfloat_s8_uint",
+]
 
 
 def shader_keys():
@@ -73,7 +81,9 @@ def case_names():
                     continue
                 for w, h in SIZES:
                     for first in (True, False):
-                        names.append(f"{fmt[0]}_{usage}_shader_{stage}_{w}x{h}_{'first_mip' if first else 'second_mip'}")
+                        names.append(
+                            f"{fmt[0]}_{usage}_shader_{stage}_{w}x{h}_{'first_mip' if first else 'second_mip'}"
+                        )
     for dfmt in DEPTH_FORMATS:
         for w, h in SIZES:
             for first in (True, False):
@@ -111,7 +121,14 @@ def entry(key, fmt, usage, stage, w, h):
     else:
         programs.append(("vert", "memory/zero_initialize_image/vert.vert", "vert"))
         programs.append(("frag", "memory/zero_initialize_image/frag.frag", "frag"))
-    lines = ["", "[[case]]", f'name = "{key}"', f'rust_const = "ZII_{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+    lines = [
+        "",
+        "[[case]]",
+        f'name = "{key}"',
+        f'rust_const = "ZII_{key.upper()}"',
+        'rust_type = "SharedProgram"',
+        "programs = [",
+    ]
     for pname, template, pstage in programs:
         lines.append(f'    {{ name = "{pname}", template = "{template}", stage = "{pstage}" }},')
     lines.append("]")

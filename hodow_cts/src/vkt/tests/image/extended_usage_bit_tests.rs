@@ -74,7 +74,7 @@ fn is_depth_stencil_format(format: vk::Format) -> bool {
 
 /// `mapVkFormat(format).getPixelSize()`, for the uncompressed colour formats this is asked about.
 fn pixel_size(format: vk::Format) -> Option<u32> {
-    map_vk_format(format).and_then(|f| f.pixel_size())
+    map_vk_format(format).and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
 }
 
 /// `isCompatibleFormat`

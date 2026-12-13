@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::blend_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_blend.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_blend.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_blend.glsl")
+} else {
+    ""
+};
 
 static SPV_BLEND_COLOR_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_BLEND_COLOR_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 95);
@@ -70,4 +74,5 @@ pub static BLEND_DUAL_SOURCE_ARRAY: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_BLEND_DUAL_SOURCE_ARRAY),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&BLEND_COLOR, &BLEND_DUAL_SOURCE_VARIABLE, &BLEND_DUAL_SOURCE_ARRAY];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] =
+    [&BLEND_COLOR, &BLEND_DUAL_SOURCE_VARIABLE, &BLEND_DUAL_SOURCE_ARRAY];

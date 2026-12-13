@@ -8,9 +8,9 @@ use super::sensors::meminfo_mb;
 /// What `plan` decides from; separate so the decision can be tested.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Inputs {
-    /// MemAvailable: free memory plus what can be reclaimed (page cache). Swap is not in it.
+    /// `MemAvailable`: free memory plus what can be reclaimed (page cache). Swap is not in it.
     pub available_mb: u64,
-    /// MemFree: memory nobody holds at all, not even as cache.
+    /// `MemFree`: memory nobody holds at all, not even as cache.
     pub free_mb: u64,
     /// Room left under a cgroup limit (a container), when there is one.
     pub cgroup_headroom_mb: Option<u64>,
@@ -59,7 +59,7 @@ fn can_lock() -> bool {
         rlim_cur: 0,
         rlim_max: 0,
     };
-    let known = unsafe { libc::getrlimit(libc::RLIMIT_MEMLOCK, &mut limit) } == 0;
+    let known = unsafe { libc::getrlimit(libc::RLIMIT_MEMLOCK, &raw mut limit) } == 0;
     let root = unsafe { libc::geteuid() } == 0;
     root || (known && limit.rlim_cur == libc::RLIM_INFINITY)
 }

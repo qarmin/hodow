@@ -59,7 +59,11 @@ class CodeGen:
 
 
 def robustness_operand(bounds_check):
-    return {NO_BOUNDS_CHECK: "", BOUNDS_CHECK_PER_COMPONENT: " RobustnessPerComponentNV", BOUNDS_CHECK_PER_ELEMENT: " RobustnessPerElementNV"}[bounds_check]
+    return {
+        NO_BOUNDS_CHECK: "",
+        BOUNDS_CHECK_PER_COMPONENT: " RobustnessPerComponentNV",
+        BOUNDS_CHECK_PER_ELEMENT: " RobustnessPerElementNV",
+    }[bounds_check]
 
 
 def load_decorations(p, gen, ptr):
@@ -99,9 +103,13 @@ def assembly(p):
     if p["physical_buffers"]:
         gen.header += 'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %pushConstants\n'
     elif p["descriptor_indexing"]:
-        gen.header += 'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %pushConstants %inputBuffers %outputBuffers\n'
+        gen.header += (
+            'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %pushConstants %inputBuffers %outputBuffers\n'
+        )
     else:
-        gen.header += 'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %pushConstants %inputBuffer %outputBuffer\n'
+        gen.header += (
+            'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %pushConstants %inputBuffer %outputBuffer\n'
+        )
 
     gen.header += f"OpExecutionMode %main LocalSize {LOCAL_SIZE} 1 1\n"
     gen.decorations += "OpDecorate %gl_LocalInvocationID BuiltIn LocalInvocationId\n"
@@ -189,9 +197,13 @@ def assembly(p):
     if p["output_components"] != 1:
         output_type = "v" + str(p["output_components"]) + scalar_output_type
         if p["output_size"] != 4:
-            gen.declarations += "%" + output_type + " = OpTypeVector %" + scalar_output_type + " " + str(p["output_components"]) + "\n"
+            gen.declarations += (
+                "%" + output_type + " = OpTypeVector %" + scalar_output_type + " " + str(p["output_components"]) + "\n"
+            )
     if p["physical_buffers"]:
-        gen.declarations += "%_ptr_Storage_" + output_type + " = OpTypePointer PhysicalStorageBuffer %" + output_type + "\n"
+        gen.declarations += (
+            "%_ptr_Storage_" + output_type + " = OpTypePointer PhysicalStorageBuffer %" + output_type + "\n"
+        )
     else:
         gen.declarations += "%_ptr_Storage_" + output_type + " = OpTypePointer StorageBuffer %" + output_type + "\n"
 
@@ -225,7 +237,13 @@ def assembly(p):
     else:
         stride = element_index = gen.uint32(0)
         offset = "%loadOffset"
-        gen.body += "%elementOffset = OpIMul %uint %localInvocation " + input_stride_text + "\n%loadOffset = OpIAdd %uint %elementOffset " + gen.uint32(p["input_pre"]) + "\n"
+        gen.body += (
+            "%elementOffset = OpIMul %uint %localInvocation "
+            + input_stride_text
+            + "\n%loadOffset = OpIAdd %uint %elementOffset "
+            + gen.uint32(p["input_pre"])
+            + "\n"
+        )
 
     if p["physical_buffers"]:
         first = gen.uint32(0)
@@ -246,8 +264,22 @@ def assembly(p):
         )
 
     gen.body += (
-        "%pointer = OpRawAccessChainNV %_ptr_Storage_" + type_name + " %inputBuffer " + stride + " " + element_index + " " + offset + input_robustness + "\n"
-        + result + " = OpLoad %" + type_name + " %pointer" + input_alignment_text + "\n"
+        "%pointer = OpRawAccessChainNV %_ptr_Storage_"
+        + type_name
+        + " %inputBuffer "
+        + stride
+        + " "
+        + element_index
+        + " "
+        + offset
+        + input_robustness
+        + "\n"
+        + result
+        + " = OpLoad %"
+        + type_name
+        + " %pointer"
+        + input_alignment_text
+        + "\n"
     )
 
     for i in range(p["input_components"]):
@@ -269,10 +301,35 @@ def assembly(p):
     store_decorations(p, gen, "%storePointer")
 
     if p["stride_store"]:
-        gen.body += "%storePointer = OpRawAccessChainNV %_ptr_Storage_" + output_type + " %outputBuffer " + output_stride_text + " %localInvocation " + gen.uint32(p["output_pre"]) + output_robustness + "\n"
+        gen.body += (
+            "%storePointer = OpRawAccessChainNV %_ptr_Storage_"
+            + output_type
+            + " %outputBuffer "
+            + output_stride_text
+            + " %localInvocation "
+            + gen.uint32(p["output_pre"])
+            + output_robustness
+            + "\n"
+        )
     else:
-        gen.body += "%storeElementOffset = OpIMul %uint %localInvocation " + output_stride_text + "\n%storeOffset = OpIAdd %uint %storeElementOffset " + gen.uint32(p["output_pre"]) + "\n"
-        gen.body += "%storePointer = OpRawAccessChainNV %_ptr_Storage_" + output_type + " %outputBuffer " + gen.uint32(0) + " " + gen.uint32(0) + " %storeOffset" + output_robustness + "\n"
+        gen.body += (
+            "%storeElementOffset = OpIMul %uint %localInvocation "
+            + output_stride_text
+            + "\n%storeOffset = OpIAdd %uint %storeElementOffset "
+            + gen.uint32(p["output_pre"])
+            + "\n"
+        )
+        gen.body += (
+            "%storePointer = OpRawAccessChainNV %_ptr_Storage_"
+            + output_type
+            + " %outputBuffer "
+            + gen.uint32(0)
+            + " "
+            + gen.uint32(0)
+            + " %storeOffset"
+            + output_robustness
+            + "\n"
+        )
 
     if p["output_components"] == 1:
         gen.body += "OpStore %storePointer %storeValue" + output_alignment_text + "\n"
@@ -284,17 +341,37 @@ def assembly(p):
             gen.declarations += delta + " = OpConstant %" + scalar_output_type + " " + str(i) + "\n"
             gen.body += scalar + " = OpIAdd %" + scalar_output_type + " %storeValue " + delta + "\n"
             composites += " " + scalar
-        gen.body += "%storeVector = OpCompositeConstruct %" + output_type + " " + composites + "\nOpStore %storePointer %storeVector" + output_alignment_text + "\n"
+        gen.body += (
+            "%storeVector = OpCompositeConstruct %"
+            + output_type
+            + " "
+            + composites
+            + "\nOpStore %storePointer %storeVector"
+            + output_alignment_text
+            + "\n"
+        )
     gen.body += "OpReturn\nOpFunctionEnd\n"
     return gen.result()
 
 
 def spec_string(p):
     keys = [
-        ("is", p["input_size"]), ("ic", p["input_components"]), ("ipre", p["input_pre"]), ("ipost", p["input_post"]),
-        ("os", p["output_size"]), ("oc", p["output_components"]), ("opre", p["output_pre"]), ("opost", p["output_post"]),
-        ("vp", int(p["variable_pointers"])), ("di", int(p["descriptor_indexing"])), ("pb", int(p["physical_buffers"])), ("b64", int(p["uses_64bit_indexing"])),
-        ("ibc", p["input_bounds_check"]), ("obc", p["output_bounds_check"]), ("ir", p["input_range"]), ("or", p["output_range"]),
+        ("is", p["input_size"]),
+        ("ic", p["input_components"]),
+        ("ipre", p["input_pre"]),
+        ("ipost", p["input_post"]),
+        ("os", p["output_size"]),
+        ("oc", p["output_components"]),
+        ("opre", p["output_pre"]),
+        ("opost", p["output_post"]),
+        ("vp", int(p["variable_pointers"])),
+        ("di", int(p["descriptor_indexing"])),
+        ("pb", int(p["physical_buffers"])),
+        ("b64", int(p["uses_64bit_indexing"])),
+        ("ibc", p["input_bounds_check"]),
+        ("obc", p["output_bounds_check"]),
+        ("ir", p["input_range"]),
+        ("or", p["output_range"]),
     ]
     return ";".join(f"{key}={value}" for key, value in keys)
 
@@ -328,7 +405,11 @@ def cases():
                                                 if components % alignment_div != 0:
                                                     continue
                                                 if physical_buffers:
-                                                    if variable_pointers or descriptor_indexing or bounds_check != NO_BOUNDS_CHECK:
+                                                    if (
+                                                        variable_pointers
+                                                        or descriptor_indexing
+                                                        or bounds_check != NO_BOUNDS_CHECK
+                                                    ):
                                                         continue
                                                 if qualifiers not in (QUALIFIER_NONE, QUALIFIER_LOAD_NON_WRITABLE):
                                                     if size != 4 or components != 4 or alignment_div != 1:
@@ -356,7 +437,11 @@ def cases():
                                                 if alignment != 0:
                                                     name += "_align_" + str(alignment)
                                                 name += "_stride" if stride else "_no_stride"
-                                                name += {NO_BOUNDS_CHECK: "_no_bounds", BOUNDS_CHECK_PER_COMPONENT: "_per_component", BOUNDS_CHECK_PER_ELEMENT: "_per_element"}[bounds_check]
+                                                name += {
+                                                    NO_BOUNDS_CHECK: "_no_bounds",
+                                                    BOUNDS_CHECK_PER_COMPONENT: "_per_component",
+                                                    BOUNDS_CHECK_PER_ELEMENT: "_per_element",
+                                                }[bounds_check]
                                                 if qualifiers & QUALIFIER_LOAD_NON_WRITABLE:
                                                     name += "_load_non_writable"
                                                 if qualifiers & QUALIFIER_LOAD_VOLATILE:
@@ -386,33 +471,57 @@ def cases():
                                                 stride_store = stride or not testing_store
 
                                                 input_post = 0
-                                                while not is_pow2(input_components * input_size + input_pre + input_post):
+                                                while not is_pow2(
+                                                    input_components * input_size + input_pre + input_post
+                                                ):
                                                     input_post += input_size
                                                 output_post = 0
-                                                while not is_pow2(output_components * output_size + output_pre + output_post):
+                                                while not is_pow2(
+                                                    output_components * output_size + output_pre + output_post
+                                                ):
                                                     output_post += output_size
 
                                                 descriptor_range = WHOLE_SIZE
                                                 if bounds_check != NO_BOUNDS_CHECK:
                                                     post_padding = output_post if testing_store else input_post
-                                                    descriptor_range = 11 * (components * size + pre_padding + post_padding)
+                                                    descriptor_range = 11 * (
+                                                        components * size + pre_padding + post_padding
+                                                    )
                                                 if bounds_check == BOUNDS_CHECK_PER_COMPONENT:
                                                     if components > 1:
                                                         descriptor_range -= size
 
-                                                yield testing_store, {
-                                                    "name": name,
-                                                    "input_size": input_size, "input_components": input_components, "input_pre": input_pre,
-                                                    "input_post": input_post, "input_alignment": input_alignment,
-                                                    "output_size": output_size, "output_components": output_components, "output_pre": output_pre,
-                                                    "output_post": output_post, "output_alignment": output_alignment,
-                                                    "stride_load": stride_load, "stride_store": stride_store,
-                                                    "variable_pointers": variable_pointers, "descriptor_indexing": descriptor_indexing,
-                                                    "physical_buffers": physical_buffers, "uses_64bit_indexing": uses_64bit_indexing,
-                                                    "input_bounds_check": load_bounds, "output_bounds_check": store_bounds, "qualifiers": qualifiers,
-                                                    "input_range": WHOLE_SIZE if testing_store else descriptor_range,
-                                                    "output_range": descriptor_range if testing_store else WHOLE_SIZE,
-                                                }
+                                                yield (
+                                                    testing_store,
+                                                    {
+                                                        "name": name,
+                                                        "input_size": input_size,
+                                                        "input_components": input_components,
+                                                        "input_pre": input_pre,
+                                                        "input_post": input_post,
+                                                        "input_alignment": input_alignment,
+                                                        "output_size": output_size,
+                                                        "output_components": output_components,
+                                                        "output_pre": output_pre,
+                                                        "output_post": output_post,
+                                                        "output_alignment": output_alignment,
+                                                        "stride_load": stride_load,
+                                                        "stride_store": stride_store,
+                                                        "variable_pointers": variable_pointers,
+                                                        "descriptor_indexing": descriptor_indexing,
+                                                        "physical_buffers": physical_buffers,
+                                                        "uses_64bit_indexing": uses_64bit_indexing,
+                                                        "input_bounds_check": load_bounds,
+                                                        "output_bounds_check": store_bounds,
+                                                        "qualifiers": qualifiers,
+                                                        "input_range": WHOLE_SIZE
+                                                        if testing_store
+                                                        else descriptor_range,
+                                                        "output_range": descriptor_range
+                                                        if testing_store
+                                                        else WHOLE_SIZE,
+                                                    },
+                                                )
 
 
 def main():
@@ -431,7 +540,9 @@ def main():
             "# @generated by hodow_cts/scripts/gen_spirv_assembly_raw_access_chain_manifest.py - do not hand-edit; `spec` carries upstream's `Parameters`.\n\n"
             f'upstream_source = "{SOURCE}"\nrust_module = "spirv_assembly/raw_access_chain_tests"\n'
         )
-        (MANIFESTS / f"spirv_assembly_raw_access_chain_{kind}.toml").write_text(text + "".join(outputs[testing_store]), encoding="utf-8")
+        (MANIFESTS / f"spirv_assembly_raw_access_chain_{kind}.toml").write_text(
+            text + "".join(outputs[testing_store]), encoding="utf-8"
+        )
         print(f"wrote {len(outputs[testing_store])} {kind} cases")
 
 

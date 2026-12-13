@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::buffer_null_address_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_null_address.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_null_address.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_null_address.glsl")
+} else {
+    ""
+};
 
 static SPV_NULL_ADDRESS_STORAGE_BUFFER_ADDRESS_GROUP_READ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 370);
 static PROGRAMS_NULL_ADDRESS_STORAGE_BUFFER_ADDRESS_GROUP_READ: [ProgramBinary; 1] = [ProgramBinary {

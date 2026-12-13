@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_ops::scissor_multi_viewport_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_ops_scissor_multi_viewport.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_ops_scissor_multi_viewport.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_ops_scissor_multi_viewport.glsl")
+} else {
+    ""
+};
 
 static SPV_SCISSOR_MULTI_VIEWPORT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 92);
 static SPV_SCISSOR_MULTI_VIEWPORT_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 92, 352);

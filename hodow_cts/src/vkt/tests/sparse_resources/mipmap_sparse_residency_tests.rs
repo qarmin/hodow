@@ -220,7 +220,7 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
                 ));
             }
 
-            assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+            assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
             let memory_type = find_matching_memory_type(
                 instance,
@@ -253,7 +253,10 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
 
                 let aspect_requirements = sparse_memory_requirements[aspect_index as usize];
 
-                assert!(aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment == 0);
+                assert_eq!(
+                    aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment,
+                    0
+                );
 
                 let image_granularity = aspect_requirements.format_properties.image_granularity;
 
@@ -473,7 +476,7 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
                     reference_data.as_ptr(),
                     input_buffer.get_allocation().get_host_ptr(),
                     image_size_in_bytes as usize,
-                )
+                );
             };
             flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -499,10 +502,10 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
         }
 
         {
-            let (src_family, dst_family) = if sparse_queue.family_index != compute_queue.family_index {
-                (sparse_queue.family_index, compute_queue.family_index)
-            } else {
+            let (src_family, dst_family) = if sparse_queue.family_index == compute_queue.family_index {
                 (vk::QUEUE_FAMILY_IGNORED, vk::QUEUE_FAMILY_IGNORED)
+            } else {
+                (sparse_queue.family_index, compute_queue.family_index)
             };
             let image_sparse_transfer_dst_barriers: Vec<vk::ImageMemoryBarrier> = (0..num_planes)
                 .map(|plane_ndx| {
@@ -544,7 +547,7 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
                 *image_sparse,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &buffer_image_copy,
-            )
+            );
         };
 
         {
@@ -597,7 +600,7 @@ impl TestInstance for MipmapSparseResidencyInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &buffer_image_copy,
-            )
+            );
         };
 
         {

@@ -90,7 +90,7 @@ pub fn is_supported_samplable_format(context: &Context<'_>, format: vk::Format) 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         let features = features2.features;
 
@@ -181,7 +181,7 @@ pub fn get_format_border_color(color: BorderColor, format: vk::Format, use_stenc
 }
 
 /// `rr::GenericVec4` as a border colour carries it - four 32-bit words read as float, int or uint by the format class.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct BorderValue(pub [u32; 4]);
 
 /// `getFormatCustomBorderColor`
@@ -208,7 +208,9 @@ enum BorderSwizzle {
 /// `getBorderColorReadSwizzle`
 fn border_color_read_swizzle(order: ChannelOrder) -> [BorderSwizzle; 4] {
     use BorderSwizzle::{Channel as C, One, Zero};
-    use ChannelOrder::*;
+    use ChannelOrder::{
+        A, ABGR, ARGB, BGR, BGRA, D, DS, I, L, LA, R, RA, RG, RGB, RGBA, S, sBGR, sBGRA, sR, sRG, sRGB, sRGBA,
+    };
 
     match order {
         R | sR | D | S => [C(0), Zero, Zero, One],
@@ -253,10 +255,10 @@ pub fn lookup_border(format: TextureFormat, border: &BorderValue) -> [f32; 4] {
         | TextureChannelClass::SignedFixedPoint
         | TextureChannelClass::UnsignedFixedPoint => {
             let is_float = class == TextureChannelClass::FloatingPoint;
-            let value_min = if class != TextureChannelClass::UnsignedFixedPoint {
-                -1.0f32
-            } else {
+            let value_min = if class == TextureChannelClass::UnsignedFixedPoint {
                 0.0
+            } else {
+                -1.0f32
             };
             let border_f = border.0.map(f32::from_bits);
             std::array::from_fn(|c| match map[c] {
@@ -290,16 +292,7 @@ pub fn lookup_border(format: TextureFormat, border: &BorderValue) -> [f32; 4] {
 
 /// `getLookupScaleBias` - the scale and bias that bring the lookup result of a format into the 0..1 range of the render target.
 pub fn get_lookup_scale_bias(format: vk::Format, use_stencil_aspect: bool) -> ([f32; 4], [f32; 4]) {
-    if !is_compressed_format(format) {
-        let tcu_format = map_vk_format(format).expect("an uncompressed sampled format has a tcu format");
-
-        if use_stencil_aspect {
-            ([1.0 / 255.0, 1.0, 1.0, 1.0], [0.0; 4])
-        } else {
-            let info = get_texture_format_info(tcu_format);
-            (info.look_up_scale, info.look_up_bias)
-        }
-    } else {
+    if is_compressed_format(format) {
         match format {
             vk::Format::EAC_R11_SNORM_BLOCK => ([0.5, 1.0, 1.0, 1.0], [0.5, 0.0, 0.0, 0.0]),
             vk::Format::EAC_R11G11_SNORM_BLOCK | vk::Format::BC5_SNORM_BLOCK => {
@@ -321,6 +314,15 @@ pub fn get_lookup_scale_bias(format: vk::Format, use_stencil_aspect: bool) -> ([
             }
             // All other supported compressed formats need no normalization.
             _ => ([1.0; 4], [0.0; 4]),
+        }
+    } else {
+        let tcu_format = map_vk_format(format).expect("an uncompressed sampled format has a tcu format");
+
+        if use_stencil_aspect {
+            ([1.0 / 255.0, 1.0, 1.0, 1.0], [0.0; 4])
+        } else {
+            let info = get_texture_format_info(tcu_format);
+            (info.look_up_scale, info.look_up_bias)
         }
     }
 }
@@ -493,7 +495,7 @@ pub fn create_test_quad_mosaic(view_type: vk::ImageViewType) -> Vec<Vertex4Tex4>
             let mut vertices = create_quad_mosaic(2, 3);
 
             // Use z between 0.0 and 1.0, less a small value that corrects floating-point errors at the boundaries between slices.
-            for vertex in vertices.iter_mut() {
+            for vertex in &mut vertices {
                 vertex.tex_coord[2] /= 5.0;
                 vertex.tex_coord[2] -= 0.001;
             }
@@ -575,7 +577,7 @@ fn level_count(size: u32) -> usize {
     size.ilog2() as usize + 1
 }
 
-fn subregion<'a>(level: &'a TextureLevel, x: u32, y: u32, z: u32, size: [u32; 3]) -> ConstPixelBufferAccess<'a> {
+fn subregion(level: &TextureLevel, x: u32, y: u32, z: u32, size: [u32; 3]) -> ConstPixelBufferAccess<'_> {
     let pitch = tight_pitch(level.format(), level.size());
     let offset = x as usize * pitch[0] + y as usize * pitch[1] + z as usize * pitch[2];
     ConstPixelBufferAccess::new_with_pitch(level.format(), size, pitch, &level.data()[offset..])
@@ -683,7 +685,7 @@ impl TestTexture {
     /// `populateLevels`; a cube is filled one face at a time, as `TestTextureCube`'s constructor does.
     fn populate_levels(&mut self) {
         let kind = self.kind;
-        for level in self.levels.iter_mut() {
+        for level in &mut self.levels {
             let mut access = level.get_access();
             if kind == TextureKind::TexCube {
                 let [w, h, _] = access.size();
@@ -738,7 +740,7 @@ impl TestTexture {
                         random.get_uint32(),
                     );
                 } else {
-                    for byte in data.iter_mut() {
+                    for byte in &mut data {
                         *byte = (random.get_uint32() & 0xFF) as u8;
                     }
 
@@ -1053,7 +1055,7 @@ impl TestTexture {
 
     /// `copy` into a texture of another format, used for the aspects of combined depth/stencil textures: each texel goes through
     /// the aspect accessors the destination format asks for.
-    pub fn copy(&self, format: TextureFormat) -> Result<TestTexture, TestError> {
+    pub fn copy(&self, format: TextureFormat) -> Result<Self, TestError> {
         if self.is_compressed() {
             return Err(TestError::InternalError("cannot copy a compressed texture".to_string()));
         }
@@ -1154,7 +1156,7 @@ pub fn create_test_texture(
 // ---------------------------------------------------------------------------------------------------------------------------
 
 /// `copyBufferToImage` (the version that submits) with the access mask of a shader read.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn copy_buffer_to_image(
     context: &Context<'_>,
     queue: vk::Queue,
@@ -1329,7 +1331,7 @@ fn upload_test_texture_internal(
 }
 
 /// `uploadTestTextureInternalSparse`: the image is backed with sparse memory first, and the copy waits for the bind.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn upload_test_texture_internal_sparse<'a>(
     context: &'a Context<'a>,
     image_create_info: &vk::ImageCreateInfo,
@@ -1421,7 +1423,7 @@ fn upload_test_texture_internal_sparse<'a>(
 }
 
 /// `uploadTestTextureSparse`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn upload_test_texture_sparse<'a>(
     context: &'a Context<'a>,
     image_create_info: &vk::ImageCreateInfo,

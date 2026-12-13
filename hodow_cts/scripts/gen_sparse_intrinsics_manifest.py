@@ -28,10 +28,38 @@ rust_module = "sparse_resources/shader_intrinsics_tests"
 """
 
 FORMATS = [
-    "R64_SINT", "R32_SINT", "R16_SINT", "R8_SINT", "R64_UINT", "R32_UINT", "R16_UINT", "R8_UINT", "R16_UNORM", "R8_UNORM", "R16_SNORM",
-    "R8_SNORM", "R32G32_SINT", "R16G16_SINT", "R8G8_SINT", "R32G32_UINT", "R16G16_UINT", "R8G8_UINT", "R16G16_UNORM", "R8G8_UNORM",
-    "R16G16_SNORM", "R8G8_SNORM", "R32G32B32A32_SINT", "R16G16B16A16_SINT", "R8G8B8A8_SINT", "R32G32B32A32_UINT", "R16G16B16A16_UINT",
-    "R8G8B8A8_UINT", "R16G16B16A16_UNORM", "R8G8B8A8_UNORM", "R16G16B16A16_SNORM", "R8G8B8A8_SNORM",
+    "R64_SINT",
+    "R32_SINT",
+    "R16_SINT",
+    "R8_SINT",
+    "R64_UINT",
+    "R32_UINT",
+    "R16_UINT",
+    "R8_UINT",
+    "R16_UNORM",
+    "R8_UNORM",
+    "R16_SNORM",
+    "R8_SNORM",
+    "R32G32_SINT",
+    "R16G16_SINT",
+    "R8G8_SINT",
+    "R32G32_UINT",
+    "R16G16_UINT",
+    "R8G8_UINT",
+    "R16G16_UNORM",
+    "R8G8_UNORM",
+    "R16G16_SNORM",
+    "R8G8_SNORM",
+    "R32G32B32A32_SINT",
+    "R16G16B16A16_SINT",
+    "R8G8B8A8_SINT",
+    "R32G32B32A32_UINT",
+    "R16G16B16A16_UINT",
+    "R8G8B8A8_UINT",
+    "R16G16B16A16_UNORM",
+    "R8G8B8A8_UNORM",
+    "R16G16B16A16_SNORM",
+    "R8G8B8A8_SNORM",
 ]
 
 DIMENSIONS = {
@@ -71,8 +99,12 @@ def parse(name: str) -> dict:
     r64 = bits == 64
     order = {"R": "R", "RG": "Rg", "RGBA": "Rgba"}[letters]
     suffix = {"SINT": "i", "UINT": "ui", "SNORM": "Snorm", "UNORM": ""}[kind]
-    comp = {"UINT": "%type_uint64" if r64 else "%type_uint", "SINT": "%type_int64" if r64 else "%type_int"}.get(kind, "%type_float")
-    vec4 = {"UINT": "%type_u64vec4" if r64 else "%type_uvec4", "SINT": "%type_i64vec4" if r64 else "%type_ivec4"}.get(kind, "%type_vec4")
+    comp = {"UINT": "%type_uint64" if r64 else "%type_uint", "SINT": "%type_int64" if r64 else "%type_int"}.get(
+        kind, "%type_float"
+    )
+    vec4 = {"UINT": "%type_u64vec4" if r64 else "%type_uvec4", "SINT": "%type_i64vec4" if r64 else "%type_ivec4"}.get(
+        kind, "%type_vec4"
+    )
     return {
         "id": f"{letters.lower()}{bits}{'' if kind == 'UNORM' else {'SINT': 'i', 'UINT': 'ui', 'SNORM': '_snorm'}[kind]}",
         "image_format": f"{order}{bits}{suffix}",
@@ -120,7 +152,11 @@ def storage_entry(function: str, image_type: str, fmt: dict, nontemporal: bool) 
         sparse_op = f"%local_sparse_op_result_plane0 = OpImageSparseRead %type_struct_int_img_comp_vec4_plane0 %local_image_sparse_plane0 {coord} {operand}"
         load_type = "%type_image_sparse_fmt"
         pointer_type = "%type_uniformconst_image_sparse_plane0"
-    interface = "%uniform_image_sparse_plane0 %uniform_image_texels_plane0 %uniform_image_residency_plane0 " if nontemporal else ""
+    interface = (
+        "%uniform_image_sparse_plane0 %uniform_image_texels_plane0 %uniform_image_residency_plane0 "
+        if nontemporal
+        else ""
+    )
     derived = {
         "r64_capabilities": R64_CAPABILITIES if fmt["r64"] else "",
         "interface": interface,
@@ -128,7 +164,9 @@ def storage_entry(function: str, image_type: str, fmt: dict, nontemporal: bool) 
         "img_comp_vec4": fmt["vec4"],
         "op_type_image_sparse": sparse_op_type,
         "op_type_image_sparse_with_sampler": op_type_image(fmt, image_type, 1),
-        "residency_type_declaration": "" if shares_residency else f"%type_image_residency = {residency_type(image_type)}\n",
+        "residency_type_declaration": ""
+        if shares_residency
+        else f"%type_image_residency = {residency_type(image_type)}\n",
         "residency_type": "%type_image_sparse_fmt" if shares_residency else "%type_image_residency",
         "sparse_pointer_type": pointer_type,
         "sparse_load_type": load_type,
@@ -151,17 +189,29 @@ def gather_ops(image_type: str, fmt: dict, coord: str, operand: str) -> str:
         lines.append("%local_coord_bias = OpCompositeConstruct %type_vec2 %local_coord_x_bias %local_coord_y_bias")
         lines.append(f"%local_coord_biased = OpFAdd %type_vec2 {coord} %local_coord_bias")
     else:
-        lines.append("%local_coord_bias = OpCompositeConstruct %type_vec3 %local_coord_x_bias %local_coord_y_bias %constant_float_0")
+        lines.append(
+            "%local_coord_bias = OpCompositeConstruct %type_vec3 %local_coord_x_bias %local_coord_y_bias %constant_float_0"
+        )
         lines.append(f"%local_coord_biased = OpFAdd %type_vec3 {coord} %local_coord_bias")
     for component, suffix in enumerate("xyzw"):
-        lines.append(f"%local_sparse_gather_result_{suffix} = OpImageSparseGather {result_type} {image} %local_coord_biased %constant_int_{component} {operand}")
+        lines.append(
+            f"%local_sparse_gather_result_{suffix} = OpImageSparseGather {result_type} {image} %local_coord_biased %constant_int_{component} {operand}"
+        )
     lines.append("%local_gather_residency_code = OpCompositeExtract %type_int %local_sparse_gather_result_x 0")
     for suffix in "xyzw":
-        lines.append(f"%local_gather_texels_{suffix} = OpCompositeExtract {fmt['vec4']} %local_sparse_gather_result_{suffix} 1")
+        lines.append(
+            f"%local_gather_texels_{suffix} = OpCompositeExtract {fmt['vec4']} %local_sparse_gather_result_{suffix} 1"
+        )
     for suffix in "xyzw":
-        lines.append(f"%local_gather_primary_texel_{suffix} = OpCompositeExtract {fmt['comp']} %local_gather_texels_{suffix} 3")
-    lines.append(f"%local_gather_primary_texel = OpCompositeConstruct {fmt['vec4']} %local_gather_primary_texel_x %local_gather_primary_texel_y %local_gather_primary_texel_z %local_gather_primary_texel_w")
-    lines.append(f"%local_sparse_op_result = OpCompositeConstruct {result_type} %local_gather_residency_code %local_gather_primary_texel")
+        lines.append(
+            f"%local_gather_primary_texel_{suffix} = OpCompositeExtract {fmt['comp']} %local_gather_texels_{suffix} 3"
+        )
+    lines.append(
+        f"%local_gather_primary_texel = OpCompositeConstruct {fmt['vec4']} %local_gather_primary_texel_x %local_gather_primary_texel_y %local_gather_primary_texel_z %local_gather_primary_texel_w"
+    )
+    lines.append(
+        f"%local_sparse_op_result = OpCompositeConstruct {result_type} %local_gather_residency_code %local_gather_primary_texel"
+    )
     return "\n".join(lines)
 
 
@@ -209,10 +259,24 @@ programs = [{program_text}]
 def main() -> None:
     out = [HEADER]
     count = 0
-    out.append(emit("si_vs", ['{ name = "vertex_shader", template = "sparse_resources/intrinsics/vertex.vert", stage = "vert" }'], {}))
+    out.append(
+        emit(
+            "si_vs",
+            ['{ name = "vertex_shader", template = "sparse_resources/intrinsics/vertex.vert", stage = "vert" }'],
+            {},
+        )
+    )
     count += 1
     for layers in GEOMETRY_LAYERS:
-        out.append(emit(f"si_gs_{layers}", ['{ name = "geometry_shader", template = "sparse_resources/intrinsics/geometry.geom", stage = "geom" }'], {"max_vertices": 3 * layers, "layers": layers}))
+        out.append(
+            emit(
+                f"si_gs_{layers}",
+                [
+                    '{ name = "geometry_shader", template = "sparse_resources/intrinsics/geometry.geom", stage = "geom" }'
+                ],
+                {"max_vertices": 3 * layers, "layers": layers},
+            )
+        )
         count += 1
     for function, image_types in FUNCTION_TYPES.items():
         storage = function in ("fetch", "read")
@@ -220,11 +284,25 @@ def main() -> None:
             for name in FORMATS:
                 fmt = parse(name)
                 for nontemporal in (False, True):
-                    derived, version = (storage_entry if storage else sampled_entry)(function, image_type, fmt, nontemporal)
+                    derived, version = (storage_entry if storage else sampled_entry)(
+                        function, image_type, fmt, nontemporal
+                    )
                     key = f"si_{function}_{image_type}_{fmt['id']}_{'t' if nontemporal else 'n'}"
-                    template = "sparse_resources/intrinsics/storage.spvasm" if storage else "sparse_resources/intrinsics/sampled.spvasm"
+                    template = (
+                        "sparse_resources/intrinsics/storage.spvasm"
+                        if storage
+                        else "sparse_resources/intrinsics/sampled.spvasm"
+                    )
                     program_name = "compute" if storage else "fragment_shader"
-                    out.append(emit(key, [f'{{ name = "{program_name}", template = "{template}", stage = "asm", spirv_version = "{version}" }}'], derived))
+                    out.append(
+                        emit(
+                            key,
+                            [
+                                f'{{ name = "{program_name}", template = "{template}", stage = "asm", spirv_version = "{version}" }}'
+                            ],
+                            derived,
+                        )
+                    )
                     count += 1
     MANIFEST.write_text("".join(out))
     print(f"{count} program sets -> {MANIFEST}")

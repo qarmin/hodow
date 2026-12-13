@@ -18,7 +18,6 @@ use crate::glu::info_tests;
 
 /// `TestPackage::init` for `dEQP-GLES3`.
 pub fn create_tests() -> TestCaseGroup {
-    #[allow(unused_mut)]
     let mut root = TestCaseGroup::new("dEQP-GLES3");
     #[cfg(feature = "gles")]
     {

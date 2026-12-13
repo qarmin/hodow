@@ -107,7 +107,7 @@ fn tex_image(gl: &glw::Functions, target: u32, level: i32, format: u32, width: i
             format,
             glw::GL_UNSIGNED_BYTE,
             data.data().as_ptr().cast::<c_void>(),
-        )
+        );
     };
 }
 
@@ -180,12 +180,12 @@ impl Spec {
     fn is_cube(self) -> bool {
         matches!(
             self,
-            Spec::SizeCube { .. }
-                | Spec::FormatCube { .. }
-                | Spec::MissingLevelCube { .. }
-                | Spec::WrapModeCube { .. }
-                | Spec::ExtraLevelCube { .. }
-                | Spec::EmptyObjectCube
+            Self::SizeCube { .. }
+                | Self::FormatCube { .. }
+                | Self::MissingLevelCube { .. }
+                | Self::WrapModeCube { .. }
+                | Self::ExtraLevelCube { .. }
+                | Self::EmptyObjectCube
         )
     }
 }
@@ -605,7 +605,7 @@ impl TestCase for CompletenessCase {
 
             let mut texture = 0u32;
             // SAFETY: one texture name is written.
-            unsafe { gl.gen_textures(1, &mut texture) };
+            unsafe { gl.gen_textures(1, &raw mut texture) };
             let compare_color = self.create_texture(context, texture);
 
             let result = compare_color.and_then(|compare_color| {
@@ -615,7 +615,7 @@ impl TestCase for CompletenessCase {
             });
 
             // SAFETY: one texture name is read.
-            unsafe { gl.delete_textures(1, &texture) };
+            unsafe { gl.delete_textures(1, &raw const texture) };
             let is_ok = result?;
             return if is_ok {
                 Ok(TestStatus::pass("Pass"))
@@ -630,7 +630,7 @@ impl TestCase for CompletenessCase {
 
         let mut texture = 0u32;
         // SAFETY: one texture name is written.
-        unsafe { gl.gen_textures(1, &mut texture) };
+        unsafe { gl.gen_textures(1, &raw mut texture) };
         let compare_color = self.create_texture(context, texture);
 
         let result = compare_color.and_then(|compare_color| {
@@ -648,7 +648,7 @@ impl TestCase for CompletenessCase {
         });
 
         // SAFETY: one texture name is read.
-        unsafe { gl.delete_textures(1, &texture) };
+        unsafe { gl.delete_textures(1, &raw const texture) };
         result?;
         if all_faces_ok {
             Ok(TestStatus::pass("Pass"))

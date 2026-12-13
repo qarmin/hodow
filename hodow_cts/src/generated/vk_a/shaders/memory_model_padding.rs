@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory_model::padding_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_model_padding.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_model_padding.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_model_padding.glsl")
+} else {
+    ""
+};
 
 static SPV_PADDING_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 470);
 static PROGRAMS_PADDING: [ProgramBinary; 1] = [ProgramBinary {

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::compute_transfer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_compute.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_compute.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_compute.glsl")
+} else {
+    ""
+};
 
 static SPV_COMPUTE_TRANSFER_COMP_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 185);
 static PROGRAMS_COMPUTE_TRANSFER_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -53,4 +57,8 @@ pub static COMPUTE_TRANSFER_VERT: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_COMPUTE_TRANSFER_VERT),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&COMPUTE_TRANSFER_COMP, &COMPUTE_TRANSFER_COMP_VERT, &COMPUTE_TRANSFER_VERT];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &COMPUTE_TRANSFER_COMP,
+    &COMPUTE_TRANSFER_COMP_VERT,
+    &COMPUTE_TRANSFER_VERT,
+];

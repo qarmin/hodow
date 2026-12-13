@@ -23,7 +23,14 @@ upstream_source = "external/vulkancts/modules/vulkan/api/vktApiUseAfterCopyTests
 rust_module = "api/use_after_copy_tests"
 """
 
-DS_FORMATS = {"D16_UNORM", "D16_UNORM_S8_UINT", "D24_UNORM_S8_UINT", "X8_D24_UNORM_PACK32", "D32_SFLOAT", "D32_SFLOAT_S8_UINT"}
+DS_FORMATS = {
+    "D16_UNORM",
+    "D16_UNORM_S8_UINT",
+    "D24_UNORM_S8_UINT",
+    "X8_D24_UNORM_PACK32",
+    "D32_SFLOAT",
+    "D32_SFLOAT_S8_UINT",
+}
 
 
 def combos():
@@ -58,15 +65,23 @@ def entry(multi_slice, color, tex3d, ms):
     ext = "#extension GL_ARB_shader_viewport_layer_array : enable\n" if multi_slice else ""
     layer = "    gl_Layer = gl_InstanceIndex;\n" if multi_slice else ""
 
-    sampler = "sampler" + ("3D" if tex3d else "2D") + ("MS" if ms else "") + ("Array" if multi_slice and not tex3d else "")
+    sampler = (
+        "sampler" + ("3D" if tex3d else "2D") + ("MS" if ms else "") + ("Array" if multi_slice and not tex3d else "")
+    )
     tex_decl = f"layout (set=0, binding=0) uniform {sampler} tex;\n" if color else ""
     coords = "ivec3(gl_FragCoord.xy, layerIndex)" if (multi_slice or tex3d) else "ivec2(gl_FragCoord.xy)"
     lod = "gl_SampleID" if ms else "0"
-    body = f"    outColor = texelFetch(tex, {coords}, {lod});\n" if color else "    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n"
+    body = (
+        f"    outColor = texelFetch(tex, {coords}, {lod});\n" if color else "    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n"
+    )
 
     samples = 4 if ms else 1
     out_decl = "layout (location=0) out vec4 outColor;\n" if color else ""
-    assign = "    outColor = pixels.values[sampleIndex];\n" if color else "    gl_FragDepth = pixels.values[sampleIndex].x;\n"
+    assign = (
+        "    outColor = pixels.values[sampleIndex];\n"
+        if color
+        else "    gl_FragDepth = pixels.values[sampleIndex].x;\n"
+    )
 
     name = key(multi_slice, color, tex3d, ms)
     derived = {
@@ -87,7 +102,14 @@ def entry(multi_slice, color, tex3d, ms):
         ("frag", "api/use_after_copy/frag.frag", "frag", None),
         ("frag-fill", "api/use_after_copy/frag_fill.frag", "frag", None),
     ]
-    lines = ["", "[[case]]", f'name = "{name}"', f'rust_const = "UAC_{name.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+    lines = [
+        "",
+        "[[case]]",
+        f'name = "{name}"',
+        f'rust_const = "UAC_{name.upper()}"',
+        'rust_type = "SharedProgram"',
+        "programs = [",
+    ]
     for pname, template, stage, spv in programs:
         extra = f', spirv_version = "{spv}"' if spv else ""
         lines.append(f'    {{ name = "{pname}", template = "{template}", stage = "{stage}"{extra} }},')

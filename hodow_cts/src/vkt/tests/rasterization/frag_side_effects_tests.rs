@@ -15,7 +15,13 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::rasterization_frag_side_effects::*;
+use crate::generated::shaders::rasterization_frag_side_effects::{
+    FSE_ALPHA_COVERAGE_AFTER_BEGIN, FSE_ALPHA_COVERAGE_AFTER_END, FSE_ALPHA_COVERAGE_BEFORE_BEGIN,
+    FSE_ALPHA_COVERAGE_BEFORE_END, FSE_DEMOTE_BEGIN, FSE_DEMOTE_END, FSE_DEPTH_BOUNDS_BEGIN, FSE_DEPTH_BOUNDS_END,
+    FSE_KILL_BEGIN, FSE_KILL_END, FSE_PLAIN_BEGIN, FSE_PLAIN_END, FSE_SAMPLE_MASK_AFTER_BEGIN,
+    FSE_SAMPLE_MASK_AFTER_END, FSE_SAMPLE_MASK_BEFORE_BEGIN, FSE_SAMPLE_MASK_BEFORE_END,
+    FSE_TERMINATE_INVOCATION_BEGIN, FSE_TERMINATE_INVOCATION_END,
+};
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{
@@ -65,7 +71,7 @@ const DEPTH_STENCIL_FORMATS: [vk::Format; 2] = [vk::Format::D32_SFLOAT_S8_UINT, 
 struct DepthBoundsParameters {
     min_depth_bounds: f32,
     max_depth_bounds: f32,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     depth_value: f32,
 }
 
@@ -196,7 +202,7 @@ impl TestCase for FragSideEffectsTestCase {
             }
             CaseType::Demote => context.require_device_functionality("VK_EXT_shader_demote_to_helper_invocation")?,
             CaseType::TerminateInvocation => {
-                context.require_device_functionality("VK_KHR_shader_terminate_invocation")?
+                context.require_device_functionality("VK_KHR_shader_terminate_invocation")?;
             }
             _ => {}
         }
@@ -349,10 +355,10 @@ impl TestInstance for FragSideEffectsInstance<'_> {
         let vertex_buffer_alloc = vertex_buffer.get_allocation();
         unsafe {
             std::ptr::copy_nonoverlapping(
-                full_screen_quad.as_ptr() as *const u8,
+                full_screen_quad.as_ptr().cast::<u8>(),
                 vertex_buffer_alloc.get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer_alloc)?;
 

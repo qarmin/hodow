@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::workgroup_memory_explicit_layout_padding_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_wmel_padding.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_wmel_padding.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_wmel_padding.glsl")
+} else {
+    ""
+};
 
 static SPV_PADDING_UINT_0_UINT_4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 1928);
 static PROGRAMS_PADDING_UINT_0_UINT_4: [ProgramBinary; 1] = [ProgramBinary {
@@ -3381,4 +3385,12 @@ pub static ALL_PADDING_CASE: [&PaddingCase; 182] = [
     &PADDING_UINT8_T_30_UINT8_T_31,
 ];
 
-pub static ALL_SIZE_CASE: [&SizeCase; 7] = [&SIZE_8, &SIZE_64, &SIZE_4096, &SIZE_16384, &SIZE_32768, &SIZE_49152, &SIZE_65536];
+pub static ALL_SIZE_CASE: [&SizeCase; 7] = [
+    &SIZE_8,
+    &SIZE_64,
+    &SIZE_4096,
+    &SIZE_16384,
+    &SIZE_32768,
+    &SIZE_49152,
+    &SIZE_65536,
+];

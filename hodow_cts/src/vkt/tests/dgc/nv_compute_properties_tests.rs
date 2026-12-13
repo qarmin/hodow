@@ -71,7 +71,7 @@ fn dgc_properties(context: &Context<'_>) -> vk::PhysicalDeviceDeviceGeneratedCom
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -163,7 +163,7 @@ impl<'a> Fixture<'a> {
                     output_values.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     output_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -638,7 +638,7 @@ impl PropertyInstance<'_> {
                 let alloc = buffer.get_allocation();
                 // SAFETY: the buffer was created `offset` bytes larger than the data.
                 unsafe {
-                    std::ptr::copy_nonoverlapping(data.as_ptr(), alloc.get_host_ptr().add(offset as usize), data.len())
+                    std::ptr::copy_nonoverlapping(data.as_ptr(), alloc.get_host_ptr().add(offset as usize), data.len());
                 };
                 flush_alloc(device, alloc)?;
             }

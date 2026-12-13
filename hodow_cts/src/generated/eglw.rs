@@ -8,7 +8,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // Derived from VK-GL-CTS, Copyright (c) The Khronos Group Inc. and others.
 
-#![allow(clippy::too_many_arguments, clippy::missing_safety_doc, non_snake_case, non_camel_case_types, non_upper_case_globals)]
+#![allow(
+    clippy::too_many_arguments,
+    clippy::missing_safety_doc,
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals
+)]
 
 use std::ffi::{c_char, c_void};
 
@@ -331,57 +337,139 @@ pub const EGL_TELEMETRY_HINT_ANDROID: u32 = 0x3570;
 // One function-pointer type per entry point.
 pub type PfnEglBindAPI = unsafe extern "C" fn(api: EGLenum) -> EGLBoolean;
 pub type PfnEglBindTexImage = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, buffer: EGLint) -> EGLBoolean;
-pub type PfnEglChooseConfig =
-    unsafe extern "C" fn(dpy: EGLDisplay, attrib_list: *const EGLint, configs: *mut EGLConfig, config_size: EGLint, num_config: *mut EGLint) -> EGLBoolean;
-pub type PfnEglClientWaitSync = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSync, flags: EGLint, timeout: EGLTime) -> EGLint;
-pub type PfnEglClientWaitSyncKHR = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR, flags: EGLint, timeout: EGLTimeKHR) -> EGLint;
-pub type PfnEglCopyBuffers = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, target: EGLNativePixmapType) -> EGLBoolean;
-pub type PfnEglCreateContext = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, share_context: EGLContext, attrib_list: *const EGLint) -> EGLContext;
-pub type PfnEglCreateImage = unsafe extern "C" fn(dpy: EGLDisplay, ctx: EGLContext, target: EGLenum, buffer: EGLClientBuffer, attrib_list: *const EGLAttrib) -> EGLImage;
-pub type PfnEglCreateImageKHR = unsafe extern "C" fn(dpy: EGLDisplay, ctx: EGLContext, target: EGLenum, buffer: EGLClientBuffer, attrib_list: *const EGLint) -> EGLImageKHR;
-pub type PfnEglCreatePbufferFromClientBuffer =
-    unsafe extern "C" fn(dpy: EGLDisplay, buftype: EGLenum, buffer: EGLClientBuffer, config: EGLConfig, attrib_list: *const EGLint) -> EGLSurface;
-pub type PfnEglCreatePbufferSurface = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, attrib_list: *const EGLint) -> EGLSurface;
-pub type PfnEglCreatePixmapSurface = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, pixmap: EGLNativePixmapType, attrib_list: *const EGLint) -> EGLSurface;
-pub type PfnEglCreatePlatformPixmapSurface = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, native_pixmap: *mut c_void, attrib_list: *const EGLAttrib) -> EGLSurface;
-pub type PfnEglCreatePlatformPixmapSurfaceEXT = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, native_pixmap: *mut c_void, attrib_list: *const EGLint) -> EGLSurface;
-pub type PfnEglCreatePlatformWindowSurface = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, native_window: *mut c_void, attrib_list: *const EGLAttrib) -> EGLSurface;
-pub type PfnEglCreatePlatformWindowSurfaceEXT = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, native_window: *mut c_void, attrib_list: *const EGLint) -> EGLSurface;
-pub type PfnEglCreateSync = unsafe extern "C" fn(dpy: EGLDisplay, type_: EGLenum, attrib_list: *const EGLAttrib) -> EGLSync;
-pub type PfnEglCreateSyncKHR = unsafe extern "C" fn(dpy: EGLDisplay, type_: EGLenum, attrib_list: *const EGLint) -> EGLSyncKHR;
-pub type PfnEglCreateWindowSurface = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, win: EGLNativeWindowType, attrib_list: *const EGLint) -> EGLSurface;
+pub type PfnEglChooseConfig = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    attrib_list: *const EGLint,
+    configs: *mut EGLConfig,
+    config_size: EGLint,
+    num_config: *mut EGLint,
+) -> EGLBoolean;
+pub type PfnEglClientWaitSync =
+    unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSync, flags: EGLint, timeout: EGLTime) -> EGLint;
+pub type PfnEglClientWaitSyncKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR, flags: EGLint, timeout: EGLTimeKHR) -> EGLint;
+pub type PfnEglCopyBuffers =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, target: EGLNativePixmapType) -> EGLBoolean;
+pub type PfnEglCreateContext = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    share_context: EGLContext,
+    attrib_list: *const EGLint,
+) -> EGLContext;
+pub type PfnEglCreateImage = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    ctx: EGLContext,
+    target: EGLenum,
+    buffer: EGLClientBuffer,
+    attrib_list: *const EGLAttrib,
+) -> EGLImage;
+pub type PfnEglCreateImageKHR = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    ctx: EGLContext,
+    target: EGLenum,
+    buffer: EGLClientBuffer,
+    attrib_list: *const EGLint,
+) -> EGLImageKHR;
+pub type PfnEglCreatePbufferFromClientBuffer = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    buftype: EGLenum,
+    buffer: EGLClientBuffer,
+    config: EGLConfig,
+    attrib_list: *const EGLint,
+) -> EGLSurface;
+pub type PfnEglCreatePbufferSurface =
+    unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, attrib_list: *const EGLint) -> EGLSurface;
+pub type PfnEglCreatePixmapSurface = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    pixmap: EGLNativePixmapType,
+    attrib_list: *const EGLint,
+) -> EGLSurface;
+pub type PfnEglCreatePlatformPixmapSurface = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    native_pixmap: *mut c_void,
+    attrib_list: *const EGLAttrib,
+) -> EGLSurface;
+pub type PfnEglCreatePlatformPixmapSurfaceEXT = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    native_pixmap: *mut c_void,
+    attrib_list: *const EGLint,
+) -> EGLSurface;
+pub type PfnEglCreatePlatformWindowSurface = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    native_window: *mut c_void,
+    attrib_list: *const EGLAttrib,
+) -> EGLSurface;
+pub type PfnEglCreatePlatformWindowSurfaceEXT = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    native_window: *mut c_void,
+    attrib_list: *const EGLint,
+) -> EGLSurface;
+pub type PfnEglCreateSync =
+    unsafe extern "C" fn(dpy: EGLDisplay, type_: EGLenum, attrib_list: *const EGLAttrib) -> EGLSync;
+pub type PfnEglCreateSyncKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, type_: EGLenum, attrib_list: *const EGLint) -> EGLSyncKHR;
+pub type PfnEglCreateWindowSurface = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    config: EGLConfig,
+    win: EGLNativeWindowType,
+    attrib_list: *const EGLint,
+) -> EGLSurface;
 pub type PfnEglDestroyContext = unsafe extern "C" fn(dpy: EGLDisplay, ctx: EGLContext) -> EGLBoolean;
 pub type PfnEglDestroyImage = unsafe extern "C" fn(dpy: EGLDisplay, image: EGLImage) -> EGLBoolean;
 pub type PfnEglDestroyImageKHR = unsafe extern "C" fn(dpy: EGLDisplay, image: EGLImageKHR) -> EGLBoolean;
 pub type PfnEglDestroySurface = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface) -> EGLBoolean;
 pub type PfnEglDestroySync = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSync) -> EGLBoolean;
 pub type PfnEglDestroySyncKHR = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR) -> EGLBoolean;
-pub type PfnEglGetConfigAttrib = unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
-pub type PfnEglGetConfigs = unsafe extern "C" fn(dpy: EGLDisplay, configs: *mut EGLConfig, config_size: EGLint, num_config: *mut EGLint) -> EGLBoolean;
+pub type PfnEglGetConfigAttrib =
+    unsafe extern "C" fn(dpy: EGLDisplay, config: EGLConfig, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
+pub type PfnEglGetConfigs = unsafe extern "C" fn(
+    dpy: EGLDisplay,
+    configs: *mut EGLConfig,
+    config_size: EGLint,
+    num_config: *mut EGLint,
+) -> EGLBoolean;
 pub type PfnEglGetCurrentContext = unsafe extern "C" fn() -> EGLContext;
 pub type PfnEglGetCurrentDisplay = unsafe extern "C" fn() -> EGLDisplay;
 pub type PfnEglGetCurrentSurface = unsafe extern "C" fn(readdraw: EGLint) -> EGLSurface;
 pub type PfnEglGetDisplay = unsafe extern "C" fn(display_id: EGLNativeDisplayType) -> EGLDisplay;
 pub type PfnEglGetError = unsafe extern "C" fn() -> EGLint;
-pub type PfnEglGetPlatformDisplay = unsafe extern "C" fn(platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLAttrib) -> EGLDisplay;
-pub type PfnEglGetPlatformDisplayEXT = unsafe extern "C" fn(platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLint) -> EGLDisplay;
-pub type PfnEglGetProcAddress = unsafe extern "C" fn(procname: *const c_char) -> __eglMustCastToProperFunctionPointerType;
-pub type PfnEglGetSyncAttrib = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSync, attribute: EGLint, value: *mut EGLAttrib) -> EGLBoolean;
-pub type PfnEglGetSyncAttribKHR = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
+pub type PfnEglGetPlatformDisplay =
+    unsafe extern "C" fn(platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLAttrib) -> EGLDisplay;
+pub type PfnEglGetPlatformDisplayEXT =
+    unsafe extern "C" fn(platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLint) -> EGLDisplay;
+pub type PfnEglGetProcAddress =
+    unsafe extern "C" fn(procname: *const c_char) -> __eglMustCastToProperFunctionPointerType;
+pub type PfnEglGetSyncAttrib =
+    unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSync, attribute: EGLint, value: *mut EGLAttrib) -> EGLBoolean;
+pub type PfnEglGetSyncAttribKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
 pub type PfnEglInitialize = unsafe extern "C" fn(dpy: EGLDisplay, major: *mut EGLint, minor: *mut EGLint) -> EGLBoolean;
-pub type PfnEglLockSurfaceKHR = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attrib_list: *const EGLint) -> EGLBoolean;
-pub type PfnEglMakeCurrent = unsafe extern "C" fn(dpy: EGLDisplay, draw: EGLSurface, read: EGLSurface, ctx: EGLContext) -> EGLBoolean;
+pub type PfnEglLockSurfaceKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attrib_list: *const EGLint) -> EGLBoolean;
+pub type PfnEglMakeCurrent =
+    unsafe extern "C" fn(dpy: EGLDisplay, draw: EGLSurface, read: EGLSurface, ctx: EGLContext) -> EGLBoolean;
 pub type PfnEglQueryAPI = unsafe extern "C" fn() -> EGLenum;
-pub type PfnEglQueryContext = unsafe extern "C" fn(dpy: EGLDisplay, ctx: EGLContext, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
+pub type PfnEglQueryContext =
+    unsafe extern "C" fn(dpy: EGLDisplay, ctx: EGLContext, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
 pub type PfnEglQueryString = unsafe extern "C" fn(dpy: EGLDisplay, name: EGLint) -> *const c_char;
-pub type PfnEglQuerySurface = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
-pub type PfnEglReleaseTexImage = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, buffer: EGLint) -> EGLBoolean;
+pub type PfnEglQuerySurface =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: *mut EGLint) -> EGLBoolean;
+pub type PfnEglReleaseTexImage =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, buffer: EGLint) -> EGLBoolean;
 pub type PfnEglReleaseThread = unsafe extern "C" fn() -> EGLBoolean;
-pub type PfnEglSetDamageRegionKHR = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, rects: *mut EGLint, n_rects: EGLint) -> EGLBoolean;
+pub type PfnEglSetDamageRegionKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, rects: *mut EGLint, n_rects: EGLint) -> EGLBoolean;
 pub type PfnEglSignalSyncKHR = unsafe extern "C" fn(dpy: EGLDisplay, sync: EGLSyncKHR, mode: EGLenum) -> EGLBoolean;
-pub type PfnEglSurfaceAttrib = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: EGLint) -> EGLBoolean;
+pub type PfnEglSurfaceAttrib =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: EGLint) -> EGLBoolean;
 pub type PfnEglSwapBuffers = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface) -> EGLBoolean;
-pub type PfnEglSwapBuffersWithDamageKHR = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, rects: *const EGLint, n_rects: EGLint) -> EGLBoolean;
+pub type PfnEglSwapBuffersWithDamageKHR =
+    unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface, rects: *const EGLint, n_rects: EGLint) -> EGLBoolean;
 pub type PfnEglSwapInterval = unsafe extern "C" fn(dpy: EGLDisplay, interval: EGLint) -> EGLBoolean;
 pub type PfnEglTerminate = unsafe extern "C" fn(dpy: EGLDisplay) -> EGLBoolean;
 pub type PfnEglUnlockSurfaceKHR = unsafe extern "C" fn(dpy: EGLDisplay, surface: EGLSurface) -> EGLBoolean;
@@ -547,7 +635,14 @@ impl Functions {
 
     /// `eglChooseConfig`
     #[inline]
-    pub unsafe fn choose_config(&self, dpy: EGLDisplay, attrib_list: *const EGLint, configs: *mut EGLConfig, config_size: EGLint, num_config: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn choose_config(
+        &self,
+        dpy: EGLDisplay,
+        attrib_list: *const EGLint,
+        configs: *mut EGLConfig,
+        config_size: EGLint,
+        num_config: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.choose_config, "eglChooseConfig")(dpy, attrib_list, configs, config_size, num_config) }
     }
 
@@ -559,7 +654,13 @@ impl Functions {
 
     /// `eglClientWaitSyncKHR`
     #[inline]
-    pub unsafe fn client_wait_sync_khr(&self, dpy: EGLDisplay, sync: EGLSyncKHR, flags: EGLint, timeout: EGLTimeKHR) -> EGLint {
+    pub unsafe fn client_wait_sync_khr(
+        &self,
+        dpy: EGLDisplay,
+        sync: EGLSyncKHR,
+        flags: EGLint,
+        timeout: EGLTimeKHR,
+    ) -> EGLint {
         unsafe { need(self.client_wait_sync_khr, "eglClientWaitSyncKHR")(dpy, sync, flags, timeout) }
     }
 
@@ -571,19 +672,39 @@ impl Functions {
 
     /// `eglCreateContext`
     #[inline]
-    pub unsafe fn create_context(&self, dpy: EGLDisplay, config: EGLConfig, share_context: EGLContext, attrib_list: *const EGLint) -> EGLContext {
+    pub unsafe fn create_context(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        share_context: EGLContext,
+        attrib_list: *const EGLint,
+    ) -> EGLContext {
         unsafe { need(self.create_context, "eglCreateContext")(dpy, config, share_context, attrib_list) }
     }
 
     /// `eglCreateImage`
     #[inline]
-    pub unsafe fn create_image(&self, dpy: EGLDisplay, ctx: EGLContext, target: EGLenum, buffer: EGLClientBuffer, attrib_list: *const EGLAttrib) -> EGLImage {
+    pub unsafe fn create_image(
+        &self,
+        dpy: EGLDisplay,
+        ctx: EGLContext,
+        target: EGLenum,
+        buffer: EGLClientBuffer,
+        attrib_list: *const EGLAttrib,
+    ) -> EGLImage {
         unsafe { need(self.create_image, "eglCreateImage")(dpy, ctx, target, buffer, attrib_list) }
     }
 
     /// `eglCreateImageKHR`
     #[inline]
-    pub unsafe fn create_image_khr(&self, dpy: EGLDisplay, ctx: EGLContext, target: EGLenum, buffer: EGLClientBuffer, attrib_list: *const EGLint) -> EGLImageKHR {
+    pub unsafe fn create_image_khr(
+        &self,
+        dpy: EGLDisplay,
+        ctx: EGLContext,
+        target: EGLenum,
+        buffer: EGLClientBuffer,
+        attrib_list: *const EGLint,
+    ) -> EGLImageKHR {
         unsafe { need(self.create_image_khr, "eglCreateImageKHR")(dpy, ctx, target, buffer, attrib_list) }
     }
 
@@ -597,43 +718,107 @@ impl Functions {
         config: EGLConfig,
         attrib_list: *const EGLint,
     ) -> EGLSurface {
-        unsafe { need(self.create_pbuffer_from_client_buffer, "eglCreatePbufferFromClientBuffer")(dpy, buftype, buffer, config, attrib_list) }
+        unsafe {
+            need(
+                self.create_pbuffer_from_client_buffer,
+                "eglCreatePbufferFromClientBuffer",
+            )(dpy, buftype, buffer, config, attrib_list)
+        }
     }
 
     /// `eglCreatePbufferSurface`
     #[inline]
-    pub unsafe fn create_pbuffer_surface(&self, dpy: EGLDisplay, config: EGLConfig, attrib_list: *const EGLint) -> EGLSurface {
+    pub unsafe fn create_pbuffer_surface(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        attrib_list: *const EGLint,
+    ) -> EGLSurface {
         unsafe { need(self.create_pbuffer_surface, "eglCreatePbufferSurface")(dpy, config, attrib_list) }
     }
 
     /// `eglCreatePixmapSurface`
     #[inline]
-    pub unsafe fn create_pixmap_surface(&self, dpy: EGLDisplay, config: EGLConfig, pixmap: EGLNativePixmapType, attrib_list: *const EGLint) -> EGLSurface {
+    pub unsafe fn create_pixmap_surface(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        pixmap: EGLNativePixmapType,
+        attrib_list: *const EGLint,
+    ) -> EGLSurface {
         unsafe { need(self.create_pixmap_surface, "eglCreatePixmapSurface")(dpy, config, pixmap, attrib_list) }
     }
 
     /// `eglCreatePlatformPixmapSurface`
     #[inline]
-    pub unsafe fn create_platform_pixmap_surface(&self, dpy: EGLDisplay, config: EGLConfig, native_pixmap: *mut c_void, attrib_list: *const EGLAttrib) -> EGLSurface {
-        unsafe { need(self.create_platform_pixmap_surface, "eglCreatePlatformPixmapSurface")(dpy, config, native_pixmap, attrib_list) }
+    pub unsafe fn create_platform_pixmap_surface(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        native_pixmap: *mut c_void,
+        attrib_list: *const EGLAttrib,
+    ) -> EGLSurface {
+        unsafe {
+            need(self.create_platform_pixmap_surface, "eglCreatePlatformPixmapSurface")(
+                dpy,
+                config,
+                native_pixmap,
+                attrib_list,
+            )
+        }
     }
 
     /// `eglCreatePlatformPixmapSurfaceEXT`
     #[inline]
-    pub unsafe fn create_platform_pixmap_surface_ext(&self, dpy: EGLDisplay, config: EGLConfig, native_pixmap: *mut c_void, attrib_list: *const EGLint) -> EGLSurface {
-        unsafe { need(self.create_platform_pixmap_surface_ext, "eglCreatePlatformPixmapSurfaceEXT")(dpy, config, native_pixmap, attrib_list) }
+    pub unsafe fn create_platform_pixmap_surface_ext(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        native_pixmap: *mut c_void,
+        attrib_list: *const EGLint,
+    ) -> EGLSurface {
+        unsafe {
+            need(
+                self.create_platform_pixmap_surface_ext,
+                "eglCreatePlatformPixmapSurfaceEXT",
+            )(dpy, config, native_pixmap, attrib_list)
+        }
     }
 
     /// `eglCreatePlatformWindowSurface`
     #[inline]
-    pub unsafe fn create_platform_window_surface(&self, dpy: EGLDisplay, config: EGLConfig, native_window: *mut c_void, attrib_list: *const EGLAttrib) -> EGLSurface {
-        unsafe { need(self.create_platform_window_surface, "eglCreatePlatformWindowSurface")(dpy, config, native_window, attrib_list) }
+    pub unsafe fn create_platform_window_surface(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        native_window: *mut c_void,
+        attrib_list: *const EGLAttrib,
+    ) -> EGLSurface {
+        unsafe {
+            need(self.create_platform_window_surface, "eglCreatePlatformWindowSurface")(
+                dpy,
+                config,
+                native_window,
+                attrib_list,
+            )
+        }
     }
 
     /// `eglCreatePlatformWindowSurfaceEXT`
     #[inline]
-    pub unsafe fn create_platform_window_surface_ext(&self, dpy: EGLDisplay, config: EGLConfig, native_window: *mut c_void, attrib_list: *const EGLint) -> EGLSurface {
-        unsafe { need(self.create_platform_window_surface_ext, "eglCreatePlatformWindowSurfaceEXT")(dpy, config, native_window, attrib_list) }
+    pub unsafe fn create_platform_window_surface_ext(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        native_window: *mut c_void,
+        attrib_list: *const EGLint,
+    ) -> EGLSurface {
+        unsafe {
+            need(
+                self.create_platform_window_surface_ext,
+                "eglCreatePlatformWindowSurfaceEXT",
+            )(dpy, config, native_window, attrib_list)
+        }
     }
 
     /// `eglCreateSync`
@@ -650,7 +835,13 @@ impl Functions {
 
     /// `eglCreateWindowSurface`
     #[inline]
-    pub unsafe fn create_window_surface(&self, dpy: EGLDisplay, config: EGLConfig, win: EGLNativeWindowType, attrib_list: *const EGLint) -> EGLSurface {
+    pub unsafe fn create_window_surface(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        win: EGLNativeWindowType,
+        attrib_list: *const EGLint,
+    ) -> EGLSurface {
         unsafe { need(self.create_window_surface, "eglCreateWindowSurface")(dpy, config, win, attrib_list) }
     }
 
@@ -692,13 +883,25 @@ impl Functions {
 
     /// `eglGetConfigAttrib`
     #[inline]
-    pub unsafe fn get_config_attrib(&self, dpy: EGLDisplay, config: EGLConfig, attribute: EGLint, value: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn get_config_attrib(
+        &self,
+        dpy: EGLDisplay,
+        config: EGLConfig,
+        attribute: EGLint,
+        value: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.get_config_attrib, "eglGetConfigAttrib")(dpy, config, attribute, value) }
     }
 
     /// `eglGetConfigs`
     #[inline]
-    pub unsafe fn get_configs(&self, dpy: EGLDisplay, configs: *mut EGLConfig, config_size: EGLint, num_config: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn get_configs(
+        &self,
+        dpy: EGLDisplay,
+        configs: *mut EGLConfig,
+        config_size: EGLint,
+        num_config: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.get_configs, "eglGetConfigs")(dpy, configs, config_size, num_config) }
     }
 
@@ -734,14 +937,26 @@ impl Functions {
 
     /// `eglGetPlatformDisplay`
     #[inline]
-    pub unsafe fn get_platform_display(&self, platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLAttrib) -> EGLDisplay {
+    pub unsafe fn get_platform_display(
+        &self,
+        platform: EGLenum,
+        native_display: *mut c_void,
+        attrib_list: *const EGLAttrib,
+    ) -> EGLDisplay {
         unsafe { need(self.get_platform_display, "eglGetPlatformDisplay")(platform, native_display, attrib_list) }
     }
 
     /// `eglGetPlatformDisplayEXT`
     #[inline]
-    pub unsafe fn get_platform_display_ext(&self, platform: EGLenum, native_display: *mut c_void, attrib_list: *const EGLint) -> EGLDisplay {
-        unsafe { need(self.get_platform_display_ext, "eglGetPlatformDisplayEXT")(platform, native_display, attrib_list) }
+    pub unsafe fn get_platform_display_ext(
+        &self,
+        platform: EGLenum,
+        native_display: *mut c_void,
+        attrib_list: *const EGLint,
+    ) -> EGLDisplay {
+        unsafe {
+            need(self.get_platform_display_ext, "eglGetPlatformDisplayEXT")(platform, native_display, attrib_list)
+        }
     }
 
     /// `eglGetProcAddress`
@@ -752,13 +967,25 @@ impl Functions {
 
     /// `eglGetSyncAttrib`
     #[inline]
-    pub unsafe fn get_sync_attrib(&self, dpy: EGLDisplay, sync: EGLSync, attribute: EGLint, value: *mut EGLAttrib) -> EGLBoolean {
+    pub unsafe fn get_sync_attrib(
+        &self,
+        dpy: EGLDisplay,
+        sync: EGLSync,
+        attribute: EGLint,
+        value: *mut EGLAttrib,
+    ) -> EGLBoolean {
         unsafe { need(self.get_sync_attrib, "eglGetSyncAttrib")(dpy, sync, attribute, value) }
     }
 
     /// `eglGetSyncAttribKHR`
     #[inline]
-    pub unsafe fn get_sync_attrib_khr(&self, dpy: EGLDisplay, sync: EGLSyncKHR, attribute: EGLint, value: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn get_sync_attrib_khr(
+        &self,
+        dpy: EGLDisplay,
+        sync: EGLSyncKHR,
+        attribute: EGLint,
+        value: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.get_sync_attrib_khr, "eglGetSyncAttribKHR")(dpy, sync, attribute, value) }
     }
 
@@ -770,13 +997,24 @@ impl Functions {
 
     /// `eglLockSurfaceKHR`
     #[inline]
-    pub unsafe fn lock_surface_khr(&self, dpy: EGLDisplay, surface: EGLSurface, attrib_list: *const EGLint) -> EGLBoolean {
+    pub unsafe fn lock_surface_khr(
+        &self,
+        dpy: EGLDisplay,
+        surface: EGLSurface,
+        attrib_list: *const EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.lock_surface_khr, "eglLockSurfaceKHR")(dpy, surface, attrib_list) }
     }
 
     /// `eglMakeCurrent`
     #[inline]
-    pub unsafe fn make_current(&self, dpy: EGLDisplay, draw: EGLSurface, read: EGLSurface, ctx: EGLContext) -> EGLBoolean {
+    pub unsafe fn make_current(
+        &self,
+        dpy: EGLDisplay,
+        draw: EGLSurface,
+        read: EGLSurface,
+        ctx: EGLContext,
+    ) -> EGLBoolean {
         unsafe { need(self.make_current, "eglMakeCurrent")(dpy, draw, read, ctx) }
     }
 
@@ -788,7 +1026,13 @@ impl Functions {
 
     /// `eglQueryContext`
     #[inline]
-    pub unsafe fn query_context(&self, dpy: EGLDisplay, ctx: EGLContext, attribute: EGLint, value: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn query_context(
+        &self,
+        dpy: EGLDisplay,
+        ctx: EGLContext,
+        attribute: EGLint,
+        value: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.query_context, "eglQueryContext")(dpy, ctx, attribute, value) }
     }
 
@@ -800,7 +1044,13 @@ impl Functions {
 
     /// `eglQuerySurface`
     #[inline]
-    pub unsafe fn query_surface(&self, dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: *mut EGLint) -> EGLBoolean {
+    pub unsafe fn query_surface(
+        &self,
+        dpy: EGLDisplay,
+        surface: EGLSurface,
+        attribute: EGLint,
+        value: *mut EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.query_surface, "eglQuerySurface")(dpy, surface, attribute, value) }
     }
 
@@ -818,7 +1068,13 @@ impl Functions {
 
     /// `eglSetDamageRegionKHR`
     #[inline]
-    pub unsafe fn set_damage_region_khr(&self, dpy: EGLDisplay, surface: EGLSurface, rects: *mut EGLint, n_rects: EGLint) -> EGLBoolean {
+    pub unsafe fn set_damage_region_khr(
+        &self,
+        dpy: EGLDisplay,
+        surface: EGLSurface,
+        rects: *mut EGLint,
+        n_rects: EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.set_damage_region_khr, "eglSetDamageRegionKHR")(dpy, surface, rects, n_rects) }
     }
 
@@ -830,7 +1086,13 @@ impl Functions {
 
     /// `eglSurfaceAttrib`
     #[inline]
-    pub unsafe fn surface_attrib(&self, dpy: EGLDisplay, surface: EGLSurface, attribute: EGLint, value: EGLint) -> EGLBoolean {
+    pub unsafe fn surface_attrib(
+        &self,
+        dpy: EGLDisplay,
+        surface: EGLSurface,
+        attribute: EGLint,
+        value: EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.surface_attrib, "eglSurfaceAttrib")(dpy, surface, attribute, value) }
     }
 
@@ -842,7 +1104,13 @@ impl Functions {
 
     /// `eglSwapBuffersWithDamageKHR`
     #[inline]
-    pub unsafe fn swap_buffers_with_damage_khr(&self, dpy: EGLDisplay, surface: EGLSurface, rects: *const EGLint, n_rects: EGLint) -> EGLBoolean {
+    pub unsafe fn swap_buffers_with_damage_khr(
+        &self,
+        dpy: EGLDisplay,
+        surface: EGLSurface,
+        rects: *const EGLint,
+        n_rects: EGLint,
+    ) -> EGLBoolean {
         unsafe { need(self.swap_buffers_with_damage_khr, "eglSwapBuffersWithDamageKHR")(dpy, surface, rects, n_rects) }
     }
 

@@ -277,7 +277,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirements.size % buffer_mem_requirements.alignment == 0);
+        assert_eq!(buffer_mem_requirements.size % buffer_mem_requirements.alignment, 0);
 
         let num_sparse_slots = (buffer_mem_requirements.size / buffer_mem_requirements.alignment) as u32;
         let mut device_memory: Vec<Unique<'_, vk::DeviceMemory>> = Vec::new();
@@ -350,7 +350,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -415,7 +415,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[input_buffer_barrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         }
 
@@ -486,7 +486,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                     descriptor_type,
                     image_info: std::ptr::null(),
                     buffer_info: std::ptr::null(),
-                    texel_buffer_view: &texel_buffer_view,
+                    texel_buffer_view: &raw const texel_buffer_view,
                 },
                 vk::WriteDescriptorSet {
                     s_type: vk::StructureType::WRITE_DESCRIPTOR_SET,
@@ -497,7 +497,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                     descriptor_count: 1,
                     descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                     image_info: std::ptr::null(),
-                    buffer_info: &output_buffer_info,
+                    buffer_info: &raw const output_buffer_info,
                     texel_buffer_view: std::ptr::null(),
                 },
             ];
@@ -512,7 +512,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         {
@@ -532,7 +532,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[sparse_buffer_barrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         }
 
@@ -555,7 +555,7 @@ impl TestInstance for TexelBufferSparseResidencyInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[output_buffer_barrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         }
 

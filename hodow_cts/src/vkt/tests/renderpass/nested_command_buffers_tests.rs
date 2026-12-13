@@ -83,7 +83,7 @@ impl TestCase for NestedCommandBuffersTest {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if features.nested_command_buffer == vk::FALSE {
                     return Err(TestError::NotSupported(
@@ -104,7 +104,7 @@ impl TestCase for NestedCommandBuffersTest {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if features.maintenance7 == vk::FALSE {
                     return Err(TestError::NotSupported("maintenance7 is not supported".to_string()));
@@ -171,7 +171,7 @@ impl NestedCommandBuffersInstance<'_> {
                 input_attachment_count: 0,
                 input_attachments: std::ptr::null(),
                 color_attachment_count: 1,
-                color_attachments: &color_attachment,
+                color_attachments: &raw const color_attachment,
                 resolve_attachments: std::ptr::null(),
                 depth_stencil_attachment: std::ptr::null(),
                 preserve_attachment_count: 0,
@@ -182,9 +182,9 @@ impl NestedCommandBuffersInstance<'_> {
                 next: std::ptr::null(),
                 flags: vk::RenderPassCreateFlags::empty(),
                 attachment_count: 1,
-                attachments: &attachment_description,
+                attachments: &raw const attachment_description,
                 subpass_count: 1,
-                subpasses: &subpass,
+                subpasses: &raw const subpass,
                 dependency_count: 0,
                 dependencies: std::ptr::null(),
                 correlated_view_mask_count: 0,
@@ -287,7 +287,7 @@ impl NestedCommandBuffersInstance<'_> {
                         cmd_buffer,
                         &begin_info,
                         vk::SubpassContents::INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR,
-                    )
+                    );
                 };
             }
         }

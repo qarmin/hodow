@@ -93,20 +93,20 @@ impl QueueType {
     /// `getQueueTypeName`
     fn name(self) -> &'static str {
         match self {
-            QueueType::Graphics => "graphics",
-            QueueType::Compute => "compute",
-            QueueType::ComputeExclusive => "exclusive-compute",
-            QueueType::Transfer => "transfer",
-            QueueType::TransferExclusive => "exclusive-transfer",
+            Self::Graphics => "graphics",
+            Self::Compute => "compute",
+            Self::ComputeExclusive => "exclusive-compute",
+            Self::Transfer => "transfer",
+            Self::TransferExclusive => "exclusive-transfer",
         }
     }
 
     fn is_compute(self) -> bool {
-        matches!(self, QueueType::Compute | QueueType::ComputeExclusive)
+        matches!(self, Self::Compute | Self::ComputeExclusive)
     }
 
     fn is_transfer(self) -> bool {
-        matches!(self, QueueType::Transfer | QueueType::TransferExclusive)
+        matches!(self, Self::Transfer | Self::TransferExclusive)
     }
 }
 
@@ -162,7 +162,7 @@ fn find_queue_by_type_and_priority(
     let mut properties2: Vec<vk::QueueFamilyProperties2> = global_priorities
         .iter_mut()
         .map(|priorities| vk::QueueFamilyProperties2 {
-            next: (priorities as *mut vk::QueueFamilyGlobalPriorityProperties).cast(),
+            next: std::ptr::from_mut::<vk::QueueFamilyGlobalPriorityProperties>(priorities).cast(),
             ..Default::default()
         })
         .collect();
@@ -604,7 +604,7 @@ fn make_prefilled_buffer<'d>(
             values.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     Ok(buffer)
 }
@@ -637,7 +637,7 @@ fn make_vertex_buffer<'d>(
             vertices.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -772,9 +772,9 @@ impl PreemptionInstance<'_> {
             }
         }
 
-        #[allow(clippy::too_many_arguments)]
-        fn make_resources<'d>(
-            helper: &'d DeviceHelper,
+        #[expect(clippy::too_many_arguments)]
+        fn make_resources(
+            helper: &DeviceHelper,
             queue_type: QueueType,
             width: u32,
             height: u32,
@@ -782,7 +782,7 @@ impl PreemptionInstance<'_> {
             color_format: vk::Format,
             color_usage: vk::ImageUsageFlags,
             xfer_usage: vk::BufferUsageFlags,
-        ) -> Result<Resources<'d>, TestError> {
+        ) -> Result<Resources<'_>, TestError> {
             let device = &helper.device;
             let allocator = &helper.allocator;
             let mut resources = Resources {

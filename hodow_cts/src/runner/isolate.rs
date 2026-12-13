@@ -349,28 +349,30 @@ fn run_one_batch(
     // record for one would add a nameless Crash to the totals and push the progress counter
     // past its own denominator, so that is a warning about the worker rather than a verdict.
     let pending = batch.get(results.len());
-    let last = || batch.last().map(String::as_str).unwrap_or("none");
+    let last = || batch.last().map_or("none", String::as_str);
 
     let culprit = match status {
         WaitOutcome::Exited(0) => None,
-        WaitOutcome::Exited(code) => match pending {
-            Some(name) => Some((
-                name.clone(),
-                TestResult::Crash,
-                format!("worker exited with code {code} while running this case"),
-            )),
-            None => {
+        WaitOutcome::Exited(code) => {
+            if let Some(name) = pending {
+                Some((
+                    name.clone(),
+                    TestResult::Crash,
+                    format!("worker exited with code {code} while running this case"),
+                ))
+            } else {
                 log::debug!("worker exited with {code} after reporting all cases");
                 None
             }
-        },
-        WaitOutcome::Signalled(sig) => match pending {
-            Some(name) => Some((
-                name.clone(),
-                TestResult::Crash,
-                format!("worker killed by signal {sig} while running this case"),
-            )),
-            None => {
+        }
+        WaitOutcome::Signalled(sig) => {
+            if let Some(name) = pending {
+                Some((
+                    name.clone(),
+                    TestResult::Crash,
+                    format!("worker killed by signal {sig} while running this case"),
+                ))
+            } else {
                 log::warn!(
                     "worker was killed by signal {sig} after reporting all {} cases (last was {}) - the failure is in its shutdown, not in a case",
                     batch.len(),
@@ -378,16 +380,15 @@ fn run_one_batch(
                 );
                 None
             }
-        },
-        WaitOutcome::TimedOut => match pending {
-            Some(name) => {
+        }
+        WaitOutcome::TimedOut => {
+            if let Some(name) = pending {
                 let why = match &kernel_said {
                     Some(said) => format!("{said} - worker killed"),
                     None => format!("no progress for {deadline_per_case:?} - worker killed"),
                 };
                 Some((name.clone(), TestResult::Timeout, why))
-            }
-            None => {
+            } else {
                 log::warn!(
                     "worker did not exit within {deadline_per_case:?} after reporting all {} cases (last was {}) - the failure is in its shutdown, not in a case",
                     batch.len(),
@@ -395,7 +396,7 @@ fn run_one_batch(
                 );
                 None
             }
-        },
+        }
     };
 
     Ok(BatchOutcome {

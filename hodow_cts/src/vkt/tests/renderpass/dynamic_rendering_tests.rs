@@ -52,23 +52,23 @@ enum TestType {
     /// Draw two triangles in two secondary command buffers, across two render pass instances, with the second RESUMING the first,
     /// executed in the two primary command buffers.
     SecondaryCmdbufTwoPrimaryResuming,
-    /// Using CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR, draw two triangles in one secondary command buffer, and execute it inside a
+    /// Using `CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR`, draw two triangles in one secondary command buffer, and execute it inside a
     /// single render pass instance in one primary command buffer.
     ContentsSecondaryCommandBuffer,
-    /// Using CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR, draw two triangles in two secondary command buffers, and execute them inside
+    /// Using `CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR`, draw two triangles in two secondary command buffers, and execute them inside
     /// a single render pass instance in one primary command buffer.
     Contents2SecondaryCommandBuffer,
-    /// Using CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR, draw two triangles in two secondary command buffers, and execute them inside
+    /// Using `CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR`, draw two triangles in two secondary command buffers, and execute them inside
     /// two render pass instances, with the second RESUMING the first, both recorded in the same primary command buffer.
     Contents2SecondaryCommandBufferResuming,
     /// The same, recorded into two primary command buffers.
     Contents2Secondary2PrimaryCmdbufResuming,
     /// In one primary command buffer, record two render pass instances, with the second resuming the first. In the first, draw one
-    /// triangle directly in the primary command buffer. For the second, use CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR, draw the second
+    /// triangle directly in the primary command buffer. For the second, use `CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR`, draw the second
     /// triangle in a secondary command buffer, and execute it in that second render pass instance.
     ContentsPrimarySecondaryCmdbufResuming,
     /// In one primary command buffer, record two render pass instances, with the second resuming the first. In the first, use
-    /// CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR, draw the first triangle in a secondary command buffer, and execute it in that first
+    /// `CONTENTS_SECONDARY_COMMAND_BUFFER_BIT_KHR`, draw the first triangle in a secondary command buffer, and execute it in that first
     /// render pass instance. In the second, draw one triangle directly in the primary command buffer.
     ContentsSecondaryPrimaryCmdbufResuming,
     /// As `ContentsPrimarySecondaryCmdbufResuming`, in two primary command buffers (one per render pass instance).
@@ -355,7 +355,7 @@ fn make_image_create_info(format: vk::Format, size: (u32, u32), usage: vk::Image
 }
 
 /// `makeGraphicsPipeline`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_graphics_pipeline<'a>(
     device: &'a Device,
     pipeline_layout: vk::PipelineLayout,
@@ -582,7 +582,7 @@ enum PassOps<'b> {
 /// Where the commands of a render pass instance are recorded.
 enum Contents {
     Inline,
-    /// Secondary command buffers (index, part), executed inside the instance with CONTENTS_SECONDARY_COMMAND_BUFFERS.
+    /// Secondary command buffers (index, part), executed inside the instance with `CONTENTS_SECONDARY_COMMAND_BUFFERS`.
     Secondary(Vec<(usize, Part)>),
 }
 
@@ -693,7 +693,7 @@ enum StencilRef {
 }
 
 /// `copyImageToBuffer` with separate barrier and copy aspects, and the default `ALL_COMMANDS` source stage.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn copy_image_to_buffer_aspect(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -787,7 +787,7 @@ struct DynamicRenderingTestInstance<'a> {
     /// Declared after the objects that are recorded into, so the pool outlives the command buffers allocated from it.
     primary_cmd_buffers: Vec<UniqueCommandBuffer<'a>>,
     secondary_cmd_buffers: Vec<UniqueCommandBuffer<'a>>,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     cmd_pool: Unique<'a, vk::CommandPool>,
 }
 
@@ -803,7 +803,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if features.dynamic_rendering == vk::FALSE {
             return Err(TestError::Fail("dynamicRendering is not supported".to_string()));
@@ -836,14 +836,14 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                 vertices.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr().cast::<[f32; 4]>(),
                 vertices.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
         // Images color attachment.
         let image_usage = vk::ImageUsageFlags::COLOR_ATTACHMENT | vk::ImageUsageFlags::TRANSFER_SRC;
         let pixel_size = crate::tcu::map_vk_format(parameters.image_format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::InternalError("no pixel size".to_string()))?;
         let image_buffer_size = (parameters.render_size.0 * parameters.render_size.1 * pixel_size) as vk::DeviceSize;
         let image_subresource = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
@@ -1186,7 +1186,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                                 cmd_buffer,
                                 &clear_data.color_depth_clear1,
                                 &[clear_data.rect_color_depth1],
-                            )
+                            );
                         };
                     }
 
@@ -1196,7 +1196,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                                 cmd_buffer,
                                 &[clear_data.stencil_clear1],
                                 &[clear_data.rect_stencil1],
-                            )
+                            );
                         };
                     }
                 }
@@ -1208,7 +1208,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                                 cmd_buffer,
                                 &clear_data.color_depth_clear2,
                                 &[clear_data.rect_color_depth2],
-                            )
+                            );
                         };
                     }
 
@@ -1218,7 +1218,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                                 cmd_buffer,
                                 &[clear_data.stencil_clear2],
                                 &[clear_data.rect_stencil2],
-                            )
+                            );
                         };
                     }
                 }
@@ -1227,7 +1227,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
     }
 
     /// Records and submits one pass of a scenario.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_pass(
         &self,
         scenario: &Scenario,
@@ -1506,7 +1506,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
     }
 
     /// `DynamicRenderingTestInstance::beginRendering`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn begin_rendering(
         &self,
         cmd_buffer: vk::CommandBuffer,
@@ -1834,7 +1834,7 @@ impl<'a> DynamicRenderingTestInstance<'a> {
                 images_layout.old_depth,
                 &depth_stencil_clear,
                 &[subresource],
-            )
+            );
         };
     }
 
@@ -2132,17 +2132,17 @@ impl<'a> DynamicRenderingTestInstance<'a> {
         submit_commands_and_wait1(device, queue, cmd_buffer)?;
 
         // Verify depth
-        if !discard_depth {
-            self.verify_depth(DepthRef::SplitLeftRight(0.2))?;
-        } else {
+        if discard_depth {
             self.verify_depth(DepthRef::Constant(expected_depth))?;
+        } else {
+            self.verify_depth(DepthRef::SplitLeftRight(0.2))?;
         }
 
         // Verify stencil
-        if !discard_stencil {
-            self.verify_stencil(StencilRef::SplitTopBottom(2))?;
-        } else {
+        if discard_stencil {
             self.verify_stencil(StencilRef::Constant(expected_stencil))?;
+        } else {
+            self.verify_stencil(StencilRef::SplitTopBottom(2))?;
         }
         Ok(())
     }

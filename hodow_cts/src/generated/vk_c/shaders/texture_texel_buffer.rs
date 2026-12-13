@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::texel_buffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_texel_buffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_texel_buffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_texel_buffer.glsl")
+} else {
+    ""
+};
 
 static SPV_TEXEL_BUFFER_PACKED_A2B10G10R10_UINT_PACK32_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 164);
 static SPV_TEXEL_BUFFER_PACKED_A2B10G10R10_UINT_PACK32_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 164, 185);

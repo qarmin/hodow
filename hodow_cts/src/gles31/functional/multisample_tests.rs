@@ -79,7 +79,7 @@ fn gen_all_set_to_nth_bit_sample_mask(nth_bit: i32) -> Vec<u32> {
 struct SamplePosQueryCase;
 
 impl TestCase for SamplePosQueryCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sample_position"
     }
 
@@ -104,10 +104,10 @@ impl TestCase for SamplePosQueryCase {
             }
         }
 
-        Ok(if !error {
-            TestStatus::pass("Pass")
-        } else {
+        Ok(if error {
             TestStatus::fail("Invalid sample pos")
+        } else {
+            TestStatus::pass("Pass")
         })
     }
 }
@@ -176,7 +176,7 @@ impl<'gl> MultisampleHarness<'gl> {
 
         let mut num_samples: i32 = 0;
         // SAFETY: one property is asked for and one GLint of output is given.
-        unsafe { gl.get_integerv(glw::GL_SAMPLES, &mut num_samples) };
+        unsafe { gl.get_integerv(glw::GL_SAMPLES, &raw mut num_samples) };
         crate::glu::expect_no_error(gl, "getIntegerv(GL_SAMPLES)")?;
 
         let viewport_size = desired_viewport_size.min(render_target.width).min(render_target.height);
@@ -204,7 +204,7 @@ impl<'gl> MultisampleHarness<'gl> {
         // SAFETY: takes plain integers only.
         unsafe {
             self.gl
-                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size)
+                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size);
         };
     }
 
@@ -326,7 +326,7 @@ fn draw_mask_invert_pattern(harness: &MultisampleHarness, invert: bool) {
 struct MaskInvertCase;
 
 impl TestCase for MaskInvertCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sample_mask_sum_of_inverses"
     }
 
@@ -338,7 +338,7 @@ impl TestCase for MaskInvertCase {
         unsafe {
             harness
                 .gl
-                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut max_sample_mask_words)
+                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut max_sample_mask_words);
         };
         if get_effective_sample_mask_word_count(harness.num_samples - 1) > max_sample_mask_words {
             return Err(TestError::NotSupported(
@@ -384,7 +384,7 @@ impl TestCase for MaskInvertCase {
 struct MaskProportionalityCase;
 
 impl TestCase for MaskProportionalityCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "proportionality_sample_mask"
     }
 
@@ -396,7 +396,7 @@ impl TestCase for MaskProportionalityCase {
         unsafe {
             harness
                 .gl
-                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut max_sample_mask_words)
+                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut max_sample_mask_words);
         };
         if get_effective_sample_mask_word_count(harness.num_samples - 1) > max_sample_mask_words {
             return Err(TestError::NotSupported(
@@ -488,7 +488,7 @@ impl TestCase for MaskConstancyCase {
         unsafe {
             harness
                 .gl
-                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut max_sample_mask_words)
+                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut max_sample_mask_words);
         };
         if get_effective_sample_mask_word_count(harness.num_samples - 1) > max_sample_mask_words {
             return Err(TestError::NotSupported(
@@ -557,7 +557,7 @@ impl TestCase for MaskConstancyCase {
                             } else {
                                 glw::FALSE
                             },
-                        )
+                        );
                     };
                 }
 
@@ -611,7 +611,7 @@ impl TestCase for MaskConstancyCase {
 struct SampleMaskHighBitsCase;
 
 impl TestCase for SampleMaskHighBitsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sample_mask_non_effective_bits"
     }
 
@@ -623,7 +623,7 @@ impl TestCase for SampleMaskHighBitsCase {
         unsafe {
             harness
                 .gl
-                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut max_sample_mask_words)
+                .get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut max_sample_mask_words);
         };
         if get_effective_sample_mask_word_count(harness.num_samples - 1) > max_sample_mask_words {
             return Err(TestError::NotSupported(
@@ -672,7 +672,7 @@ impl TestCase for SampleMaskHighBitsCase {
                     unsafe {
                         harness
                             .gl
-                            .sample_maski(word_ndx as GLuint, (mask & mask_mask) | (high_bits & !mask_mask))
+                            .sample_maski(word_ndx as GLuint, (mask & mask_mask) | (high_bits & !mask_mask));
                     };
                 }
                 harness.render_quad(quad_p, base_green);
@@ -686,7 +686,7 @@ impl TestCase for SampleMaskHighBitsCase {
                     unsafe {
                         harness
                             .gl
-                            .sample_maski(word_ndx as GLuint, (mask & mask_mask) | (high_bits & !mask_mask))
+                            .sample_maski(word_ndx as GLuint, (mask & mask_mask) | (high_bits & !mask_mask));
                     };
                 }
                 harness.render_quad(quad_p, base_red);

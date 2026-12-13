@@ -201,13 +201,13 @@ pub mod va {
     }
 
     /// `glu::va::Float(location, numComponents, numElements, stride, data)`
-    pub fn float_at<'a>(
+    pub fn float_at(
         location: u32,
         num_components: i32,
         num_elements: i32,
         stride: i32,
-        data: &'a [f32],
-    ) -> VertexArrayBinding<'a> {
+        data: &[f32],
+    ) -> VertexArrayBinding<'_> {
         binding(
             BindingPoint::Location(location),
             num_components,

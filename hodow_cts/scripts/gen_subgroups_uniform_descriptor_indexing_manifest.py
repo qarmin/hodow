@@ -19,8 +19,22 @@ CASES = [
     ("storage_texel_buffer", "uniform imageBuffer", "16", "imageLoad(data[i], 0).r", "", "r8,"),
     ("uniform_texel_buffer", "uniform samplerBuffer", "16", "texelFetch(data[i], 0).r", "", ""),
     ("storage_image", "uniform image2D", "4", "imageLoad(data[i], ivec2(0)).r", "", "r8,"),
-    ("sampler", "uniform sampler", "4", "texture(sampler2D(tex, data[i]), vec2(1.5)).r", "layout(binding = 4) uniform texture2D tex;\n", ""),
-    ("sampled_image", "uniform texture2D", "16", "texture(sampler2D(data[i], samp), vec2(0.5)).r", "layout(binding = 16) uniform sampler samp;\n", ""),
+    (
+        "sampler",
+        "uniform sampler",
+        "4",
+        "texture(sampler2D(tex, data[i]), vec2(1.5)).r",
+        "layout(binding = 4) uniform texture2D tex;\n",
+        "",
+    ),
+    (
+        "sampled_image",
+        "uniform texture2D",
+        "16",
+        "texture(sampler2D(data[i], samp), vec2(0.5)).r",
+        "layout(binding = 16) uniform sampler samp;\n",
+        "",
+    ),
     ("combined_image_sampler", "uniform sampler2D", "4", "texture(data[i], uvec2(0.5)).r", "", ""),
     ("uniform_buffer", "uniform Data { float c; }", "12", "data[i].c", "", ""),
     ("input_attachment", "uniform subpassInput", "4", "subpassLoad(data[i]).r", "", "input_attachment_index=0,"),
@@ -34,15 +48,16 @@ def main():
         f'upstream_source = "{SOURCE}"\nrust_module = "subgroups/uniform_descriptor_indexing_tests"\n'
     ]
     for name, declaration, count, access, extra_declarations, extra_layout in CASES:
+
         def param(key, value):
-            return f"{key} = {{ type = \"str\", value = {json.dumps(value)} }}\n"
+            return f'{key} = {{ type = "str", value = {json.dumps(value)} }}\n'
 
         out.append(
             f'\n[[case]]\nname = "{name}"\nrust_const = "UDI_{name.upper()}"\nrust_type = "UniformDescriptorIndexingProgram"\n'
-            'programs = [\n'
+            "programs = [\n"
             '    { name = "vert", template = "subgroups_uniform_descriptor_indexing/uniform_descriptor_indexing.vert", stage = "vert", spirv_version = "spirv1.3" },\n'
             '    { name = "frag", template = "subgroups_uniform_descriptor_indexing/uniform_descriptor_indexing.frag", stage = "frag", spirv_version = "spirv1.3" },\n'
-            ']\n[case.params]\n'
+            "]\n[case.params]\n"
             + param("declaration", declaration)
             + param("count", count)
             + param("access_method", access)

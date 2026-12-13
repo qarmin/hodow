@@ -106,7 +106,7 @@ impl<'gl> MultisampleHarness<'gl> {
         // SAFETY: takes plain integers only.
         unsafe {
             self.gl
-                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size)
+                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size);
         };
     }
 
@@ -310,7 +310,7 @@ fn render_line_pattern(harness: &MultisampleHarness, current_iteration: i32) {
 struct PolygonNumSamplesCase;
 
 impl TestCase for PolygonNumSamplesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "num_samples_polygon"
     }
 
@@ -323,7 +323,7 @@ impl TestCase for PolygonNumSamplesCase {
 struct LineNumSamplesCase;
 
 impl TestCase for LineNumSamplesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "num_samples_line"
     }
 
@@ -614,7 +614,7 @@ fn render_depth_pattern(harness: &MultisampleHarness, current_iteration: i32) {
 struct SampleDepthCase;
 
 impl TestCase for SampleDepthCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "depth"
     }
 
@@ -637,7 +637,7 @@ impl TestCase for SampleDepthCase {
 struct SampleStencilCase;
 
 impl TestCase for SampleStencilCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "stencil"
     }
 
@@ -740,7 +740,7 @@ impl CoverageMaskInvertCase {
 }
 
 impl TestCase for CoverageMaskInvertCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sample_coverage_invert"
     }
 
@@ -848,7 +848,7 @@ impl TestCase for MaskProportionalityCase {
                     unsafe {
                         harness
                             .gl
-                            .sample_coverage(coverage_value, if is_inverted { glw::TRUE } else { glw::FALSE })
+                            .sample_coverage(coverage_value, if is_inverted { glw::TRUE } else { glw::FALSE });
                     };
                 }
             }
@@ -987,7 +987,7 @@ impl TestCase for MaskConstancyCase {
                             } else {
                                 glw::FALSE
                             },
-                        )
+                        );
                     };
                 }
 

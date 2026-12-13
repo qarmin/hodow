@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_basic_compute_subgroupmemorybarrierimage.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_basic_compute_subgroupmemorybarrierimage.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_basic_compute_subgroupmemorybarrierimage.glsl")
 } else {
@@ -26,11 +28,12 @@ pub static SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE),
 };
 
-static PROGRAMS_SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 1095),
-}];
+static PROGRAMS_SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 1095),
+    }];
 
 pub static SG_BASIC_COMPUTE_SUBGROUPMEMORYBARRIERIMAGE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/basic/compute/subgroupmemorybarrierimage_requiredsubgroupsize",

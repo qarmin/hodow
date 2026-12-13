@@ -293,7 +293,7 @@ impl FlushFinishCase {
         unsafe {
             r.context
                 .gl()
-                .read_pixels(0, 0, 1, 1, glw::GL_RGBA, glw::GL_UNSIGNED_BYTE, tmp.as_mut_ptr().cast())
+                .read_pixels(0, 0, 1, 1, glw::GL_RGBA, glw::GL_UNSIGNED_BYTE, tmp.as_mut_ptr().cast());
         };
         std::hint::black_box(tmp);
     }
@@ -334,11 +334,10 @@ impl FlushFinishCase {
                 return Err(CalibrationFailed(
                     "Calibration failed, target duration not reached within expected time".to_string(),
                 ));
-            } else {
-                prev_count = cur_count;
-                prev_duration = cur_duration;
-                cur_count *= 2;
             }
+            prev_count = cur_count;
+            prev_duration = cur_duration;
+            cur_count *= 2;
         }
     }
 

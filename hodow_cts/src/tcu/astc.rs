@@ -1426,7 +1426,7 @@ fn decode_hdr_endpoint_mode11(
 }
 
 /// `decodeHDREndpointMode15`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn decode_hdr_endpoint_mode15(
     e0: &mut [u32; 4],
     e1: &mut [u32; 4],
@@ -1951,7 +1951,7 @@ fn compute_texel_partition(
 }
 
 /// `setTexelColors`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn set_texel_colors(
     dst: &mut [u8],
     color_endpoints: &[ColorEndpointPair; 4],
@@ -2439,12 +2439,12 @@ struct NormalBlockParams {
     weight_grid_depth: i32,
     weight_ise_params: IseParams,
     is_dual_plane: bool,
-    /// Irrelevant if !is_dual_plane.
+    /// Irrelevant if !`is_dual_plane`.
     ccs: u32,
     num_partitions: i32,
     color_endpoint_modes: [u32; 4],
     // The rest is irrelevant if num_partitions == 1.
-    /// If true, the single CEM is at color_endpoint_modes[0].
+    /// If true, the single CEM is at `color_endpoint_modes`[0].
     is_multi_part_single_cem_mode: bool,
     partition_seed: u32,
 }
@@ -3130,7 +3130,11 @@ fn generate_random_block(dst: &mut [u8], block_size: [i32; 3], rnd: &mut Random)
 }
 
 /// `isValidBlock` - whether the block decodes without hitting the error path.
-#[expect(dead_code, reason = "ported with upstream's helpers, no caller yet")]
+#[allow(
+    clippy::allow_attributes,
+    dead_code,
+    reason = "used by some of the crates that compile this shared source"
+)]
 fn is_valid_block(data: &[u8], block_width: i32, block_height: i32, is_srgb: bool, is_ldr: bool) -> bool {
     is_valid_block_3d(data, [block_width, block_height, 1], is_srgb, is_ldr)
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::image_layout_transition_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_layout_transition.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_layout_transition.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_layout_transition.glsl")
+} else {
+    ""
+};
 
 static SPV_NO_OP_VERT1: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_NO_OP_FRAG1: &[u32] = spirv_words(SPIRV_BLOB, 177, 92);
@@ -65,4 +69,5 @@ pub static COMPUTE_TRANSITION_STORAGE: ComputeTransitionCase = ComputeTransition
 
 pub static ALL_NO_OP_CASE: [&NoOpCase; 1] = [&NO_OP];
 
-pub static ALL_COMPUTE_TRANSITION_CASE: [&ComputeTransitionCase; 2] = [&COMPUTE_TRANSITION, &COMPUTE_TRANSITION_STORAGE];
+pub static ALL_COMPUTE_TRANSITION_CASE: [&ComputeTransitionCase; 2] =
+    [&COMPUTE_TRANSITION, &COMPUTE_TRANSITION_STORAGE];

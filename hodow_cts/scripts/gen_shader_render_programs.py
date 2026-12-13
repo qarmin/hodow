@@ -7,6 +7,7 @@ side finds in `ALL_SHARED_PROGRAM` by that name (src/vkt/tests/glsl/shader_rende
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_programs.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +38,9 @@ def return_params(is_vertex, mode):
         "COORDPREC": "highp" if is_vertex else "mediump",
         "OUTPUT": "v_color" if is_vertex else "o_color",
         "COORDS": coords,
-        "EXTRADECL": "layout(location = 0) in highp vec4 a_position;\nlayout(location = 0) out mediump vec4 v_color;\n" if is_vertex else "layout(location = 0) out mediump vec4 o_color;\n",
+        "EXTRADECL": "layout(location = 0) in highp vec4 a_position;\nlayout(location = 0) out mediump vec4 v_color;\n"
+        if is_vertex
+        else "layout(location = 0) out mediump vec4 o_color;\n",
         "POSITIONWRITE": "    gl_Position = a_position;\n" if is_vertex else "",
         "RETURNCOND": cond,
     }
@@ -102,8 +105,17 @@ def return_cases():
         for mode in RETURN_MODES:
             for is_fragment in range(2):
                 is_vertex = is_fragment == 0
-                name = "output_write_" + ("in_func_" if func else "") + mode + ("_fragment" if is_fragment else "_vertex")
-                cases.append((name, *return_case(specialize(in_func if func else in_main, return_params(is_vertex, mode)), is_vertex)))
+                name = (
+                    "output_write_" + ("in_func_" if func else "") + mode + ("_fragment" if is_fragment else "_vertex")
+                )
+                cases.append(
+                    (
+                        name,
+                        *return_case(
+                            specialize(in_func if func else in_main, return_params(is_vertex, mode)), is_vertex
+                        ),
+                    )
+                )
 
     loop = (
         "#version 310 es\nlayout(location = ${COORDLOC}) in ${COORDPREC} vec4 ${COORDS};\nlayout(binding = 0, std140) uniform something { mediump int ui_one; };\n"
@@ -117,15 +129,23 @@ def return_cases():
                 is_vertex = is_fragment == 0
                 params = return_params(is_vertex, mode)
                 params["ITERLIMIT"] = "ui_one" if dynamic else "1"
-                name = "return_in_" + ("dynamic" if dynamic else "static") + "_loop_" + mode + ("_fragment" if is_fragment else "_vertex")
+                name = (
+                    "return_in_"
+                    + ("dynamic" if dynamic else "static")
+                    + "_loop_"
+                    + mode
+                    + ("_fragment" if is_fragment else "_vertex")
+                )
                 cases.append((name, *return_case(specialize(loop, params), is_vertex)))
 
     infinite_vertex = (
-        vertex_head + "layout(binding = 0, std140) uniform something { int ui_zero; };\nhighp vec4 getCoords (void)\n{\n    for (int i = 1; i < 10; i += ui_zero)\n"
+        vertex_head
+        + "layout(binding = 0, std140) uniform something { int ui_zero; };\nhighp vec4 getCoords (void)\n{\n    for (int i = 1; i < 10; i += ui_zero)\n"
         "        return a_coords;\n    return a_coords.wzyx;\n}\n\nvoid main (void)\n{\n    gl_Position = a_position;\n    v_color = vec4(getCoords().xyz, 1.0);\n    return;\n}\n"
     )
     infinite_fragment = (
-        frag_head + "layout(binding = 0, std140) uniform something { int ui_zero; };\n\nmediump vec4 getCoords (void)\n{\n    for (int i = 1; i < 10; i += ui_zero)\n"
+        frag_head
+        + "layout(binding = 0, std140) uniform something { int ui_zero; };\n\nmediump vec4 getCoords (void)\n{\n    for (int i = 1; i < 10; i += ui_zero)\n"
         "        return v_coords;\n    return v_coords.wzyx;\n}\n\nvoid main (void)\n{\n    o_color = vec4(getCoords().xyz, 1.0);\n    return;\n}\n"
     )
     cases.append(("return_in_infinite_loop_vertex", *return_case(infinite_vertex, True)))
@@ -134,118 +154,334 @@ def return_cases():
 
 
 SWITCH_BODIES = [
-    ("basic", False, ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 2: res = coords.yzw;    break;", "    case 3: res = coords.zyx;    break;", "}"]),
+    (
+        "basic",
+        False,
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 2: res = coords.yzw;    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "}",
+        ],
+    ),
     (
         "const_expr_in_label",
         False,
-        ["const int t = 2;", "switch (${CONDITION})", "{", "    case int(0.0): res = coords.xyz;    break;", "    case 2-1: res = coords.wzy;    break;", "    case 3&(1<<1): res = coords.yzw;    break;", "    case t+1: res = coords.zyx;    break;", "}"],
+        [
+            "const int t = 2;",
+            "switch (${CONDITION})",
+            "{",
+            "    case int(0.0): res = coords.xyz;    break;",
+            "    case 2-1: res = coords.wzy;    break;",
+            "    case 3&(1<<1): res = coords.yzw;    break;",
+            "    case t+1: res = coords.zyx;    break;",
+            "}",
+        ],
     ),
-    ("default_label", False, ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 3: res = coords.zyx;    break;", "    default: res = coords.yzw;", "}"]),
-    ("default_not_last", False, ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    default: res = coords.yzw;    break;", "    case 1: res = coords.wzy;    break;", "    case 3: res = coords.zyx;    break;", "}"]),
-    ("no_default_label", False, ["res = coords.yzw;\n", "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 3: res = coords.zyx;    break;", "}"]),
+    (
+        "default_label",
+        False,
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "    default: res = coords.yzw;",
+            "}",
+        ],
+    ),
+    (
+        "default_not_last",
+        False,
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    default: res = coords.yzw;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "}",
+        ],
+    ),
+    (
+        "no_default_label",
+        False,
+        [
+            "res = coords.yzw;\n",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "}",
+        ],
+    ),
     ("default_only", True, ["switch (${CONDITION})", "{", "    default:", "        res = coords.yzw;", "}"]),
-    ("empty_case_default", True, ["switch (${CONDITION})", "{", "    case 2:", "    default:", "        res = coords.yzw;", "}"]),
+    (
+        "empty_case_default",
+        True,
+        ["switch (${CONDITION})", "{", "    case 2:", "    default:", "        res = coords.yzw;", "}"],
+    ),
     (
         "fall_through",
         False,
-        ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 2: coords = coords.yzwx;", "    case 4: res = vec3(coords);    break;", "    case 3: res = coords.zyx;    break;", "}"],
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 2: coords = coords.yzwx;",
+            "    case 4: res = vec3(coords);    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "}",
+        ],
     ),
     (
         "fall_through_default",
         False,
-        ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 3: res = coords.zyx;    break;", "    case 2: coords = coords.yzwx;", "    default: res = vec3(coords);", "}"],
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 3: res = coords.zyx;    break;",
+            "    case 2: coords = coords.yzwx;",
+            "    default: res = vec3(coords);",
+            "}",
+        ],
     ),
     (
         "conditional_fall_through",
         False,
         [
-            "highp vec4 tmp = coords;", "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 2:", "        tmp = coords.yzwx;",
-            "    case 3:", "        res = vec3(tmp);", "        if (${CONDITION} != 3)", "            break;", "    default: res = tmp.zyx;        break;", "}",
+            "highp vec4 tmp = coords;",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 2:",
+            "        tmp = coords.yzwx;",
+            "    case 3:",
+            "        res = vec3(tmp);",
+            "        if (${CONDITION} != 3)",
+            "            break;",
+            "    default: res = tmp.zyx;        break;",
+            "}",
         ],
     ),
     (
         "conditional_fall_through_2",
         False,
         [
-            "highp vec4 tmp = coords;", "mediump int c = ${CONDITION};", "switch (c)", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 2:",
-            "        c += ${CONDITION};", "        tmp = coords.yzwx;", "    case 3:", "        res = vec3(tmp);", "        if (c == 4)", "            break;", "    default: res = tmp.zyx;        break;", "}",
+            "highp vec4 tmp = coords;",
+            "mediump int c = ${CONDITION};",
+            "switch (c)",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 2:",
+            "        c += ${CONDITION};",
+            "        tmp = coords.yzwx;",
+            "    case 3:",
+            "        res = vec3(tmp);",
+            "        if (c == 4)",
+            "            break;",
+            "    default: res = tmp.zyx;        break;",
+            "}",
         ],
     ),
     (
         "scope",
         False,
-        ["switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    case 2:", "    {", "        mediump vec3 t = coords.yzw;", "        res = t;", "        break;", "    }", "    case 3: res = coords.zyx;    break;", "}"],
+        [
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    case 2:",
+            "    {",
+            "        mediump vec3 t = coords.yzw;",
+            "        res = t;",
+            "        break;",
+            "    }",
+            "    case 3: res = coords.zyx;    break;",
+            "}",
+        ],
     ),
     (
         "switch_in_if",
         False,
         [
-            "if (${CONDITION} >= 0)", "{", "    switch (${CONDITION})", "    {", "        case 0: res = coords.xyz;    break;", "        case 1: res = coords.wzy;    break;", "        case 2: res = coords.yzw;    break;",
-            "        case 3: res = coords.zyx;    break;", "    }", "}",
+            "if (${CONDITION} >= 0)",
+            "{",
+            "    switch (${CONDITION})",
+            "    {",
+            "        case 0: res = coords.xyz;    break;",
+            "        case 1: res = coords.wzy;    break;",
+            "        case 2: res = coords.yzw;    break;",
+            "        case 3: res = coords.zyx;    break;",
+            "    }",
+            "}",
         ],
     ),
     (
         "switch_in_for_loop",
         False,
         [
-            "for (int i = 0; i <= ${CONDITION}; i++)", "{", "    switch (i)", "    {", "        case 0: res = coords.xyz;    break;", "        case 1: res = coords.wzy;    break;", "        case 2: res = coords.yzw;    break;",
-            "        case 3: res = coords.zyx;    break;", "    }", "}",
+            "for (int i = 0; i <= ${CONDITION}; i++)",
+            "{",
+            "    switch (i)",
+            "    {",
+            "        case 0: res = coords.xyz;    break;",
+            "        case 1: res = coords.wzy;    break;",
+            "        case 2: res = coords.yzw;    break;",
+            "        case 3: res = coords.zyx;    break;",
+            "    }",
+            "}",
         ],
     ),
     (
         "switch_in_while_loop",
         False,
         [
-            "int i = 0;", "while (i <= ${CONDITION})", "{", "    switch (i)", "    {", "        case 0: res = coords.xyz;    break;", "        case 1: res = coords.wzy;    break;",
-            "        case 2: res = coords.yzw;    break;", "        case 3: res = coords.zyx;    break;", "    }", "    i += 1;", "}",
+            "int i = 0;",
+            "while (i <= ${CONDITION})",
+            "{",
+            "    switch (i)",
+            "    {",
+            "        case 0: res = coords.xyz;    break;",
+            "        case 1: res = coords.wzy;    break;",
+            "        case 2: res = coords.yzw;    break;",
+            "        case 3: res = coords.zyx;    break;",
+            "    }",
+            "    i += 1;",
+            "}",
         ],
     ),
     (
         "switch_in_do_while_loop",
         False,
         [
-            "int i = 0;", "do", "{", "    switch (i)", "    {", "        case 0: res = coords.xyz;    break;", "        case 1: res = coords.wzy;    break;", "        case 2: res = coords.yzw;    break;",
-            "        case 3: res = coords.zyx;    break;", "    }", "    i += 1;", "} while (i <= ${CONDITION});",
+            "int i = 0;",
+            "do",
+            "{",
+            "    switch (i)",
+            "    {",
+            "        case 0: res = coords.xyz;    break;",
+            "        case 1: res = coords.wzy;    break;",
+            "        case 2: res = coords.yzw;    break;",
+            "        case 3: res = coords.zyx;    break;",
+            "    }",
+            "    i += 1;",
+            "} while (i <= ${CONDITION});",
         ],
     ),
     (
         "if_in_switch",
         False,
         [
-            "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1: res = coords.wzy;    break;", "    default:", "        if (${CONDITION} == 2)", "            res = coords.yzw;",
-            "        else", "            res = coords.zyx;", "        break;", "}",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1: res = coords.wzy;    break;",
+            "    default:",
+            "        if (${CONDITION} == 2)",
+            "            res = coords.yzw;",
+            "        else",
+            "            res = coords.zyx;",
+            "        break;",
+            "}",
         ],
     ),
     (
         "for_loop_in_switch",
         False,
         [
-            "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1:", "    case 2:", "    {", "        highp vec3 t = coords.yzw;", "        for (int i = 0; i < ${CONDITION}; i++)",
-            "            t = t.zyx;", "        res = t;", "        break;", "    }", "    default: res = coords.zyx;    break;", "}",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1:",
+            "    case 2:",
+            "    {",
+            "        highp vec3 t = coords.yzw;",
+            "        for (int i = 0; i < ${CONDITION}; i++)",
+            "            t = t.zyx;",
+            "        res = t;",
+            "        break;",
+            "    }",
+            "    default: res = coords.zyx;    break;",
+            "}",
         ],
     ),
     (
         "while_loop_in_switch",
         False,
         [
-            "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1:", "    case 2:", "    {", "        highp vec3 t = coords.yzw;", "        int i = 0;",
-            "        while (i < ${CONDITION})", "        {", "            t = t.zyx;", "            i += 1;", "        }", "        res = t;", "        break;", "    }", "    default: res = coords.zyx;    break;", "}",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1:",
+            "    case 2:",
+            "    {",
+            "        highp vec3 t = coords.yzw;",
+            "        int i = 0;",
+            "        while (i < ${CONDITION})",
+            "        {",
+            "            t = t.zyx;",
+            "            i += 1;",
+            "        }",
+            "        res = t;",
+            "        break;",
+            "    }",
+            "    default: res = coords.zyx;    break;",
+            "}",
         ],
     ),
     (
         "do_while_loop_in_switch",
         False,
         [
-            "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1:", "    case 2:", "    {", "        highp vec3 t = coords.yzw;", "        int i = 0;", "        do",
-            "        {", "            t = t.zyx;", "            i += 1;", "        } while (i < ${CONDITION});", "        res = t;", "        break;", "    }", "    default: res = coords.zyx;    break;", "}",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1:",
+            "    case 2:",
+            "    {",
+            "        highp vec3 t = coords.yzw;",
+            "        int i = 0;",
+            "        do",
+            "        {",
+            "            t = t.zyx;",
+            "            i += 1;",
+            "        } while (i < ${CONDITION});",
+            "        res = t;",
+            "        break;",
+            "    }",
+            "    default: res = coords.zyx;    break;",
+            "}",
         ],
     ),
     (
         "switch_in_switch",
         False,
         [
-            "switch (${CONDITION})", "{", "    case 0: res = coords.xyz;    break;", "    case 1:", "    case 2:", "        switch (${CONDITION} - 1)", "        {", "            case 0: res = coords.wzy;    break;",
-            "            case 1: res = coords.yzw;    break;", "        }", "        break;", "    default: res = coords.zyx;    break;", "}",
+            "switch (${CONDITION})",
+            "{",
+            "    case 0: res = coords.xyz;    break;",
+            "    case 1:",
+            "    case 2:",
+            "        switch (${CONDITION} - 1)",
+            "        {",
+            "            case 0: res = coords.wzy;    break;",
+            "            case 1: res = coords.yzw;    break;",
+            "        }",
+            "        break;",
+            "    default: res = coords.zyx;    break;",
+            "}",
         ],
     ),
 ]
@@ -307,10 +543,15 @@ DISCARD_VERTEX = (
 )
 DISCARD_TEMPLATES = [
     ("basic", DISCARD_HEADER + "void main (void)\n{\n    o_color = v_color;\n    ${DISCARD};\n}\n"),
-    ("function", DISCARD_HEADER + "void myfunc (void)\n{\n    ${DISCARD};\n}\n\nvoid main (void)\n{\n    o_color = v_color;\n    myfunc();\n}\n"),
+    (
+        "function",
+        DISCARD_HEADER
+        + "void myfunc (void)\n{\n    ${DISCARD};\n}\n\nvoid main (void)\n{\n    o_color = v_color;\n    myfunc();\n}\n",
+    ),
     (
         "static_loop",
-        DISCARD_HEADER + "void main (void)\n{\n    o_color = v_color;\n    for (int i = 0; i < 2; i++)\n    {\n        if (i > 0) {\n            ${DISCARD};\n        }\n    }\n}\n",
+        DISCARD_HEADER
+        + "void main (void)\n{\n    o_color = v_color;\n    for (int i = 0; i < 2; i++)\n    {\n        if (i > 0) {\n            ${DISCARD};\n        }\n    }\n}\n",
     ),
     (
         "dynamic_loop",
@@ -364,13 +605,26 @@ def main():
         'rust_module = "glsl/shader_render"',
         "",
     ]
-    for group, cases in (("return", return_cases()), ("switch", switch_cases()), ("discard", discard_cases("discard")), ("demote", discard_cases("demote"))):
+    for group, cases in (
+        ("return", return_cases()),
+        ("switch", switch_cases()),
+        ("discard", discard_cases("discard")),
+        ("demote", discard_cases("demote")),
+    ):
         for name, vertex, fragment in cases:
             key = f"sr_{group}_{name}"
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
             for program_name, stage, source in (("vert", "vert", vertex), ("frag", "frag", fragment)):
                 (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-                out.append(f'    {{ name = "{program_name}", template = "shader_render/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+                out.append(
+                    f'    {{ name = "{program_name}", template = "shader_render/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+                )
             out += ["]", ""]
     MANIFEST.write_text("\n".join(out))
 

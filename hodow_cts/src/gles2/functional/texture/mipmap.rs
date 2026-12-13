@@ -62,7 +62,7 @@ pub(crate) const FACES: [CubeFace; 6] = [
 ];
 
 pub(crate) fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 pub(crate) fn level_color(num_levels: usize, level_ndx: usize) -> (u32, u32) {

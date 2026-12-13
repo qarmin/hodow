@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("float16_logical.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("float16_logical.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("float16_logical.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_FLOAT16_LOGICAL_NAN_OPISNAN_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 762);
 static SPV_GFX_FLOAT16_LOGICAL_NAN_OPISNAN_SCALAR_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 762, 408);
@@ -1188,7 +1192,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_SCALAR_TESSC: GraphicsFra
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_SCALAR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 44386, 1060);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 44386, 1060);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1313,7 +1318,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_SCALAR_TESSC: GraphicsFra
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_SCALAR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 48939, 1060);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48939, 1060);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1408,7 +1414,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_VERT: GraphicsFr
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 52528, 964);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 52528, 964);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1438,7 +1445,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSC: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 53492, 1060);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53492, 1060);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1513,7 +1521,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_FRAG: GraphicsFr
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_SCALAR_FRAG),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 56267, 814);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 56267, 814);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1533,7 +1542,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_VERT: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 57081, 964);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 57081, 964);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1563,7 +1573,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSC: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 58045, 1060);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58045, 1060);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1593,7 +1604,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSE: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_TESSE),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 59105, 942);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 59105, 942);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1618,7 +1630,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_GEOM: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_GEOM),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 60047, 773);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 60047, 773);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1638,7 +1651,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_FRAG: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR_FRAG),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60820, 814);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 60820, 814);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1652,13 +1666,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_scalar_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_scalar_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 61634, 964);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 61634, 964);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1682,13 +1698,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC: [
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_scalar_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_scalar_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 62598, 1060);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 62598, 1060);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1712,13 +1730,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE: [
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_scalar_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_scalar_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 63658, 942);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 63658, 942);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1737,13 +1757,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_scalar_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_scalar_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_GEOM),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 64600, 773);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 64600, 773);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1757,11 +1779,12 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_scalar_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_scalar_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;f16=1;fc16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_FRAG),
+    };
 
 static SPV_GFX_FLOAT16_LOGICAL_NAN_OPISNAN_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 65373, 699);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPISNAN_VECTOR_VERT: [ProgramBinary; 2] = [
@@ -2908,7 +2931,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_VERT: GraphicsFrag
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 103062, 882);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 103062, 882);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2938,7 +2962,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSC: GraphicsFra
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 103944, 978);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 103944, 978);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHAN_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3033,7 +3058,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_VERT: GraphicsFrag
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 107205, 882);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 107205, 882);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3063,7 +3089,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSC: GraphicsFra
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 108087, 978);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 108087, 978);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3138,7 +3165,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_FRAG: GraphicsFrag
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDLESSTHANEQUAL_VECTOR_FRAG),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 110616, 732);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 110616, 732);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3158,7 +3186,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_VERT: GraphicsFr
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 111348, 882);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 111348, 882);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3188,7 +3217,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSC: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 112230, 978);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112230, 978);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3218,7 +3248,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSE: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_TESSE),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 113208, 860);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 113208, 860);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3243,7 +3274,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_GEOM: GraphicsFr
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_GEOM),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 114068, 691);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 114068, 691);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3263,7 +3295,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_FRAG: GraphicsFr
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDLESSTHANEQUAL_VECTOR_FRAG),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 114759, 732);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 114759, 732);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3283,7 +3316,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_VERT: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_VERT),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 115491, 882);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 115491, 882);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3313,7 +3347,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSC: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSC),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 116373, 978);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116373, 978);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3343,7 +3378,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSE: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_TESSE),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 117351, 860);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 117351, 860);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3368,7 +3404,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_GEOM: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_GEOM),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 118211, 691);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 118211, 691);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3388,7 +3425,8 @@ pub static GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_FRAG: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR_FRAG),
 };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 118902, 732);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 118902, 732);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3402,13 +3440,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_vector_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_vector_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_VERT),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 119634, 882);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 119634, 882);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3432,13 +3472,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC: [
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_vector_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_vector_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSC),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 120516, 978);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120516, 978);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3462,13 +3504,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE: [
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_vector_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_vector_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_TESSE),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 121494, 860);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 121494, 860);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3487,13 +3531,15 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_vector_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_vector_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_GEOM),
+    };
 
-static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 122354, 691);
+static SPV_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 122354, 691);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3507,8 +3553,9 @@ static PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG: [P
     },
 ];
 
-pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "float16/logical_nan/opfunordgreaterthanequal_vector_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG),
-};
+pub static GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "float16/logical_nan/opfunordgreaterthanequal_vector_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_shader_float16_int8,VK_KHR_shader_float_controls;gen=f16lg;seed=logical_nan;op=13;nan=1;vec=1;f16=1;fc16=1;split=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_FRAG),
+    };

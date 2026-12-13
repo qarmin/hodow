@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_arithmetic_framebuffer_subgroupexclusiveand.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_arithmetic_framebuffer_subgroupexclusiveand.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_arithmetic_framebuffer_subgroupexclusiveand.glsl")
 } else {
     ""
 };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 922);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 922);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 1284),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_vertex",
-    spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_vertex",
+        spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 922, 1056);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1978, 1076);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 922, 1056);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1978, 1076);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_tess_eval",
-    spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_tess_eval",
+        spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3054, 1113);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 4167, 1146);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 3054, 1113);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4167, 1146);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_tess_control",
-    spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_tess_control",
+        spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5313, 998);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 6311, 1022);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5313, 998);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6311, 1022);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,27 +95,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_geometry",
-    spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int8_t_geometry",
+        spec: "feature=arithmetic;type=i8;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 7333, 943);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7333, 943);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 9532, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_vertex",
-    spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_vertex",
+        spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 8276, 1077);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 9353, 1097);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8276, 1077);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9353, 1097);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +134,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_tess_eval",
-    spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_tess_eval",
+        spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 10450, 1134);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 11584, 1167);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 10450, 1134);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 11584, 1167);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +158,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_tess_control",
-    spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_tess_control",
+        spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 12751, 1019);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 13770, 1043);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 12751, 1019);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 13770, 1043);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +182,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_geometry",
-    spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec2_geometry",
+        spec: "feature=arithmetic;type=i8;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14813, 944);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14813, 944);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 19176, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_vertex",
-    spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_vertex",
+        spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 15757, 1078);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 16835, 1098);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15757, 1078);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 16835, 1098);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +221,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_tess_eval",
-    spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_tess_eval",
+        spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 17933, 1135);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 19068, 1168);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 17933, 1135);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 19068, 1168);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +245,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_tess_control",
-    spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_tess_control",
+        spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 20236, 1020);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 21256, 1044);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 20236, 1020);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 21256, 1044);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,27 +269,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_geometry",
-    spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec3_geometry",
+        spec: "feature=arithmetic;type=i8;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 22300, 945);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 22300, 945);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 28820, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_vertex",
-    spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_vertex",
+        spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 23245, 1079);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 24324, 1099);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23245, 1079);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 24324, 1099);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -269,14 +308,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_tess_eval",
-    spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_tess_eval",
+        spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 25423, 1136);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 26559, 1169);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 25423, 1136);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 26559, 1169);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +332,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_tess_control",
-    spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_tess_control",
+        spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 27728, 1021);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 28749, 1045);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 27728, 1021);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 28749, 1045);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -311,27 +356,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_geometry",
-    spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i8vec4_geometry",
+        spec: "feature=arithmetic;type=i8;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 29794, 963);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 38464, 1383),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 29794, 963);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 38464, 1383),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_vertex",
-    spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_vertex",
+        spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 30757, 1097);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 31854, 1117);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30757, 1097);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 31854, 1117);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +396,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_tess_eval",
-    spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_tess_eval",
+        spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 32971, 1154);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 34125, 1187);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 32971, 1154);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 34125, 1187);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +420,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_tess_control",
-    spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_tess_control",
+        spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 35312, 1039);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 36351, 1063);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 35312, 1039);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 36351, 1063);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,27 +446,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOME
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_geometry",
-    spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int8_t_geometry",
+        spec: "feature=arithmetic;type=i8;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 37414, 922);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 37414, 922);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 48689, 1288),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_vertex",
-    spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_vertex",
+        spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 38336, 1056);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 39392, 1076);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 38336, 1056);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 39392, 1076);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -421,14 +485,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_tess_eval",
-    spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_tess_eval",
+        spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 40468, 1113);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 41581, 1146);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 40468, 1113);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 41581, 1146);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +509,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_tess_control",
-    spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_tess_control",
+        spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 42727, 998);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 43725, 1022);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 42727, 998);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 43725, 1022);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -463,27 +533,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_geometry",
-    spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint8_t_geometry",
+        spec: "feature=arithmetic;type=u8;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT8_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 44747, 943);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 44747, 943);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 58249, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_vertex",
-    spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_vertex",
+        spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 45690, 1077);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 46767, 1097);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45690, 1077);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 46767, 1097);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -497,14 +572,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_tess_eval",
-    spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_tess_eval",
+        spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 47864, 1134);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 48998, 1167);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 47864, 1134);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 48998, 1167);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +596,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_tess_control",
-    spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_tess_control",
+        spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 50165, 1019);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 51184, 1043);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 50165, 1019);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 51184, 1043);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -539,27 +620,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_geometry",
-    spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec2_geometry",
+        spec: "feature=arithmetic;type=u8;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 52227, 944);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 52227, 944);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 67893, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_vertex",
-    spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_vertex",
+        spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 53171, 1078);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 54249, 1098);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53171, 1078);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 54249, 1098);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -573,14 +659,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_tess_eval",
-    spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_tess_eval",
+        spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 55347, 1135);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 56482, 1168);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 55347, 1135);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 56482, 1168);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +683,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_tess_control",
-    spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_tess_control",
+        spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 57650, 1020);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 58670, 1044);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 57650, 1020);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 58670, 1044);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -615,27 +707,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_geometry",
-    spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec3_geometry",
+        spec: "feature=arithmetic;type=u8;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 59714, 945);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 59714, 945);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 77537, 1300),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_vertex",
-    spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_vertex",
+        spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 60659, 1079);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 61738, 1099);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60659, 1079);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 61738, 1099);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -649,14 +746,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_tess_eval",
-    spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_tess_eval",
+        spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 62837, 1136);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 63973, 1169);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 62837, 1136);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 63973, 1169);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +770,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_tess_control",
-    spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_tess_control",
+        spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 65142, 1021);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 66163, 1045);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 65142, 1021);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 66163, 1045);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -691,27 +794,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_geometry",
-    spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u8vec4_geometry",
+        spec: "feature=arithmetic;type=u8;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 67208, 963);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 87181, 1387),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 67208, 963);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 87181, 1387),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_vertex",
-    spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_vertex",
+        spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 68171, 1097);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 69268, 1117);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 68171, 1097);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 69268, 1117);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,14 +834,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_tess_eval",
-    spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_tess_eval",
+        spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 70385, 1154);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 71539, 1187);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 70385, 1154);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 71539, 1187);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -746,14 +860,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_tess_control",
-    spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_tess_control",
+        spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 72726, 1039);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 73765, 1063);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 72726, 1039);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 73765, 1063);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,27 +886,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOM
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_geometry",
-    spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint8_t_geometry",
+        spec: "feature=arithmetic;type=u8;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 74828, 915);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 74828, 915);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 97434, 1289),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_vertex",
-    spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_vertex",
+        spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 75743, 1049);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 76792, 1069);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75743, 1049);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 76792, 1069);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -801,14 +925,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_tess_eval",
-    spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_tess_eval",
+        spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 77861, 1106);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 78967, 1139);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 77861, 1106);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 78967, 1139);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +949,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_tess_control",
-    spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_tess_control",
+        spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 80106, 991);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 81097, 1015);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 80106, 991);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 81097, 1015);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -843,27 +973,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_geometry",
-    spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int16_t_geometry",
+        spec: "feature=arithmetic;type=i16;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT16_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 82112, 936);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 82112, 936);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 107001, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_vertex",
-    spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_vertex",
+        spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 83048, 1070);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 84118, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83048, 1070);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 84118, 1090);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -877,14 +1012,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_tess_eval",
-    spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_tess_eval",
+        spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 85208, 1127);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 86335, 1160);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 85208, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 86335, 1160);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -898,14 +1036,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_tess_control",
-    spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_tess_control",
+        spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 87495, 1012);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 88507, 1036);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 87495, 1012);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 88507, 1036);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -919,27 +1060,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_geometry",
-    spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec2_geometry",
+        spec: "feature=arithmetic;type=i16;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 89543, 937);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 89543, 937);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 116680, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_vertex",
-    spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_vertex",
+        spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 90480, 1071);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 91551, 1091);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 90480, 1071);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 91551, 1091);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -953,14 +1099,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_tess_eval",
-    spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_tess_eval",
+        spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 92642, 1128);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 93770, 1161);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 92642, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 93770, 1161);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -974,14 +1123,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_tess_control",
-    spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_tess_control",
+        spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 94931, 1013);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 95944, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 94931, 1013);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 95944, 1037);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -995,27 +1147,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_geometry",
-    spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec3_geometry",
+        spec: "feature=arithmetic;type=i16;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 96981, 938);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 96981, 938);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 126359, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_vertex",
-    spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_vertex",
+        spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 97919, 1072);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 98991, 1092);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 97919, 1072);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 98991, 1092);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1029,14 +1186,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_tess_eval",
-    spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_tess_eval",
+        spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 100083, 1129);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 101212, 1162);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 100083, 1129);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 101212, 1162);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1050,14 +1210,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_tess_control",
-    spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_tess_control",
+        spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 102374, 1014);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 103388, 1038);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 102374, 1014);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 103388, 1038);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1071,27 +1234,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_geometry",
-    spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i16vec4_geometry",
+        spec: "feature=arithmetic;type=i16;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 104426, 956);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 136038, 1388),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 104426, 956);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 136038, 1388),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_vertex",
-    spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_vertex",
+        spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 105382, 1090);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 106472, 1110);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105382, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 106472, 1110);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1105,14 +1274,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_tess_eval",
-    spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_tess_eval",
+        spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 107582, 1147);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 108729, 1180);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 107582, 1147);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 108729, 1180);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1126,14 +1300,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_tess_control",
-    spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_tess_control",
+        spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 109909, 1032);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 110941, 1056);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 109909, 1032);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 110941, 1056);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1147,27 +1326,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOM
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_geometry",
-    spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int16_t_geometry",
+        spec: "feature=arithmetic;type=i16;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 111997, 915);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 111997, 915);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 146298, 1293),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_vertex",
-    spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_vertex",
+        spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 112912, 1049);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 113961, 1069);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112912, 1049);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 113961, 1069);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1181,14 +1365,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVA
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_tess_eval",
-    spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_tess_eval",
+        spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 115030, 1106);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 116136, 1139);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 115030, 1106);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 116136, 1139);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1202,14 +1389,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CON
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_tess_control",
-    spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_tess_control",
+        spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 117275, 991);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 118266, 1015);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 117275, 991);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 118266, 1015);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1223,27 +1413,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_geometry",
-    spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint16_t_geometry",
+        spec: "feature=arithmetic;type=u16;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT16_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 119281, 936);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 119281, 936);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 155893, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_vertex",
-    spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_vertex",
+        spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 120217, 1070);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 121287, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120217, 1070);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 121287, 1090);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1257,14 +1452,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_tess_eval",
-    spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_tess_eval",
+        spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 122377, 1127);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 123504, 1160);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 122377, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 123504, 1160);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1278,14 +1476,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_tess_control",
-    spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_tess_control",
+        spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 124664, 1012);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 125676, 1036);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 124664, 1012);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 125676, 1036);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1299,27 +1500,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_geometry",
-    spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec2_geometry",
+        spec: "feature=arithmetic;type=u16;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 126712, 937);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 126712, 937);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 165572, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_vertex",
-    spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_vertex",
+        spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 127649, 1071);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 128720, 1091);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127649, 1071);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 128720, 1091);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1333,14 +1539,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_tess_eval",
-    spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_tess_eval",
+        spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 129811, 1128);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 130939, 1161);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 129811, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 130939, 1161);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1354,14 +1563,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_tess_control",
-    spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_tess_control",
+        spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 132100, 1013);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 133113, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 132100, 1013);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 133113, 1037);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1375,27 +1587,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_geometry",
-    spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec3_geometry",
+        spec: "feature=arithmetic;type=u16;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 134150, 938);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 134150, 938);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 175251, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_vertex",
-    spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_vertex",
+        spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 135088, 1072);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 136160, 1092);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135088, 1072);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 136160, 1092);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1409,14 +1626,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_tess_eval",
-    spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_tess_eval",
+        spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 137252, 1129);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 138381, 1162);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 137252, 1129);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 138381, 1162);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1430,14 +1650,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_tess_control",
-    spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_tess_control",
+        spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 139543, 1014);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 140557, 1038);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 139543, 1014);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 140557, 1038);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1451,27 +1674,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_geometry",
-    spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u16vec4_geometry",
+        spec: "feature=arithmetic;type=u16;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 141595, 956);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 184930, 1392),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 141595, 956);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 184930, 1392),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_vertex",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_vertex",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 142551, 1090);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 143641, 1110);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 142551, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 143641, 1110);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1485,14 +1714,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TES
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_tess_eval",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_tess_eval",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 144751, 1147);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 145898, 1180);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 144751, 1147);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 145898, 1180);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1506,14 +1740,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TES
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_tess_control",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_tess_control",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 147078, 1032);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 148110, 1056);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 147078, 1032);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 148110, 1056);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1527,27 +1766,34 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_geometry",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint16_t_geometry",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 149166, 882);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 149166, 882);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 195218, 1209),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_vertex",
-    spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_vertex",
+        spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 150048, 1016);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 151064, 1036);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 150048, 1016);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 151064, 1036);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1561,14 +1807,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL: [P
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_tess_eval",
-    spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_tess_eval",
+        spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 152100, 1073);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 153173, 1106);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 152100, 1073);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 153173, 1106);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1582,14 +1831,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_tess_control",
-    spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_tess_control",
+        spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 154279, 958);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 155237, 982);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 154279, 958);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 155237, 982);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1603,27 +1855,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_geometry",
-    spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int_geometry",
+        spec: "feature=arithmetic;type=i32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 156219, 903);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 156219, 903);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 204225, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_vertex",
-    spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_vertex",
+        spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 157122, 1037);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 158159, 1057);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 157122, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 158159, 1057);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1637,14 +1894,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_tess_eval",
-    spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_tess_eval",
+        spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 159216, 1094);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 160310, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 159216, 1094);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 160310, 1127);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1658,14 +1918,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_tess_control",
-    spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_tess_control",
+        spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 161437, 979);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 162416, 1003);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 161437, 979);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 162416, 1003);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1679,27 +1942,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_geometry",
-    spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec2_geometry",
+        spec: "feature=arithmetic;type=i32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 163419, 904);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 163419, 904);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 213400, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_vertex",
-    spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_vertex",
+        spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 164323, 1038);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 165361, 1058);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 164323, 1038);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 165361, 1058);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1713,14 +1981,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_tess_eval",
-    spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_tess_eval",
+        spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 166419, 1095);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 167514, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 166419, 1095);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 167514, 1128);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1734,14 +2005,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_tess_control",
-    spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_tess_control",
+        spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 168642, 980);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 169622, 1004);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 168642, 980);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 169622, 1004);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1755,27 +2029,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_geometry",
-    spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec3_geometry",
+        spec: "feature=arithmetic;type=i32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 170626, 905);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 170626, 905);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 222575, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_vertex",
-    spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_vertex",
+        spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 171531, 1039);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 172570, 1059);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 171531, 1039);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 172570, 1059);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1789,14 +2068,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_tess_eval",
-    spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_tess_eval",
+        spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 173629, 1096);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 174725, 1129);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 173629, 1096);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 174725, 1129);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1810,14 +2092,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_tess_control",
-    spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_tess_control",
+        spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 175854, 981);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 176835, 1005);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 175854, 981);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 176835, 1005);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1831,27 +2116,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_geometry",
-    spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_ivec4_geometry",
+        spec: "feature=arithmetic;type=i32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_IVEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 177840, 923);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 177840, 923);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 231750, 1308),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_vertex",
-    spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_vertex",
+        spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 178763, 1057);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 179820, 1077);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 178763, 1057);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 179820, 1077);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1865,14 +2155,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVA
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_tess_eval",
-    spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_tess_eval",
+        spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 180897, 1114);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 182011, 1147);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 180897, 1114);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 182011, 1147);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1886,14 +2179,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CON
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_tess_control",
-    spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_tess_control",
+        spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 183158, 999);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 184157, 1023);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 183158, 999);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 184157, 1023);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1907,27 +2203,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_geometry",
-    spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int_geometry",
+        spec: "feature=arithmetic;type=i32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 185180, 878);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 185180, 878);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 241450, 1213),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_vertex",
-    spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_vertex",
+        spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 186058, 1012);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 187070, 1032);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 186058, 1012);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 187070, 1032);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1941,14 +2242,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_tess_eval",
-    spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_tess_eval",
+        spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 188102, 1069);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 189171, 1102);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 188102, 1069);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 189171, 1102);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1962,14 +2266,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_tess_control",
-    spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_tess_control",
+        spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 190273, 954);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 191227, 978);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 190273, 954);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 191227, 978);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1983,27 +2290,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY: [P
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_geometry",
-    spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint_geometry",
+        spec: "feature=arithmetic;type=u32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 192205, 903);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 192205, 903);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 250485, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_vertex",
-    spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_vertex",
+        spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 193108, 1037);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 194145, 1057);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 193108, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 194145, 1057);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2017,14 +2329,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_tess_eval",
-    spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_tess_eval",
+        spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 195202, 1094);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 196296, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 195202, 1094);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 196296, 1127);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2038,14 +2353,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_tess_control",
-    spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_tess_control",
+        spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 197423, 979);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 198402, 1003);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 197423, 979);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 198402, 1003);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2059,27 +2377,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_geometry",
-    spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec2_geometry",
+        spec: "feature=arithmetic;type=u32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 199405, 904);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 199405, 904);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 259660, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_vertex",
-    spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_vertex",
+        spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 200309, 1038);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 201347, 1058);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 200309, 1038);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 201347, 1058);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2093,14 +2416,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_tess_eval",
-    spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_tess_eval",
+        spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 202405, 1095);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 203500, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 202405, 1095);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 203500, 1128);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2114,14 +2440,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_tess_control",
-    spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_tess_control",
+        spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 204628, 980);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 205608, 1004);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 204628, 980);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 205608, 1004);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2135,27 +2464,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_geometry",
-    spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec3_geometry",
+        spec: "feature=arithmetic;type=u32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 206612, 897);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 206612, 897);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 268835, 1233),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_vertex",
-    spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_vertex",
+        spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 207509, 1031);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 208540, 1051);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 207509, 1031);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 208540, 1051);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2169,14 +2503,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_tess_eval",
-    spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_tess_eval",
+        spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 209591, 1088);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 210679, 1121);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 209591, 1088);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 210679, 1121);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2190,14 +2527,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_tess_control",
-    spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_tess_control",
+        spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 211800, 973);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 212773, 997);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 211800, 973);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 212773, 997);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2211,27 +2551,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_geometry",
-    spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uvec4_geometry",
+        spec: "feature=arithmetic;type=u32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UVEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 213770, 923);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 213770, 923);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 278010, 1312),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_vertex",
-    spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_vertex",
+        spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 214693, 1057);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 215750, 1077);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 214693, 1057);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 215750, 1077);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2245,14 +2590,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EV
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_tess_eval",
-    spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_tess_eval",
+        spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 216827, 1114);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 217941, 1147);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 216827, 1114);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 217941, 1147);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2266,14 +2614,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_tess_control",
-    spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_tess_control",
+        spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 219088, 999);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 220087, 1023);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 219088, 999);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 220087, 1023);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2287,27 +2640,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_geometry",
-    spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint_geometry",
+        spec: "feature=arithmetic;type=u32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 221110, 914);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 221110, 914);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 287738, 1289),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_vertex",
-    spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_vertex",
+        spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 222024, 1048);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 223072, 1068);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 222024, 1048);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 223072, 1068);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2321,14 +2679,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_tess_eval",
-    spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_tess_eval",
+        spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 224140, 1105);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 225245, 1138);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 224140, 1105);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 225245, 1138);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2342,14 +2703,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_tess_control",
-    spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_tess_control",
+        spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 226383, 990);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 227373, 1014);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 226383, 990);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 227373, 1014);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2363,27 +2727,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_geometry",
-    spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_int64_t_geometry",
+        spec: "feature=arithmetic;type=i64;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 228387, 935);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 228387, 935);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 297305, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_vertex",
-    spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_vertex",
+        spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 229322, 1069);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 230391, 1089);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 229322, 1069);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 230391, 1089);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2397,14 +2766,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_tess_eval",
-    spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_tess_eval",
+        spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 231480, 1126);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 232606, 1159);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 231480, 1126);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 232606, 1159);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2418,14 +2790,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_tess_control",
-    spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_tess_control",
+        spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 233765, 1011);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 234776, 1035);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 233765, 1011);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 234776, 1035);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2439,27 +2814,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_geometry",
-    spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec2_geometry",
+        spec: "feature=arithmetic;type=i64;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 235811, 936);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 235811, 936);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 306984, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_vertex",
-    spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_vertex",
+        spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 236747, 1070);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 237817, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 236747, 1070);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 237817, 1090);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2473,14 +2853,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_tess_eval",
-    spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_tess_eval",
+        spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 238907, 1127);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 240034, 1160);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 238907, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 240034, 1160);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2494,14 +2877,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_tess_control",
-    spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_tess_control",
+        spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 241194, 1012);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 242206, 1036);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 241194, 1012);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 242206, 1036);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2515,27 +2901,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_geometry",
-    spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec3_geometry",
+        spec: "feature=arithmetic;type=i64;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 243242, 937);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 243242, 937);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 316663, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_vertex",
-    spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_vertex",
+        spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 244179, 1071);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 245250, 1091);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 244179, 1071);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 245250, 1091);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2549,14 +2940,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_tess_eval",
-    spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_tess_eval",
+        spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 246341, 1128);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 247469, 1161);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 246341, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 247469, 1161);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2570,14 +2964,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_tess_control",
-    spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_tess_control",
+        spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 248630, 1013);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 249643, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 248630, 1013);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 249643, 1037);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2591,27 +2988,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_geometry",
-    spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_i64vec4_geometry",
+        spec: "feature=arithmetic;type=i64;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_I64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 250680, 955);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 326342, 1388),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 250680, 955);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 326342, 1388),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_vertex",
-    spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_vertex",
+        spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 251635, 1089);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 252724, 1109);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 251635, 1089);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 252724, 1109);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2625,14 +3028,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_tess_eval",
-    spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_tess_eval",
+        spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 253833, 1146);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 254979, 1179);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 253833, 1146);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 254979, 1179);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2646,14 +3054,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_tess_control",
-    spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_tess_control",
+        spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 256158, 1031);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 257189, 1055);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 256158, 1031);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 257189, 1055);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2667,27 +3080,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOM
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_geometry",
-    spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_int64_t_geometry",
+        spec: "feature=arithmetic;type=i64;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 258244, 914);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 258244, 914);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 336602, 1293),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_vertex",
-    spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_vertex",
+        spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 259158, 1048);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 260206, 1068);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 259158, 1048);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 260206, 1068);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2701,14 +3119,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVA
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_tess_eval",
-    spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_tess_eval",
+        spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 261274, 1105);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 262379, 1138);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 261274, 1105);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 262379, 1138);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2722,14 +3143,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CON
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_tess_control",
-    spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_tess_control",
+        spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 263517, 990);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 264507, 1014);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 263517, 990);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 264507, 1014);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2743,27 +3167,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_geometry",
-    spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_uint64_t_geometry",
+        spec: "feature=arithmetic;type=u64;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_UINT64_T_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 265521, 935);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 265521, 935);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 346197, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_vertex",
-    spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_vertex",
+        spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 266456, 1069);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 267525, 1089);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 266456, 1069);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 267525, 1089);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2777,14 +3206,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_tess_eval",
-    spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_tess_eval",
+        spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 268614, 1126);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 269740, 1159);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 268614, 1126);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 269740, 1159);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2798,14 +3230,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_tess_control",
-    spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_tess_control",
+        spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 270899, 1011);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 271910, 1035);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 270899, 1011);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 271910, 1035);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2819,27 +3254,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_geometry",
-    spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec2_geometry",
+        spec: "feature=arithmetic;type=u64;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 272945, 936);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 272945, 936);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 355876, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_vertex",
-    spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_vertex",
+        spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 273881, 1070);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 274951, 1090);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 273881, 1070);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 274951, 1090);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2853,14 +3293,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_tess_eval",
-    spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_tess_eval",
+        spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 276041, 1127);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 277168, 1160);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 276041, 1127);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 277168, 1160);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2874,14 +3317,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_tess_control",
-    spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_tess_control",
+        spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 278328, 1012);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 279340, 1036);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 278328, 1012);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 279340, 1036);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2895,27 +3341,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_geometry",
-    spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec3_geometry",
+        spec: "feature=arithmetic;type=u64;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 280376, 937);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 280376, 937);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 365555, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_vertex",
-    spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_vertex",
+        spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 281313, 1071);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 282384, 1091);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 281313, 1071);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 282384, 1091);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2929,14 +3380,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_tess_eval",
-    spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_tess_eval",
+        spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 283475, 1128);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 284603, 1161);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 283475, 1128);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 284603, 1161);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2950,14 +3404,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONT
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_tess_control",
-    spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_tess_control",
+        spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 285764, 1013);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 286777, 1037);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 285764, 1013);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 286777, 1037);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2971,27 +3428,33 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY:
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_geometry",
-    spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_u64vec4_geometry",
+        spec: "feature=arithmetic;type=u64;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_U64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 287814, 955);
-static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 375234, 1392),
-}];
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 287814, 955);
+static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 375234, 1392),
+    }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_vertex",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_vertex",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 288769, 1089);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 289858, 1109);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 288769, 1089);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 289858, 1109);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3005,14 +3468,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TES
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_tess_eval",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_tess_eval",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 290967, 1146);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 292113, 1179);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 290967, 1146);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 292113, 1179);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3026,14 +3494,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TES
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_tess_control",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_tess_control",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 293292, 1031);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 294323, 1055);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 293292, 1031);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 294323, 1055);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3047,27 +3520,34 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_geometry",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_uint64_t_geometry",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 295378, 928);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 295378, 928);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 385522, 1215),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_vertex",
-    spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_vertex",
+        spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 296306, 1062);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 297368, 1082);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 296306, 1062);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 297368, 1082);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3081,14 +3561,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_tess_eval",
-    spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_tess_eval",
+        spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 298450, 1119);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 299569, 1152);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 298450, 1119);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 299569, 1152);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3102,14 +3585,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_tess_control",
-    spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_tess_control",
+        spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 300721, 1004);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 301725, 1028);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 300721, 1004);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 301725, 1028);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3123,27 +3609,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY: [P
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_geometry",
-    spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bool_geometry",
+        spec: "feature=arithmetic;type=b32;comps=1;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BOOL_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 302753, 1082);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 302753, 1082);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 394571, 1305),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_vertex",
-    spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_vertex",
+        spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 303835, 1216);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 305051, 1236);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 303835, 1216);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 305051, 1236);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3157,14 +3648,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_tess_eval",
-    spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_tess_eval",
+        spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 306287, 1273);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 307560, 1306);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 306287, 1273);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 307560, 1306);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3178,14 +3672,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_tess_control",
-    spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_tess_control",
+        spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 308866, 1158);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 310024, 1182);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 308866, 1158);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 310024, 1182);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3199,27 +3696,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_geometry",
-    spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec2_geometry",
+        spec: "feature=arithmetic;type=b32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC2_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 311206, 1184);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 311206, 1184);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 404250, 1353),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_vertex",
-    spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_vertex",
+        spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 312390, 1318);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 313708, 1338);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 312390, 1318);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 313708, 1338);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3233,14 +3735,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_tess_eval",
-    spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_tess_eval",
+        spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 315046, 1375);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 316421, 1408);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 315046, 1375);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 316421, 1408);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3254,14 +3759,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_tess_control",
-    spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_tess_control",
+        spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 317829, 1260);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 319089, 1284);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 317829, 1260);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 319089, 1284);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3275,27 +3783,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_geometry",
-    spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec3_geometry",
+        spec: "feature=arithmetic;type=b32;comps=3;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC3_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 320373, 1282);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 320373, 1282);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 414265, 1401),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_vertex",
-    spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_vertex",
+        spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 321655, 1416);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 323071, 1436);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 321655, 1416);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 323071, 1436);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3309,14 +3822,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL: 
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_tess_eval",
-    spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_tess_eval",
+        spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 324507, 1473);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 325980, 1506);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 324507, 1473);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 325980, 1506);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3330,14 +3846,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTRO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_tess_control",
-    spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_tess_control",
+        spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 327486, 1358);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 328844, 1382);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 327486, 1358);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 328844, 1382);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3351,27 +3870,32 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY: [
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_geometry",
-    spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_bvec4_geometry",
+        spec: "feature=arithmetic;type=b32;comps=4;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_BVEC4_GEOMETRY),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 330226, 1728);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 330226, 1728);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 424616, 1724),
 }];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_vertex",
-    spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_vertex",
+        spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_VERTEX),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 331954, 1862);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 333816, 1882);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 331954, 1862);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 333816, 1882);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3385,14 +3909,17 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EV
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_tess_eval",
-    spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_tess_eval",
+        spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 335698, 1919);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 337617, 1952);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 335698, 1919);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 337617, 1952);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3406,14 +3933,19 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CO
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_tess_control",
-    spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_tess_control",
+        spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 339569, 1804);
-static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 341373, 1828);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 339569, 1804);
+static SPV_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 341373, 1828);
 static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3427,8 +3959,9 @@ static PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETR
     },
 ];
 
-pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_geometry",
-    spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY),
-};
+pub static SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/arithmetic/framebuffer/subgroupexclusiveand_vec8_bool_geometry",
+        spec: "feature=arithmetic;type=b32;comps=8;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_FRAMEBUFFER_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_GEOMETRY),
+    };

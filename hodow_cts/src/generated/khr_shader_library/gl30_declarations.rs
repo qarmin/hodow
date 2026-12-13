@@ -8,17 +8,40 @@
 
 #![allow(unused_imports)]
 
-use crate::glu::shader_util::DataType;
 use crate::glu::GlslVersion;
+use crate::glu::shader_util::DataType;
 use crate::khr_gl::shader_library::{Case, CaseSpec, Element, ExpectResult, Group, Node, Storage, Value, ValueBlock};
 
 const S0: &[u8] = b"#version 130\n${VERTEX_DECLARATIONS}\nvoid main()\n{\n    ${VERTEX_OUTPUT}\n}\n";
 const S1: &[u8] = b"#version 130\nout vec4 gl_FragColor;\nvoid main()\n{\n    gl_FragColor = vec4(1.0);\n}\n";
-const S2: &[u8] = b"#version 130\nout vec4 gl_FragData[];\nvoid main()\n{\n    gl_FragData[0] = vec4(1.0, 1.0, 1.0, 1.0);\n}\n";
+const S2: &[u8] =
+    b"#version 130\nout vec4 gl_FragData[];\nvoid main()\n{\n    gl_FragData[0] = vec4(1.0, 1.0, 1.0, 1.0);\n}\n";
 
-pub static ROOT: Group = Group { name: "", children: &[
-        Node::Group(&Group { name: r#"declarations"#, children: &[
-            Node::Case(&Case { name: r#"redeclare_gl_FragColor"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl130, value_blocks: &[], vertex_source: Some(S0), fragment_source: Some(S1) } }),
-            Node::Case(&Case { name: r#"redeclare_gl_FragData"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl130, value_blocks: &[], vertex_source: Some(S0), fragment_source: Some(S2) } }),
-        ] }),
-] };
+pub static ROOT: Group = Group {
+    name: "",
+    children: &[Node::Group(&Group {
+        name: r#"declarations"#,
+        children: &[
+            Node::Case(&Case {
+                name: r#"redeclare_gl_FragColor"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl130,
+                    value_blocks: &[],
+                    vertex_source: Some(S0),
+                    fragment_source: Some(S1),
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"redeclare_gl_FragData"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl130,
+                    value_blocks: &[],
+                    vertex_source: Some(S0),
+                    fragment_source: Some(S2),
+                },
+            }),
+        ],
+    })],
+};

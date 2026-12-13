@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::external_memory_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_external.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_external.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_external.glsl")
+} else {
+    ""
+};
 
 static SPV_GET_NATIVE_FD_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 297);
 static PROGRAMS_GET_NATIVE_FD: [ProgramBinary; 1] = [ProgramBinary {

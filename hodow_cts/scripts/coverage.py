@@ -28,7 +28,9 @@ from pathlib import Path
 CRATE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = CRATE_DIR.parent
 CTS_DIR = REPO_DIR / "tmp" / "VK-GL-CTS"
-GLES_MUSTPASS_DIR = CTS_DIR / "external" / "openglcts" / "data" / "gl_cts" / "data" / "mustpass" / "gles" / "aosp_mustpass" / "main"
+GLES_MUSTPASS_DIR = (
+    CTS_DIR / "external" / "openglcts" / "data" / "gl_cts" / "data" / "mustpass" / "gles" / "aosp_mustpass" / "main"
+)
 
 # Cases upstream's own test binary registers but whose mustpass leaves them out, so a
 # faithful port has them and the denominator does not. Each one has to be confirmed

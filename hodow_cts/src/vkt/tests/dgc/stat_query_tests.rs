@@ -271,7 +271,7 @@ impl TestInstance for StatQueryInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -344,7 +344,7 @@ impl TestInstance for StatQueryInstance<'_> {
         };
         let preprocess_cmd = preprocess_cmd_owner
             .as_ref()
-            .map_or(vk::CommandBuffer::null(), |owner| owner.get());
+            .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get);
 
         let query_pool_create_info = vk::QueryPoolCreateInfo {
             query_type: vk::QueryType::PIPELINE_STATISTICS,

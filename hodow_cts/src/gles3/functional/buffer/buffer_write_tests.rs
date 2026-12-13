@@ -251,7 +251,7 @@ impl TestCase for SubDataToUndefinedCase {
                     range.x() as isize,
                     range.y() as isize,
                     ref_buf[start..].as_ptr().cast(),
-                )
+                );
             };
 
             // Mark range as defined
@@ -366,7 +366,7 @@ impl TestCase for RandomBufferWriteCase {
                             offset as isize,
                             size as isize,
                             ref_buffer[offset as usize..].as_ptr().cast(),
-                        )
+                        );
                     };
 
                     valid_ranges = add_range_to_list(&valid_ranges, Range::new(offset, size));

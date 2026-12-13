@@ -73,7 +73,7 @@ fn maintenance5_polygon_mode_point_size(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     maintenance5.polygon_mode_point_size != vk::FALSE
 }
@@ -146,7 +146,7 @@ impl TestCase for PolygonModeLargePointsCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if eds3_features.extended_dynamic_state3_polygon_mode == vk::FALSE {
                 return not_supported("extendedDynamicState3PolygonMode not supported");
@@ -248,7 +248,7 @@ impl TestInstance for PolygonModeLargePointsInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
             );
@@ -293,10 +293,10 @@ impl TestInstance for PolygonModeLargePointsInstance<'_> {
 
         // Shader modules.
         let binaries = context.get_binary_collection();
-        let vert_module = if !config.mesh_shader {
-            Some(create_shader_module(device, binaries.get("vert")?)?)
-        } else {
+        let vert_module = if config.mesh_shader {
             None
+        } else {
+            Some(create_shader_module(device, binaries.get("vert")?)?)
         };
         let mesh_module = if config.mesh_shader {
             Some(create_shader_module(device, binaries.get("mesh")?)?)

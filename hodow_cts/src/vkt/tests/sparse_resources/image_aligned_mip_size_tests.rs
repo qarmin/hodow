@@ -212,10 +212,10 @@ impl TestInstance for ImageAlignedMipSizeInstance<'_> {
                 }
             }
 
-            if lod != aspect_requirements.image_mip_tail_first_lod {
-                Ok(TestStatus::fail("Unexpected first LOD for mip tail."))
-            } else {
+            if lod == aspect_requirements.image_mip_tail_first_lod {
                 Ok(TestStatus::pass("pass"))
+            } else {
+                Ok(TestStatus::fail("Unexpected first LOD for mip tail."))
             }
         } else if aspect_requirements
             .format_properties

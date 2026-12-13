@@ -82,7 +82,7 @@ impl TestCase for OutOfBoundsStrideCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -217,7 +217,7 @@ impl TestInstance for OutOfBoundsStrideInstance<'_> {
                 vertex_buffer_data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

@@ -68,7 +68,7 @@ fn get_booleanv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     let mut params: GLboolean = glw::FALSE;
     // SAFETY: one GLboolean of room; the rejected query writes nothing.
-    unsafe { gl.get_booleanv(BAD_ENUM, &mut params) };
+    unsafe { gl.get_booleanv(BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
 
@@ -77,7 +77,7 @@ fn get_floatv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     let mut params = 0.0f32;
     // SAFETY: as above.
-    unsafe { gl.get_floatv(BAD_ENUM, &mut params) };
+    unsafe { gl.get_floatv(BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
 
@@ -86,7 +86,7 @@ fn get_integerv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     let mut params: GLint = -1;
     // SAFETY: as above.
-    unsafe { gl.get_integerv(BAD_ENUM, &mut params) };
+    unsafe { gl.get_integerv(BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
 
@@ -95,7 +95,7 @@ fn get_integer64v(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     let mut params: GLint64 = -1;
     // SAFETY: as above.
-    unsafe { gl.get_integer_64v(BAD_ENUM, &mut params) };
+    unsafe { gl.get_integer_64v(BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
 
@@ -106,20 +106,25 @@ fn get_integeri_v(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if name is not an accepted value.");
     // SAFETY: one GLint of room; the rejected query writes nothing.
-    unsafe { gl.get_integeri_v(BAD_ENUM, 0, &mut data) };
+    unsafe { gl.get_integeri_v(BAD_ENUM, 0, &raw mut data) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is outside of the valid range for the indexed state target.");
     // SAFETY: as above.
-    unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings) };
+    unsafe {
+        gl.get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        )
+    };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
     unsafe {
         gl.get_integeri_v(
             glw::GL_UNIFORM_BUFFER_BINDING,
             max_uniform_buffer_bindings as GLuint,
-            &mut data,
-        )
+            &raw mut data,
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
@@ -131,20 +136,25 @@ fn get_integer64i_v(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if name is not an accepted value.");
     // SAFETY: one GLint64 of room; the rejected query writes nothing.
-    unsafe { gl.get_integer_64i_v(BAD_ENUM, 0, &mut data) };
+    unsafe { gl.get_integer_64i_v(BAD_ENUM, 0, &raw mut data) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is outside of the valid range for the indexed state target.");
     // SAFETY: as above.
-    unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings) };
+    unsafe {
+        gl.get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        )
+    };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
     unsafe {
         gl.get_integer_64i_v(
             glw::GL_UNIFORM_BUFFER_START,
             max_uniform_buffer_bindings as GLuint,
-            &mut data,
-        )
+            &raw mut data,
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
@@ -170,7 +180,7 @@ fn get_stringi(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if index is outside the valid range for indexed state name.");
     // SAFETY: one GLint of room, then an index one past the last extension.
     unsafe {
-        gl.get_integerv(glw::GL_NUM_EXTENSIONS, &mut num_extensions);
+        gl.get_integerv(glw::GL_NUM_EXTENSIONS, &raw mut num_extensions);
         gl.get_stringi(glw::GL_EXTENSIONS, num_extensions as GLuint);
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -211,13 +221,13 @@ fn get_shaderiv(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut shader_compiler_supported: GLboolean = glw::FALSE;
     // SAFETY: one GLboolean of room.
-    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &mut shader_compiler_supported) };
+    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &raw mut shader_compiler_supported) };
     log::info!(
         "// GL_SHADER_COMPILER = {}",
-        if shader_compiler_supported != glw::FALSE {
-            "GL_TRUE"
-        } else {
+        if shader_compiler_supported == glw::FALSE {
             "GL_FALSE"
+        } else {
+            "GL_TRUE"
         }
     );
 
@@ -280,13 +290,13 @@ fn get_shader_precision_format(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut shader_compiler_supported: GLboolean = glw::FALSE;
     // SAFETY: one GLboolean of room.
-    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &mut shader_compiler_supported) };
+    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &raw mut shader_compiler_supported) };
     log::info!(
         "// GL_SHADER_COMPILER = {}",
-        if shader_compiler_supported != glw::FALSE {
-            "GL_TRUE"
-        } else {
+        if shader_compiler_supported == glw::FALSE {
             "GL_FALSE"
+        } else {
+            "GL_TRUE"
         }
     );
 
@@ -575,7 +585,7 @@ fn get_active_uniform(case: &mut ApiCase<'_>) {
     let mut num_active_uniforms: GLint = -1;
 
     // SAFETY: one GLint of room.
-    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms) };
+    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms) };
     log::info!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms} (expected 4).");
 
     case.section("GL_INVALID_VALUE is generated if program is not a value generated by OpenGL.");
@@ -662,7 +672,7 @@ fn get_active_uniformsiv(case: &mut ApiCase<'_>) {
     // SAFETY: one GLint of room.
     unsafe {
         gl.use_program(program.program());
-        gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
+        gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
     }
     log::info!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms} (expected 4).");
 
@@ -672,10 +682,10 @@ fn get_active_uniformsiv(case: &mut ApiCase<'_>) {
         gl.get_active_uniformsiv(
             BAD_NAME,
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             glw::GL_UNIFORM_TYPE,
-            &mut unused_param_dst,
-        )
+            &raw mut unused_param_dst,
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -685,10 +695,10 @@ fn get_active_uniformsiv(case: &mut ApiCase<'_>) {
         gl.get_active_uniformsiv(
             shader,
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             glw::GL_UNIFORM_TYPE,
-            &mut unused_param_dst,
-        )
+            &raw mut unused_param_dst,
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -720,10 +730,10 @@ fn get_active_uniformsiv(case: &mut ApiCase<'_>) {
         gl.get_active_uniformsiv(
             program.program(),
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             BAD_ENUM,
-            &mut unused_param_dst,
-        )
+            &raw mut unused_param_dst,
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -744,7 +754,13 @@ fn get_active_uniform_blockiv(case: &mut ApiCase<'_>) {
     let mut num_active_blocks: GLint = -1;
 
     // SAFETY: one GLint of room.
-    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks) };
+    unsafe {
+        gl.get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        )
+    };
     log::info!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks} (expected 1).");
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -758,14 +774,14 @@ fn get_active_uniform_blockiv(case: &mut ApiCase<'_>) {
             program.program(),
             num_active_blocks as GLuint,
             glw::GL_UNIFORM_BLOCK_BINDING,
-            &mut params,
-        )
+            &raw mut params,
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
     case.section("GL_INVALID_ENUM is generated if pname is not one of the accepted tokens.");
     // SAFETY: as above.
-    unsafe { gl.get_active_uniform_blockiv(program.program(), 0, BAD_ENUM, &mut params) };
+    unsafe { gl.get_active_uniform_blockiv(program.program(), 0, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: a current context.
@@ -783,7 +799,13 @@ fn get_active_uniform_block_name(case: &mut ApiCase<'_>) {
     let mut uniform_block_name = [0 as GLchar; 128];
 
     // SAFETY: one GLint of room.
-    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks) };
+    unsafe {
+        gl.get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        )
+    };
     log::info!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks} (expected 1).");
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -797,7 +819,7 @@ fn get_active_uniform_block_name(case: &mut ApiCase<'_>) {
             program.program(),
             num_active_blocks as GLuint,
             uniform_block_name.len() as GLsizei,
-            &mut length,
+            &raw mut length,
             uniform_block_name.as_mut_ptr(),
         );
     }
@@ -823,7 +845,13 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
     let mut name = [0 as GLchar; 32];
 
     // SAFETY: one GLint of room.
-    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_ATTRIBUTES, &mut num_active_attributes) };
+    unsafe {
+        gl.get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_ATTRIBUTES,
+            &raw mut num_active_attributes,
+        )
+    };
     log::info!("// GL_ACTIVE_ATTRIBUTES = {num_active_attributes} (expected 1).");
 
     // SAFETY: a current context.
@@ -832,12 +860,32 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if program is not a value generated by OpenGL.");
     // SAFETY: the name buffer holds the 32 bytes bufSize names, and each of the other
     // three outputs is a single value.
-    unsafe { gl.get_active_attrib(BAD_NAME, 0, 32, &mut length, &mut size, &mut type_, name.as_mut_ptr()) };
+    unsafe {
+        gl.get_active_attrib(
+            BAD_NAME,
+            0,
+            32,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
+            name.as_mut_ptr(),
+        )
+    };
     case.expect_error(glw::GL_INVALID_VALUE);
 
     case.section("GL_INVALID_OPERATION is generated if program is not a program object.");
     // SAFETY: as above.
-    unsafe { gl.get_active_attrib(shader, 0, 32, &mut length, &mut size, &mut type_, name.as_mut_ptr()) };
+    unsafe {
+        gl.get_active_attrib(
+            shader,
+            0,
+            32,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
+            name.as_mut_ptr(),
+        )
+    };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_ACTIVE_ATTRIBUTES.");
@@ -847,9 +895,9 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             program.program(),
             num_active_attributes as GLuint,
             name.len() as GLsizei,
-            &mut length,
-            &mut size,
-            &mut type_,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
             name.as_mut_ptr(),
         );
     }
@@ -862,11 +910,11 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             program.program(),
             0,
             -1,
-            &mut length,
-            &mut size,
-            &mut type_,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
             name.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -890,7 +938,13 @@ fn get_uniform_indices(case: &mut ApiCase<'_>) {
     let mut uniform_indices = BAD_NAME;
 
     // SAFETY: one GLint of room.
-    unsafe { gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks) };
+    unsafe {
+        gl.get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        )
+    };
     log::info!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks}");
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -899,13 +953,13 @@ fn get_uniform_indices(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_OPERATION is generated if program is a name of shader object.");
     // SAFETY: one NUL-terminated name in, one GLuint of room out, matching
     // uniformCount = 1.
-    unsafe { gl.get_uniform_indices(shader, 1, names.as_ptr(), &mut uniform_indices) };
+    unsafe { gl.get_uniform_indices(shader, 1, names.as_ptr(), &raw mut uniform_indices) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_VALUE is generated if program is not name of program or shader object.");
     let invalid = BAD_NAME;
     // SAFETY: as above.
-    unsafe { gl.get_uniform_indices(invalid, 1, names.as_ptr(), &mut uniform_indices) };
+    unsafe { gl.get_uniform_indices(invalid, 1, names.as_ptr(), &raw mut uniform_indices) };
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the shader is this case's own.
@@ -921,18 +975,18 @@ fn get_vertex_attribfv(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: one GLfloat of room; GL_VERTEX_ATTRIB_ARRAY_ENABLED is single-valued.
-    unsafe { gl.get_vertex_attribfv(0, BAD_ENUM, &mut params) };
+    unsafe { gl.get_vertex_attribfv(0, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attribfv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
-            &mut params,
+            &raw mut params,
         );
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -944,18 +998,18 @@ fn get_vertex_attribiv(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_vertex_attribiv(0, BAD_ENUM, &mut params) };
+    unsafe { gl.get_vertex_attribiv(0, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attribiv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
-            &mut params,
+            &raw mut params,
         );
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -967,18 +1021,18 @@ fn get_vertex_attribi_iv(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_vertex_attrib_iiv(0, BAD_ENUM, &mut params) };
+    unsafe { gl.get_vertex_attrib_iiv(0, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attrib_iiv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
-            &mut params,
+            &raw mut params,
         );
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -990,18 +1044,18 @@ fn get_vertex_attribi_uiv(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_vertex_attrib_iuiv(0, BAD_ENUM, &mut params) };
+    unsafe { gl.get_vertex_attrib_iuiv(0, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attrib_iuiv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
-            &mut params,
+            &raw mut params,
         );
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -1020,7 +1074,7 @@ fn get_vertex_attrib_pointerv(case: &mut ApiCase<'_>) {
     let mut max_vertex_attribs: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attrib_pointerv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_POINTER,
@@ -1060,18 +1114,18 @@ fn get_buffer_parameteriv(case: &mut ApiCase<'_>) {
     let mut buf: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
     }
 
     case.section("GL_INVALID_ENUM is generated if target or value is not an accepted value.");
     // SAFETY: one GLint of room; every query here is rejected and writes nothing.
     unsafe {
-        gl.get_buffer_parameteriv(BAD_ENUM, glw::GL_BUFFER_SIZE, &mut params);
+        gl.get_buffer_parameteriv(BAD_ENUM, glw::GL_BUFFER_SIZE, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+        gl.get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_buffer_parameteriv(BAD_ENUM, BAD_ENUM, &mut params);
+        gl.get_buffer_parameteriv(BAD_ENUM, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
     }
 
@@ -1079,12 +1133,12 @@ fn get_buffer_parameteriv(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
-        gl.get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &mut params);
+        gl.get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &raw mut params);
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn get_buffer_parameteri64v(case: &mut ApiCase<'_>) {
@@ -1093,18 +1147,18 @@ fn get_buffer_parameteri64v(case: &mut ApiCase<'_>) {
     let mut buf: GLuint = 0;
     // SAFETY: as in `get_buffer_parameteriv`.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
     }
 
     case.section("GL_INVALID_ENUM is generated if target or value is not an accepted value.");
     // SAFETY: one GLint64 of room; every query here is rejected and writes nothing.
     unsafe {
-        gl.get_buffer_parameteri_64v(BAD_ENUM, glw::GL_BUFFER_SIZE, &mut params);
+        gl.get_buffer_parameteri_64v(BAD_ENUM, glw::GL_BUFFER_SIZE, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+        gl.get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_buffer_parameteri_64v(BAD_ENUM, BAD_ENUM, &mut params);
+        gl.get_buffer_parameteri_64v(BAD_ENUM, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
     }
 
@@ -1112,12 +1166,12 @@ fn get_buffer_parameteri64v(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
-        gl.get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &mut params);
+        gl.get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &raw mut params);
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn get_buffer_pointerv(case: &mut ApiCase<'_>) {
@@ -1126,16 +1180,16 @@ fn get_buffer_pointerv(case: &mut ApiCase<'_>) {
     let mut buf: GLuint = 0;
     // SAFETY: as in `get_buffer_parameteriv`.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
     }
 
     case.section("GL_INVALID_ENUM is generated if target or pname is not an accepted value.");
     // SAFETY: one pointer of room; every query here is rejected and writes nothing.
     unsafe {
-        gl.get_buffer_pointerv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+        gl.get_buffer_pointerv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_buffer_pointerv(BAD_ENUM, glw::GL_BUFFER_MAP_POINTER, &mut params);
+        gl.get_buffer_pointerv(BAD_ENUM, glw::GL_BUFFER_MAP_POINTER, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
     }
 
@@ -1143,12 +1197,12 @@ fn get_buffer_pointerv(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
-        gl.get_buffer_pointerv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_MAP_POINTER, &mut params);
+        gl.get_buffer_pointerv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_MAP_POINTER, &raw mut params);
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
@@ -1160,7 +1214,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own; the framebuffer gets a depth and a
     // stencil renderbuffer from *different* objects on purpose.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.gen_renderbuffers(2, rbo.as_mut_ptr());
 
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
@@ -1291,7 +1345,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
 
     // SAFETY: the name is this case's own. Upstream leaks the two renderbuffers here;
     // reproduced, since deleting them would change what the driver sees.
-    unsafe { gl.delete_framebuffers(1, &fbo) };
+    unsafe { gl.delete_framebuffers(1, &raw const fbo) };
 }
 
 fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
@@ -1300,7 +1354,7 @@ fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
     let mut rbo: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
     }
 
@@ -1316,7 +1370,7 @@ fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
 
     // SAFETY: the name is this case's own.
     unsafe {
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
     }
 }
@@ -1335,7 +1389,7 @@ fn get_internalformativ(case: &mut ApiCase<'_>) {
             glw::GL_NUM_SAMPLE_COUNTS,
             -1,
             params.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1358,7 +1412,7 @@ fn get_internalformativ(case: &mut ApiCase<'_>) {
                 glw::GL_NUM_SAMPLE_COUNTS,
                 16,
                 params.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_ENUM);
     }
@@ -1371,7 +1425,7 @@ fn get_internalformativ(case: &mut ApiCase<'_>) {
             glw::GL_NUM_SAMPLE_COUNTS,
             16,
             params.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -1409,7 +1463,7 @@ fn get_internalformativ(case: &mut ApiCase<'_>) {
                 glw::GL_NUM_SAMPLE_COUNTS,
                 16,
                 params.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_ENUM);
     }
@@ -1424,11 +1478,11 @@ fn get_queryiv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_ENUM is generated if target or pname is not an accepted value.");
     // SAFETY: one GLint of room; every query here is rejected and writes nothing.
     unsafe {
-        gl.get_queryiv(glw::GL_ANY_SAMPLES_PASSED, BAD_ENUM, &mut params);
+        gl.get_queryiv(glw::GL_ANY_SAMPLES_PASSED, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_queryiv(BAD_ENUM, glw::GL_CURRENT_QUERY, &mut params);
+        gl.get_queryiv(BAD_ENUM, glw::GL_CURRENT_QUERY, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
-        gl.get_queryiv(BAD_ENUM, BAD_ENUM, &mut params);
+        gl.get_queryiv(BAD_ENUM, BAD_ENUM, &raw mut params);
         case.expect_error(glw::GL_INVALID_ENUM);
     }
 }
@@ -1438,15 +1492,15 @@ fn get_query_objectuiv(case: &mut ApiCase<'_>) {
     let mut params = BAD_NAME;
     let mut id: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
-    unsafe { gl.gen_queries(1, &mut id) };
+    unsafe { gl.gen_queries(1, &raw mut id) };
 
     case.section("GL_INVALID_OPERATION is generated if id is not the name of a query object.");
     // SAFETY: one GLuint of room; a rejected query writes nothing.
-    unsafe { gl.get_query_objectuiv(BAD_NAME, glw::GL_QUERY_RESULT_AVAILABLE, &mut params) };
+    unsafe { gl.get_query_objectuiv(BAD_NAME, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
     log::info!("// Note: {id} is not a query object yet, since it hasn't been used by glBeginQuery");
     // SAFETY: as above.
-    unsafe { gl.get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &mut params) };
+    unsafe { gl.get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: as above.
@@ -1457,7 +1511,7 @@ fn get_query_objectuiv(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_query_objectuiv(id, BAD_ENUM, &mut params) };
+    unsafe { gl.get_query_objectuiv(id, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     case.section("GL_INVALID_OPERATION is generated if id is the name of a currently active query object.");
@@ -1465,14 +1519,14 @@ fn get_query_objectuiv(case: &mut ApiCase<'_>) {
     unsafe { gl.begin_query(glw::GL_ANY_SAMPLES_PASSED, id) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &mut params) };
+    unsafe { gl.get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
     // SAFETY: as above.
     unsafe { gl.end_query(glw::GL_ANY_SAMPLES_PASSED) };
     case.expect_error(glw::GL_NO_ERROR);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_queries(1, &id) };
+    unsafe { gl.delete_queries(1, &raw const id) };
 }
 
 // Sync object queries
@@ -1491,9 +1545,9 @@ fn get_synciv(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             glw::GL_OBJECT_TYPE,
             32,
-            &mut length,
+            &raw mut length,
             values.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1502,7 +1556,7 @@ fn get_synciv(case: &mut ApiCase<'_>) {
     let sync = unsafe { gl.fence_sync(glw::GL_SYNC_GPU_COMMANDS_COMPLETE, 0) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: the handle is the one created above.
-    unsafe { gl.get_synciv(sync, BAD_ENUM, 32, &mut length, values.as_mut_ptr()) };
+    unsafe { gl.get_synciv(sync, BAD_ENUM, 32, &raw mut length, values.as_mut_ptr()) };
     case.expect_error(glw::GL_INVALID_ENUM);
 }
 
@@ -1550,7 +1604,7 @@ fn is_buffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         is_buffer = gl.is_buffer(buffer);
     }
     case.check_booleans(is_buffer as i32, glw::FALSE);
@@ -1565,7 +1619,7 @@ fn is_buffer(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
-        gl.delete_buffers(1, &buffer);
+        gl.delete_buffers(1, &raw const buffer);
         is_buffer = gl.is_buffer(buffer);
     }
     case.check_booleans(is_buffer as i32, glw::FALSE);
@@ -1584,7 +1638,7 @@ fn is_framebuffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         is_fbo = gl.is_framebuffer(fbo);
     }
     case.check_booleans(is_fbo as i32, glw::FALSE);
@@ -1599,7 +1653,7 @@ fn is_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
         is_fbo = gl.is_framebuffer(fbo);
     }
     case.check_booleans(is_fbo as i32, glw::FALSE);
@@ -1648,7 +1702,7 @@ fn is_renderbuffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         is_rbo = gl.is_renderbuffer(rbo);
     }
     case.check_booleans(is_rbo as i32, glw::FALSE);
@@ -1663,7 +1717,7 @@ fn is_renderbuffer(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
         is_rbo = gl.is_renderbuffer(rbo);
     }
     case.check_booleans(is_rbo as i32, glw::FALSE);
@@ -1711,7 +1765,7 @@ fn is_texture(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         is_texture = gl.is_texture(texture);
     }
     case.check_booleans(is_texture as i32, glw::FALSE);
@@ -1726,7 +1780,7 @@ fn is_texture(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_texture(glw::GL_TEXTURE_2D, 0);
-        gl.delete_textures(1, &texture);
+        gl.delete_textures(1, &raw const texture);
         is_texture = gl.is_texture(texture);
     }
     case.check_booleans(is_texture as i32, glw::FALSE);
@@ -1745,7 +1799,7 @@ fn is_query(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_queries(1, &mut query);
+        gl.gen_queries(1, &raw mut query);
         is_query = gl.is_query(query);
     }
     case.check_booleans(is_query as i32, glw::FALSE);
@@ -1760,7 +1814,7 @@ fn is_query(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.end_query(glw::GL_ANY_SAMPLES_PASSED);
-        gl.delete_queries(1, &query);
+        gl.delete_queries(1, &raw const query);
         is_query = gl.is_query(query);
     }
     case.check_booleans(is_query as i32, glw::FALSE);
@@ -1779,7 +1833,7 @@ fn is_sampler(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_samplers(1, &mut sampler);
+        gl.gen_samplers(1, &raw mut sampler);
         is_sampler = gl.is_sampler(sampler);
     }
     case.check_booleans(is_sampler as i32, glw::TRUE);
@@ -1793,7 +1847,7 @@ fn is_sampler(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.delete_samplers(1, &sampler);
+        gl.delete_samplers(1, &raw const sampler);
         is_sampler = gl.is_sampler(sampler);
     }
     case.check_booleans(is_sampler as i32, glw::FALSE);
@@ -1836,7 +1890,7 @@ fn is_transform_feedback(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_transform_feedbacks(1, &mut tf);
+        gl.gen_transform_feedbacks(1, &raw mut tf);
         is_tf = gl.is_transform_feedback(tf);
     }
     case.check_booleans(is_tf as i32, glw::FALSE);
@@ -1851,7 +1905,7 @@ fn is_transform_feedback(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, 0);
-        gl.delete_transform_feedbacks(1, &tf);
+        gl.delete_transform_feedbacks(1, &raw const tf);
         is_tf = gl.is_transform_feedback(tf);
     }
     case.check_booleans(is_tf as i32, glw::FALSE);
@@ -1870,7 +1924,7 @@ fn is_vertex_array(case: &mut ApiCase<'_>) {
 
     // SAFETY: as above.
     unsafe {
-        gl.gen_vertex_arrays(1, &mut vao);
+        gl.gen_vertex_arrays(1, &raw mut vao);
         is_vao = gl.is_vertex_array(vao);
     }
     case.check_booleans(is_vao as i32, glw::FALSE);
@@ -1885,7 +1939,7 @@ fn is_vertex_array(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_vertex_array(0);
-        gl.delete_vertex_arrays(1, &vao);
+        gl.delete_vertex_arrays(1, &raw const vao);
         is_vao = gl.is_vertex_array(vao);
     }
     case.check_booleans(is_vao as i32, glw::FALSE);

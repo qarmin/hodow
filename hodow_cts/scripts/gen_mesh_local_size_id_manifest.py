@@ -61,7 +61,9 @@ def entry(name, use_task):
         '    { name = "frag", template = "mesh_shader/misc/generic.frag", stage = "frag", spirv_version = "spirv1.5" },',
     ]
     if use_task:
-        programs.append(f'    {{ name = "task", template = "{t}/task.spvasm", stage = "asm", spirv_version = "spirv1.5" }},')
+        programs.append(
+            f'    {{ name = "task", template = "{t}/task.spvasm", stage = "asm", spirv_version = "spirv1.5" }},'
+        )
     program_text = "\n".join(programs)
     return f"""
 [[case]]

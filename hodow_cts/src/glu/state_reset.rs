@@ -76,7 +76,7 @@ pub fn reset_state_es(context: &Context) {
         // Images.
         if context_type.supports(3, 1) {
             let mut num_image_units = 0;
-            gl.get_integerv(glw::GL_MAX_IMAGE_UNITS, &mut num_image_units);
+            gl.get_integerv(glw::GL_MAX_IMAGE_UNITS, &raw mut num_image_units);
             for ndx in 0..num_image_units as u32 {
                 gl.bind_image_texture(ndx, 0, 0, glw::FALSE, 0, glw::GL_READ_ONLY, glw::GL_R32UI);
             }
@@ -101,7 +101,7 @@ pub fn reset_state_es(context: &Context) {
 unsafe fn vertex_attrib_array_state(gl: &glw::Functions, context_type: ContextType) {
     unsafe {
         let mut num_vertex_attrib_arrays = 0;
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut num_vertex_attrib_arrays);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut num_vertex_attrib_arrays);
 
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
         gl.bind_buffer(glw::GL_ELEMENT_ARRAY_BUFFER, 0);
@@ -157,7 +157,7 @@ unsafe fn multisampling_state(gl: &glw::Functions, context_type: ContextType) {
 
         if context_type.supports(3, 1) {
             let mut num_sample_mask_words = 0;
-            gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut num_sample_mask_words);
+            gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut num_sample_mask_words);
             gl.disable(glw::GL_SAMPLE_MASK);
             for ndx in 0..num_sample_mask_words as u32 {
                 gl.sample_maski(ndx, !0u32);
@@ -175,7 +175,7 @@ unsafe fn texture_state(gl: &glw::Functions, context_type: ContextType, info: &C
 
     unsafe {
         let mut num_tex_units = 0;
-        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut num_tex_units);
+        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut num_tex_units);
 
         for ndx in 0..num_tex_units as u32 {
             gl.active_texture(glw::GL_TEXTURE0 + ndx);
@@ -388,7 +388,7 @@ unsafe fn pixel_operations(context: &Context, gl: &glw::Functions, info: &Contex
         // have bugs, so upstream sets the indexed state back explicitly as well.
         if info.is_extension_supported("GL_EXT_draw_buffers_indexed") {
             let mut num_draw_buffers = 0;
-            gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut num_draw_buffers);
+            gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut num_draw_buffers);
             for ndx in 0..num_draw_buffers as u32 {
                 gl.disablei(glw::GL_BLEND, ndx);
                 gl.blend_funci(ndx, glw::GL_ONE, glw::GL_ZERO);
@@ -442,7 +442,7 @@ unsafe fn framebuffer_state(gl: &glw::Functions, context_type: ContextType) {
 
         if context_type.supports(3, 0) {
             let draw_buffer = glw::GL_BACK;
-            gl.draw_buffers(1, &draw_buffer);
+            gl.draw_buffers(1, &raw const draw_buffer);
             gl.read_buffer(glw::GL_BACK);
         }
     }
@@ -479,7 +479,10 @@ unsafe fn program_object_state(gl: &glw::Functions, context_type: ContextType) {
 
         if context_type.supports(3, 0) {
             let mut max_uniform_buffer_bindings = 0;
-            gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
+            gl.get_integerv(
+                glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+                &raw mut max_uniform_buffer_bindings,
+            );
             gl.bind_buffer(glw::GL_UNIFORM_BUFFER, 0);
             for ndx in 0..max_uniform_buffer_bindings as u32 {
                 gl.bind_buffer_base(glw::GL_UNIFORM_BUFFER, ndx, 0);
@@ -492,7 +495,7 @@ unsafe fn program_object_state(gl: &glw::Functions, context_type: ContextType) {
             let mut max_atomic_counter_buffer_bindings = 0;
             gl.get_integerv(
                 glw::GL_MAX_ATOMIC_COUNTER_BUFFER_BINDINGS,
-                &mut max_atomic_counter_buffer_bindings,
+                &raw mut max_atomic_counter_buffer_bindings,
             );
             gl.bind_buffer(glw::GL_ATOMIC_COUNTER_BUFFER, 0);
             for ndx in 0..max_atomic_counter_buffer_bindings as u32 {
@@ -502,7 +505,7 @@ unsafe fn program_object_state(gl: &glw::Functions, context_type: ContextType) {
             let mut max_shader_storage_buffer_bindings = 0;
             gl.get_integerv(
                 glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS,
-                &mut max_shader_storage_buffer_bindings,
+                &raw mut max_shader_storage_buffer_bindings,
             );
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, 0);
             for ndx in 0..max_shader_storage_buffer_bindings as u32 {
@@ -515,7 +518,7 @@ unsafe fn program_object_state(gl: &glw::Functions, context_type: ContextType) {
 unsafe fn vertex_shader_state(gl: &glw::Functions) {
     unsafe {
         let mut num_vertex_attrib_arrays = 0;
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut num_vertex_attrib_arrays);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut num_vertex_attrib_arrays);
         for ndx in 0..num_vertex_attrib_arrays as u32 {
             gl.vertex_attrib_4f(ndx, 0.0, 0.0, 0.0, 1.0);
         }
@@ -531,9 +534,9 @@ unsafe fn transform_feedback_state(gl: &glw::Functions, context_type: ContextTyp
         let mut active = glw::FALSE;
         gl.get_integerv(
             glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS,
-            &mut num_separate_attribs,
+            &raw mut num_separate_attribs,
         );
-        gl.get_booleanv(glw::GL_TRANSFORM_FEEDBACK_ACTIVE, &mut active);
+        gl.get_booleanv(glw::GL_TRANSFORM_FEEDBACK_ACTIVE, &raw mut active);
 
         if active != glw::FALSE {
             gl.end_transform_feedback();
@@ -557,7 +560,7 @@ unsafe fn asynchronous_query_state(gl: &glw::Functions, context_type: ContextTyp
             glw::GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN,
         ] {
             let mut query_active = 0;
-            gl.get_queryiv(target, glw::GL_CURRENT_QUERY, &mut query_active);
+            gl.get_queryiv(target, glw::GL_CURRENT_QUERY, &raw mut query_active);
             if query_active != 0 {
                 gl.end_query(target);
             }

@@ -26,8 +26,8 @@ use vulkanalia::vk;
 /// The bookkeeping the callbacks write into. Boxed so its address is stable for as
 /// long as the driver holds the `VkAllocationCallbacks`.
 struct Ledger {
-    /// `DeterministicFailAllocator` in MODE_COUNT_AND_FAIL: how many allocations may
-    /// still succeed before every later one fails. `None` is MODE_DO_NOT_COUNT - every
+    /// `DeterministicFailAllocator` in `MODE_COUNT_AND_FAIL`: how many allocations may
+    /// still succeed before every later one fails. `None` is `MODE_DO_NOT_COUNT` - every
     /// allocation goes through.
     remaining_successes: Mutex<Option<u32>>,
     /// Pointer to the layout it was allocated with and the scope it was asked for;

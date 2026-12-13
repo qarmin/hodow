@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::reconvergence::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("reconvergence_36_36.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("reconvergence_36_36.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("reconvergence_36_36.glsl")
+} else {
+    ""
+};
 
 static SPV_RECONVERGENCE_COMPUTE_MAXIMAL_N2_S0_36_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 1884);
 static PROGRAMS_RECONVERGENCE_COMPUTE_MAXIMAL_N2_S0_36: [ProgramBinary; 1] = [ProgramBinary {

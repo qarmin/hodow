@@ -83,10 +83,10 @@ pub enum BindKind {
 pub struct BufferViewAllFormatsCase {
     name: String,
     format: vk::Format,
-    /// `createUsage` - what the buffer is created with. The uniform_storage group
+    /// `createUsage` - what the buffer is created with. The `uniform_storage` group
     /// creates it with both and then binds it as one of them.
     create_usage: vk::BufferUsageFlags,
-    /// `bindUsage` - `None` is upstream's VK_BUFFER_USAGE_FLAG_BITS_MAX_ENUM sentinel,
+    /// `bindUsage` - `None` is upstream's `VK_BUFFER_USAGE_FLAG_BITS_MAX_ENUM` sentinel,
     /// meaning the view is bound the way the buffer was created.
     bind_usage: Option<vk::BufferUsageFlags>,
     bind_kind: BindKind,
@@ -94,7 +94,9 @@ pub struct BufferViewAllFormatsCase {
 
 /// `vk::isScaledFormat` for the channel types a texel buffer can have.
 fn is_scaled_type(format: tcu::TextureFormat) -> bool {
-    use crate::tcu::texture::ChannelType::*;
+    use crate::tcu::texture::ChannelType::{
+        SSCALED_INT_1010102_REV, SSCALED_INT8, SSCALED_INT16, USCALED_INT_1010102_REV, USCALED_INT8, USCALED_INT16,
+    };
     matches!(
         format.type_,
         USCALED_INT8 | USCALED_INT16 | SSCALED_INT8 | SSCALED_INT16 | USCALED_INT_1010102_REV | SSCALED_INT_1010102_REV
@@ -211,7 +213,7 @@ struct BufferViewAllFormatsInstance<'a> {
 ///
 /// A gradient, a three-level pattern and a triangle wave, so an offset error of any
 /// size shows up somewhere. Alpha gets red^green rather than a constant, because
-/// A8_UNORM reads nothing else.
+/// `A8_UNORM` reads nothing else.
 fn populate_source_buffer(access: &mut PixelBufferAccess<'_>) -> Result<(), TestError> {
     let width = access.size()[0] as i32;
     for x in 0..width {
@@ -268,7 +270,7 @@ impl TestInstance for BufferViewAllFormatsInstance<'_> {
                 source_bytes.as_ptr(),
                 texel_buffer.get_allocation().get_host_ptr(),
                 source_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, texel_buffer.get_allocation())?;
 
@@ -376,7 +378,7 @@ impl TestInstance for BufferViewAllFormatsInstance<'_> {
                     .cast::<[u32; 4]>(),
                 results.as_mut_ptr(),
                 4,
-            )
+            );
         };
 
         // `m_sourceView` - the same bytes, viewed 64 texels wide.
@@ -799,7 +801,7 @@ type GraphicsParts<'a> = (
 
 impl BufferViewMemoryInstance<'_> {
     /// `recordCommandBuffer`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record(
         &self,
         cmd_buffer: vk::CommandBuffer,

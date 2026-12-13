@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::unused_attachments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_unused_attachments_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_unused_attachments_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_unused_attachments_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_USED_THEN_UNUSED_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 288);
 static SPV_USED_THEN_UNUSED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 288, 125);

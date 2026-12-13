@@ -402,14 +402,13 @@ impl PointPattern {
                 break;
             } else if Self::channel(viewport, point_pos[0], y, component_ndx) == 0 {
                 break;
-            } else {
-                widths_upwards.push(Self::scan_point_width_at(
-                    [point_pos[0], y],
-                    viewport,
-                    expected_point_size,
-                    component_ndx,
-                ));
             }
+            widths_upwards.push(Self::scan_point_width_at(
+                [point_pos[0], y],
+                viewport,
+                expected_point_size,
+                component_ndx,
+            ));
             y -= 1;
         }
 
@@ -442,14 +441,13 @@ impl PointPattern {
                 break;
             } else if Self::channel(viewport, point_pos[0], y, component_ndx) == 0 {
                 break;
-            } else {
-                widths_downwards.push(Self::scan_point_width_at(
-                    [point_pos[0], y],
-                    viewport,
-                    expected_point_size,
-                    component_ndx,
-                ));
             }
+            widths_downwards.push(Self::scan_point_width_at(
+                [point_pos[0], y],
+                viewport,
+                expected_point_size,
+                component_ndx,
+            ));
             y += 1;
         }
 
@@ -477,7 +475,7 @@ impl PointPattern {
         let mut widths: Vec<[i32; 2]> = widths_upwards.iter().rev().copied().collect();
         widths.extend(widths_downwards.iter().copied());
 
-        for y in 0..(widths.len() as i32 - expected_point_size + 1) {
+        for y in 0..=(widths.len() as i32 - expected_point_size) {
             let mut union_range = widths[y as usize];
 
             for dy in 1..expected_point_size {
@@ -579,7 +577,7 @@ impl Pattern for PointPattern {
             // SAFETY: two floats out.
             unsafe {
                 case.gl()
-                    .get_floatv(glw::GL_ALIASED_POINT_SIZE_RANGE, point_size_range.as_mut_ptr())
+                    .get_floatv(glw::GL_ALIASED_POINT_SIZE_RANGE, point_size_range.as_mut_ptr());
             };
 
             if point_size_range[1] < 5.0 {
@@ -809,10 +807,10 @@ impl Pattern for PointPattern {
             } else {
                 ""
             },
-            if !c.has_geometry_stage {
-                "flat out highp float v_bbox_expansionSize;\n"
-            } else {
+            if c.has_geometry_stage {
                 ""
+            } else {
+                "flat out highp float v_bbox_expansionSize;\n"
             },
             gen_shader_function(ShaderFunction::MirrorY),
             if tessellation_wide_points {

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_shader_interlock::basic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_shader_interlock_basic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_shader_interlock_basic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_shader_interlock_basic.glsl")
+} else {
+    ""
+};
 
 static SPV_FSI_BASIC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 310);
 static SPV_FSI_BASIC_FRAG_IMAGE_PIXEL_ORDERED_1_0_0_8: &[u32] = spirv_words(SPIRV_BLOB, 310, 535);

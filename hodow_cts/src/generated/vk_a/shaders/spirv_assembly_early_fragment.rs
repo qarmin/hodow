@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::early_fragment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_early_fragment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_early_fragment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_early_fragment.glsl")
+} else {
+    ""
+};
 
 static SPV_EARLY_FRAGMENT_EARLY_FRAGMENT_DEPTH_EQUAL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 200);
 static SPV_EARLY_FRAGMENT_EARLY_FRAGMENT_DEPTH_EQUAL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 200, 120);
@@ -223,7 +227,8 @@ pub static EARLY_FRAGMENT_EARLY_AND_LATE_FRAGMENT_DEPTH_EQUAL: SharedProgram = S
 };
 
 static SPV_EARLY_FRAGMENT_EARLY_AND_LATE_FRAGMENT_DEPTH_GREATER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 2794, 136);
-static SPV_EARLY_FRAGMENT_EARLY_AND_LATE_FRAGMENT_DEPTH_GREATER_VERIFY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 2930, 272);
+static SPV_EARLY_FRAGMENT_EARLY_AND_LATE_FRAGMENT_DEPTH_GREATER_VERIFY_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 2930, 272);
 static PROGRAMS_EARLY_FRAGMENT_EARLY_AND_LATE_FRAGMENT_DEPTH_GREATER: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

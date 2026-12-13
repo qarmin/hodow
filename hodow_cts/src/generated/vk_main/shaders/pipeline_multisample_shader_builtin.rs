@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_shader_builtin_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_shader_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_shader_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_shader_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_BUILTIN_SAMPLE_ID_PER_SAMPLE_FETCH_VS: &[u32] = spirv_words(SPIRV_BLOB, 0, 128);
 static SPV_BUILTIN_SAMPLE_ID_PER_SAMPLE_FETCH_FS: &[u32] = spirv_words(SPIRV_BLOB, 128, 191);

@@ -192,7 +192,7 @@ pub trait Context {
         height: i32,
     );
     /// `Context::blitFramebuffer` - `es3fFramebufferBlitTests.cpp`.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn blit_framebuffer(
         &mut self,
         src_x0: i32,
@@ -243,7 +243,7 @@ pub trait Context {
 
     fn enable_vertex_attrib_array(&mut self, index: u32);
     fn disable_vertex_attrib_array(&mut self, index: u32);
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn vertex_attrib_pointer(
         &mut self,
         index: u32,
@@ -336,7 +336,6 @@ pub trait Context {
         indices_offset: usize,
         instance_count: i32,
     );
-    #[allow(clippy::too_many_arguments)]
     fn draw_elements_instanced_base_vertex(
         &mut self,
         mode: GLenum,
@@ -355,7 +354,7 @@ pub trait Context {
         type_: GLenum,
         indices_offset: usize,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn draw_range_elements_base_vertex(
         &mut self,
         mode: GLenum,
@@ -436,7 +435,7 @@ pub trait Context {
     fn bind_texture(&mut self, target: GLenum, texture: u32);
     fn pixel_storei(&mut self, pname: GLenum, param: i32);
     fn tex_parameteri(&mut self, target: GLenum, pname: GLenum, value: i32);
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_image_2d(
         &mut self,
         target: GLenum,
@@ -449,7 +448,7 @@ pub trait Context {
         type_: GLenum,
         data: Option<&[u8]>,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_sub_image_2d(
         &mut self,
         target: GLenum,
@@ -463,7 +462,7 @@ pub trait Context {
         data: &[u8],
     );
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_image_3d(
         &mut self,
         target: GLenum,
@@ -477,7 +476,7 @@ pub trait Context {
         type_: GLenum,
         data: Option<&[u8]>,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_sub_image_3d(
         &mut self,
         target: GLenum,
@@ -492,7 +491,7 @@ pub trait Context {
         type_: GLenum,
         data: &[u8],
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn copy_tex_image_2d(
         &mut self,
         target: GLenum,
@@ -504,7 +503,7 @@ pub trait Context {
         height: i32,
         border: i32,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn copy_tex_sub_image_2d(
         &mut self,
         target: GLenum,
@@ -517,7 +516,7 @@ pub trait Context {
         height: i32,
     );
     // The `*_pbo` forms upload from the buffer bound to GL_PIXEL_UNPACK_BUFFER at a byte offset (upstream's `(const void *)offset`).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_image_2d_pbo(
         &mut self,
         target: GLenum,
@@ -530,7 +529,7 @@ pub trait Context {
         type_: GLenum,
         offset: isize,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_sub_image_2d_pbo(
         &mut self,
         target: GLenum,
@@ -543,7 +542,7 @@ pub trait Context {
         type_: GLenum,
         offset: isize,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_image_3d_pbo(
         &mut self,
         target: GLenum,
@@ -557,7 +556,7 @@ pub trait Context {
         type_: GLenum,
         offset: isize,
     );
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn tex_sub_image_3d_pbo(
         &mut self,
         target: GLenum,
@@ -607,7 +606,6 @@ pub trait Context {
         renderbuffertarget: GLenum,
         renderbuffer: u32,
     );
-    #[allow(clippy::too_many_arguments)]
     fn framebuffer_texture2d(
         &mut self,
         target: GLenum,

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::buffer_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_buffer_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_buffer_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_buffer_access.glsl")
+} else {
+    ""
+};
 
 static SPV_BA_VERTEX_MAT4_R32_SFLOAT_UBO_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 383);
 static SPV_BA_VERTEX_MAT4_R32_SFLOAT_UBO_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 383, 84);

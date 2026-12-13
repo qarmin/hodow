@@ -332,8 +332,8 @@ fn get_max_conformant_sample_count(
                 internal_format,
                 glw::GL_NUM_SAMPLE_COUNTS,
                 1,
-                &mut gl_sample_counts,
-            )
+                &raw mut gl_sample_counts,
+            );
         };
         glu::expect_no_error(gl, "glGetInternalformativ() failed for GL_NUM_SAMPLE_COUNTS pname")?;
 
@@ -346,7 +346,7 @@ fn get_max_conformant_sample_count(
                 glw::GL_SAMPLES,
                 gl_sample_counts,
                 gl_supported_samples.as_mut_ptr(),
-            )
+            );
         };
 
         for &samples in &gl_supported_samples {
@@ -360,8 +360,8 @@ fn get_max_conformant_sample_count(
                     samples,
                     glw::GL_CONFORMANT_NV,
                     1,
-                    &mut is_conformant,
-                )
+                    &raw mut is_conformant,
+                );
             };
             glu::expect_no_error(gl, "glGetInternalformatSampleivNV() call(s) failed")?;
 
@@ -371,7 +371,15 @@ fn get_max_conformant_sample_count(
         }
     } else {
         // SAFETY: one integer of output, which is what GL_SAMPLES' first element is.
-        unsafe { gl.get_internalformativ(target, internal_format, glw::GL_SAMPLES, 1, &mut max_texture_samples) };
+        unsafe {
+            gl.get_internalformativ(
+                target,
+                internal_format,
+                glw::GL_SAMPLES,
+                1,
+                &raw mut max_texture_samples,
+            )
+        };
     }
 
     Ok(max_texture_samples)
@@ -546,8 +554,8 @@ pub fn run(context: &Context, config: &Config, body: &dyn MultisampleRenderCaseB
                     glw::GL_TEXTURE_2D_MULTISAMPLE,
                     0,
                     glw::GL_TEXTURE_SAMPLES,
-                    &mut queried_sample_count,
-                )
+                    &raw mut queried_sample_count,
+                );
             };
 
             // logging
@@ -618,8 +626,8 @@ pub fn run(context: &Context, config: &Config, body: &dyn MultisampleRenderCaseB
             gl.get_renderbuffer_parameteriv(
                 glw::GL_RENDERBUFFER,
                 glw::GL_RENDERBUFFER_SAMPLES,
-                &mut queried_sample_count,
-            )
+                &raw mut queried_sample_count,
+            );
         };
         log::info!(
             "Asked for {} samples, got {queried_sample_count} samples.",
@@ -890,7 +898,7 @@ fn draw_one_iteration(
                 gl.bind_framebuffer(
                     glw::GL_READ_FRAMEBUFFER,
                     res.resolve_fbo.as_ref().expect("resolve fbo").get(),
-                )
+                );
             };
             glu::read_pixels(&context.render_context, 0, 0, &mut result_image.get_access())?;
             glu::expect_no_error(gl, "read pixels")?;

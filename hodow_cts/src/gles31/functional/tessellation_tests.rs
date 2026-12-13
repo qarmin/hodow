@@ -733,7 +733,7 @@ fn state_query_group() -> TestCaseGroup {
 
     for (name, target, min_value) in LIMITS {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            limit_query_case(case, target, min_value)
+            limit_query_case(case, target, min_value);
         });
     }
 
@@ -855,11 +855,7 @@ impl TessPrimitiveType {
 const WINDING_RENDER_SIZE: i32 = 64;
 
 /// `WindingCase::init`'s four shader templates, in upstream's order.
-fn winding_program<'gl>(
-    context: &'gl Context,
-    primitive_type: TessPrimitiveType,
-    winding: Winding,
-) -> ShaderProgram<'gl> {
+fn winding_program(context: &Context, primitive_type: TessPrimitiveType, winding: Winding) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n${GLSL_PER_VERTEX_OUT}\n\nvoid main (void)\n{\n}\n";
     const TESS_CONTROL_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${TESSELLATION_SHADER_REQUIRE}\n\
@@ -1084,7 +1080,7 @@ fn winding_group() -> TestCaseGroup {
             let name = format!("{}_{}", primitive_type.shader_name(), winding.shader_name());
             let case_name = name.clone();
             add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-                winding_case(case, &case_name, primitive_type, winding)
+                winding_case(case, &case_name, primitive_type, winding);
             });
         }
     }
@@ -1255,7 +1251,13 @@ impl<'gl> TransformFeedbackHandler<'gl> {
         // `getQueryResult`
         let mut num_prims_written = u32::MAX;
         // SAFETY: one GLuint out, on a query that has just ended.
-        unsafe { gl.get_query_objectuiv(self.tf_prim_query.get(), glw::GL_QUERY_RESULT, &mut num_prims_written) };
+        unsafe {
+            gl.get_query_objectuiv(
+                self.tf_prim_query.get(),
+                glw::GL_QUERY_RESULT,
+                &raw mut num_prims_written,
+            )
+        };
         if num_prims_written == u32::MAX {
             return Err(crate::tcu::TestError::Fail("query result was not written".to_string()));
         }
@@ -1523,7 +1525,7 @@ fn gen_fractional_spacing_tess_level_cases() -> Vec<f32> {
 }
 
 /// `FractionalSpacingModeCase::init`'s four shader templates, in upstream's order.
-fn fractional_spacing_program<'gl>(context: &'gl Context, spacing: SpacingMode) -> ShaderProgram<'gl> {
+fn fractional_spacing_program(context: &Context, spacing: SpacingMode) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n${GLSL_PER_VERTEX_OUT}\n\nvoid main (void)\n{\n}\n";
     const TESS_CONTROL_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${TESSELLATION_SHADER_REQUIRE}\n\
@@ -1681,7 +1683,7 @@ fn fractional_spacing_group() -> TestCaseGroup {
         ("even", SpacingMode::FractionalEven),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            fractional_spacing_mode_case(case, name, spacing)
+            fractional_spacing_mode_case(case, name, spacing);
         });
     }
 
@@ -1842,7 +1844,7 @@ fn generate_reference_isoline_tess_coords(outer0: i32, outer1: i32) -> Vec<Vec3>
     let mut tess_coords = Vec::new();
 
     for y in 0..outer0 {
-        for x in 0..outer1 + 1 {
+        for x in 0..=outer1 {
             tess_coords.push(Vec3::new(x as f32 / outer1 as f32, y as f32 / outer0 as f32, 0.0));
         }
     }
@@ -2287,11 +2289,7 @@ fn gen_tess_coord_tess_level_cases(primitive_type: TessPrimitiveType, spacing: S
 }
 
 /// `TessCoordCase::init`'s four shader templates, in upstream's order.
-fn tess_coord_program<'gl>(
-    context: &'gl Context,
-    primitive_type: TessPrimitiveType,
-    spacing: SpacingMode,
-) -> ShaderProgram<'gl> {
+fn tess_coord_program(context: &Context, primitive_type: TessPrimitiveType, spacing: SpacingMode) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n${GLSL_PER_VERTEX_OUT}\n\nvoid main (void)\n{\n}\n";
     const TESS_CONTROL_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${TESSELLATION_SHADER_REQUIRE}\n\
@@ -2452,18 +2450,18 @@ fn tess_coord_case(case: &mut ApiCase<'_>, name: &str, primitive_type: TessPrimi
             }
         };
 
-        if tf_result.num_primitives as usize != tess_coords_ref.len() {
+        if tf_result.num_primitives as usize == tess_coords_ref.len() {
+            log::info!(
+                "Note: GL reported GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN to be {}",
+                tf_result.num_primitives
+            );
+        } else {
             log::warn!(
                 "Failure: GL reported GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN to be {}, reference value is {} (logging further info anyway)",
                 tf_result.num_primitives,
                 tess_coords_ref.len()
             );
             success = false;
-        } else {
-            log::info!(
-                "Note: GL reported GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN to be {}",
-                tf_result.num_primitives
-            );
         }
 
         let (res_lanes, _) = tf_result.varying.as_chunks::<3>();
@@ -2501,7 +2499,7 @@ fn tess_coord_group() -> TestCaseGroup {
             let name = format!("{}_{}", primitive_type.shader_name(), spacing.shader_name());
             let case_name = name.clone();
             add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-                tess_coord_case(case, &case_name, primitive_type, spacing)
+                tess_coord_case(case, &case_name, primitive_type, spacing);
             });
         }
     }
@@ -2599,13 +2597,13 @@ fn gen_primitive_discard_attributes() -> Vec<f32> {
 }
 
 /// `PrimitiveDiscardCase::init`'s four shader templates, in upstream's order.
-fn primitive_discard_program<'gl>(
-    context: &'gl Context,
+fn primitive_discard_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${GLSL_PER_VERTEX_OUT}\n\
          \n\
@@ -2761,9 +2759,9 @@ fn verify_primitive_discard_image(
         // Not a discarded patch; check that at least one white pixel is found in its area.
         let scale = &attr[6..8];
         let offset = &attr[8..10];
-        let x0 = ((offset[0] + 1.0) * 0.5 * pixels.get_width() as f32) as i32 - 1;
+        let x0 = (f32::midpoint(offset[0], 1.0) * pixels.get_width() as f32) as i32 - 1;
         let x1 = ((scale[0] + offset[0] + 1.0) * 0.5 * pixels.get_width() as f32) as i32 + 1;
-        let y0 = ((offset[1] + 1.0) * 0.5 * pixels.get_height() as f32) as i32 - 1;
+        let y0 = (f32::midpoint(offset[1], 1.0) * pixels.get_height() as f32) as i32 - 1;
         let y1 = ((scale[1] + offset[1] + 1.0) * 0.5 * pixels.get_height() as f32) as i32 + 1;
         let mut pixel_ok = false;
 
@@ -3056,14 +3054,14 @@ fn gen_tess_coord_component_tess_level_cases(num_cases: usize) -> Vec<f32> {
 }
 
 /// `TessCoordComponentInvarianceCase::init`'s four shader templates, in upstream's order.
-fn tess_coord_component_invariance_program<'gl>(
-    context: &'gl Context,
+fn tess_coord_component_invariance_program(
+    context: &Context,
     check: TessCoordComponentCheck,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${GLSL_PER_VERTEX_OUT}\n\
          \n\
@@ -3475,14 +3473,14 @@ fn float_to_string_2(value: f32) -> String {
 
 /// `PrimitiveSetInvarianceCase::init`'s program build, for one (constant expression,
 /// winding) pair.
-fn primitive_set_program<'gl>(
-    context: &'gl Context,
+fn primitive_set_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
     constant_expr_case_ndx: i32,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     let float_lit01 = float_to_string_2(10.0 / (constant_expr_case_ndx as f32 + 10.0));
 
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
@@ -4051,14 +4049,14 @@ fn vec3_container_str(values: &[Vec3], wrap_length: usize, num_indentation_space
 const OUTER_EDGE_RENDER_SIZE: i32 = 16;
 
 /// `InvariantOuterEdgeCase::init`'s program build, for one (winding, point mode) pair.
-fn outer_edge_program<'gl>(
-    context: &'gl Context,
+fn outer_edge_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
     program_ndx: i32,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     let float_lit01 = float_to_string_2(10.0 / (program_ndx as f32 + 10.0));
 
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
@@ -4742,13 +4740,13 @@ fn single_true_select_vec3(true_val: f32, false_val: f32, index: usize) -> Vec3 
 }
 
 /// `SymmetricOuterEdgeCase::init`'s program.
-fn symmetric_outer_edge_program<'gl>(
-    context: &'gl Context,
+fn symmetric_outer_edge_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          \n\
          ${GLSL_PER_VERTEX_OUT}\n\
@@ -5039,6 +5037,10 @@ fn symmetric_outer_edge_case(
 
             if primitive_type != TessPrimitiveType::Isolines {
                 // Check that both endpoints are present. Note that endpoints aren't mirrored by the shader, since they belong to more than one edge.
+                #[expect(
+                    clippy::single_match_else,
+                    reason = "mirrors the upstream switch with a default case"
+                )]
                 let (endpoint_a, endpoint_b) = match primitive_type {
                     TessPrimitiveType::Triangles => (
                         single_true_select_vec3(1.0, 0.0, (edge_desc.constant_coordinate_index + 1) % 3),
@@ -5137,13 +5139,13 @@ fn symmetric_outer_edge_group() -> TestCaseGroup {
 ///
 /// It is `SymmetricOuterEdgeCase`'s program without the mirroring: the TES feeds back
 /// `gl_TessCoord` itself.
-fn outer_edge_index_independence_program<'gl>(
-    context: &'gl Context,
+fn outer_edge_index_independence_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     winding: Winding,
     use_point_mode: bool,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${GLSL_PER_VERTEX_OUT}\n\
          \n\
@@ -5541,12 +5543,12 @@ fn check_gpu_shader5_support(case: &mut ApiCase<'_>) -> bool {
 }
 
 /// `CommonEdgeCase::init`'s four shader templates, in upstream's order.
-fn common_edge_program<'gl>(
-    context: &'gl Context,
+fn common_edge_program(
+    context: &Context,
     primitive_type: TessPrimitiveType,
     spacing: SpacingMode,
     precise: bool,
-) -> ShaderProgram<'gl> {
+) -> ShaderProgram<'_> {
     const VERTEX_TEMPLATE: &str = "${GLSL_VERSION_DECL}\n\
          ${GLSL_PER_VERTEX_OUT}\n\
          \n\
@@ -5860,7 +5862,7 @@ fn common_edge_group() -> TestCaseGroup {
                 );
                 let case_name = name.clone();
                 add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-                    common_edge_case(case, &case_name, primitive_type, spacing, precise)
+                    common_edge_case(case, &case_name, primitive_type, spacing, precise);
                 });
             }
         }

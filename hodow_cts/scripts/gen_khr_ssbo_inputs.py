@@ -5,15 +5,20 @@ Handles exactly the statement shapes those functions use (resize, `fp[n] = v`, `
 
 Usage: gen_khr_ssbo_inputs.py <gl4cShaderStorageBufferObjectTests.cpp> <output.rs>
 """
+
 import re
 import sys
 
 # (C++ function, Rust function, kind)
 FUNCS = [
-    ("GetInputC1", "get_input_c1", "A"), ("GetInputC2", "get_input_c2", "A"),
-    ("GetInputC3", "get_input_c3", "A"), ("GetInputC4", "get_input_c4", "A"),
-    ("GetInputOp1", "get_input_op1", "B"), ("GetInputOp2", "get_input_op2", "B"),
-    ("GetInputUBO1", "get_input_ubo1", "C"), ("GetInputUBO2", "get_input_ubo2", "C"),
+    ("GetInputC1", "get_input_c1", "A"),
+    ("GetInputC2", "get_input_c2", "A"),
+    ("GetInputC3", "get_input_c3", "A"),
+    ("GetInputC4", "get_input_c4", "A"),
+    ("GetInputOp1", "get_input_op1", "B"),
+    ("GetInputOp2", "get_input_op2", "B"),
+    ("GetInputUBO1", "get_input_ubo1", "C"),
+    ("GetInputUBO2", "get_input_ubo2", "C"),
 ] + [(f"GetInputM{i}", f"get_input_m{i}", "D") for i in range(1, 8)]
 
 SIGS = {
@@ -48,7 +53,7 @@ def literal_tokens(text):
         elif c == ";":
             i += 1
         else:
-            raise SystemExit(f"unexpected text in return literal: {text[i:i+40]!r}")
+            raise SystemExit(f"unexpected text in return literal: {text[i : i + 40]!r}")
     return '"' + "".join(out) + '"'
 
 
@@ -112,7 +117,11 @@ def translate(lines, cname, rname, kind):
         if s.startswith("return"):
             j = i - 1
             text = "\n".join(body[j:])
-            text = text[len("return") + text.index("return") - text.index("return") :] if False else text.strip()[len("return"):]
+            text = (
+                text[len("return") + text.index("return") - text.index("return") :]
+                if False
+                else text.strip()[len("return") :]
+            )
             lit = literal_tokens(text)
             if kind == "A" or kind == "C":
                 out.append(f"{ind}(data, {lit})")
@@ -137,7 +146,9 @@ def translate(lines, cname, rname, kind):
             else:
                 out.append(f"{ind}{target} = vec![0u8; {size}];")
             continue
-        m = re.fullmatch(r"(float|int) \*(fp|ip)\s*=\s*reinterpret_cast<(?:float|int) \*>\(&([\w\[\]]+?)(?:\[0\])?\);", s)
+        m = re.fullmatch(
+            r"(float|int) \*(fp|ip)\s*=\s*reinterpret_cast<(?:float|int) \*>\(&([\w\[\]]+?)(?:\[0\])?\);", s
+        )
         if m:
             ptr[m.group(2)] = lval(m.group(3))
             continue

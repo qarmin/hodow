@@ -928,7 +928,7 @@ impl Lookup {
         filtering_format.round_out_interval(iadd(interval_a, interval_b), false)
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn reconstruct_linear_xy_chroma_sample(
         &self,
         filtering_format: FloatFormat,
@@ -1125,9 +1125,9 @@ pub fn calculate_bounds(
     };
 
     // Chroma plane sizes must match
-    debug_assert!(r_access.get_size() == b_access.get_size());
+    debug_assert_eq!(r_access.get_size(), b_access.get_size());
     // Luma plane sizes must match
-    debug_assert!(g_access.get_size() == a_access.get_size());
+    debug_assert_eq!(g_access.get_size(), a_access.get_size());
     // Luma plane size must match chroma plane or be twice as big
     debug_assert!(
         r_access.get_size()[0] == g_access.get_size()[0] || 2 * r_access.get_size()[0] == g_access.get_size()[0]

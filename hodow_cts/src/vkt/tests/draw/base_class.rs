@@ -154,7 +154,7 @@ pub struct DrawTestsBase<'a> {
 impl<'a> DrawTestsBase<'a> {
     /// `DrawTestsBaseClass::DrawTestsBaseClass` followed by `initialize`, with the vertex data the derived class
     /// would have pushed into `m_data` in between.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         context: &'a Context<'a>,
         vertex_shader_name: &str,
@@ -180,7 +180,7 @@ impl<'a> DrawTestsBase<'a> {
     }
 
     /// `new` for a test that declares its own vertex input, as `DrawIndirectInstancedInstance` does.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_input(
         context: &'a Context<'a>,
         vertex_shader_name: &str,
@@ -207,7 +207,7 @@ impl<'a> DrawTestsBase<'a> {
     }
 
     /// `new_with_input` for a test whose pipeline layout holds descriptor set layouts (`DrawIndexed::initialize` with `testDrawCount`).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_set_layouts(
         context: &'a Context<'a>,
         vertex_shader_name: &str,
@@ -236,8 +236,8 @@ impl<'a> DrawTestsBase<'a> {
     }
 
     /// `new_with_set_layouts` with `DrawParamsBase::useMaintenance5`: the pipeline gets `VK_PIPELINE_CREATE_LIBRARY_BIT_KHR` in its
-    /// flags, which `VkPipelineCreateFlags2CreateInfo` (holding only ALLOW_DERIVATIVES) has to override.
-    #[allow(clippy::too_many_arguments)]
+    /// flags, which `VkPipelineCreateFlags2CreateInfo` (holding only `ALLOW_DERIVATIVES`) has to override.
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_maintenance5(
         context: &'a Context<'a>,
         vertex_shader_name: &str,
@@ -544,10 +544,10 @@ impl<'a> DrawTestsBase<'a> {
             color_target_image,
             color_target_view,
             vertex_buffer,
-            cmd_pool,
             cmd_buffer,
             sec_cmd_buffer,
             nested_cmd_buffer,
+            cmd_pool,
             framebuffer,
             render_pass,
         })
@@ -654,7 +654,7 @@ impl<'a> DrawTestsBase<'a> {
         unsafe {
             self.context
                 .get_device()
-                .cmd_begin_render_pass(cmd_buffer, &begin_info, content)
+                .cmd_begin_render_pass(cmd_buffer, &begin_info, content);
         };
     }
 
@@ -736,7 +736,7 @@ impl<'a> DrawTestsBase<'a> {
         unsafe {
             self.context
                 .get_device()
-                .cmd_begin_rendering(cmd_buffer, &rendering_info)
+                .cmd_begin_rendering(cmd_buffer, &rendering_info);
         };
     }
 
@@ -878,7 +878,10 @@ impl DrawTestsBase<'_> {
     ) -> Result<(), TestError> {
         let device = self.context.get_device();
         let cmd_buffer = *self.cmd_buffer;
-        let vertex_buffer = self.vertex_buffer.as_ref().map(|buffer| buffer.get());
+        let vertex_buffer = self
+            .vertex_buffer
+            .as_ref()
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get);
         let bind = |cmd: vk::CommandBuffer| unsafe {
             if let Some(vertex_buffer) = vertex_buffer {
                 device.cmd_bind_vertex_buffers(cmd, 0, &[vertex_buffer], &[0]);
@@ -1059,7 +1062,7 @@ pub fn create_host_buffer<'a, T: Copy>(
             data.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -1080,7 +1083,7 @@ pub fn create_host_buffer_maintenance5<'a, T: Copy>(
     };
     let bad_usage = unsafe { vk::BufferUsageFlags::from_bits_unchecked(0xBAD0_0000) };
     let mut info = make_buffer_create_info(size, bad_usage);
-    info.next = (&usage_flags2 as *const vk::BufferUsageFlags2CreateInfo).cast::<std::ffi::c_void>();
+    info.next = (&raw const usage_flags2).cast::<std::ffi::c_void>();
     let buffer = BufferWithMemory::new(
         device,
         context.get_default_allocator(),
@@ -1092,7 +1095,7 @@ pub fn create_host_buffer_maintenance5<'a, T: Copy>(
             data.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)

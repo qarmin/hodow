@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::descriptor_update_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_descriptor_update.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_descriptor_update.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_descriptor_update.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLERLESS_SAMPLED_IMG_SET0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_SAMPLERLESS_SAMPLED_IMG_SET0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 177, 140);

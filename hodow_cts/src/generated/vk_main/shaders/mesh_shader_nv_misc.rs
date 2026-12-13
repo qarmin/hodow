@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::misc_nv_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_nv_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_nv_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_nv_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_NV_MISC_COMPLEX_TASK_DATA_TASK: &[u32] = spirv_words(SPIRV_BLOB, 0, 677);
 static SPV_NV_MISC_COMPLEX_TASK_DATA_MESH: &[u32] = spirv_words(SPIRV_BLOB, 677, 1804);
@@ -570,12 +574,38 @@ pub static NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER: SharedProgram = SharedProgram 
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER),
 };
 
-static SPV_NV_MISC_MAXIMIZE_PRIMITIVES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 23053, 773);
+static SPV_NV_MISC_MIXED_PIPELINES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 23053, 94);
+static SPV_NV_MISC_MIXED_PIPELINES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 23147, 252);
+static SPV_NV_MISC_MIXED_PIPELINES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 23399, 838);
+static PROGRAMS_NV_MISC_MIXED_PIPELINES: [ProgramBinary; 3] = [
+    ProgramBinary {
+        name: "frag",
+        spirv: SPV_NV_MISC_MIXED_PIPELINES_FRAG,
+        glsl: glsl_text(GLSL_BLOB, 35462, 133),
+    },
+    ProgramBinary {
+        name: "vert",
+        spirv: SPV_NV_MISC_MIXED_PIPELINES_VERT,
+        glsl: glsl_text(GLSL_BLOB, 35595, 263),
+    },
+    ProgramBinary {
+        name: "mesh",
+        spirv: SPV_NV_MISC_MIXED_PIPELINES_MESH,
+        glsl: glsl_text(GLSL_BLOB, 35858, 1157),
+    },
+];
+
+pub static NV_MISC_MIXED_PIPELINES: SharedProgram = SharedProgram {
+    name: "mixed_pipelines",
+    programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MIXED_PIPELINES),
+};
+
+static SPV_NV_MISC_MAXIMIZE_PRIMITIVES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 24237, 773);
 static PROGRAMS_NV_MISC_MAXIMIZE_PRIMITIVES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_PRIMITIVES_MESH,
-        glsl: glsl_text(GLSL_BLOB, 35462, 1175),
+        glsl: glsl_text(GLSL_BLOB, 37015, 1175),
     },
     ProgramBinary {
         name: "frag",
@@ -589,12 +619,12 @@ pub static NV_MISC_MAXIMIZE_PRIMITIVES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_PRIMITIVES),
 };
 
-static SPV_NV_MISC_MAXIMIZE_VERTICES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 23826, 1054);
+static SPV_NV_MISC_MAXIMIZE_VERTICES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 25010, 1054);
 static PROGRAMS_NV_MISC_MAXIMIZE_VERTICES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_VERTICES_MESH,
-        glsl: glsl_text(GLSL_BLOB, 36637, 2344),
+        glsl: glsl_text(GLSL_BLOB, 38190, 2344),
     },
     ProgramBinary {
         name: "frag",
@@ -608,12 +638,12 @@ pub static NV_MISC_MAXIMIZE_VERTICES: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_VERTICES),
 };
 
-static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_32_MESH: &[u32] = spirv_words(SPIRV_BLOB, 24880, 580);
+static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_32_MESH: &[u32] = spirv_words(SPIRV_BLOB, 26064, 580);
 static PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_32: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_INVOCATIONS_32_MESH,
-        glsl: glsl_text(GLSL_BLOB, 38981, 706),
+        glsl: glsl_text(GLSL_BLOB, 40534, 706),
     },
     ProgramBinary {
         name: "frag",
@@ -627,12 +657,12 @@ pub static NV_MISC_MAXIMIZE_INVOCATIONS_32: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_32),
 };
 
-static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_64_MESH: &[u32] = spirv_words(SPIRV_BLOB, 25460, 580);
+static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_64_MESH: &[u32] = spirv_words(SPIRV_BLOB, 26644, 580);
 static PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_64: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_INVOCATIONS_64_MESH,
-        glsl: glsl_text(GLSL_BLOB, 39687, 706),
+        glsl: glsl_text(GLSL_BLOB, 41240, 706),
     },
     ProgramBinary {
         name: "frag",
@@ -646,12 +676,12 @@ pub static NV_MISC_MAXIMIZE_INVOCATIONS_64: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_64),
 };
 
-static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_128_MESH: &[u32] = spirv_words(SPIRV_BLOB, 26040, 580);
+static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_128_MESH: &[u32] = spirv_words(SPIRV_BLOB, 27224, 580);
 static PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_128: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_INVOCATIONS_128_MESH,
-        glsl: glsl_text(GLSL_BLOB, 40393, 707),
+        glsl: glsl_text(GLSL_BLOB, 41946, 707),
     },
     ProgramBinary {
         name: "frag",
@@ -665,12 +695,12 @@ pub static NV_MISC_MAXIMIZE_INVOCATIONS_128: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_128),
 };
 
-static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_256_MESH: &[u32] = spirv_words(SPIRV_BLOB, 26620, 580);
+static SPV_NV_MISC_MAXIMIZE_INVOCATIONS_256_MESH: &[u32] = spirv_words(SPIRV_BLOB, 27804, 580);
 static PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_256: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "mesh",
         spirv: SPV_NV_MISC_MAXIMIZE_INVOCATIONS_256_MESH,
-        glsl: glsl_text(GLSL_BLOB, 41100, 711),
+        glsl: glsl_text(GLSL_BLOB, 42653, 711),
     },
     ProgramBinary {
         name: "frag",
@@ -684,7 +714,7 @@ pub static NV_MISC_MAXIMIZE_INVOCATIONS_256: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NV_MISC_MAXIMIZE_INVOCATIONS_256),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 32] = [
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 33] = [
     &NV_MISC_COMPLEX_TASK_DATA,
     &NV_MISC_SINGLE_POINT,
     &NV_MISC_SINGLE_LINE,
@@ -711,6 +741,7 @@ pub static ALL_SHARED_PROGRAM: [&SharedProgram; 32] = [
     &NV_MISC_CUSTOM_ATTRIBUTES_AND_TASK_SHADER,
     &NV_MISC_PUSH_CONSTANT,
     &NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER,
+    &NV_MISC_MIXED_PIPELINES,
     &NV_MISC_MAXIMIZE_PRIMITIVES,
     &NV_MISC_MAXIMIZE_VERTICES,
     &NV_MISC_MAXIMIZE_INVOCATIONS_32,

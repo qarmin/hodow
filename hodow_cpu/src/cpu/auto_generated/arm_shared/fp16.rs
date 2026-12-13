@@ -1,4 +1,3 @@
-
 use crate::cpu::{ExtensionTest, TestFunction};
 
 #[allow(non_camel_case_types)]
@@ -10,7 +9,6 @@ impl ExtensionTest for FP16 {
     }
 
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
-        &[
-        ]
+        &[]
     }
 }

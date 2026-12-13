@@ -41,7 +41,6 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 const EXTENSION: &str = "VK_KHR_zero_initialize_workgroup_memory";
 
 /// `runCompute` - the helper every test in this file dispatches through.
-#[allow(clippy::too_many_arguments)]
 fn run_compute(
     context: &Context<'_>,
     buffer_size: u32,
@@ -312,7 +311,20 @@ impl TestInstance for TypeTestInstance<'_> {
 /// re-derived here without the two disagreeing. What is left is the registration, in
 /// the same order.
 fn add_type_tests(group: &mut TestCaseGroup) {
-    use crate::generated::shaders::compute_zero_initialize_types::*;
+    use crate::generated::shaders::compute_zero_initialize_types::{
+        TYPES_BOOL, TYPES_BVEC2, TYPES_BVEC3, TYPES_BVEC4, TYPES_F16MAT2X2, TYPES_F16MAT2X3, TYPES_F16MAT2X4,
+        TYPES_F16MAT3X2, TYPES_F16MAT3X3, TYPES_F16MAT3X4, TYPES_F16MAT4X2, TYPES_F16MAT4X3, TYPES_F16MAT4X4,
+        TYPES_F16VEC2, TYPES_F16VEC3, TYPES_F16VEC4, TYPES_F32MAT2X2, TYPES_F32MAT2X3, TYPES_F32MAT2X4,
+        TYPES_F32MAT3X2, TYPES_F32MAT3X3, TYPES_F32MAT3X4, TYPES_F32MAT4X2, TYPES_F32MAT4X3, TYPES_F32MAT4X4,
+        TYPES_F32VEC2, TYPES_F32VEC3, TYPES_F32VEC4, TYPES_F64MAT2X2, TYPES_F64MAT2X3, TYPES_F64MAT2X4,
+        TYPES_F64MAT3X2, TYPES_F64MAT3X3, TYPES_F64MAT3X4, TYPES_F64MAT4X2, TYPES_F64MAT4X3, TYPES_F64MAT4X4,
+        TYPES_F64VEC2, TYPES_F64VEC3, TYPES_F64VEC4, TYPES_FLOAT16_T, TYPES_FLOAT32_T, TYPES_FLOAT64_T, TYPES_I8VEC2,
+        TYPES_I8VEC3, TYPES_I8VEC4, TYPES_I16VEC2, TYPES_I16VEC3, TYPES_I16VEC4, TYPES_I64VEC2, TYPES_I64VEC3,
+        TYPES_I64VEC4, TYPES_INT8_T, TYPES_INT16_T, TYPES_INT32_T, TYPES_INT64_T, TYPES_IVEC2, TYPES_IVEC3,
+        TYPES_IVEC4, TYPES_U8VEC2, TYPES_U8VEC3, TYPES_U8VEC4, TYPES_U16VEC2, TYPES_U16VEC3, TYPES_U16VEC4,
+        TYPES_U64VEC2, TYPES_U64VEC3, TYPES_U64VEC4, TYPES_UINT8_T, TYPES_UINT16_T, TYPES_UINT32_T, TYPES_UINT64_T,
+        TYPES_UVEC2, TYPES_UVEC3, TYPES_UVEC4,
+    };
 
     for case in [
         TYPES_BOOL,
@@ -500,7 +512,10 @@ impl TestInstance for CompositeTestInstance<'_> {
 /// which is what the case name - the table index, as `de::toString(i)` produces - is
 /// really an index into.
 fn add_composite_tests(group: &mut TestCaseGroup) {
-    use crate::generated::shaders::compute_zero_initialize_types::*;
+    use crate::generated::shaders::compute_zero_initialize_types::{
+        COMPOSITES_0, COMPOSITES_1, COMPOSITES_2, COMPOSITES_3, COMPOSITES_4, COMPOSITES_5, COMPOSITES_6, COMPOSITES_7,
+        COMPOSITES_8, COMPOSITES_9, COMPOSITES_10,
+    };
 
     for case in [
         COMPOSITES_0,
@@ -675,7 +690,12 @@ impl TestInstance for SharedMemoryBlockInstance<'_> {
 
 /// `AddSharedMemoryTests`
 fn add_shared_memory_tests(group: &mut TestCaseGroup) {
-    use crate::generated::shaders::compute_zero_initialize_types::*;
+    use crate::generated::shaders::compute_zero_initialize_types::{
+        SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_2X8X8, SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_4X4X8,
+        SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_4X8X4, SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_8X2X8,
+        SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_8X4X4, SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_8X8X2,
+        SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_128,
+    };
 
     for case in [
         SHARED_MEMORY_BLOCKS_WORKGROUP_SIZE_128,

@@ -55,7 +55,7 @@ impl TestType {
     fn has_pipeline_switch(self) -> bool {
         matches!(
             self,
-            TestType::PipelineDispatch | TestType::PipelinePushDispatch | TestType::PipelineComplementaryPushDispatch
+            Self::PipelineDispatch | Self::PipelinePushDispatch | Self::PipelineComplementaryPushDispatch
         )
     }
 
@@ -63,28 +63,28 @@ impl TestType {
     fn has_complementary_push(self) -> bool {
         matches!(
             self,
-            TestType::ComplementaryPushDispatch | TestType::PipelineComplementaryPushDispatch
+            Self::ComplementaryPushDispatch | Self::PipelineComplementaryPushDispatch
         )
     }
 
     fn numeric(self) -> u32 {
         match self {
-            TestType::PushDispatch => 0,
-            TestType::ComplementaryPushDispatch => 1,
-            TestType::PartialPushDispatch => 2,
-            TestType::PipelineDispatch => 3,
-            TestType::PipelinePushDispatch => 4,
-            TestType::PipelineComplementaryPushDispatch => 5,
+            Self::PushDispatch => 0,
+            Self::ComplementaryPushDispatch => 1,
+            Self::PartialPushDispatch => 2,
+            Self::PipelineDispatch => 3,
+            Self::PipelinePushDispatch => 4,
+            Self::PipelineComplementaryPushDispatch => 5,
         }
     }
 
     fn program_name(self) -> &'static str {
         match self {
-            TestType::PushDispatch | TestType::PartialPushDispatch => "nv_layout_push",
-            TestType::ComplementaryPushDispatch => "nv_layout_complementary",
-            TestType::PipelineDispatch => "nv_layout_spec",
-            TestType::PipelinePushDispatch => "nv_layout_pipeline_push",
-            TestType::PipelineComplementaryPushDispatch => "nv_layout_pipeline_complementary",
+            Self::PushDispatch | Self::PartialPushDispatch => "nv_layout_push",
+            Self::ComplementaryPushDispatch => "nv_layout_complementary",
+            Self::PipelineDispatch => "nv_layout_spec",
+            Self::PipelinePushDispatch => "nv_layout_pipeline_push",
+            Self::PipelineComplementaryPushDispatch => "nv_layout_pipeline_complementary",
         }
     }
 }
@@ -137,7 +137,7 @@ impl TestCase for LayoutCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if properties.min_indirect_commands_buffer_offset_alignment > 4 {
@@ -267,7 +267,7 @@ impl<'a> LayoutInstance<'a> {
                         map_entry_count: map_entries.len() as u32,
                         map_entries: map_entries.as_ptr(),
                         data_size: std::mem::size_of::<SpecializationData>(),
-                        data: (data as *const SpecializationData).cast(),
+                        data: std::ptr::from_ref::<SpecializationData>(data).cast(),
                     };
                     // Note no capture/replay address given.
                     let pipeline = DgcComputePipeline::new(
@@ -300,7 +300,7 @@ impl<'a> LayoutInstance<'a> {
                     map_entry_count: map_entries.len() as u32,
                     map_entries: map_entries.as_ptr(),
                     data_size: std::mem::size_of::<SpecializationData>(),
-                    data: (data as *const SpecializationData).cast(),
+                    data: std::ptr::from_ref::<SpecializationData>(data).cast(),
                 };
                 // Capture/replay address if needed (it will be 0 otherwise).
                 dgc_pipelines.push(DgcComputePipeline::new(
@@ -598,7 +598,7 @@ impl TestInstance for LayoutInstance<'_> {
                     indirect_commands.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     indirect_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -627,14 +627,14 @@ impl TestInstance for LayoutInstance<'_> {
         }
 
         // Bind or prepare pipelines.
-        if single_pipeline_handle != vk::Pipeline::null() {
-            unsafe { device.cmd_bind_pipeline(cmd_buffer, bind_point, single_pipeline_handle) };
-        } else {
+        if single_pipeline_handle == vk::Pipeline::null() {
             debug_assert!(!pipelines.dgc_pipelines.is_empty());
             for pipeline in &pipelines.dgc_pipelines {
                 unsafe { device.cmd_update_pipeline_indirect_buffer_nv(cmd_buffer, bind_point, pipeline.get()) };
             }
             metadata_update_to_preprocess_barrier(device, cmd_buffer);
+        } else {
+            unsafe { device.cmd_bind_pipeline(cmd_buffer, bind_point, single_pipeline_handle) };
         }
 
         if extra_push {
@@ -652,7 +652,7 @@ impl TestInstance for LayoutInstance<'_> {
                     shader_stage,
                     pc_offset,
                     &value_offset2.to_ne_bytes(),
-                )
+                );
             };
         }
 

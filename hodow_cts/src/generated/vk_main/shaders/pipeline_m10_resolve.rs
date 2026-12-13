@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_resolve_maint10_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_m10_resolve.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_m10_resolve.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_m10_resolve.glsl")
+} else {
+    ""
+};
 
 static SPV_M10_ML0_UVEC4_D0_S0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 267);
 static SPV_M10_ML0_UVEC4_D0_S0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 267, 410);

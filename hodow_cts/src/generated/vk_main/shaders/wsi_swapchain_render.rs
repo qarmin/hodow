@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::wsi::swapchain_render_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("wsi_swapchain_render.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("wsi_swapchain_render.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("wsi_swapchain_render.glsl")
+} else {
+    ""
+};
 
 static SPV_SWAPCHAIN_RENDER_TRI_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 349);
 static SPV_SWAPCHAIN_RENDER_TRI_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 349, 90);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::copy_blit_reinterpret_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_copy_reinterpret.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_copy_reinterpret.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_copy_reinterpret.glsl")
+} else {
+    ""
+};
 
 static SPV_REINTERPRET_1D_B10G11R11_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 376);
 static SPV_REINTERPRET_1D_B10G11R11_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 376, 195);

@@ -53,7 +53,9 @@ def norm(name: str) -> str:
 
 def find_registry(explicit: Path | None) -> Path:
     paths = [explicit] if explicit else []
-    paths += [Path(p) for p in sorted(glob.glob(str(Path.home() / ".cargo/registry/src/*/khronos_api-*/api/xml/gl.xml")))]
+    paths += [
+        Path(p) for p in sorted(glob.glob(str(Path.home() / ".cargo/registry/src/*/khronos_api-*/api/xml/gl.xml")))
+    ]
     for path in paths:
         if path and path.is_file():
             return path
@@ -164,13 +166,37 @@ def main() -> int:
     hodow_all = scan([src], HODOW_CALL, {".rs"}) - set()
 
     print(f"upstream checkout: {args.cts_dir}\n")
-    row("Desktop GL core 1.0-4.6 vs glcts modules/gl+common, hodow src/gl only", uni["gl_core"], upstream_desktop, hodow_desktop, args.list_missing)
+    row(
+        "Desktop GL core 1.0-4.6 vs glcts modules/gl+common, hodow src/gl only",
+        uni["gl_core"],
+        upstream_desktop,
+        hodow_desktop,
+        args.list_missing,
+    )
     print()
-    row("Desktop GL core 1.0-4.6 vs glcts modules/gl+common, hodow whole crate", uni["gl_core"], upstream_desktop, hodow_all, args.list_missing)
+    row(
+        "Desktop GL core 1.0-4.6 vs glcts modules/gl+common, hodow whole crate",
+        uni["gl_core"],
+        upstream_desktop,
+        hodow_all,
+        args.list_missing,
+    )
     print()
-    row("GLES 2.0-3.2 vs deqp gles2/3/31 modules + framework/opengl (vendored), hodow whole crate", uni["gles"], upstream_es_deqp, hodow_all, args.list_missing)
+    row(
+        "GLES 2.0-3.2 vs deqp gles2/3/31 modules + framework/opengl (vendored), hodow whole crate",
+        uni["gles"],
+        upstream_es_deqp,
+        hodow_all,
+        args.list_missing,
+    )
     print()
-    row("GLES 2.0-3.2 vs glcts gles2/3/31/32/glesext+common, hodow whole crate", uni["gles"], upstream_es_glcts, hodow_all, args.list_missing)
+    row(
+        "GLES 2.0-3.2 vs glcts gles2/3/31/32/glesext+common, hodow whole crate",
+        uni["gles"],
+        upstream_es_glcts,
+        hodow_all,
+        args.list_missing,
+    )
     print()
     print("Test cases in upstream mustpass lists:")
     for name, count in mustpass_cases(args.cts_dir).items():

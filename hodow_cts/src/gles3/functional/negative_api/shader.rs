@@ -225,10 +225,10 @@ fn shader_binary(case: &mut ApiCase<'_>) {
     let binary_formats =
         case.get_supported_extensions(glw::GL_NUM_SHADER_BINARY_FORMATS, glw::GL_SHADER_BINARY_FORMATS);
     let shader_binary_supported = !binary_formats.is_empty();
-    if !shader_binary_supported {
-        log::debug!("// Shader binaries not supported.");
-    } else {
+    if shader_binary_supported {
         log::debug!("// Shader binaries supported");
+    } else {
+        log::debug!("// Shader binaries not supported.");
     }
 
     // SAFETY: both shaders are this case's own and are deleted at the end.
@@ -256,7 +256,7 @@ fn shader_binary(case: &mut ApiCase<'_>) {
                 binary_formats[0] as GLenum,
                 (&raw const data).cast(),
                 1,
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -401,8 +401,8 @@ fn begin_transform_feedback_on(case: &mut ApiCase<'_>, program: GLuint) -> (GLui
     // SAFETY: both names are the caller's to delete, the varying name is
     // NUL-terminated and the buffer is sized before it is bound as a feedback target.
     unsafe {
-        gl.gen_transform_feedbacks(1, &mut tf_id);
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_transform_feedbacks(1, &raw mut tf_id);
+        gl.gen_buffers(1, &raw mut buf);
 
         gl.use_program(program);
         let varyings = [tf_varying.as_ptr()];
@@ -455,8 +455,8 @@ fn link_program(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own.
     unsafe {
         gl.end_transform_feedback();
-        gl.delete_transform_feedbacks(1, &tf_id);
-        gl.delete_buffers(1, &buf);
+        gl.delete_transform_feedbacks(1, &raw const tf_id);
+        gl.delete_buffers(1, &raw const buf);
     }
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -501,8 +501,8 @@ fn use_program(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own.
     unsafe {
         gl.end_transform_feedback();
-        gl.delete_transform_feedbacks(1, &tf_id);
-        gl.delete_buffers(1, &buf);
+        gl.delete_transform_feedbacks(1, &raw const tf_id);
+        gl.delete_buffers(1, &raw const buf);
     }
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -557,10 +557,10 @@ fn get_program_binary(case: &mut ApiCase<'_>) {
         "GL_INVALID_OPERATION is generated if bufSize is less than the size of GL_PROGRAM_BINARY_LENGTH for program.",
     );
     // SAFETY: one GLint of room per query.
-    unsafe { gl.get_programiv(program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size) };
+    unsafe { gl.get_programiv(program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &raw mut buf_size) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_programiv(program.program(), glw::GL_LINK_STATUS, &mut link_status) };
+    unsafe { gl.get_programiv(program.program(), glw::GL_LINK_STATUS, &raw mut link_status) };
     log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
     log::debug!("// GL_LINK_STATUS = {link_status}");
     case.expect_error(glw::GL_NO_ERROR);
@@ -572,10 +572,10 @@ fn get_program_binary(case: &mut ApiCase<'_>) {
         gl.get_program_binary(
             program.program(),
             0,
-            &mut binary_length,
-            &mut binary_format,
+            &raw mut binary_length,
+            &raw mut binary_format,
             (&raw mut binary_ptr).cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
     if buf_size > 0 {
@@ -584,8 +584,8 @@ fn get_program_binary(case: &mut ApiCase<'_>) {
             gl.get_program_binary(
                 program.program(),
                 buf_size - 1,
-                &mut binary_length,
-                &mut binary_format,
+                &raw mut binary_length,
+                &raw mut binary_format,
                 (&raw mut binary_ptr).cast(),
             );
         }
@@ -594,10 +594,16 @@ fn get_program_binary(case: &mut ApiCase<'_>) {
 
     case.section("GL_INVALID_OPERATION is generated if GL_LINK_STATUS for the program object is false.");
     // SAFETY: as above.
-    unsafe { gl.get_programiv(program_invalid.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size) };
+    unsafe {
+        gl.get_programiv(
+            program_invalid.program(),
+            glw::GL_PROGRAM_BINARY_LENGTH,
+            &raw mut buf_size,
+        )
+    };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_programiv(program_invalid.program(), glw::GL_LINK_STATUS, &mut link_status) };
+    unsafe { gl.get_programiv(program_invalid.program(), glw::GL_LINK_STATUS, &raw mut link_status) };
     log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
     log::debug!("// GL_LINK_STATUS = {link_status}");
     case.expect_error(glw::GL_NO_ERROR);
@@ -608,8 +614,8 @@ fn get_program_binary(case: &mut ApiCase<'_>) {
         gl.get_program_binary(
             program_invalid.program(),
             buf_size,
-            &mut binary_length,
-            &mut binary_format,
+            &raw mut binary_length,
+            &raw mut binary_format,
             (&raw mut binary_ptr).cast(),
         );
     }
@@ -631,8 +637,8 @@ fn program_binary(case: &mut ApiCase<'_>) {
 
     // SAFETY: one GLint of room per query.
     unsafe {
-        gl.get_programiv(src_program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size);
-        gl.get_programiv(src_program.program(), glw::GL_LINK_STATUS, &mut link_status);
+        gl.get_programiv(src_program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &raw mut buf_size);
+        gl.get_programiv(src_program.program(), glw::GL_LINK_STATUS, &raw mut link_status);
     }
     log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
     log::debug!("// GL_LINK_STATUS = {link_status}");
@@ -652,8 +658,8 @@ fn program_binary(case: &mut ApiCase<'_>) {
             gl.get_program_binary(
                 src_program.program(),
                 buf_size,
-                &mut binary_length,
-                &mut binary_format,
+                &raw mut binary_length,
+                &raw mut binary_format,
                 binary_buf.as_mut_ptr().cast(),
             );
         }
@@ -706,7 +712,7 @@ fn gen_samplers(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     let mut sampler: GLuint = 0;
     // SAFETY: the negative count is rejected before the destination is written.
-    unsafe { gl.gen_samplers(-1, &mut sampler) };
+    unsafe { gl.gen_samplers(-1, &raw mut sampler) };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
 
@@ -716,8 +722,8 @@ fn bind_sampler(case: &mut ApiCase<'_>) {
     let mut sampler: GLuint = 0;
     // SAFETY: one GLint of room; the sampler is this case's own and is deleted below.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut max_tex_image_units);
-        gl.gen_samplers(1, &mut sampler);
+        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut max_tex_image_units);
+        gl.gen_samplers(1, &raw mut sampler);
     }
 
     case.section("GL_INVALID_VALUE is generated if unit is greater than or equal to the value of GL_MAX_COMBIED_TEXTURE_IMAGE_UNITS.");
@@ -733,7 +739,7 @@ fn bind_sampler(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_OPERATION is generated if sampler has been deleted by a call to glDeleteSamplers.");
     // SAFETY: the sampler is this case's own.
     unsafe {
-        gl.delete_samplers(1, &sampler);
+        gl.delete_samplers(1, &raw const sampler);
         gl.bind_sampler(1, sampler);
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
@@ -752,20 +758,20 @@ fn get_sampler_parameteriv(case: &mut ApiCase<'_>) {
     let mut params: GLint = -1;
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object returned from a previous call to glGenSamplers.");
     // SAFETY: one GLint of room; a rejected query writes nothing.
-    unsafe { gl.get_sampler_parameteriv(BAD_NAME, glw::GL_TEXTURE_MAG_FILTER, &mut params) };
+    unsafe { gl.get_sampler_parameteriv(BAD_NAME, glw::GL_TEXTURE_MAG_FILTER, &raw mut params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_sampler_parameteriv(sampler, BAD_ENUM, &mut params) };
+    unsafe { gl.get_sampler_parameteriv(sampler, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 fn get_sampler_parameterfv(case: &mut ApiCase<'_>) {
@@ -773,27 +779,27 @@ fn get_sampler_parameterfv(case: &mut ApiCase<'_>) {
     let mut params = 0.0f32;
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object returned from a previous call to glGenSamplers.");
     // SAFETY: one GLfloat of room; a rejected query writes nothing.
-    unsafe { gl.get_sampler_parameterfv(BAD_NAME, glw::GL_TEXTURE_MAG_FILTER, &mut params) };
+    unsafe { gl.get_sampler_parameterfv(BAD_NAME, glw::GL_TEXTURE_MAG_FILTER, &raw mut params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
     // SAFETY: as above.
-    unsafe { gl.get_sampler_parameterfv(sampler, BAD_ENUM, &mut params) };
+    unsafe { gl.get_sampler_parameterfv(sampler, BAD_ENUM, &raw mut params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 fn sampler_parameteri(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to glGenSamplers.");
     // SAFETY: a current context; no pointer is involved.
@@ -806,7 +812,7 @@ fn sampler_parameteri(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 fn sampler_parameteriv(case: &mut ApiCase<'_>) {
@@ -814,29 +820,29 @@ fn sampler_parameteriv(case: &mut ApiCase<'_>) {
     let mut params: GLint;
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to glGenSamplers.");
     params = glw::GL_CLAMP_TO_EDGE as GLint;
     // SAFETY: one GLint of source, which is what GL_TEXTURE_WRAP_S reads.
-    unsafe { gl.sampler_parameteriv(BAD_NAME, glw::GL_TEXTURE_WRAP_S, &params) };
+    unsafe { gl.sampler_parameteriv(BAD_NAME, glw::GL_TEXTURE_WRAP_S, &raw const params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_ENUM is generated if params should have a defined constant value (based on the value of pname) and does not.");
     params = -1;
     // SAFETY: as above.
-    unsafe { gl.sampler_parameteriv(sampler, glw::GL_TEXTURE_WRAP_S, &params) };
+    unsafe { gl.sampler_parameteriv(sampler, glw::GL_TEXTURE_WRAP_S, &raw const params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 fn sampler_parameterf(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to glGenSamplers.");
     // SAFETY: a current context; no pointer is involved.
@@ -849,7 +855,7 @@ fn sampler_parameterf(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 fn sampler_parameterfv(case: &mut ApiCase<'_>) {
@@ -857,22 +863,22 @@ fn sampler_parameterfv(case: &mut ApiCase<'_>) {
     let mut params: f32;
     let mut sampler: GLuint = 0;
     // SAFETY: the sampler is this case's own and is deleted at the end.
-    unsafe { gl.gen_samplers(1, &mut sampler) };
+    unsafe { gl.gen_samplers(1, &raw mut sampler) };
 
     case.section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to glGenSamplers.");
     params = -1000.0;
     // SAFETY: one GLfloat of source, which is what GL_TEXTURE_WRAP_S reads.
-    unsafe { gl.sampler_parameterfv(BAD_NAME, glw::GL_TEXTURE_WRAP_S, &params) };
+    unsafe { gl.sampler_parameterfv(BAD_NAME, glw::GL_TEXTURE_WRAP_S, &raw const params) };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     case.section("GL_INVALID_ENUM is generated if params should have a defined constant value (based on the value of pname) and does not.");
     params = -1.0;
     // SAFETY: as above.
-    unsafe { gl.sampler_parameterfv(sampler, glw::GL_TEXTURE_WRAP_S, &params) };
+    unsafe { gl.sampler_parameterfv(sampler, glw::GL_TEXTURE_WRAP_S, &raw const params) };
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the sampler is this case's own.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
 }
 
 // Shader data commands
@@ -1007,9 +1013,16 @@ fn uniform_block_binding(case: &mut ApiCase<'_>) {
     // SAFETY: one GLint of room per query.
     unsafe {
         gl.use_program(program.program());
-        gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
-        gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
-        gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+        gl.get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        );
+        gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
+        gl.get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        );
     }
     log::debug!("// GL_MAX_UNIFORM_BUFFER_BINDINGS = {max_uniform_buffer_bindings}");
     log::debug!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms}");
@@ -2014,7 +2027,7 @@ fn gen_transform_feedbacks(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     let mut id: GLuint = 0;
     // SAFETY: the negative count is rejected before the destination is written.
-    unsafe { gl.gen_transform_feedbacks(-1, &mut id) };
+    unsafe { gl.gen_transform_feedbacks(-1, &raw mut id) };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
 
@@ -2029,7 +2042,7 @@ fn transform_feedback_setup(case: &mut ApiCase<'_>, program: GLuint, count: GLsi
     // SAFETY: `tf_id` has room for `count` names (the caller sizes it), the varying
     // name is NUL-terminated and the buffer is sized before it is bound.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.gen_transform_feedbacks(count, tf_id.as_mut_ptr());
 
         gl.use_program(program);
@@ -2061,7 +2074,7 @@ fn bind_transform_feedback(case: &mut ApiCase<'_>) {
 
     // SAFETY: two names asked for, two GLuint of room.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.gen_transform_feedbacks(2, tf_id.as_mut_ptr());
     }
 
@@ -2100,7 +2113,7 @@ fn bind_transform_feedback(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own.
     unsafe {
         gl.use_program(0);
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
         gl.delete_transform_feedbacks(2, tf_id.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -2110,15 +2123,15 @@ fn delete_transform_feedbacks(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut id: GLuint = 0;
     // SAFETY: one name asked for, one GLuint of room.
-    unsafe { gl.gen_transform_feedbacks(1, &mut id) };
+    unsafe { gl.gen_transform_feedbacks(1, &raw mut id) };
 
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     // SAFETY: the negative count is the error being provoked.
-    unsafe { gl.delete_transform_feedbacks(-1, &id) };
+    unsafe { gl.delete_transform_feedbacks(-1, &raw const id) };
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_transform_feedbacks(1, &id) };
+    unsafe { gl.delete_transform_feedbacks(1, &raw const id) };
 }
 
 fn begin_transform_feedback(case: &mut ApiCase<'_>) {
@@ -2181,7 +2194,7 @@ fn begin_transform_feedback(case: &mut ApiCase<'_>) {
 
     // SAFETY: every name is this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
         gl.delete_transform_feedbacks(2, tf_id.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -2214,7 +2227,7 @@ fn pause_transform_feedback(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own.
     unsafe {
         gl.end_transform_feedback();
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
         gl.delete_transform_feedbacks(2, tf_id.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -2250,7 +2263,7 @@ fn resume_transform_feedback(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own.
     unsafe {
         gl.end_transform_feedback();
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
         gl.delete_transform_feedbacks(2, tf_id.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -2279,7 +2292,7 @@ fn end_transform_feedback(case: &mut ApiCase<'_>) {
 
     // SAFETY: every name is this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
         gl.delete_transform_feedbacks(1, tf_id.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -2303,7 +2316,7 @@ fn get_transform_feedback_varying(case: &mut ApiCase<'_>) {
     // SAFETY: one name asked for, one GLuint of room; the varying name is
     // NUL-terminated.
     unsafe {
-        gl.gen_transform_feedbacks(1, &mut tf_id);
+        gl.gen_transform_feedbacks(1, &raw mut tf_id);
         let varyings = [tf_varying.as_ptr()];
         gl.transform_feedback_varyings(program.program(), 1, varyings.as_ptr(), glw::GL_INTERLEAVED_ATTRIBS);
     }
@@ -2319,7 +2332,15 @@ fn get_transform_feedback_varying(case: &mut ApiCase<'_>) {
     // SAFETY: the name buffer holds the 32 bytes bufSize names, and each of the other
     // three outputs is a single value.
     unsafe {
-        gl.get_transform_feedback_varying(BAD_NAME, 0, 32, &mut length, &mut size, &mut type_, name.as_mut_ptr())
+        gl.get_transform_feedback_varying(
+            BAD_NAME,
+            0,
+            32,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
+            name.as_mut_ptr(),
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -2331,15 +2352,15 @@ fn get_transform_feedback_varying(case: &mut ApiCase<'_>) {
         gl.get_programiv(
             program.program(),
             glw::GL_TRANSFORM_FEEDBACK_VARYINGS,
-            &mut max_transform_feedback_varyings,
+            &raw mut max_transform_feedback_varyings,
         );
         gl.get_transform_feedback_varying(
             program.program(),
             max_transform_feedback_varyings as GLuint,
             32,
-            &mut length,
-            &mut size,
-            &mut type_,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
             name.as_mut_ptr(),
         );
     }
@@ -2352,16 +2373,16 @@ fn get_transform_feedback_varying(case: &mut ApiCase<'_>) {
             program_invalid.program(),
             0,
             32,
-            &mut length,
-            &mut size,
-            &mut type_,
+            &raw mut length,
+            &raw mut size,
+            &raw mut type_,
             name.as_mut_ptr(),
         );
     }
     case.expect_error2(glw::GL_INVALID_OPERATION, glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_transform_feedbacks(1, &tf_id) };
+    unsafe { gl.delete_transform_feedbacks(1, &raw const tf_id) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -2375,7 +2396,7 @@ fn transform_feedback_varyings(case: &mut ApiCase<'_>) {
     let tf_varying = c"gl_Position";
     let mut max_transform_feedback_separate_attribs: GLint = 0;
     // SAFETY: one name asked for, one GLuint of room.
-    unsafe { gl.gen_transform_feedbacks(1, &mut tf_id) };
+    unsafe { gl.gen_transform_feedbacks(1, &raw mut tf_id) };
     case.expect_error(glw::GL_NO_ERROR);
 
     let varyings = [tf_varying.as_ptr()];
@@ -2391,7 +2412,7 @@ fn transform_feedback_varyings(case: &mut ApiCase<'_>) {
     unsafe {
         gl.get_integerv(
             glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS,
-            &mut max_transform_feedback_separate_attribs,
+            &raw mut max_transform_feedback_separate_attribs,
         );
         gl.transform_feedback_varyings(
             program.program(),
@@ -2403,7 +2424,7 @@ fn transform_feedback_varyings(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_transform_feedbacks(1, &tf_id) };
+    unsafe { gl.delete_transform_feedbacks(1, &raw const tf_id) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 

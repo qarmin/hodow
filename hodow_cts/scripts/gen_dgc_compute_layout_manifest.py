@@ -53,9 +53,7 @@ def comp(test_type):
             "layout (push_constant, std430) uniform PushConstantBlock {\n"
             + ("    uint valueOffset2;\n" if complementary_push_with_es else "")
             + "    uint dispatchOffset;\n"
-            "    uint skipIndex;\n"
-            + ("    uint sequenceIndex;\n" if sequence_index else "")
-            + "} pc;\n"
+            "    uint skipIndex;\n" + ("    uint sequenceIndex;\n" if sequence_index else "") + "} pc;\n"
             "layout (constant_id=2) const uint pc_valueOffset = 0u;\n"
         )
         dispatch_offset_prefix = skip_index_prefix = value_offset2_prefix = "pc."

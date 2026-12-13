@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::mutable_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_mutable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_mutable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_mutable.glsl")
+} else {
+    ""
+};
 
 static SPV_MUT_2D_R32G32B32A32_SFLOAT_DRAW_COPY_UPLOADDRAWVERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_MUT_2D_R32G32B32A32_SFLOAT_DRAW_COPY_UPLOADDRAWFRAG: &[u32] = spirv_words(SPIRV_BLOB, 161, 95);
@@ -2719,7 +2723,8 @@ pub static MUT_2D_ARRAY_R32G32B32A32_SFLOAT_DRAW_LOAD: SharedProgram = SharedPro
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_SFLOAT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R32G32B32A32_SFLOAT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 15911, 228);
+static SPV_MUT_2D_ARRAY_R32G32B32A32_SFLOAT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 15911, 228);
 static PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_SFLOAT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",
@@ -2855,7 +2860,8 @@ pub static MUT_2D_ARRAY_R16G16B16A16_SFLOAT_DRAW_LOAD: SharedProgram = SharedPro
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_SFLOAT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R16G16B16A16_SFLOAT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 16665, 228);
+static SPV_MUT_2D_ARRAY_R16G16B16A16_SFLOAT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 16665, 228);
 static PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_SFLOAT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",
@@ -3399,7 +3405,8 @@ pub static MUT_2D_ARRAY_R32G32B32A32_UINT_DRAW_LOAD: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_UINT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R32G32B32A32_UINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 19690, 225);
+static SPV_MUT_2D_ARRAY_R32G32B32A32_UINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 19690, 225);
 static PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_UINT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",
@@ -3535,7 +3542,8 @@ pub static MUT_2D_ARRAY_R16G16B16A16_UINT_DRAW_LOAD: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_UINT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R16G16B16A16_UINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 20407, 225);
+static SPV_MUT_2D_ARRAY_R16G16B16A16_UINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 20407, 225);
 static PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_UINT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",
@@ -4215,7 +4223,8 @@ pub static MUT_2D_ARRAY_R32G32B32A32_SINT_DRAW_LOAD: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_SINT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R32G32B32A32_SINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 24004, 225);
+static SPV_MUT_2D_ARRAY_R32G32B32A32_SINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 24004, 225);
 static PROGRAMS_MUT_2D_ARRAY_R32G32B32A32_SINT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",
@@ -4351,7 +4360,8 @@ pub static MUT_2D_ARRAY_R16G16B16A16_SINT_DRAW_LOAD: SharedProgram = SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_SINT_DRAW_LOAD),
 };
 
-static SPV_MUT_2D_ARRAY_R16G16B16A16_SINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] = spirv_words(SPIRV_BLOB, 24721, 225);
+static SPV_MUT_2D_ARRAY_R16G16B16A16_SINT_DRAW_TEXTURE_DOWNLOADTEXTURECOMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 24721, 225);
 static PROGRAMS_MUT_2D_ARRAY_R16G16B16A16_SINT_DRAW_TEXTURE: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "uploadDrawVert",

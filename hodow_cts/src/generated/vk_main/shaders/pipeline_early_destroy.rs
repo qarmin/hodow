@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::early_destroy_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_early_destroy.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_early_destroy.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_early_destroy.glsl")
+} else {
+    ""
+};
 
 static SPV_EARLY_DESTROY_COMPUTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 180);
 static PROGRAMS_EARLY_DESTROY_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {

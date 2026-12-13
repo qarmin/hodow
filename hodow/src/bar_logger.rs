@@ -8,7 +8,7 @@ static ACTIVE: Mutex<Option<MultiProgress>> = Mutex::new(None);
 
 /// While set, console log lines are printed with the bars suspended so they do not interleave with the redraws.
 pub fn set_active(multi: Option<MultiProgress>) {
-    *ACTIVE.lock().unwrap_or_else(|e| e.into_inner()) = multi;
+    *ACTIVE.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = multi;
 }
 
 pub struct BarAware<L>(L);
@@ -25,7 +25,7 @@ impl<L: SharedLogger> Log for BarAware<L> {
     }
 
     fn log(&self, record: &Record) {
-        let active = ACTIVE.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        let active = ACTIVE.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone();
         match active {
             Some(multi) => multi.suspend(|| self.0.log(record)),
             None => self.0.log(record),

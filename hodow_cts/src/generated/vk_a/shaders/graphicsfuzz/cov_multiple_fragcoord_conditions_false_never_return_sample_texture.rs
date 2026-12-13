@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_multiple_fragcoord_conditions_false_never_return_sample_texture.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_multiple_fragcoord_conditions_false_never_return_sample_texture.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_multiple_fragcoord_conditions_false_never_return_sample_texture.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 528);
+static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 528);
 static PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_
     },
 ];
 
-pub static GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-multiple-fragcoord-conditions-false-never-return-sample-texture",
-    passes: "256,256,0,0,0,255/0:u:0a00000000000000000000000000000000000000000000000000000000000000;1:u:000000000000000000000000000000000000803f000000000000000000000000;2:t:/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE),
-};
+pub static GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-multiple-fragcoord-conditions-false-never-return-sample-texture",
+        passes: "256,256,0,0,0,255/0:u:0a00000000000000000000000000000000000000000000000000000000000000;1:u:000000000000000000000000000000000000803f000000000000000000000000;2:t:/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_FALSE_NEVER_RETURN_SAMPLE_TEXTURE,
+        ),
+    };

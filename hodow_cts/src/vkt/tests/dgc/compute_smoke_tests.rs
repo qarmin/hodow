@@ -64,7 +64,7 @@ struct SmokeTestParams {
     pre_compute: bool,
     /// Attempt to use a compute queue instead of a universal queue.
     compute_queue: bool,
-    /// Include the VK_INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_EXT bit?
+    /// Include the `VK_INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_EXT` bit?
     unordered: bool,
 }
 
@@ -98,7 +98,7 @@ impl TestCase for SmokeTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if memory_model_features.vulkan_memory_model == vk::FALSE {
@@ -309,7 +309,7 @@ impl TestInstance for SmokeTestInstance<'_> {
                     indirect_commands.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     indirect_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -469,18 +469,22 @@ impl TestInstance for SmokeTestInstance<'_> {
             }
             let state_command_buffer = separate_cmd_buffer
                 .as_ref()
-                .map_or(cmd_buffer, |separate| separate.get());
+                .map_or(cmd_buffer, hodow_cts_base::vk::UniqueCommandBuffer::get);
             unsafe {
                 device.cmd_preprocess_generated_commands_ext(
                     cmd_buffer,
                     generated_commands_info.get(),
                     state_command_buffer,
-                )
+                );
             };
             preprocess_to_execute_barrier_ext(device, cmd_buffer);
         }
         unsafe {
-            device.cmd_execute_generated_commands_ext(cmd_buffer, params.do_preprocess(), generated_commands_info.get())
+            device.cmd_execute_generated_commands_ext(
+                cmd_buffer,
+                params.do_preprocess(),
+                generated_commands_info.get(),
+            );
         };
         // Make results buffer available on the host.
         cmd_pipeline_memory_barrier(
@@ -500,7 +504,7 @@ impl TestInstance for SmokeTestInstance<'_> {
                 results_alloc.get_host_ptr().cast::<u32>(),
                 results.as_mut_ptr(),
                 results.len(),
-            )
+            );
         };
 
         // How many commands have a particular work group count. E.g. if the pseudorandom work group counts generated above are 21, 43,

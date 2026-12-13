@@ -46,7 +46,7 @@ pub enum LayeredTest {
     InvocationPerLayer,
     /// draw to all layers, multiple invocations write to multiple layers
     MultipleLayersPerInvocation,
-    /// draw to all layers, verify gl_Layer fragment input
+    /// draw to all layers, verify `gl_Layer` fragment input
     LayerId,
     /// draw primitive with vertices in different layers, check which layer it was drawn to
     LayerProvokingVertex,
@@ -127,10 +127,10 @@ impl LayeredRenderCase {
             \t                 1.0);\n\
             }\n";
 
-        if self.test != LayeredTest::LayerId {
-            specialize_shader(super::geometry_shading_tests::COMMON_FRAGMENT_SOURCE, context)
-        } else {
+        if self.test == LayeredTest::LayerId {
             specialize_shader(fragment_layer_id_shader, context)
+        } else {
+            specialize_shader(super::geometry_shading_tests::COMMON_FRAGMENT_SOURCE, context)
         }
     }
 
@@ -503,7 +503,7 @@ impl LayeredRenderCase {
 }
 
 /// `LayeredRenderCase::sampleTextureLayer`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn sample_texture_layer(
     context: &Context,
     sampler_shader: &ShaderProgram<'_>,
@@ -677,7 +677,7 @@ impl TestCase for LayeredRenderCase {
                 LayeredTarget::Texture2DMsArray => {
                     let num_samples = 2;
                     let mut max_samples = 0;
-                    gl.get_integerv(glw::GL_MAX_COLOR_TEXTURE_SAMPLES, &mut max_samples);
+                    gl.get_integerv(glw::GL_MAX_COLOR_TEXTURE_SAMPLES, &raw mut max_samples);
 
                     if num_samples > max_samples {
                         return Err(TestError::NotSupported(format!(
@@ -777,7 +777,7 @@ impl TestCase for LayeredRenderCase {
             // which layer the implementation claims to render to
             let mut state: GLint = 0;
             // SAFETY: one integer of output.
-            unsafe { gl.get_integerv(glw::GL_LAYER_PROVOKING_VERTEX, &mut state) };
+            unsafe { gl.get_integerv(glw::GL_LAYER_PROVOKING_VERTEX, &raw mut state) };
             glu::expect_no_error(gl, "getInteger(GL_LAYER_PROVOKING_VERTEX)")?;
 
             provoking_vertex = state as GLenum;

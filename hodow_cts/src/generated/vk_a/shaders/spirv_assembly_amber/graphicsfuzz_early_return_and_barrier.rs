@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("graphicsfuzz_early_return_and_barrier.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("graphicsfuzz_early_return_and_barrier.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("graphicsfuzz_early_return_and_barrier.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_GRAPHICSFUZZ_EARLY_RETURN_AND_BARRIER_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 291);
 static PROGRAMS_AMBER_GRAPHICSFUZZ_EARLY_RETURN_AND_BARRIER: [ProgramBinary; 1] = [ProgramBinary {

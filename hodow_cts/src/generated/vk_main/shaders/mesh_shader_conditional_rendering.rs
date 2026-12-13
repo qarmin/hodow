@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::conditional_rendering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_conditional_rendering.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_conditional_rendering.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_conditional_rendering.glsl")
+} else {
+    ""
+};
 
 static SPV_COND_MESH_ONLY_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 331);
 static SPV_COND_MESH_ONLY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 331, 88);
@@ -97,4 +101,9 @@ pub static COND_MESH_AND_TASK_MULTIVIEW: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_COND_MESH_AND_TASK_MULTIVIEW),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&COND_MESH_ONLY, &COND_MESH_AND_TASK, &COND_MESH_ONLY_MULTIVIEW, &COND_MESH_AND_TASK_MULTIVIEW];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &COND_MESH_ONLY,
+    &COND_MESH_AND_TASK,
+    &COND_MESH_ONLY_MULTIVIEW,
+    &COND_MESH_AND_TASK_MULTIVIEW,
+];

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::isnan_isinf_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_isnan_isinf.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_isnan_isinf.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_isnan_isinf.glsl")
+} else {
+    ""
+};
 
 static SPV_FLOAT16_ISNAN_ISINF_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static PROGRAMS_FLOAT16_ISNAN_ISINF: [ProgramBinary; 1] = [ProgramBinary {

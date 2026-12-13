@@ -31,7 +31,9 @@ def g(value):
     return "%g" % value
 
 
-BASIC_FRAG = HEADER + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n}\n"
+BASIC_FRAG = (
+    HEADER + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n}\n"
+)
 
 
 def triangle_for_pixel(pixel, length, base_index):
@@ -74,8 +76,7 @@ def position_case():
 
 def point_size_case():
     mesh = (
-        HEADER
-        + "layout (local_size_x=1) in;\nlayout (points) out;\nlayout (max_vertices=1, max_primitives=1) out;\n\n"
+        HEADER + "layout (local_size_x=1) in;\nlayout (points) out;\nlayout (max_vertices=1, max_primitives=1) out;\n\n"
         "void main ()\n{\n    gl_PrimitiveCountNV = 1u;\n    gl_PrimitiveIndicesNV[0] = 0;\n"
         "    gl_MeshVerticesNV[0].gl_Position = vec4(-0.5, -0.5, 0.0, 1.0);\n"
         f"    gl_MeshVerticesNV[0].gl_PointSize = {g(POINT_SIZE)};\n"
@@ -107,8 +108,7 @@ def clip_distance_case():
         "}\n"
     )
     frag = (
-        HEADER
-        + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
+        HEADER + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
         "    outColor = ((gl_ClipDistance[0] >= 0.0 && gl_ClipDistance[1] >= 0.0) ? vec4(0.0, 0.0, 1.0, 1.0) : vec4(1.0, 1.0, 1.0, 1.0));\n"
         "}\n"
     )
@@ -146,8 +146,7 @@ def cull_distance_case():
         "}\n"
     )
     frag = (
-        HEADER
-        + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
+        HEADER + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
         "    outColor = ((gl_CullDistance[1] >= 0.0) ? vec4(0.0, 0.0, 1.0, 1.0) : vec4(1.0, 1.0, 1.0, 1.0));\n"
         "}\n"
     )
@@ -171,8 +170,7 @@ def primitive_id_mesh():
 
 def primitive_id_glsl_case():
     frag = (
-        HEADER
-        + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
+        HEADER + "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
         "    outColor = ((gl_PrimitiveID == 1629198956) ? vec4(0.0, 0.0, 1.0, 1.0) : vec4(0.0, 0.0, 0.0, 1.0));\n"
         "}\n"
     )
@@ -201,8 +199,7 @@ def layer_or_viewport_case(builtin, count, share_vertices, per_prim_member, frag
         "}\n"
     )
     frag = (
-        HEADER
-        + f"layout (location=0) out vec4 outColor;\n\nvec4 colors[{count}] = vec4[](\n"
+        HEADER + f"layout (location=0) out vec4 outColor;\n\nvec4 colors[{count}] = vec4[](\n"
         "    vec4(0.0, 0.0, 1.0, 1.0),\n    vec4(1.0, 0.0, 1.0, 1.0),\n    vec4(0.0, 1.0, 1.0, 1.0),\n    vec4(1.0, 1.0, 0.0, 1.0)\n);\n\n"
         f"void main ()\n{{\n    outColor = colors[{frag_index}];\n}}\n"
     )
@@ -226,7 +223,8 @@ def work_group_id_case(task_needed):
         out["task"] = (
             HEADER
             + "layout (local_size_x=1) in;\n\n"
-            + "out " + task_data_decl
+            + "out "
+            + task_data_decl
             + "\nvoid main ()\n{\n    gl_TaskCountNV = 1u;\n    td.id          = gl_WorkGroupID.x;\n"
             f"    td.size        = {LINEAR_EXTENT[0]};\n"
             "}\n"
@@ -257,7 +255,8 @@ def local_invocation_case(task_needed, variable_id):
         out["task"] = (
             HEADER
             + f"layout (local_size_x={width}) in;\n\n"
-            + "out " + task_data_decl
+            + "out "
+            + task_data_decl
             + f"\nvoid main ()\n{{\n    gl_TaskCountNV = {width};\n"
             f"    td.indexNumber[{local_index}] = {local_index};\n"
             "    td.size = gl_WorkGroupSize.x;\n"
@@ -288,7 +287,8 @@ def global_invocation_case(task_needed):
         out["task"] = (
             HEADER
             + f"layout (local_size_x={local_size}) in;\n\n"
-            + "out " + task_data_decl
+            + "out "
+            + task_data_decl
             + "\nvoid main ()\n{\n    gl_TaskCountNV = 1;\n"
             "    td.pixelId[gl_LocalInvocationIndex] = gl_GlobalInvocationID.x;\n"
             f"    td.size = {width};\n"
@@ -316,7 +316,8 @@ def draw_index_case(task_needed):
         out["task"] = (
             HEADER
             + "layout (local_size_x=1) in;\n\n"
-            + "out " + task_data_decl
+            + "out "
+            + task_data_decl
             + "\nvoid main ()\n{\n    gl_TaskCountNV = 1u;\n"
             f"    td.id          = {draw_index};\n"
             f"    td.size        = {LINEAR_EXTENT[0]};\n"
@@ -337,8 +338,7 @@ FRAGMENT_SIZES = [
 def shading_rate_frag(top_mask, bottom_mask):
     half_height = DEFAULT_EXTENT[1] / 2.0
     return (
-        HEADER
-        + "#extension GL_EXT_fragment_shading_rate : enable\n\n"
+        HEADER + "#extension GL_EXT_fragment_shading_rate : enable\n\n"
         "layout (location=0) out vec4 outColor;\n\nvoid main ()\n{\n"
         f"    const int expectedRate = ((gl_FragCoord.y < {g(half_height)})? {top_mask} : {bottom_mask});\n"
         "    outColor = ((gl_ShadingRateEXT == expectedRate) ? vec4(0.0, 0.0, 1.0, 1.0) : vec4(0.0, 0.0, 0.0, 1.0));\n"
@@ -354,17 +354,41 @@ def build_cases():
         ("clip_distance", "NV_BUILTIN_CLIP_DISTANCE", clip_distance_case()),
         ("cull_distance", "NV_BUILTIN_CULL_DISTANCE", cull_distance_case()),
         ("primitive_id_glsl", "NV_BUILTIN_PRIMITIVE_ID_GLSL", primitive_id_glsl_case()),
-        ("primitive_id_spirv", "NV_BUILTIN_PRIMITIVE_ID_SPIRV", {"mesh": primitive_id_mesh(), "frag": ("asm", "mesh_shader/nv_builtin_primitive_id_frag.asm", {})}),
+        (
+            "primitive_id_spirv",
+            "NV_BUILTIN_PRIMITIVE_ID_SPIRV",
+            {"mesh": primitive_id_mesh(), "frag": ("asm", "mesh_shader/nv_builtin_primitive_id_frag.asm", {})},
+        ),
         ("layer", "NV_BUILTIN_LAYER", layer_or_viewport_case("layer", K_NUM_LAYERS, False, "gl_Layer", "gl_Layer")),
-        ("layer_shared", "NV_BUILTIN_LAYER_SHARED", layer_or_viewport_case("layer", K_NUM_LAYERS, True, "gl_Layer", "gl_Layer")),
-        ("viewport_index", "NV_BUILTIN_VIEWPORT_INDEX", layer_or_viewport_case("viewport", K_QUADRANTS, False, "gl_ViewportIndex", "gl_ViewportIndex")),
-        ("viewport_index_shared", "NV_BUILTIN_VIEWPORT_INDEX_SHARED", layer_or_viewport_case("viewport", K_QUADRANTS, True, "gl_ViewportIndex", "gl_ViewportIndex")),
+        (
+            "layer_shared",
+            "NV_BUILTIN_LAYER_SHARED",
+            layer_or_viewport_case("layer", K_NUM_LAYERS, True, "gl_Layer", "gl_Layer"),
+        ),
+        (
+            "viewport_index",
+            "NV_BUILTIN_VIEWPORT_INDEX",
+            layer_or_viewport_case("viewport", K_QUADRANTS, False, "gl_ViewportIndex", "gl_ViewportIndex"),
+        ),
+        (
+            "viewport_index_shared",
+            "NV_BUILTIN_VIEWPORT_INDEX_SHARED",
+            layer_or_viewport_case("viewport", K_QUADRANTS, True, "gl_ViewportIndex", "gl_ViewportIndex"),
+        ),
         ("work_group_id_in_mesh", "NV_BUILTIN_WORK_GROUP_ID_MESH", work_group_id_case(False)),
         ("work_group_id_in_task", "NV_BUILTIN_WORK_GROUP_ID_TASK", work_group_id_case(True)),
         ("local_invocation_id_in_mesh", "NV_BUILTIN_LOCAL_INVOCATION_ID_MESH", local_invocation_case(False, True)),
         ("local_invocation_id_in_task", "NV_BUILTIN_LOCAL_INVOCATION_ID_TASK", local_invocation_case(True, True)),
-        ("local_invocation_index_in_mesh", "NV_BUILTIN_LOCAL_INVOCATION_INDEX_MESH", local_invocation_case(False, False)),
-        ("local_invocation_index_in_task", "NV_BUILTIN_LOCAL_INVOCATION_INDEX_TASK", local_invocation_case(True, False)),
+        (
+            "local_invocation_index_in_mesh",
+            "NV_BUILTIN_LOCAL_INVOCATION_INDEX_MESH",
+            local_invocation_case(False, False),
+        ),
+        (
+            "local_invocation_index_in_task",
+            "NV_BUILTIN_LOCAL_INVOCATION_INDEX_TASK",
+            local_invocation_case(True, False),
+        ),
         ("global_invocation_id_in_mesh", "NV_BUILTIN_GLOBAL_INVOCATION_ID_MESH", global_invocation_case(False)),
         ("global_invocation_id_in_task", "NV_BUILTIN_GLOBAL_INVOCATION_ID_TASK", global_invocation_case(True)),
         ("draw_index_in_mesh", "NV_BUILTIN_DRAW_INDEX_MESH", draw_index_case(False)),
@@ -378,7 +402,11 @@ def build_cases():
                     name,
                     "NV_BUILTIN_" + name.upper(),
                     {
-                        "mesh": ("asm", "mesh_shader/nv_builtin_shading_rate_mesh.asm", {"TOP": str(top_val), "BOTTOM": str(bottom_val)}),
+                        "mesh": (
+                            "asm",
+                            "mesh_shader/nv_builtin_shading_rate_mesh.asm",
+                            {"TOP": str(top_val), "BOTTOM": str(bottom_val)},
+                        ),
                         "frag": shading_rate_frag(top_mask, bottom_mask),
                     },
                 )
@@ -406,7 +434,9 @@ def render():
                 derived.update(values)
             else:
                 files[SRC_DIR / f"{name}.{stage}"] = source
-                programs.append(f'{{ name = "{stage}", template = "mesh_shader/nv_builtin/{name}.{stage}", stage = "{stage}" }}')
+                programs.append(
+                    f'{{ name = "{stage}", template = "mesh_shader/nv_builtin/{name}.{stage}", stage = "{stage}" }}'
+                )
         entry = f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n'
         if derived:
             entry += "derived = { " + ", ".join(f'{k} = "{v}"' for k, v in derived.items()) + " }\n"

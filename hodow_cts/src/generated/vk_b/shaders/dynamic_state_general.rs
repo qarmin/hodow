@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::general_state_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_general.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_general.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_general.glsl")
+} else {
+    ""
+};
 
 static SPV_STATIC_STENCIL_MASK_ZERO_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 210);
 static SPV_STATIC_STENCIL_MASK_ZERO_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 210, 140);

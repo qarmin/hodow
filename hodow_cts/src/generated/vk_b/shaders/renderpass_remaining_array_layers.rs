@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::remaining_array_layers_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_remaining_array_layers.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_remaining_array_layers.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_remaining_array_layers.glsl")
+} else {
+    ""
+};
 
 static SPV_REMAINING_ARRAY_LAYERS_NO_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 321);
 static SPV_REMAINING_ARRAY_LAYERS_NO_GEOM_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 321, 84);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::concurrent_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_concurrent.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_concurrent.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_concurrent.glsl")
+} else {
+    ""
+};
 
 static SPV_CONCURRENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 246);
 static SPV_CONCURRENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 246, 95);

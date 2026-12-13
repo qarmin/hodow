@@ -48,7 +48,7 @@ fn get_integer(gl: &glw::Functions, param: GLenum) -> GLint {
     let mut ret: GLint = 0;
     // SAFETY: `param` names a single-integer query; a driver that does not recognise it
     // raises an error and leaves `ret` at its initialised value instead of writing OOB.
-    unsafe { gl.get_integerv(param, &mut ret) };
+    unsafe { gl.get_integerv(param, &raw mut ret) };
     ret
 }
 
@@ -156,14 +156,14 @@ impl GenFn {
         // SAFETY: one object is asked for and one `GLuint` of output is given.
         unsafe {
             match self {
-                Self::Buffers => gl.gen_buffers(1, &mut name),
-                Self::Textures => gl.gen_textures(1, &mut name),
-                Self::Renderbuffers => gl.gen_renderbuffers(1, &mut name),
-                Self::Framebuffers => gl.gen_framebuffers(1, &mut name),
-                Self::Queries => gl.gen_queries(1, &mut name),
-                Self::TransformFeedbacks => gl.gen_transform_feedbacks(1, &mut name),
-                Self::VertexArrays => gl.gen_vertex_arrays(1, &mut name),
-                Self::Samplers => gl.gen_samplers(1, &mut name),
+                Self::Buffers => gl.gen_buffers(1, &raw mut name),
+                Self::Textures => gl.gen_textures(1, &raw mut name),
+                Self::Renderbuffers => gl.gen_renderbuffers(1, &raw mut name),
+                Self::Framebuffers => gl.gen_framebuffers(1, &raw mut name),
+                Self::Queries => gl.gen_queries(1, &raw mut name),
+                Self::TransformFeedbacks => gl.gen_transform_feedbacks(1, &raw mut name),
+                Self::VertexArrays => gl.gen_vertex_arrays(1, &raw mut name),
+                Self::Samplers => gl.gen_samplers(1, &raw mut name),
             }
         }
         name
@@ -188,14 +188,14 @@ impl DeleteFn {
         // entry point silently ignores an unrecognised name.
         unsafe {
             match self {
-                Self::Buffers => gl.delete_buffers(1, &name),
-                Self::Textures => gl.delete_textures(1, &name),
-                Self::Renderbuffers => gl.delete_renderbuffers(1, &name),
-                Self::Framebuffers => gl.delete_framebuffers(1, &name),
-                Self::Queries => gl.delete_queries(1, &name),
-                Self::TransformFeedbacks => gl.delete_transform_feedbacks(1, &name),
-                Self::VertexArrays => gl.delete_vertex_arrays(1, &name),
-                Self::Samplers => gl.delete_samplers(1, &name),
+                Self::Buffers => gl.delete_buffers(1, &raw const name),
+                Self::Textures => gl.delete_textures(1, &raw const name),
+                Self::Renderbuffers => gl.delete_renderbuffers(1, &raw const name),
+                Self::Framebuffers => gl.delete_framebuffers(1, &raw const name),
+                Self::Queries => gl.delete_queries(1, &raw const name),
+                Self::TransformFeedbacks => gl.delete_transform_feedbacks(1, &raw const name),
+                Self::VertexArrays => gl.delete_vertex_arrays(1, &raw const name),
+                Self::Samplers => gl.delete_samplers(1, &raw const name),
             }
         }
     }
@@ -282,7 +282,7 @@ impl LifetimeType for ProgramType {
     fn is_delete_flagged(&self, gl: &glw::Functions, name: GLuint) -> bool {
         let mut flagged: GLint = 0;
         // SAFETY: `GL_DELETE_STATUS` is a single-integer query on a program name.
-        unsafe { gl.get_programiv(name, glw::GL_DELETE_STATUS, &mut flagged) };
+        unsafe { gl.get_programiv(name, glw::GL_DELETE_STATUS, &raw mut flagged) };
         flagged != 0
     }
     fn get_name(&self) -> &'static str {
@@ -317,7 +317,7 @@ impl LifetimeType for ShaderType {
     fn is_delete_flagged(&self, gl: &glw::Functions, name: GLuint) -> bool {
         let mut flagged: GLint = 0;
         // SAFETY: `GL_DELETE_STATUS` is a single-integer query on a shader name.
-        unsafe { gl.get_shaderiv(name, glw::GL_DELETE_STATUS, &mut flagged) };
+        unsafe { gl.get_shaderiv(name, glw::GL_DELETE_STATUS, &raw mut flagged) };
         flagged != 0
     }
     fn get_name(&self) -> &'static str {
@@ -429,7 +429,7 @@ fn get_fbo_attachment(gl: &glw::Functions, fbo: GLuint, required_type: GLenum) -
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE,
-            &mut type_,
+            &raw mut type_,
         );
     }
 
@@ -445,7 +445,7 @@ fn get_fbo_attachment(gl: &glw::Functions, fbo: GLuint, required_type: GLenum) -
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME,
-            &mut name,
+            &raw mut name,
         );
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
     }
@@ -517,8 +517,8 @@ fn is_texture_format_color_renderable(context: &Context, format: TransferFormat)
     let mut cur_tex: GLint = 0;
     // SAFETY: single-integer queries, always valid.
     unsafe {
-        gl.get_integerv(glw::GL_FRAMEBUFFER_BINDING, &mut cur_fbo);
-        gl.get_integerv(glw::GL_TEXTURE_BINDING_2D, &mut cur_tex);
+        gl.get_integerv(glw::GL_FRAMEBUFFER_BINDING, &raw mut cur_fbo);
+        gl.get_integerv(glw::GL_TEXTURE_BINDING_2D, &raw mut cur_tex);
     }
 
     // RAII in place of upstream's manual try/catch cleanup: whichever way this function
@@ -705,8 +705,8 @@ fn is_renderbuffer_format_color_renderable(context: &Context, format: GLenum) ->
     let mut cur_rbo: GLint = 0;
     // SAFETY: single-integer queries, always valid.
     unsafe {
-        gl.get_integerv(glw::GL_FRAMEBUFFER_BINDING, &mut cur_fbo);
-        gl.get_integerv(glw::GL_RENDERBUFFER_BINDING, &mut cur_rbo);
+        gl.get_integerv(glw::GL_FRAMEBUFFER_BINDING, &raw mut cur_fbo);
+        gl.get_integerv(glw::GL_RENDERBUFFER_BINDING, &raw mut cur_rbo);
     }
 
     let test_rbo = Renderbuffer::new(gl);
@@ -868,12 +868,12 @@ impl<'gl> CheckedShader<'gl> {
         let len = bytes.len() as GLint;
         // SAFETY: `ptr`/`len` describe `source`'s own bytes, alive for this call.
         unsafe {
-            gl.shader_source(shader, 1, &ptr, &len);
+            gl.shader_source(shader, 1, &raw const ptr, &raw const len);
             gl.compile_shader(shader);
         }
         let mut status: GLint = 0;
         // SAFETY: `GL_COMPILE_STATUS` is a single-integer query on a shader name.
-        unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status) };
+        unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status) };
         if status == 0 {
             // SAFETY: `shader` is this call's own fresh object, being abandoned.
             unsafe { gl.delete_shader(shader) };
@@ -912,12 +912,12 @@ fn shader_program_init_attachment(context: &Context, seed: u32, shader: GLuint) 
     // SAFETY: `ptr`/`len` describe `source`'s own bytes, alive for this call; `shader`
     // is a real shader name for its whole duration.
     unsafe {
-        gl.shader_source(shader, 1, &ptr, &len);
+        gl.shader_source(shader, 1, &raw const ptr, &raw const len);
         gl.compile_shader(shader);
     }
     let mut status: GLint = 0;
     // SAFETY: as above.
-    unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status) };
+    unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status) };
     if status == 0 {
         return Err(TestError::Fail(
             "shader_program attachment's fragment shader failed to compile".to_string(),
@@ -943,13 +943,13 @@ fn shader_program_get_attachment(context: &Context, program: GLuint) -> GLuint {
     let mut shaders = [0 as GLuint; 2];
     let mut num_shaders: GLint = 0;
     // SAFETY: `shaders` has room for the `2` objects requested.
-    unsafe { gl.get_attached_shaders(program, 2, &mut num_shaders, shaders.as_mut_ptr()) };
+    unsafe { gl.get_attached_shaders(program, 2, &raw mut num_shaders, shaders.as_mut_ptr()) };
 
     let count = num_shaders.clamp(0, 2) as usize;
     for &shader in &shaders[..count] {
         let mut shader_type: GLint = 0;
         // SAFETY: `shader` is one of the names the driver itself just reported.
-        unsafe { gl.get_shaderiv(shader, glw::GL_SHADER_TYPE, &mut shader_type) };
+        unsafe { gl.get_shaderiv(shader, glw::GL_SHADER_TYPE, &raw mut shader_type) };
         if shader_type as GLenum == glw::GL_FRAGMENT_SHADER {
             return shader;
         }
@@ -1007,7 +1007,7 @@ impl InputAttacher for ShaderProgramInputAttacher {
         }
         let mut link_status: GLint = 0;
         // SAFETY: `GL_LINK_STATUS` is a single-integer query on a program name.
-        unsafe { gl.get_programiv(program, glw::GL_LINK_STATUS, &mut link_status) };
+        unsafe { gl.get_programiv(program, glw::GL_LINK_STATUS, &raw mut link_status) };
         if link_status == 0 {
             return Err(TestError::Fail(
                 "failed to link program with a temporary vertex shader".to_string(),
@@ -1127,7 +1127,7 @@ impl Drop for NameGuard<'_> {
 /// `replaceName` (the `TestLog &` upstream threads through purely to narrate the choice
 /// is dropped along with every other log call in this port).
 fn replace_name(gl: &glw::Functions, type_: &dyn LifetimeType, old_name: GLuint) -> GLuint {
-    let gen_required = type_.binder().map(|b| b.gen_required()).unwrap_or(true);
+    let gen_required = type_.binder().is_none_or(|b| b.gen_required());
     if gen_required { type_.gen_object(gl) } else { old_name }
 }
 
@@ -1363,7 +1363,7 @@ impl TestCase for BindNoGenCase {
 struct DeleteUsedCase;
 
 impl TestCase for DeleteUsedCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "program"
     }
     fn iterate(&self, context: &Context) -> TestOutcome {
@@ -1398,7 +1398,7 @@ impl TestCase for DeleteUsedCase {
         }
         let mut delete_flagged: GLint = 0;
         // SAFETY: `GL_DELETE_STATUS` is a single-integer query on a program name.
-        unsafe { gl.get_programiv(program_id, glw::GL_DELETE_STATUS, &mut delete_flagged) };
+        unsafe { gl.get_programiv(program_id, glw::GL_DELETE_STATUS, &raw mut delete_flagged) };
         errors.check(delete_flagged != 0, "Program object was not flagged as deleted");
 
         // SAFETY: makes no program current, always valid.

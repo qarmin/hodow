@@ -108,7 +108,7 @@ pub mod compare;
 // `draw_test.rs` inside a `draw_test/` directory module mirrors `glsDrawTest.hpp`'s own
 // `DrawTest`/`DrawTestSpec` living directly under `gls` - the file is named after what
 // it ports, not after its parent directory.
-#[allow(clippy::module_inception)]
+#[expect(clippy::module_inception)]
 pub mod draw_test;
 pub mod gl_value;
 pub mod random_array_generator;

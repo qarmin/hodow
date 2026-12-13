@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::compatible_render_pass_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_compatible_render_pass.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_compatible_render_pass.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_compatible_render_pass.glsl")
+} else {
+    ""
+};
 
 static SPV_COMPATIBLE_RENDER_PASS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_COMPATIBLE_RENDER_PASS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 280, 84);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::texel_offset_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_texel_offset.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_texel_offset.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_texel_offset.glsl")
+} else {
+    ""
+};
 
 static SPV_TEXEL_OFFSET_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 164);
 static SPV_TEXEL_OFFSET_FRAG_SETUP: &[u32] = spirv_words(SPIRV_BLOB, 164, 162);

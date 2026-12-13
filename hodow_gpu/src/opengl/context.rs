@@ -9,6 +9,8 @@ use glutin::context::{ContextApi, ContextAttributesBuilder, PossiblyCurrentConte
 use glutin::display::{Display, DisplayApiPreference};
 use glutin::prelude::*;
 use glutin::surface::{PbufferSurface, SurfaceAttributesBuilder};
+#[cfg(target_os = "macos")]
+use raw_window_handle::AppKitDisplayHandle;
 #[cfg(windows)]
 use raw_window_handle::WindowsDisplayHandle;
 use raw_window_handle::{
@@ -132,7 +134,7 @@ impl OpenGLMode {
         {
             // Open a real Xlib display if $DISPLAY is set.
             // Mesa's gallium driver spawns background threads during context
-            // creation that dereference the Xlib Display* — passing NULL
+            // creation that dereference the Xlib Display* - passing NULL
             // causes a SEGV in that thread.  A real connection fixes this.
             let xlib_guard = XlibDisplayGuard::open();
             let raw_xlib_ptr: Option<NonNull<std::ffi::c_void>> = xlib_guard
@@ -216,7 +218,19 @@ impl OpenGLMode {
                 _window: window,
             })
         }
-        #[cfg(not(any(target_os = "linux", windows)))]
+        #[cfg(target_os = "macos")]
+        {
+            let display = unsafe {
+                Display::new(
+                    RawDisplayHandle::AppKit(AppKitDisplayHandle::new()),
+                    DisplayApiPreference::Cgl,
+                )
+                .map_err(|e| OpenGlError::Other(Box::new(e)))?
+            };
+            let (inner, display) = finish_context_on_display(display, opts)?;
+            Ok(OpenGLMode { inner, display })
+        }
+        #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
         {
             let preference = DisplayApiPreference::Egl;
             let headless = XlibBorrowedDisplay { ptr: None };

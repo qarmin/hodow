@@ -1,9 +1,9 @@
 use std::arch::wasm32::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_wasm32_simd128_i16x8_load_extend_i8x8() -> Result<Verdict, String> {
     unsafe {
@@ -26,7 +26,16 @@ pub(super) fn test_wasm32_simd128_i16x8() -> Result<Verdict, String> {
         let _result = core::hint::black_box(i16x8(1i16, 2i16, 3i16, 4i16, 5i16, 6i16, 7i16, 8i16));
 
         crate::cpu::fuzz(&mut || {
-            let _ = i16x8(rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>(), rand::random::<i16>());
+            let _ = i16x8(
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+                rand::random::<i16>(),
+            );
         });
         Ok(Verdict::Unverified(None))
     }
@@ -34,7 +43,10 @@ pub(super) fn test_wasm32_simd128_i16x8() -> Result<Verdict, String> {
 
 pub(super) fn test_wasm32_simd128_i16x8_shuffle() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(i16x8_shuffle::<0, 0, 0, 0, 0, 0, 0, 0>(0 /* v128 */, 0 /* v128 */));
+        let _result = core::hint::black_box(i16x8_shuffle::<0, 0, 0, 0, 0, 0, 0, 0>(
+            0, /* v128 */
+            0, /* v128 */
+        ));
 
         crate::cpu::fuzz(&mut || {
             let _ = i16x8_shuffle::<0, 0, 0, 0, 0, 0, 0, 0>(0 /* v128 */, 0 /* v128 */);

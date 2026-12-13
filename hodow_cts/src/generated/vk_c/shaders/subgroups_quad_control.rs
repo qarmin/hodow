@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::quad_control_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_control.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_quad_control.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_quad_control.glsl")
+} else {
+    ""
+};
 
 static SPV_QUAD_CONTROL_QUAD_DERIVATIVES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 225);
 static SPV_QUAD_CONTROL_QUAD_DERIVATIVES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 225, 375);

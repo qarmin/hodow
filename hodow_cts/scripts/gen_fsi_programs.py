@@ -8,6 +8,7 @@ the name `frag_<res>_<interlock>_<samples>_<ss>_<kill>_<dim>`.
 
 Run from hodow_cts/:  python3 scripts/gen_fsi_programs.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,14 @@ MANIFEST = ROOT / "shaders" / "manifest" / "fragment_shader_interlock_basic.toml
 
 DIMS = [8, 16, 32, 64, 128, 256, 512, 1024]
 RESOURCES = ["image", "ssbo"]
-INTERLOCKS = ["pixel_ordered", "pixel_unordered", "sample_ordered", "sample_unordered", "shading_rate_ordered", "shading_rate_unordered"]
+INTERLOCKS = [
+    "pixel_ordered",
+    "pixel_unordered",
+    "sample_ordered",
+    "sample_unordered",
+    "shading_rate_ordered",
+    "shading_rate_unordered",
+]
 SAMPLES = [1, 4]
 SHADING = [0, 1]
 KILL = [0, 1]
@@ -50,11 +58,14 @@ def frag(dim, res, interlock, samples, sample_shading, kill_odd):
         "layout(std430, set = 0, binding = 1) coherent buffer B1 { uint x[]; } buf1;\n"
         "layout(location = 0) flat in int primID;\n"
     )
-    s += f"layout({interlock}_interlock) in;\n".replace("pixel_ordered_interlock", "pixel_interlock_ordered").replace(
-        "pixel_unordered_interlock", "pixel_interlock_unordered"
-    ).replace("sample_ordered_interlock", "sample_interlock_ordered").replace("sample_unordered_interlock", "sample_interlock_unordered").replace(
-        "shading_rate_ordered_interlock", "shading_rate_interlock_ordered"
-    ).replace("shading_rate_unordered_interlock", "shading_rate_interlock_unordered")
+    s += (
+        f"layout({interlock}_interlock) in;\n".replace("pixel_ordered_interlock", "pixel_interlock_ordered")
+        .replace("pixel_unordered_interlock", "pixel_interlock_unordered")
+        .replace("sample_ordered_interlock", "sample_interlock_ordered")
+        .replace("sample_unordered_interlock", "sample_interlock_unordered")
+        .replace("shading_rate_ordered_interlock", "shading_rate_interlock_ordered")
+        .replace("shading_rate_unordered_interlock", "shading_rate_interlock_unordered")
+    )
 
     s += "void main()\n{\n  ivec2 coordxy = ivec2(gl_FragCoord.xy);\n"
     s += f"  uint stride = {dim};\n  uint bitsPerQuad = {bpq};\n"
@@ -121,7 +132,9 @@ def main():
                         for dim in DIMS:
                             name = f"frag_{res}_{interlock}_{samples}_{ss}_{kill}_{dim}"
                             (SRC / f"{name}.frag").write_text(frag(dim, res, interlock, samples, ss, kill))
-                            programs.append(f'    {{ name = "{name}", template = "fragment_shader_interlock/{name}.frag", stage = "frag" }},')
+                            programs.append(
+                                f'    {{ name = "{name}", template = "fragment_shader_interlock/{name}.frag", stage = "frag" }},'
+                            )
 
     header = (
         "# Shader manifest for dEQP-VK.fragment_shader_interlock.basic.*\n"

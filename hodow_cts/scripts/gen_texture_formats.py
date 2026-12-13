@@ -29,7 +29,7 @@ OUT = CRATE_DIR / "src" / "tcu" / "texture.rs"
 
 
 def enum_variants(hpp: str, name: str) -> list[str]:
-    m = re.search(r"enum " + name + r"\s*\{(.*?)\};", hpp, re.S)
+    m = re.search(r"enum " + name + r"\s*\{(.*?)\};", hpp, re.DOTALL)
     if not m:
         raise SystemExit(f"could not find enum {name}")
     out = []
@@ -53,7 +53,7 @@ def swizzle_table(cpp: str, which: str = "Read") -> dict[str, list[str]]:
     assertions, not warnings.
     """
     blk = re.search(
-        r"const TextureSwizzle &getChannel" + which + r"Swizzle\(TextureFormat::ChannelOrder order\).*?\n\}", cpp, re.S
+        r"const TextureSwizzle &getChannel" + which + r"Swizzle\(TextureFormat::ChannelOrder order\).*?\n\}", cpp, re.DOTALL
     )
     if not blk:
         raise SystemExit(f"could not find getChannel{which}Swizzle")
@@ -87,7 +87,7 @@ def swizzle_table(cpp: str, which: str = "Read") -> dict[str, list[str]]:
 
 def switch_table(cpp: str, signature: str) -> dict[str, int]:
     """Reads a `case TextureFormat::X: return N;` switch into a dict."""
-    m = re.search(re.escape(signature) + r".*?\n\{.*?\n\}", cpp, re.S)
+    m = re.search(re.escape(signature) + r".*?\n\{.*?\n\}", cpp, re.DOTALL)
     if not m:
         raise SystemExit(f"could not find {signature}")
     table: dict[str, int] = {}
@@ -108,7 +108,7 @@ def switch_table(cpp: str, signature: str) -> dict[str, int]:
 
 
 def map_vk_format_arms(image_util: str) -> list[str]:
-    m = re.search(r"^tcu::TextureFormat mapVkFormat\(VkFormat format\)\n\{.*?\n\}", image_util, re.S | re.M)
+    m = re.search(r"^tcu::TextureFormat mapVkFormat\(VkFormat format\)\n\{.*?\n\}", image_util, re.DOTALL | re.MULTILINE)
     if not m:
         raise SystemExit("could not find mapVkFormat")
 
@@ -136,8 +136,7 @@ def map_vk_format_arms(image_util: str) -> list[str]:
         if name[0].isdigit():
             name = "_" + name
         arms.append(
-            f"        vk::Format::{name} => Some(TextureFormat::new("
-            f"ChannelOrder::{order}, ChannelType::{ctype})),"
+            f"        vk::Format::{name} => Some(TextureFormat::new(ChannelOrder::{order}, ChannelType::{ctype})),"
         )
     return arms
 

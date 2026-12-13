@@ -125,7 +125,7 @@ impl ExtendTestType {
         }
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     fn is_write_test(self) -> bool {
         matches!(self, Self::Write | Self::WriteNontemporal)
     }
@@ -337,7 +337,7 @@ impl TestInstance for ImageExtendOperandInstance<'_> {
                 input_image_data.data().as_ptr(),
                 buffer.get_allocation().get_host_ptr(),
                 image_src_size as usize,
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
 

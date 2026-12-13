@@ -10,6 +10,7 @@ case `createShaderTileImageTestVariations` registers, and lists each as one mani
 
 Run from hodow_cts/:  python3 scripts/gen_shader_tile_image_programs.py   (then `just cts-shaders`)
 """
+
 import hashlib
 from pathlib import Path
 
@@ -531,12 +532,26 @@ def cases():
                                     continue
                                 if is_helper(test_type) and is_normalized(cls):
                                     continue
-                                max_result = draw_count(test_type, multi_draw) * patches_per_draw(multi_patch) * attachment_count(test_type) + samples
+                                max_result = (
+                                    draw_count(test_type, multi_draw)
+                                    * patches_per_draw(multi_patch)
+                                    * attachment_count(test_type)
+                                    + samples
+                                )
                                 if (1 << (bits_y - 1)) <= max_result:
                                     continue
                                 color_format = name
                             path = f"{coherent_name}_{type_name}_samples_{samples}_{draw_name}_{patch_name}_{name}"
-                            yield Case(coherent, test_type, samples, multi_draw, multi_patch, color_format, ds_format, "tile_" + path)
+                            yield Case(
+                                coherent,
+                                test_type,
+                                samples,
+                                multi_draw,
+                                multi_patch,
+                                color_format,
+                                ds_format,
+                                "tile_" + path,
+                            )
 
 
 def write_shader(text, extension):

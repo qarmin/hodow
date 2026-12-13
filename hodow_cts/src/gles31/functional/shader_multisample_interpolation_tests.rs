@@ -895,7 +895,7 @@ impl MultisampleRenderCaseBody for InterpolateAtCentroidCase {
                  \x20=> interpolateAtCentroid(barycentricsA) ~= barycentricsB\n"
             ),
             CentroidTestType::ArrayElement => {
-                log::info!("Testing interpolateAtCentroid with element of array as an argument.")
+                log::info!("Testing interpolateAtCentroid with element of array as an argument.");
             }
         }
 

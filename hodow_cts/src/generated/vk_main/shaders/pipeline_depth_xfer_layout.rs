@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::depth_xfer_layout_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_depth_xfer_layout.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_depth_xfer_layout.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_depth_xfer_layout.glsl")
+} else {
+    ""
+};
 
 static SPV_XFER_LAYOUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 263);
 static SPV_XFER_LAYOUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 263, 88);

@@ -94,7 +94,7 @@ fn check_format_supported(
             vk::ImageCreateFlags::empty(),
         )
     };
-    if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+    if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
         return Err(TestError::NotSupported(what.to_string()));
     }
     Ok(())

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_resolve_render_area_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_render_area.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_render_area.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_render_area.glsl")
+} else {
+    ""
+};
 
 static SPV_RENDER_AREA_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_RENDER_AREA_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 177, 88);

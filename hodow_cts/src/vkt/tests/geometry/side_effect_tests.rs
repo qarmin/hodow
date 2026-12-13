@@ -45,7 +45,7 @@ pub enum SideEffectCase {
 pub struct SideEffectTest {
     name: String,
     programs: BinaryCollection,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     side_effect_case: SideEffectCase,
 }
 
@@ -190,7 +190,7 @@ impl TestInstance for SideEffectInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

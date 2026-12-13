@@ -229,7 +229,7 @@ impl SshBoard {
             .collect())
     }
 
-    /// The driver line hodow_cts prints in its plan, e.g. `OpenGL ES 3.1 V6.4.3.p2.336687`.
+    /// The driver line `hodow_cts` prints in its plan, e.g. `OpenGL ES 3.1 V6.4.3.p2.336687`.
     pub fn driver(&self) -> Option<String> {
         let (_, text) = self.exec(
             &format!(

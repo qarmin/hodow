@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::raw_access_chain_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("store_v2int32.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("store_v2int32.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("store_v2int32.glsl")
+} else {
+    ""
+};
 
 static SPV_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 284);
 static PROGRAMS_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS: [ProgramBinary; 1] = [ProgramBinary {
@@ -74,7 +78,8 @@ pub static RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE: RawAccessChainC
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1451, 291);
+static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1451, 291);
 static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
@@ -100,7 +105,8 @@ pub static RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE: RawAccessCha
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 2039, 301);
+static SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2039, 301);
 static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
@@ -165,7 +171,8 @@ pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT: RawAccessChainCase
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT),
 };
 
-static SPV_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3508, 288);
+static SPV_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3508, 288);
 static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
@@ -178,12 +185,14 @@ pub static RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: RawAccessCh
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3796, 292);
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 39654, 3052),
-}];
+static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3796, 292);
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 39654, 3052),
+    }];
 
 pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: RawAccessChainCase = RawAccessChainCase {
     name: "store_v2int32_align_4_stride_per_component_load_non_writable",
@@ -191,7 +200,8 @@ pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: Raw
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4088, 298);
+static SPV_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4088, 298);
 static PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
@@ -204,18 +214,21 @@ pub static RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: RawAcces
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4386, 302);
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 45836, 3164),
-}];
+static SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4386, 302);
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 45836, 3164),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_no_stride_per_component_load_non_writable",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=0;ibc=0;obc=1;ir=-1;or=348",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_no_stride_per_component_load_non_writable",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=0;ibc=0;obc=1;ir=-1;or=348",
+        programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE),
+    };
 
 static SPV_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4688, 285);
 static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT: [ProgramBinary; 1] = [ProgramBinary {
@@ -256,7 +269,8 @@ pub static RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE: RawAccessChai
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE),
 };
 
-static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 5550, 292);
+static SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5550, 292);
 static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE,
@@ -317,11 +331,12 @@ pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_64B_INDEXING: RawAccess
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_64B_INDEXING),
 };
 
-static PROGRAMS_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 12136, 2993),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 12136, 2993),
+    }];
 
 pub static RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
     name: "store_v2int32_stride_no_bounds_load_non_writable_64b_indexing",
@@ -329,41 +344,51 @@ pub static RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: Ra
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING),
 };
 
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 15129, 3027),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 15129, 3027),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_stride_no_bounds_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_stride_no_bounds_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 18156, 3105),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 18156, 3105),
+    }];
 
-pub static RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_no_stride_no_bounds_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_no_stride_no_bounds_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
+        programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 21261, 3139),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 21261, 3139),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_no_stride_no_bounds_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_no_stride_no_bounds_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=0;ir=-1;or=-1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_NO_BOUNDS_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
 static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
@@ -413,53 +438,69 @@ pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_64B_INDEXING: RawAc
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_64B_INDEXING),
 };
 
-static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 36636, 3018),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 36636, 3018),
+    }];
 
-pub static RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_stride_per_component_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=172",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_stride_per_component_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=172",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 39654, 3052),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 39654, 3052),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_stride_per_component_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=348",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_stride_per_component_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=348",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 42706, 3130),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 42706, 3130),
+    }];
 
-pub static RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_no_stride_per_component_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=172",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_no_stride_per_component_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=172",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 45836, 3164),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 45836, 3164),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_no_stride_per_component_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=348",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_no_stride_per_component_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=1;ir=-1;or=348",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_NO_STRIDE_PER_COMPONENT_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };
 
 static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
@@ -485,26 +526,32 @@ pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_64B_INDEXING: RawAccessC
     programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_64B_INDEXING),
 };
 
-static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 55002, 3016),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 55002, 3016),
+    }];
 
-pub static RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_stride_per_element_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=2;ir=-1;or=176",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_stride_per_element_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=8;opost=0;vp=0;di=0;pb=0;b64=1;ibc=0;obc=2;ir=-1;or=176",
+        programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING),
+    };
 
-static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 58018, 3050),
-}];
+static PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 58018, 3050),
+    }];
 
-pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase = RawAccessChainCase {
-    name: "store_v2int32_align_4_stride_per_element_load_non_writable_64b_indexing",
-    spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=2;ir=-1;or=352",
-    programs: BinaryCollection::new(&PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING),
-};
+pub static RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING: RawAccessChainCase =
+    RawAccessChainCase {
+        name: "store_v2int32_align_4_stride_per_element_load_non_writable_64b_indexing",
+        spec: "is=4;ic=4;ipre=0;ipost=0;os=4;oc=2;opre=12;opost=12;vp=0;di=0;pb=0;b64=1;ibc=0;obc=2;ir=-1;or=352",
+        programs: BinaryCollection::new(
+            &PROGRAMS_RAC_STORE_V2INT32_ALIGN_4_STRIDE_PER_ELEMENT_LOAD_NON_WRITABLE_64B_INDEXING,
+        ),
+    };

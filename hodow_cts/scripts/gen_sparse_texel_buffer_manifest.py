@@ -4,6 +4,7 @@
 `TexelBufferSparseResidencyCase::initPrograms` (vktSparseResourcesBufferSparseResidency.cpp): a GLSL compute shader for the plain `read` operation and
 SPIR-V assembly for OpImageSparseFetch / OpImageSparseRead, per (uniform or storage texel buffer, operation, 32 or 64 bit format).
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -44,7 +45,7 @@ def asm(uniform: bool, op: str, is64: bool) -> str:
     stride = "8" if is64 else "4"
     dt = "58" if is64 else "6"
     ptr_type = "59" if is64 else "7"
-    t = "OpCapability Shader\n" f"OpCapability {buffer_type}\n" "OpCapability SparseResidency\n"
+    t = f"OpCapability Shader\nOpCapability {buffer_type}\nOpCapability SparseResidency\n"
     if is64:
         t += 'OpCapability Int64\nOpCapability Int64ImageEXT\nOpExtension "SPV_EXT_shader_image_int64"\n'
     t += (

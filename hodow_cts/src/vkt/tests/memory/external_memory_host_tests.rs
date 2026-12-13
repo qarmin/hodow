@@ -185,7 +185,7 @@ impl<'a> ExternalMemoryHostBase<'a> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties_device_properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties_device_properties2);
         };
 
         let alignment = external_memory_host_properties.min_imported_host_pointer_alignment;
@@ -241,7 +241,7 @@ impl<'a> ExternalMemoryHostBase<'a> {
 
         let memory_allocate_info = vk::MemoryAllocateInfo {
             s_type: vk::StructureType::MEMORY_ALLOCATE_INFO,
-            next: (&import_memory_host_pointer_info as *const vk::ImportMemoryHostPointerInfoEXT).cast::<c_void>(),
+            next: (&raw const import_memory_host_pointer_info).cast::<c_void>(),
             allocation_size: self.allocation_size,
             memory_type_index,
         };
@@ -319,7 +319,7 @@ impl<'a> ExternalMemoryHostBase<'a> {
     fn imported_memory(&self) -> vk::DeviceMemory {
         self.device_memory_allocated_from_host_pointer
             .as_ref()
-            .map_or(vk::DeviceMemory::null(), |m| m.get())
+            .map_or(vk::DeviceMemory::null(), hodow_cts_base::vk::Unique::get)
     }
 }
 
@@ -334,7 +334,7 @@ fn reference_color(x: u32) -> [f32; 4] {
     }
 }
 
-/// `prepareReferenceImage` into an R8G8B8A8_UNORM host block (the synchronization case asserts that format).
+/// `prepareReferenceImage` into an `R8G8B8A8_UNORM` host block (the synchronization case asserts that format).
 fn prepare_reference_image_rgba8(dst: *mut u8) {
     for w in 0..100u32 {
         for h in 0..100u32 {
@@ -376,7 +376,7 @@ fn create_bind_memory_result_buffer<'a>(
     format: vk::Format,
 ) -> Result<BufferWithMemory<'a>, TestError> {
     let pixel_size = map_vk_format(format)
-        .and_then(|f| f.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .ok_or_else(|| TestError::InternalError("no pixel size for the test format".to_string()))?;
     let size = 10000 * u64::from(pixel_size);
 
@@ -392,11 +392,11 @@ fn create_bind_memory_result_buffer<'a>(
 }
 
 /// `VkExternalMemoryBufferCreateInfo` chained buffer, as `createDataBuffer` and the bind-buffer case build it.
-fn create_external_host_buffer<'a>(
-    device: &'a Device,
+fn create_external_host_buffer(
+    device: &Device,
     size: vk::DeviceSize,
     usage: vk::BufferUsageFlags,
-) -> Result<Unique<'a, vk::Buffer>, TestError> {
+) -> Result<Unique<'_, vk::Buffer>, TestError> {
     let external_info = vk::ExternalMemoryBufferCreateInfo {
         s_type: vk::StructureType::EXTERNAL_MEMORY_BUFFER_CREATE_INFO,
         next: std::ptr::null(),
@@ -405,7 +405,7 @@ fn create_external_host_buffer<'a>(
 
     let data_buffer_create_info = vk::BufferCreateInfo {
         s_type: vk::StructureType::BUFFER_CREATE_INFO,
-        next: (&external_info as *const vk::ExternalMemoryBufferCreateInfo).cast::<c_void>(),
+        next: (&raw const external_info).cast::<c_void>(),
         flags: vk::BufferCreateFlags::empty(),
         size,
         usage,
@@ -418,12 +418,12 @@ fn create_external_host_buffer<'a>(
 }
 
 /// `ExternalMemoryHostRenderImageTestInstance::createImage`
-fn create_image<'a>(
-    device: &'a Device,
+fn create_image(
+    device: &Device,
     format: vk::Format,
     tiling: vk::ImageTiling,
     usage: vk::ImageUsageFlags,
-) -> Result<Unique<'a, vk::Image>, TestError> {
+) -> Result<Unique<'_, vk::Image>, TestError> {
     let external_info = vk::ExternalMemoryImageCreateInfo {
         s_type: vk::StructureType::EXTERNAL_MEMORY_IMAGE_CREATE_INFO,
         next: std::ptr::null(),
@@ -432,7 +432,7 @@ fn create_image<'a>(
 
     let image_create_info = vk::ImageCreateInfo {
         s_type: vk::StructureType::IMAGE_CREATE_INFO,
-        next: (&external_info as *const vk::ExternalMemoryImageCreateInfo).cast::<c_void>(),
+        next: (&raw const external_info).cast::<c_void>(),
         flags: vk::ImageCreateFlags::empty(),
         image_type: vk::ImageType::_2D,
         format,
@@ -575,7 +575,7 @@ fn iterate_render_image(base: &mut ExternalMemoryHostBase<'_>, params: TestParam
                 triangle_data.as_ptr().cast::<u8>(),
                 alloc.get_host_ptr(),
                 std::mem::size_of_val(&triangle_data),
-            )
+            );
         };
         flush_alloc(vk, alloc)?;
     }
@@ -729,7 +729,7 @@ fn iterate_render_image(base: &mut ExternalMemoryHostBase<'_>, params: TestParam
     Ok(TestStatus::pass("Pass"))
 }
 
-/// `vk::copyImageToBuffer` for a single-layer 2D colour image left in COLOR_ATTACHMENT_OPTIMAL.
+/// `vk::copyImageToBuffer` for a single-layer 2D colour image left in `COLOR_ATTACHMENT_OPTIMAL`.
 fn copy_image_to_buffer(
     vk: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -795,7 +795,7 @@ fn copy_image_to_buffer(
 
 /// `ExternalMemoryHostSynchronizationTestInstance::iterate`
 fn iterate_synchronization(base: &mut ExternalMemoryHostBase<'_>, params: TestParams) -> TestOutcome {
-    debug_assert!(params.format == vk::Format::R8G8B8A8_UNORM);
+    debug_assert_eq!(params.format, vk::Format::R8G8B8A8_UNORM);
 
     let context = base.context;
     let vk = context.get_device();
@@ -803,7 +803,7 @@ fn iterate_synchronization(base: &mut ExternalMemoryHostBase<'_>, params: TestPa
     let queue_family_index = context.get_universal_queue_family_index();
 
     let pixel_size = map_vk_format(params.format)
-        .and_then(|f| f.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .ok_or_else(|| TestError::InternalError("no pixel size for the test format".to_string()))?;
     let data_buffer_size: vk::DeviceSize = 10000 * u64::from(pixel_size);
     let usage_flags = vk::BufferUsageFlags::TRANSFER_DST | vk::BufferUsageFlags::TRANSFER_SRC;
@@ -1129,7 +1129,7 @@ fn iterate_bind_buffer(base: &mut ExternalMemoryHostBase<'_>) -> TestOutcome {
             device_data.as_ptr().cast::<u8>(),
             source_buffer_alloc.get_host_ptr(),
             buffer_size as usize,
-        )
+        );
     };
     flush_alloc(vk, source_buffer_alloc)?;
 
@@ -1328,7 +1328,7 @@ fn check_render_image_support(context: &Context<'_>, params: TestParams) -> Resu
     let result = unsafe {
         vki.get_physical_device_image_format_properties2(physical_device, &format_info, &mut format_properties2)
     };
-    if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+    if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
         return Err(TestError::NotSupported(
             "Image format not supported for external host memory".to_string(),
         ));

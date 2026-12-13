@@ -39,10 +39,10 @@ pub enum Stage {
 impl Stage {
     fn key(self) -> &'static str {
         match self {
-            Stage::Compute => "comp",
-            Stage::Vertex => "vert",
-            Stage::Fragment => "frag",
-            Stage::Raygen => "rgen",
+            Self::Compute => "comp",
+            Self::Vertex => "vert",
+            Self::Fragment => "frag",
+            Self::Raygen => "rgen",
         }
     }
 }
@@ -64,53 +64,53 @@ pub enum Desc {
 impl Desc {
     pub fn descriptor_type(self) -> Option<vk::DescriptorType> {
         match self {
-            Desc::UniformBuffer => Some(vk::DescriptorType::UNIFORM_BUFFER),
-            Desc::StorageBuffer => Some(vk::DescriptorType::STORAGE_BUFFER),
-            Desc::UniformBufferDynamic => Some(vk::DescriptorType::UNIFORM_BUFFER_DYNAMIC),
-            Desc::StorageBufferDynamic => Some(vk::DescriptorType::STORAGE_BUFFER_DYNAMIC),
-            Desc::UniformTexelBuffer => Some(vk::DescriptorType::UNIFORM_TEXEL_BUFFER),
-            Desc::StorageTexelBuffer => Some(vk::DescriptorType::STORAGE_TEXEL_BUFFER),
-            Desc::StorageImage => Some(vk::DescriptorType::STORAGE_IMAGE),
-            Desc::CombinedImageSampler => Some(vk::DescriptorType::COMBINED_IMAGE_SAMPLER),
-            Desc::VertexAttributeFetch => None,
+            Self::UniformBuffer => Some(vk::DescriptorType::UNIFORM_BUFFER),
+            Self::StorageBuffer => Some(vk::DescriptorType::STORAGE_BUFFER),
+            Self::UniformBufferDynamic => Some(vk::DescriptorType::UNIFORM_BUFFER_DYNAMIC),
+            Self::StorageBufferDynamic => Some(vk::DescriptorType::STORAGE_BUFFER_DYNAMIC),
+            Self::UniformTexelBuffer => Some(vk::DescriptorType::UNIFORM_TEXEL_BUFFER),
+            Self::StorageTexelBuffer => Some(vk::DescriptorType::STORAGE_TEXEL_BUFFER),
+            Self::StorageImage => Some(vk::DescriptorType::STORAGE_IMAGE),
+            Self::CombinedImageSampler => Some(vk::DescriptorType::COMBINED_IMAGE_SAMPLER),
+            Self::VertexAttributeFetch => None,
         }
     }
 
     pub fn is_ubo(self) -> bool {
-        matches!(self, Desc::UniformBuffer | Desc::UniformBufferDynamic)
+        matches!(self, Self::UniformBuffer | Self::UniformBufferDynamic)
     }
 
     pub fn is_ssbo(self) -> bool {
-        matches!(self, Desc::StorageBuffer | Desc::StorageBufferDynamic)
+        matches!(self, Self::StorageBuffer | Self::StorageBufferDynamic)
     }
 
     pub fn is_dynamic(self) -> bool {
-        matches!(self, Desc::UniformBufferDynamic | Desc::StorageBufferDynamic)
+        matches!(self, Self::UniformBufferDynamic | Self::StorageBufferDynamic)
     }
 
     pub fn is_image(self) -> bool {
-        matches!(self, Desc::StorageImage | Desc::CombinedImageSampler)
+        matches!(self, Self::StorageImage | Self::CombinedImageSampler)
     }
 
     /// `supportsStores`
     pub fn supports_stores(self) -> bool {
         matches!(
             self,
-            Desc::StorageBufferDynamic | Desc::StorageBuffer | Desc::StorageTexelBuffer | Desc::StorageImage
+            Self::StorageBufferDynamic | Self::StorageBuffer | Self::StorageTexelBuffer | Self::StorageImage
         )
     }
 
     fn key(self) -> &'static str {
         match self {
-            Desc::UniformBuffer => "ubo",
-            Desc::StorageBuffer => "ssbo",
-            Desc::UniformBufferDynamic => "ubod",
-            Desc::StorageBufferDynamic => "ssbod",
-            Desc::UniformTexelBuffer => "utb",
-            Desc::StorageTexelBuffer => "stb",
-            Desc::StorageImage => "simg",
-            Desc::CombinedImageSampler => "cis",
-            Desc::VertexAttributeFetch => "vaf",
+            Self::UniformBuffer => "ubo",
+            Self::StorageBuffer => "ssbo",
+            Self::UniformBufferDynamic => "ubod",
+            Self::StorageBufferDynamic => "ssbod",
+            Self::UniformTexelBuffer => "utb",
+            Self::StorageTexelBuffer => "stb",
+            Self::StorageImage => "simg",
+            Self::CombinedImageSampler => "cis",
+            Self::VertexAttributeFetch => "vaf",
         }
     }
 }
@@ -127,8 +127,8 @@ impl PipelineRobustnessCase {
     /// `getConstructionTypeFromRobustnessCase`
     pub fn construction_type(self) -> PipelineConstructionType {
         match self {
-            PipelineRobustnessCase::EnabledFastGpl => PipelineConstructionType::FastLinkedLibrary,
-            PipelineRobustnessCase::EnabledOptimizedGpl => PipelineConstructionType::LinkTimeOptimizedLibrary,
+            Self::EnabledFastGpl => PipelineConstructionType::FastLinkedLibrary,
+            Self::EnabledOptimizedGpl => PipelineConstructionType::LinkTimeOptimizedLibrary,
             _ => PipelineConstructionType::Monolithic,
         }
     }
@@ -136,8 +136,8 @@ impl PipelineRobustnessCase {
     /// `getGPLSuffix`
     fn suffix(self) -> &'static str {
         match self {
-            PipelineRobustnessCase::EnabledFastGpl => "_fast_gpl",
-            PipelineRobustnessCase::EnabledOptimizedGpl => "_optimized_gpl",
+            Self::EnabledFastGpl => "_fast_gpl",
+            Self::EnabledOptimizedGpl => "_optimized_gpl",
             _ => "",
         }
     }
@@ -155,17 +155,17 @@ pub enum LongVectorScalar {
 impl LongVectorScalar {
     pub fn size_bytes(self) -> u32 {
         match self {
-            LongVectorScalar::F16 => 2,
+            Self::F16 => 2,
             _ => 4,
         }
     }
 
     fn key(self) -> &'static str {
         match self {
-            LongVectorScalar::F32 => "f32",
-            LongVectorScalar::I32 => "i32",
-            LongVectorScalar::U32 => "u32",
-            LongVectorScalar::F16 => "f16",
+            Self::F32 => "f32",
+            Self::I32 => "i32",
+            Self::U32 => "u32",
+            Self::F16 => "f16",
         }
     }
 }
@@ -284,7 +284,7 @@ fn view_key(view_type: vk::ImageViewType) -> &'static str {
     }
 }
 
-/// The identity of the programs a case compiles, `shader_key` of scripts/robustness_exts_cases.py.
+/// The identity of the programs a case compiles, `shader_key` of `scripts/robustness_exts_cases.py`.
 pub fn shader_key(c: &CaseDef) -> String {
     if let Some(scalar) = c.long_vector_scalar {
         return format!(
@@ -367,7 +367,7 @@ fn format_properties3(context: &Context<'_>, format: vk::Format) -> vk::FormatPr
                 context.get_physical_device(),
                 format,
                 &mut properties,
-            )
+            );
         };
         return p;
     }
@@ -676,7 +676,7 @@ fn check_support(context: &Context<'_>, d: &CaseDef) -> Result<(), TestError> {
 /// A group under construction; cases only ever sit in the innermost level, as upstream's view and `readonly` groups.
 struct Node {
     name: String,
-    groups: Vec<Node>,
+    groups: Vec<Self>,
     cases: Vec<ExtsTestCase>,
 }
 
@@ -696,7 +696,7 @@ impl Node {
             return;
         };
         if self.groups.last().is_none_or(|g| g.name != *first) {
-            self.groups.push(Node::new(first));
+            self.groups.push(Self::new(first));
         }
         self.groups.last_mut().expect("just pushed").insert(rest, case);
     }
@@ -989,10 +989,7 @@ fn add_tests(group: &mut TestCaseGroup, robustness2: bool, pipeline_robustness: 
                                                     }
 
                                                     let mut pipeline_robustness_cases = Vec::new();
-                                                    if !pipeline_robustness {
-                                                        pipeline_robustness_cases
-                                                            .push(PipelineRobustnessCase::Disabled);
-                                                    } else {
+                                                    if pipeline_robustness {
                                                         pipeline_robustness_cases
                                                             .push(PipelineRobustnessCase::EnabledMonolithic);
                                                         if stage != Stage::Raygen && stage != Stage::Compute {
@@ -1001,6 +998,9 @@ fn add_tests(group: &mut TestCaseGroup, robustness2: bool, pipeline_robustness: 
                                                             pipeline_robustness_cases
                                                                 .push(PipelineRobustnessCase::EnabledOptimizedGpl);
                                                         }
+                                                    } else {
+                                                        pipeline_robustness_cases
+                                                            .push(PipelineRobustnessCase::Disabled);
                                                     }
 
                                                     for pipeline_robustness_case in pipeline_robustness_cases {

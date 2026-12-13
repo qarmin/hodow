@@ -30,7 +30,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_api_wrappers import CRATE_DIR, GENERATED_DIR, rust_ident, rustfmt  # noqa: E402
+from gen_api_wrappers import CRATE_DIR, GENERATED_DIR, rust_ident, rustfmt
 
 NO_REGISTRY = 3
 OUTPUT = GENERATED_DIR / "glw_core.rs"
@@ -40,11 +40,15 @@ def find_registry(explicit: Path | None) -> Path:
     candidates = [explicit] if explicit else []
     if os.environ.get("HODOW_GL_XML"):
         candidates.append(Path(os.environ["HODOW_GL_XML"]))
-    candidates += [Path(p) for p in sorted(glob.glob(str(Path.home() / ".cargo/registry/src/*/khronos_api-*/api/xml/gl.xml")))]
+    candidates += [
+        Path(p) for p in sorted(glob.glob(str(Path.home() / ".cargo/registry/src/*/khronos_api-*/api/xml/gl.xml")))
+    ]
     for path in candidates:
         if path and path.is_file():
             return path
-    print("error: no gl.xml found; pass --registry or set HODOW_GL_XML (the khronos_api crate ships one)", file=sys.stderr)
+    print(
+        "error: no gl.xml found; pass --registry or set HODOW_GL_XML (the khronos_api crate ships one)", file=sys.stderr
+    )
     raise SystemExit(NO_REGISTRY)
 
 

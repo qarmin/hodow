@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::limit_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("glsl_limits.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("glsl_limits.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("glsl_limits.glsl")
+} else {
+    ""
+};
 
 static SPV_GLSL_LIMITS_VERT_59: &[u32] = spirv_words(SPIRV_BLOB, 0, 569);
 static SPV_GLSL_LIMITS_FRAG_59: &[u32] = spirv_words(SPIRV_BLOB, 569, 937);

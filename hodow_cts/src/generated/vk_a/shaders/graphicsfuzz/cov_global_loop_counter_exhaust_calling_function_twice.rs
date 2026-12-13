@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_global_loop_counter_exhaust_calling_function_twice.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_global_loop_counter_exhaust_calling_function_twice.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_global_loop_counter_exhaust_calling_function_twice.glsl")
 } else {

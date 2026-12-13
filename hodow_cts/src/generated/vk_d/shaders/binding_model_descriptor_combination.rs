@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::descriptor_combination_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_descriptor_combination.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_descriptor_combination.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_descriptor_combination.glsl")
+} else {
+    ""
+};
 
 static SPV_DESCRIPTOR_COMBINATION_LEGACY_AND_BUFFER_COMP_INIT: &[u32] = spirv_words(SPIRV_BLOB, 0, 224);
 static SPV_DESCRIPTOR_COMBINATION_LEGACY_AND_BUFFER_COMP_ADD: &[u32] = spirv_words(SPIRV_BLOB, 224, 255);
@@ -51,4 +55,7 @@ pub static DESCRIPTOR_COMBINATION_CUSTOM_BORDER_COLOR: SharedProgram = SharedPro
     programs: BinaryCollection::new(&PROGRAMS_DESCRIPTOR_COMBINATION_CUSTOM_BORDER_COLOR),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 2] = [&DESCRIPTOR_COMBINATION_LEGACY_AND_BUFFER, &DESCRIPTOR_COMBINATION_CUSTOM_BORDER_COLOR];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 2] = [
+    &DESCRIPTOR_COMBINATION_LEGACY_AND_BUFFER,
+    &DESCRIPTOR_COMBINATION_CUSTOM_BORDER_COLOR,
+];

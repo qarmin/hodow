@@ -201,7 +201,7 @@ fn early_return() -> vk::PipelineCreateFlags {
 }
 
 fn test_cases() -> Vec<TestParams> {
-    use Validator::*;
+    use Validator::{CheckResult, ElapsedTime, PipelineMustBeNull, PipelineMustBeValid, PipelineNullAfterIndex};
     let fail = TestResult::Fail;
     let compat = TestResult::CompatibilityWarning;
     let quality = TestResult::QualityWarning;
@@ -412,7 +412,7 @@ impl TestCase for CacheControlCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if features.pipeline_creation_cache_control == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -636,15 +636,15 @@ impl TestInstance for CacheControlInstance<'_> {
         let mut base_graphics_info = vk::GraphicsPipelineCreateInfo::default();
         base_graphics_info.stage_count = 1;
         base_graphics_info.stages = stages.as_ptr();
-        base_graphics_info.vertex_input_state = &*vertex_input_state;
-        base_graphics_info.input_assembly_state = &*ia_state;
-        base_graphics_info.tessellation_state = &*tessellation_state;
-        base_graphics_info.viewport_state = &*viewport_state;
-        base_graphics_info.rasterization_state = &*rasterization_state;
-        base_graphics_info.multisample_state = &*multisample_state;
-        base_graphics_info.depth_stencil_state = &*depth_stencil_state;
-        base_graphics_info.color_blend_state = &*color_blend_state;
-        base_graphics_info.dynamic_state = &*dynamic_state;
+        base_graphics_info.vertex_input_state = &raw const *vertex_input_state;
+        base_graphics_info.input_assembly_state = &raw const *ia_state;
+        base_graphics_info.tessellation_state = &raw const *tessellation_state;
+        base_graphics_info.viewport_state = &raw const *viewport_state;
+        base_graphics_info.rasterization_state = &raw const *rasterization_state;
+        base_graphics_info.multisample_state = &raw const *multisample_state;
+        base_graphics_info.depth_stencil_state = &raw const *depth_stencil_state;
+        base_graphics_info.color_blend_state = &raw const *color_blend_state;
+        base_graphics_info.dynamic_state = &raw const *dynamic_state;
         base_graphics_info.layout = *pipeline_layout;
         base_graphics_info.render_pass = render_pass.as_ref().map_or(vk::RenderPass::null(), |r| **r);
         base_graphics_info.subpass = 0;
@@ -693,8 +693,7 @@ impl TestInstance for CacheControlInstance<'_> {
                             if !flags2_create_info[ci].flags.is_empty() {
                                 flags2_create_info[ci].next = create_infos[ci].next;
                                 create_infos[ci].flags = vk::PipelineCreateFlags::empty();
-                                create_infos[ci].next =
-                                    (&flags2_create_info[ci] as *const vk::PipelineCreateFlags2CreateInfo).cast();
+                                create_infos[ci].next = (&raw const flags2_create_info[ci]).cast();
                             }
                         }
                     }
@@ -745,10 +744,10 @@ impl TestInstance for CacheControlInstance<'_> {
             let mut pipelines: Vec<Option<Unique<'_, vk::Pipeline>>> = created
                 .iter()
                 .map(|&p| {
-                    if p != vk::Pipeline::null() {
-                        Some(Unique::new(device, p))
-                    } else {
+                    if p == vk::Pipeline::null() {
                         None
+                    } else {
+                        Some(Unique::new(device, p))
                     }
                 })
                 .collect();
@@ -760,7 +759,7 @@ impl TestInstance for CacheControlInstance<'_> {
 
             if params.cache_type == CacheType::DerivativeHandle
                 && base_pipeline.is_none()
-                && let Some(pipeline) = pipelines.iter_mut().find_map(|p| p.take())
+                && let Some(pipeline) = pipelines.iter_mut().find_map(std::option::Option::take)
             {
                 base_pipeline = Some(pipeline);
             }

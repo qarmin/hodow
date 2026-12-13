@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::multiple_clears_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_multiple_clears.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_multiple_clears.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_multiple_clears.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTIPLE_CLEARS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_MULTIPLE_CLEARS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 126);

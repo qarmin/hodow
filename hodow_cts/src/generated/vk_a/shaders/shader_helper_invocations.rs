@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_helper_invocations_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_helper_invocations.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_helper_invocations.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_helper_invocations.glsl")
+} else {
+    ""
+};
 
 static SPV_SHI_LOAD_FROM_SSBO_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 250);
 static SPV_SHI_LOAD_FROM_SSBO_FRAG_WRITE: &[u32] = spirv_words(SPIRV_BLOB, 250, 74);

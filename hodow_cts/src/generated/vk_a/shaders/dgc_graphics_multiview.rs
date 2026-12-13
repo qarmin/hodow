@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_multiview_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_graphics_multiview.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_graphics_multiview.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_graphics_multiview.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTIVIEW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_MULTIVIEW_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 196, 475);

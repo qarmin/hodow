@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 622);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,8 +26,10 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_VERTEX),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 622, 756);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1378, 776);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 622, 756);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1378, 776);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -37,14 +43,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupeqmask_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupeqmask_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_EVAL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2154, 813);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 2967, 846);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2154, 813);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2967, 846);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -58,14 +67,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupeqmask_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupeqmask_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_TESS_CONTROL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 3813, 698);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4511, 722);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 3813, 698);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4511, 722);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPEQMASK_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -98,8 +110,10 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_VERTEX),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 5855, 756);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 6611, 776);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5855, 756);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6611, 776);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -113,14 +127,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupgemask_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupgemask_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_EVAL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 7387, 813);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 8200, 846);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 7387, 813);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8200, 846);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -134,14 +151,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupgemask_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupgemask_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_TESS_CONTROL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 9046, 698);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 9744, 722);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 9046, 698);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9744, 722);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -161,7 +181,8 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGEMASK_GEOMETRY),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10466, 622);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10466, 622);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX_TEST_VERT,
@@ -174,8 +195,10 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_VERTEX),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 11088, 756);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 11844, 776);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11088, 756);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 11844, 776);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -189,14 +212,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupgtmask_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupgtmask_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_EVAL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 12620, 813);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 13433, 846);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 12620, 813);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 13433, 846);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -210,14 +236,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupgtmask_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupgtmask_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_TESS_CONTROL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 14279, 698);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 14977, 722);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 14279, 698);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14977, 722);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -237,7 +266,8 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPGTMASK_GEOMETRY),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15699, 622);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15699, 622);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX_TEST_VERT,
@@ -250,8 +280,10 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_VERTEX),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 16321, 756);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 17077, 776);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16321, 756);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 17077, 776);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -265,14 +297,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgrouplemask_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgrouplemask_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_EVAL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 17853, 813);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 18666, 846);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 17853, 813);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 18666, 846);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -286,14 +321,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgrouplemask_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgrouplemask_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_TESS_CONTROL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 19512, 698);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 20210, 722);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 19512, 698);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 20210, 722);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -313,7 +351,8 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLEMASK_GEOMETRY),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20932, 622);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20932, 622);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX_TEST_VERT,
@@ -326,8 +365,10 @@ pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_VERTEX),
 };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 21554, 756);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 22310, 776);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21554, 756);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 22310, 776);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -341,14 +382,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupltmask_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupltmask_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_EVAL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 23086, 813);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 23899, 846);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 23086, 813);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 23899, 846);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -362,14 +406,17 @@ static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_mask_var/framebuffer/subgroupltmask_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL),
-};
+pub static SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_mask_var/framebuffer/subgroupltmask_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x1;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_TESS_CONTROL),
+    };
 
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 24745, 698);
-static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 25443, 722);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 24745, 698);
+static SPV_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 25443, 722);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_FRAMEBUFFER_SUBGROUPLTMASK_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -540,11 +587,12 @@ static PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_EVAL: [Prog
     },
 ];
 
-pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_tess_eval",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;own=1;rescomps=4;builtin=invocation",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_EVAL),
-};
+pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_tess_eval",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;own=1;rescomps=4;builtin=invocation",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_EVAL),
+    };
 
 static PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -569,11 +617,12 @@ static PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL: [P
     },
 ];
 
-pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_tess_control",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;own=1;rescomps=4;builtin=invocation",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL),
-};
+pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_tess_control",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;own=1;rescomps=4;builtin=invocation",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_TESS_CONTROL),
+    };
 
 static PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -593,8 +642,9 @@ static PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY: [Progr
     },
 ];
 
-pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_geometry",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;own=1;rescomps=4;builtin=invocation",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY),
-};
+pub static SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/builtin_var/framebuffer/subgroupinvocationid_geometry",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;own=1;rescomps=4;builtin=invocation",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_FRAMEBUFFER_SUBGROUPINVOCATIONID_GEOMETRY),
+    };

@@ -171,18 +171,18 @@ impl TestInstance for SparseQueueBindTestInstance<'_> {
         }
 
         // Prepare submission: bind sparse
-        if !params.empty_submission {
-            queue_submissions.push(QueueSubmission::Sparse {
-                queue: sparse_queue,
-                wait_semaphores: wait_semaphores.clone(),
-                signal_semaphores: signal_semaphores.clone(),
-            });
-        } else {
+        if params.empty_submission {
             // an unused submission, won't be used in a call to vkQueueBindSparse
             queue_submissions.push(QueueSubmission::Sparse {
                 queue: sparse_queue,
                 wait_semaphores: Vec::new(),
                 signal_semaphores: Vec::new(),
+            });
+        } else {
+            queue_submissions.push(QueueSubmission::Sparse {
+                queue: sparse_queue,
+                wait_semaphores: wait_semaphores.clone(),
+                signal_semaphores: signal_semaphores.clone(),
             });
         }
 

@@ -191,7 +191,7 @@ static OUT: Mutex<()> = Mutex::new(());
 
 pub fn send(msg: &Msg) {
     let line = serde_json::to_string(msg).expect("protocol message serializes");
-    let _guard = OUT.lock().unwrap_or_else(|e| e.into_inner());
+    let _guard = OUT.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut out = std::io::stdout().lock();
     let _ = writeln!(out, "{PREFIX}{line}");
     let _ = out.flush();
@@ -210,7 +210,7 @@ pub struct Beater {
 impl Beater {
     pub fn new() -> Self {
         Self {
-            last: Instant::now() - Duration::from_secs(1),
+            last: Instant::now().checked_sub(Duration::from_secs(1)).unwrap(),
             work: 0,
         }
     }

@@ -163,7 +163,7 @@ impl AttributePack {
     }
 
     /// `AttributePack::render`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn render(
         &mut self,
         ctx: &mut dyn Context,

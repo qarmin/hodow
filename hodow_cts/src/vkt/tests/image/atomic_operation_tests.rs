@@ -201,7 +201,7 @@ impl TestCase for BinaryAtomicCase {
     }
 }
 
-/// `StorageTexelBufferAtomic32BitIndexCase`; the shader comes from shaders/manifest/image_atomic_texel_buffer_index.toml
+/// `StorageTexelBufferAtomic32BitIndexCase`; the shader comes from `shaders/manifest/image_atomic_texel_buffer_index.toml`
 #[derive(Clone, Copy)]
 pub struct StorageTexelBufferAtomic32BitIndexCase {
     pub name: &'static str,

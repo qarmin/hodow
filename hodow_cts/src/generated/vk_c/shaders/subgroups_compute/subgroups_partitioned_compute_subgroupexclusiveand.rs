@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_compute_subgroupexclusiveand.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_partitioned_compute_subgroupexclusiveand.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_compute_subgroupexclusiveand.glsl")
 } else {
@@ -26,11 +28,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 2928),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 2928),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_int8_t_requiredsubgroupsize",
@@ -51,11 +54,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 2928, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 2928, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i8vec2_requiredsubgroupsize",
@@ -76,11 +80,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 5912, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 5912, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i8vec3_requiredsubgroupsize",
@@ -101,11 +106,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 8896, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 8896, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i8vec4_requiredsubgroupsize",
@@ -126,16 +132,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T: SubgroupCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 11880, 3232),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 11880, 3232),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_int8_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=i8;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10023, 1924);
@@ -151,11 +160,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 15112, 2947),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 15112, 2947),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uint8_t_requiredsubgroupsize",
@@ -176,11 +186,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 18059, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 18059, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u8vec2_requiredsubgroupsize",
@@ -201,11 +212,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 21043, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 21043, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u8vec3_requiredsubgroupsize",
@@ -226,11 +238,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 24027, 2984),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 24027, 2984),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u8vec4_requiredsubgroupsize",
@@ -251,16 +264,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 27011, 3251),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 27011, 3251),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint8_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=u8;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 19946, 1937);
@@ -276,11 +292,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 30262, 2948),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 30262, 2948),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_int16_t_requiredsubgroupsize",
@@ -301,11 +318,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 33210, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 33210, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i16vec2_requiredsubgroupsize",
@@ -326,11 +344,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 36214, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 36214, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i16vec3_requiredsubgroupsize",
@@ -351,11 +370,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 39218, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 39218, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i16vec4_requiredsubgroupsize",
@@ -376,16 +396,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 42222, 3252),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 42222, 3252),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_int16_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=i16;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 29934, 1917);
@@ -401,16 +424,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 45474, 2967),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 45474, 2967),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uint16_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=u16;comps=1;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 31851, 1978);
@@ -426,11 +452,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 48441, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 48441, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u16vec2_requiredsubgroupsize",
@@ -451,11 +478,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 51445, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 51445, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u16vec3_requiredsubgroupsize",
@@ -476,11 +504,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 54449, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 54449, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u16vec4_requiredsubgroupsize",
@@ -488,7 +517,8 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_REQUIREDSUBGROUPS
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U16VEC4_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 37800, 2022);
+static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 37800, 2022);
 static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_COMP,
@@ -501,17 +531,21 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T: SubgroupCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 57453, 3271),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 57453, 3271),
+    }];
 
-pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint16_t_requiredsubgroupsize",
-    spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint16_t_requiredsubgroupsize",
+        spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 39822, 1880);
 static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT: [ProgramBinary; 1] = [ProgramBinary {
@@ -526,11 +560,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 60724, 2808),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 60724, 2808),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_int_requiredsubgroupsize",
@@ -551,11 +586,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 63532, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 63532, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_ivec2_requiredsubgroupsize",
@@ -576,11 +612,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 66434, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 66434, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_ivec3_requiredsubgroupsize",
@@ -601,11 +638,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 69336, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 69336, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_IVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_ivec4_requiredsubgroupsize",
@@ -626,16 +664,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 72238, 3112),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 72238, 3112),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_int_requiredsubgroupsize",
     spec: "feature=partitioned;type=i32;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 49541, 1860);
@@ -651,11 +692,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 75350, 2827),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 75350, 2827),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uint_requiredsubgroupsize",
@@ -676,11 +718,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 78177, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 78177, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uvec2_requiredsubgroupsize",
@@ -701,11 +744,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 81079, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 81079, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uvec3_requiredsubgroupsize",
@@ -726,11 +770,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 83981, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 83981, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uvec4_requiredsubgroupsize",
@@ -751,16 +796,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 86883, 3131),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 86883, 3131),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint_requiredsubgroupsize",
     spec: "feature=partitioned;type=u32;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 59160, 1936);
@@ -776,11 +824,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 90014, 2948),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 90014, 2948),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_int64_t_requiredsubgroupsize",
@@ -801,11 +850,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 92962, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 92962, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i64vec2_requiredsubgroupsize",
@@ -826,11 +876,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 95966, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 95966, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i64vec3_requiredsubgroupsize",
@@ -851,11 +902,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 98970, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 98970, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_I64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_i64vec4_requiredsubgroupsize",
@@ -876,16 +928,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 101974, 3252),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 101974, 3252),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_int64_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=i64;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 69143, 1916);
@@ -901,16 +956,19 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 105226, 2967),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 105226, 2967),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_uint64_t_requiredsubgroupsize",
     spec: "feature=partitioned;type=u64;comps=1;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_UINT64_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 71059, 1977);
@@ -926,11 +984,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 108193, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 108193, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u64vec2_requiredsubgroupsize",
@@ -951,11 +1010,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 111197, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 111197, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u64vec3_requiredsubgroupsize",
@@ -976,11 +1036,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 114201, 3004),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 114201, 3004),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_u64vec4_requiredsubgroupsize",
@@ -988,7 +1049,8 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_REQUIREDSUBGROUPS
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_U64VEC4_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 77005, 2021);
+static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 77005, 2021);
 static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_COMP,
@@ -1001,17 +1063,21 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T: SubgroupCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 117205, 3271),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 117205, 3271),
+    }];
 
-pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint64_t_requiredsubgroupsize",
-    spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_uint64_t_requiredsubgroupsize",
+        spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 79026, 1925);
 static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL: [ProgramBinary; 1] = [ProgramBinary {
@@ -1026,11 +1092,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 120476, 2827),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 120476, 2827),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_bool_requiredsubgroupsize",
@@ -1051,11 +1118,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 123303, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 123303, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_bvec2_requiredsubgroupsize",
@@ -1076,11 +1144,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 126205, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 126205, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_bvec3_requiredsubgroupsize",
@@ -1101,11 +1170,12 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 129107, 2902),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 129107, 2902),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_BVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_bvec4_requiredsubgroupsize",
@@ -1126,14 +1196,17 @@ pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL),
 };
 
-static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 132009, 3131),
-}];
+static PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 132009, 3131),
+    }];
 
 pub static SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/partitioned/compute/subgroupexclusiveand_vec8_bool_requiredsubgroupsize",
     spec: "feature=partitioned;type=b32;comps=8;rss=1;check=0xffffff;req=;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_PARTITIONED_COMPUTE_SUBGROUPEXCLUSIVEAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE,
+    ),
 };

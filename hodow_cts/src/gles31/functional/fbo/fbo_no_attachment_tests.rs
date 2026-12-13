@@ -63,10 +63,10 @@ unsafe fn draw_quad(gl: &glw::Functions) {
     // SAFETY: the caller has a current program; every object created here is deleted
     // again below.
     unsafe {
-        gl.gen_vertex_arrays(1, &mut vertex_array);
+        gl.gen_vertex_arrays(1, &raw mut vertex_array);
         gl.bind_vertex_array(vertex_array);
 
-        gl.gen_buffers(1, &mut vertex_buffer);
+        gl.gen_buffers(1, &raw mut vertex_buffer);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, vertex_buffer);
         gl.buffer_data(
             glw::GL_ARRAY_BUFFER,
@@ -90,8 +90,8 @@ unsafe fn draw_quad(gl: &glw::Functions) {
         gl.disable_vertex_attrib_array(0);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
         gl.bind_vertex_array(0);
-        gl.delete_buffers(1, &vertex_buffer);
-        gl.delete_vertex_arrays(1, &vertex_array);
+        gl.delete_buffers(1, &raw const vertex_buffer);
+        gl.delete_vertex_arrays(1, &raw const vertex_array);
     }
 }
 
@@ -145,7 +145,7 @@ fn check_framebuffer_size(context: &Context, framebuffer: GLuint, size: IVec2) -
         }
 
         // Render
-        gl.gen_queries(1, &mut query);
+        gl.gen_queries(1, &raw mut query);
 
         for (x, y, result) in [
             (size.x() - 1, size.y() - 1, &mut inside_passed),
@@ -159,7 +159,7 @@ fn check_framebuffer_size(context: &Context, framebuffer: GLuint, size: IVec2) -
             gl.get_query_objectuiv(query, glw::GL_QUERY_RESULT, result);
         }
 
-        gl.delete_queries(1, &query);
+        gl.delete_queries(1, &raw const query);
     }
 
     expect_no_error(gl, "Query failed")?;
@@ -208,15 +208,15 @@ fn check_framebuffer_renderable(context: &Context, framebuffer: GLuint, size: IV
         }
 
         // Render
-        gl.gen_queries(1, &mut query);
+        gl.gen_queries(1, &raw mut query);
         gl.begin_query(glw::GL_ANY_SAMPLES_PASSED, query);
         draw_quad(gl);
         gl.end_query(glw::GL_ANY_SAMPLES_PASSED);
 
         // Read
         let mut passed: GLuint = 0;
-        gl.get_query_objectuiv(query, glw::GL_QUERY_RESULT, &mut passed);
-        gl.delete_queries(1, &query);
+        gl.get_query_objectuiv(query, glw::GL_QUERY_RESULT, &raw mut passed);
+        gl.delete_queries(1, &raw const query);
         passed
     };
 
@@ -243,7 +243,7 @@ impl TestCase for FramebufferCompletenessCase {
         // SAFETY: one framebuffer, created and deleted here, with no attachments by
         // construction - the state under test.
         unsafe {
-            gl.gen_framebuffers(1, &mut framebuffer);
+            gl.gen_framebuffers(1, &raw mut framebuffer);
             gl.bind_framebuffer(glw::GL_DRAW_FRAMEBUFFER, framebuffer);
 
             results.check(
@@ -269,7 +269,7 @@ impl TestCase for FramebufferCompletenessCase {
                 "Framebuffer was incorrectly reported as complete when it only had a height",
             );
 
-            gl.delete_framebuffers(1, &framebuffer);
+            gl.delete_framebuffers(1, &raw const framebuffer);
         }
 
         Ok(results.to_status())
@@ -292,7 +292,7 @@ impl SizeCase {
 
         let mut maximum: GLint = 0;
         // SAFETY: an integer state query writing one integer.
-        unsafe { gl.get_integerv(maximum_pname, &mut maximum) };
+        unsafe { gl.get_integerv(maximum_pname, &raw mut maximum) };
         maximum
     }
 }
@@ -313,7 +313,7 @@ impl TestCase for SizeCase {
             // SAFETY: a framebuffer this case owns, given default width/height/samples
             // and nothing else.
             let status = unsafe {
-                gl.gen_framebuffers(1, &mut framebuffer);
+                gl.gen_framebuffers(1, &raw mut framebuffer);
                 gl.bind_framebuffer(glw::GL_DRAW_FRAMEBUFFER, framebuffer);
                 gl.framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_WIDTH, width);
                 gl.framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_HEIGHT, height);
@@ -327,7 +327,7 @@ impl TestCase for SizeCase {
             }
 
             // SAFETY: deleting the framebuffer created immediately above.
-            unsafe { gl.delete_framebuffers(1, &framebuffer) };
+            unsafe { gl.delete_framebuffers(1, &raw const framebuffer) };
             framebuffer = 0;
 
             if status == glw::GL_FRAMEBUFFER_UNSUPPORTED {
@@ -352,7 +352,7 @@ impl TestCase for SizeCase {
             && check_framebuffer_size(context, framebuffer, size)?;
 
         // SAFETY: deleting this case's own framebuffer.
-        unsafe { gl.delete_framebuffers(1, &framebuffer) };
+        unsafe { gl.delete_framebuffers(1, &raw const framebuffer) };
 
         if ok {
             Ok(TestStatus::pass("Pass"))
@@ -383,7 +383,7 @@ impl TestCase for AttachmentInteractionCase {
         // to one size and an attachment of a different size is added, so that what the
         // two checks below see says which of the two won.
         unsafe {
-            gl.gen_framebuffers(1, &mut framebuffer);
+            gl.gen_framebuffers(1, &raw mut framebuffer);
             gl.bind_framebuffer(glw::GL_DRAW_FRAMEBUFFER, framebuffer);
             gl.framebuffer_parameteri(
                 glw::GL_DRAW_FRAMEBUFFER,
@@ -401,7 +401,7 @@ impl TestCase for AttachmentInteractionCase {
                 self.default_spec.samples,
             );
 
-            gl.gen_renderbuffers(1, &mut renderbuffer);
+            gl.gen_renderbuffers(1, &raw mut renderbuffer);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             gl.renderbuffer_storage_multisample(
                 glw::GL_RENDERBUFFER,
@@ -424,8 +424,8 @@ impl TestCase for AttachmentInteractionCase {
 
         // SAFETY: deleting this case's own objects.
         unsafe {
-            gl.delete_renderbuffers(1, &renderbuffer);
-            gl.delete_framebuffers(1, &framebuffer);
+            gl.delete_renderbuffers(1, &raw const renderbuffer);
+            gl.delete_framebuffers(1, &raw const framebuffer);
         }
 
         if ok {

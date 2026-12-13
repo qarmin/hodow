@@ -60,7 +60,7 @@ fn get_elem_count(img_size: [u32; 3]) -> u32 {
     img_size[0] * img_size[1] * img_size[2]
 }
 
-/// `calculateBufferSize` - the format is R32_UINT.
+/// `calculateBufferSize` - the format is `R32_UINT`.
 fn calculate_buffer_size(img_size: [u32; 3]) -> u32 {
     get_elem_count(img_size) * 4
 }
@@ -263,11 +263,11 @@ impl TestInstance for MultisampledImageSparseResidencyInstance<'_> {
             ));
         }
 
-        assert!(sparse_mem_requirements.size % sparse_mem_requirements.alignment == 0);
+        assert_eq!(sparse_mem_requirements.size % sparse_mem_requirements.alignment, 0);
 
         // Get sparse image memory requirements
         let sparse_image_memory_requirements = unsafe { device.get_image_sparse_memory_requirements(*ms_sparse_image) };
-        assert!(sparse_image_memory_requirements.len() == 1);
+        assert_eq!(sparse_image_memory_requirements.len(), 1);
 
         let img_granularity = sparse_image_memory_requirements[0].format_properties.image_granularity;
         let plane_extent = get_plane_extent(&format_description, image_sparse_info.extent, 0, 0);
@@ -494,7 +494,7 @@ impl TestInstance for MultisampledImageSparseResidencyInstance<'_> {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &init_one_value,
                 &[image_srr()],
-            )
+            );
         };
 
         // Pre read barrier
@@ -535,7 +535,7 @@ impl TestInstance for MultisampledImageSparseResidencyInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         // Dispatch
@@ -576,7 +576,7 @@ impl TestInstance for MultisampledImageSparseResidencyInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 result_buffer.get(),
                 &cpy_info,
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;

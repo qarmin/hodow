@@ -157,7 +157,9 @@ def main() -> int:
     ]
     for name, stage, source in programs:
         (SRC_DIR / f"{case_name}_{name}.{stage}").write_text(source)
-        lines.append(f'    {{ name = "{name}", template = "renderpass/generated/{case_name}_{name}.{stage}", stage = "{stage}" }},')
+        lines.append(
+            f'    {{ name = "{name}", template = "renderpass/generated/{case_name}_{name}.{stage}", stage = "{stage}" }},'
+        )
     lines += ["]", ""]
 
     MANIFEST.write_text("\n".join(lines))

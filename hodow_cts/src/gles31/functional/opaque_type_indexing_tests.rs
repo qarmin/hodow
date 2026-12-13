@@ -100,7 +100,7 @@ fn check_ext(context: &Context, ext: &str) -> Result<(), TestError> {
 fn get_integer(gl: &glw::Functions, pname: u32) -> Result<i32, TestError> {
     let mut value = 0;
     // SAFETY: every pname passed here is a single-integer query.
-    unsafe { gl.get_integerv(pname, &mut value) };
+    unsafe { gl.get_integerv(pname, &raw mut value) };
     glu::expect_no_error(gl, "glGetIntegerv()")?;
     Ok(value)
 }
@@ -196,7 +196,11 @@ const SAMPLER_TYPES: [DataType; 19] = [
 ];
 
 fn texture_type_of(sampler_type: DataType) -> TextureType {
-    use DataType::*;
+    use DataType::{
+        IntSampler2D, IntSampler2DArray, IntSampler3D, IntSamplerCube, IntSamplerCubeArray, Sampler2D, Sampler2DArray,
+        Sampler2DArrayShadow, Sampler2DShadow, Sampler3D, SamplerCube, SamplerCubeArray, SamplerCubeArrayShadow,
+        SamplerCubeShadow, UintSampler2D, UintSampler2DArray, UintSampler3D, UintSamplerCube, UintSamplerCubeArray,
+    };
     match sampler_type {
         Sampler2D | IntSampler2D | UintSampler2D | Sampler2DShadow => TextureType::D2,
         SamplerCube | IntSamplerCube | UintSamplerCube | SamplerCubeShadow => TextureType::Cube,
@@ -220,7 +224,12 @@ fn is_shadow_sampler(sampler_type: DataType) -> bool {
 }
 
 fn sampler_output_type(sampler_type: DataType) -> DataType {
-    use DataType::*;
+    use DataType::{
+        Float, FloatVec4, IntSampler2D, IntSampler2DArray, IntSampler3D, IntSamplerCube, IntSamplerCubeArray, IntVec4,
+        Sampler2D, Sampler2DArray, Sampler2DArrayShadow, Sampler2DShadow, Sampler3D, SamplerCube, SamplerCubeArray,
+        SamplerCubeArrayShadow, SamplerCubeShadow, UintSampler2D, UintSampler2DArray, UintSampler3D, UintSamplerCube,
+        UintSamplerCubeArray, UintVec4,
+    };
     match sampler_type {
         Sampler2D | SamplerCube | Sampler2DArray | Sampler3D | SamplerCubeArray => FloatVec4,
         Sampler2DShadow | SamplerCubeShadow | Sampler2DArrayShadow | SamplerCubeArrayShadow => Float,

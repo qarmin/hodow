@@ -54,7 +54,7 @@ fn buffer_data(case: &mut ApiCase<'_>) {
     let mut buffer: GLuint = 0;
     // SAFETY: one name asked for, one GLuint of room; deleted at the end.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
     }
 
@@ -82,7 +82,7 @@ fn buffer_data(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
 }
 
 fn buffer_sub_data(case: &mut ApiCase<'_>) {
@@ -90,7 +90,7 @@ fn buffer_sub_data(case: &mut ApiCase<'_>) {
     let mut buffer: GLuint = 0;
     // SAFETY: the 10-byte store is left uninitialised on purpose, as upstream does.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
         gl.buffer_data(glw::GL_ARRAY_BUFFER, 10, std::ptr::null(), glw::GL_STREAM_DRAW);
     }
@@ -122,7 +122,7 @@ fn buffer_sub_data(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
 }
 
 fn buffer_sub_data_size_offset(case: &mut ApiCase<'_>) {
@@ -130,7 +130,7 @@ fn buffer_sub_data_size_offset(case: &mut ApiCase<'_>) {
     let mut buffer: GLuint = 0;
     // SAFETY: as in `buffer_sub_data`.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
         gl.buffer_data(glw::GL_ARRAY_BUFFER, 10, std::ptr::null(), glw::GL_STREAM_DRAW);
     }
@@ -155,7 +155,7 @@ fn buffer_sub_data_size_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
 }
 
 fn clear(case: &mut ApiCase<'_>) {
@@ -190,7 +190,7 @@ fn read_pixels(case: &mut ApiCase<'_>) {
             glw::GL_LUMINANCE_ALPHA,
             glw::GL_UNSIGNED_SHORT_4_4_4_4,
             ubyte_data.as_mut_ptr().cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -236,7 +236,7 @@ fn read_pixels(case: &mut ApiCase<'_>) {
     // SAFETY: the framebuffer is this case's own and is left with no attachment on
     // purpose, which is what makes it incomplete.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
         gl.read_pixels(
@@ -253,7 +253,7 @@ fn read_pixels(case: &mut ApiCase<'_>) {
 
     // SAFETY: the name is this case's own. Note upstream leaves it *bound* here and
     // relies on `glu::resetState` to undo that, which `reset_state_es` also does.
-    unsafe { gl.delete_framebuffers(1, &fbo) };
+    unsafe { gl.delete_framebuffers(1, &raw const fbo) };
 }
 
 fn read_pixels_format_mismatch(case: &mut ApiCase<'_>) {
@@ -347,8 +347,8 @@ fn read_pixels_format_mismatch(case: &mut ApiCase<'_>) {
         case.expect_error(glw::GL_NO_ERROR);
         let mut read_format: GLint = 0;
         let mut read_type: GLint = 0;
-        gl.get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_FORMAT, &mut read_format);
-        gl.get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_TYPE, &mut read_type);
+        gl.get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_FORMAT, &raw mut read_format);
+        gl.get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_TYPE, &raw mut read_type);
         gl.read_pixels(
             0,
             0,
@@ -372,7 +372,7 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own and every texture is left with unspecified
     // contents on purpose, which is what upstream's null pointer asks for.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -385,7 +385,7 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -493,7 +493,7 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
 
     // SAFETY: the renderbuffer is this case's own; both queries write one integer.
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
         gl.renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 4, glw::GL_RGBA8, 32, 32);
         gl.framebuffer_renderbuffer(
@@ -503,10 +503,10 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
             rbo,
         );
 
-        gl.get_integerv(glw::GL_READ_FRAMEBUFFER_BINDING, &mut binding);
+        gl.get_integerv(glw::GL_READ_FRAMEBUFFER_BINDING, &raw mut binding);
         log::info!("// GL_READ_FRAMEBUFFER_BINDING: {binding}");
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
-        gl.get_integerv(glw::GL_SAMPLE_BUFFERS, &mut sample_buffers);
+        gl.get_integerv(glw::GL_SAMPLE_BUFFERS, &raw mut sample_buffers);
         log::info!("// GL_SAMPLE_BUFFERS: {sample_buffers}");
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -528,7 +528,7 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 ubyte_data.as_mut_ptr().cast(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_OPERATION);
     }
@@ -538,9 +538,9 @@ fn read_pixels_fbo_format_mismatch(case: &mut ApiCase<'_>) {
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
         gl.bind_texture(glw::GL_TEXTURE_2D, 0);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
-        gl.delete_textures(1, &texture);
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_framebuffers(1, &raw const fbo);
+        gl.delete_textures(1, &raw const texture);
+        gl.delete_renderbuffers(1, &raw const rbo);
     }
 }
 
@@ -551,11 +551,11 @@ fn bind_buffer_range(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own and both stores are left uninitialised on
     // purpose, as upstream does.
     unsafe {
-        gl.gen_buffers(1, &mut buf_u);
+        gl.gen_buffers(1, &raw mut buf_u);
         gl.bind_buffer(glw::GL_UNIFORM_BUFFER, buf_u);
         gl.buffer_data(glw::GL_UNIFORM_BUFFER, 16, std::ptr::null(), glw::GL_STREAM_DRAW);
 
-        gl.gen_buffers(1, &mut buf_tf);
+        gl.gen_buffers(1, &raw mut buf_tf);
         gl.bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf_tf);
         gl.buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -574,7 +574,7 @@ fn bind_buffer_range(case: &mut ApiCase<'_>) {
     let mut max_tf_size: GLint = 0;
     // SAFETY: one integer of output, then an out-of-range index on purpose.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &mut max_tf_size);
+        gl.get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &raw mut max_tf_size);
         gl.bind_buffer_range(glw::GL_TRANSFORM_FEEDBACK_BUFFER, max_tf_size as GLuint, buf_tf, 0, 4);
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -583,7 +583,7 @@ fn bind_buffer_range(case: &mut ApiCase<'_>) {
     let mut max_u_size: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_u_size);
+        gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &raw mut max_u_size);
         gl.bind_buffer_range(glw::GL_UNIFORM_BUFFER, max_u_size as GLuint, buf_u, 0, 4);
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -611,7 +611,7 @@ fn bind_buffer_range(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if target is GL_UNIFORM_BUFFER and offset is not a multiple of GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT.");
     let mut alignment: GLint = 0;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &mut alignment) };
+    unsafe { gl.get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &raw mut alignment) };
 
     if alignment > 1 {
         // SAFETY: as above.
@@ -621,8 +621,8 @@ fn bind_buffer_range(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf_u);
-        gl.delete_buffers(1, &buf_tf);
+        gl.delete_buffers(1, &raw const buf_u);
+        gl.delete_buffers(1, &raw const buf_tf);
     }
 }
 
@@ -632,11 +632,11 @@ fn bind_buffer_base(case: &mut ApiCase<'_>) {
     let mut buf_tf: GLuint = 0;
     // SAFETY: as in `bind_buffer_range`.
     unsafe {
-        gl.gen_buffers(1, &mut buf_u);
+        gl.gen_buffers(1, &raw mut buf_u);
         gl.bind_buffer(glw::GL_UNIFORM_BUFFER, buf_u);
         gl.buffer_data(glw::GL_UNIFORM_BUFFER, 16, std::ptr::null(), glw::GL_STREAM_DRAW);
 
-        gl.gen_buffers(1, &mut buf_tf);
+        gl.gen_buffers(1, &raw mut buf_tf);
         gl.bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf_tf);
         gl.buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -660,7 +660,7 @@ fn bind_buffer_base(case: &mut ApiCase<'_>) {
     let mut max_u_size: GLint = 0;
     // SAFETY: one integer of output, then an out-of-range index on purpose.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_u_size);
+        gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &raw mut max_u_size);
         gl.bind_buffer_base(glw::GL_UNIFORM_BUFFER, max_u_size as GLuint, buf_u);
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -669,15 +669,15 @@ fn bind_buffer_base(case: &mut ApiCase<'_>) {
     let mut max_tf_size: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &mut max_tf_size);
+        gl.get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &raw mut max_tf_size);
         gl.bind_buffer_base(glw::GL_TRANSFORM_FEEDBACK_BUFFER, max_tf_size as GLuint, buf_tf);
     }
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf_u);
-        gl.delete_buffers(1, &buf_tf);
+        gl.delete_buffers(1, &raw const buf_u);
+        gl.delete_buffers(1, &raw const buf_tf);
     }
 }
 
@@ -695,7 +695,7 @@ fn setup_clear_buffer_fbo(
     // SAFETY: both names are this case's own; the texture is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -708,7 +708,7 @@ fn setup_clear_buffer_fbo(
             type_,
             std::ptr::null(),
         );
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -743,7 +743,7 @@ fn clear_bufferiv(case: &mut ApiCase<'_>) {
     let mut max_draw_buffers: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
         gl.clear_bufferiv(glw::GL_COLOR, max_draw_buffers, data.as_ptr());
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -764,8 +764,8 @@ fn clear_bufferiv(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_framebuffers(1, &fbo);
-        gl.delete_textures(1, &texture);
+        gl.delete_framebuffers(1, &raw const fbo);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -789,7 +789,7 @@ fn clear_bufferuiv(case: &mut ApiCase<'_>) {
     let mut max_draw_buffers: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
         gl.clear_bufferuiv(glw::GL_COLOR, max_draw_buffers, data.as_ptr());
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -807,8 +807,8 @@ fn clear_bufferuiv(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_framebuffers(1, &fbo);
-        gl.delete_textures(1, &texture);
+        gl.delete_framebuffers(1, &raw const fbo);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -832,7 +832,7 @@ fn clear_bufferfv(case: &mut ApiCase<'_>) {
     let mut max_draw_buffers: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+        gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
         gl.clear_bufferfv(glw::GL_COLOR, max_draw_buffers, data.as_ptr());
     }
     case.expect_error(glw::GL_INVALID_VALUE);
@@ -853,8 +853,8 @@ fn clear_bufferfv(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_framebuffers(1, &fbo);
-        gl.delete_textures(1, &texture);
+        gl.delete_framebuffers(1, &raw const fbo);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -999,7 +999,7 @@ fn draw_buffers(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     let mut max_draw_buffers: GLint = 0;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers) };
+    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers) };
     let mut values = vec![0u32; max_draw_buffers as usize + 1];
     values[0] = glw::GL_NONE;
     values[1] = glw::GL_BACK;
@@ -1009,7 +1009,7 @@ fn draw_buffers(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own; the texture is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -1022,7 +1022,7 @@ fn draw_buffers(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -1079,8 +1079,8 @@ fn draw_buffers(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_textures(1, &texture);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_textures(1, &raw const texture);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -1091,7 +1091,7 @@ fn flush_mapped_buffer_range(case: &mut ApiCase<'_>) {
 
     // SAFETY: the 32-byte upload reads from a 128-byte array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         gl.buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_STATIC_READ);
         gl.map_buffer_range(
@@ -1142,7 +1142,7 @@ fn flush_mapped_buffer_range(case: &mut ApiCase<'_>) {
     // SAFETY: the name is this case's own.
     unsafe {
         gl.unmap_buffer(glw::GL_ARRAY_BUFFER);
-        gl.delete_buffers(1, &buf);
+        gl.delete_buffers(1, &raw const buf);
     }
 }
 
@@ -1153,7 +1153,7 @@ fn map_buffer_range(case: &mut ApiCase<'_>) {
 
     // SAFETY: the 32-byte upload reads from a 128-byte array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         gl.buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_DYNAMIC_COPY);
     }
@@ -1260,7 +1260,7 @@ fn map_buffer_range(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn read_buffer(case: &mut ApiCase<'_>) {
@@ -1272,8 +1272,8 @@ fn read_buffer(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own; the texture is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_color_attachments);
-        gl.gen_textures(1, &mut texture);
+        gl.get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_color_attachments);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -1286,7 +1286,7 @@ fn read_buffer(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -1360,8 +1360,8 @@ fn read_buffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_textures(1, &texture);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_textures(1, &raw const texture);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -1372,7 +1372,7 @@ fn unmap_buffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: the 32-byte upload reads from a 128-byte array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         gl.buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_DYNAMIC_COPY);
     }
@@ -1384,7 +1384,7 @@ fn unmap_buffer(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 // Framebuffer Objects
@@ -1464,9 +1464,9 @@ fn framebuffer_renderbuffer(case: &mut ApiCase<'_>) {
     let mut rbo: GLuint = 0;
     // SAFETY: both names are this case's own and are deleted at the end.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
     }
 
     case.section("GL_INVALID_ENUM is generated if target is not one of the accepted tokens.");
@@ -1491,7 +1491,7 @@ fn framebuffer_renderbuffer(case: &mut ApiCase<'_>) {
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_RENDERBUFFER,
             BAD_NAME,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -1505,8 +1505,8 @@ fn framebuffer_renderbuffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_renderbuffers(1, &rbo);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -1523,11 +1523,11 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own; both textures are left without storage,
     // exactly as upstream leaves them.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
-        gl.gen_textures(1, &mut tex2d);
+        gl.gen_textures(1, &raw mut tex2d);
         gl.bind_texture(glw::GL_TEXTURE_2D, tex2d);
-        gl.gen_textures(1, &mut tex_cube);
+        gl.gen_textures(1, &raw mut tex_cube);
         gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, tex_cube);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -1551,7 +1551,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             glw::GL_TEXTURE_2D,
             tex2d,
             -1,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
     let mut max_size = de_log2_floor32(case.get_int(glw::GL_MAX_TEXTURE_SIZE)) + 1;
@@ -1563,7 +1563,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             glw::GL_TEXTURE_2D,
             tex2d,
             max_size,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
     max_size = de_log2_floor32(case.get_int(glw::GL_MAX_CUBE_MAP_TEXTURE_SIZE)) + 1;
@@ -1575,7 +1575,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             glw::GL_TEXTURE_CUBE_MAP_POSITIVE_X,
             tex_cube,
             max_size,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1590,7 +1590,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             glw::GL_TEXTURE_2D,
             BAD_NAME,
             0,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -1606,7 +1606,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             0,
         );
         case.expect_error(glw::GL_INVALID_OPERATION);
-        gl.delete_textures(1, &tex2d);
+        gl.delete_textures(1, &raw const tex2d);
 
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -1616,7 +1616,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
             0,
         );
         case.expect_error(glw::GL_INVALID_OPERATION);
-        gl.delete_textures(1, &tex_cube);
+        gl.delete_textures(1, &raw const tex_cube);
     }
 
     case.section("GL_INVALID_OPERATION is generated if zero is bound to target.");
@@ -1628,7 +1628,7 @@ fn framebuffer_texture2d(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_framebuffers(1, &fbo) };
+    unsafe { gl.delete_framebuffers(1, &raw const fbo) };
 }
 
 fn renderbuffer_storage(case: &mut ApiCase<'_>) {
@@ -1637,7 +1637,7 @@ fn renderbuffer_storage(case: &mut ApiCase<'_>) {
 
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
     }
 
@@ -1692,7 +1692,7 @@ fn renderbuffer_storage(case: &mut ApiCase<'_>) {
     let mut max_size: GLint = 0;
     // SAFETY: one integer of output, then a size past the limit on purpose.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &mut max_size);
+        gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &raw mut max_size);
         gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA4, 1, max_size + 1);
         case.expect_error(glw::GL_INVALID_VALUE);
         gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA4, max_size + 1, 1);
@@ -1702,7 +1702,7 @@ fn renderbuffer_storage(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_renderbuffers(1, &rbo) };
+    unsafe { gl.delete_renderbuffers(1, &raw const rbo) };
 }
 
 fn blit_framebuffer(case: &mut ApiCase<'_>) {
@@ -2086,10 +2086,10 @@ fn framebuffer_texture_layer(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own; each texture is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
-        gl.gen_textures(1, &mut tex3d);
-        gl.gen_textures(1, &mut tex2d_array);
-        gl.gen_textures(1, &mut tex2d);
+        gl.gen_framebuffers(1, &raw mut fbo);
+        gl.gen_textures(1, &raw mut tex3d);
+        gl.gen_textures(1, &raw mut tex2d_array);
+        gl.gen_textures(1, &raw mut tex2d);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
 
         gl.bind_texture(glw::GL_TEXTURE_3D, tex3d);
@@ -2169,7 +2169,7 @@ fn framebuffer_texture_layer(case: &mut ApiCase<'_>) {
     let mut max_3d_tex_size: GLint = 0;
     // SAFETY: one integer of output, then a layer past the limit on purpose.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_3D_TEXTURE_SIZE, &mut max_3d_tex_size);
+        gl.get_integerv(glw::GL_MAX_3D_TEXTURE_SIZE, &raw mut max_3d_tex_size);
         gl.framebuffer_texture_layer(
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
@@ -2184,7 +2184,7 @@ fn framebuffer_texture_layer(case: &mut ApiCase<'_>) {
     let mut max_array_tex_layers: GLint = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &mut max_array_tex_layers);
+        gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &raw mut max_array_tex_layers);
         gl.framebuffer_texture_layer(
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
@@ -2205,10 +2205,10 @@ fn framebuffer_texture_layer(case: &mut ApiCase<'_>) {
 
     // SAFETY: every name is this case's own.
     unsafe {
-        gl.delete_textures(1, &tex3d);
-        gl.delete_textures(1, &tex2d_array);
-        gl.delete_textures(1, &tex2d);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_textures(1, &raw const tex3d);
+        gl.delete_textures(1, &raw const tex2d_array);
+        gl.delete_textures(1, &raw const tex2d);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -2220,7 +2220,7 @@ fn setup_invalidate_fbo(case: &mut ApiCase<'_>) -> (GLuint, GLuint, [GLenum; 2])
     let mut texture: GLuint = 0;
     let mut max_color_attachments: GLint = 0;
     // SAFETY: one integer of output; both names are the caller's to delete.
-    unsafe { gl.get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_color_attachments) };
+    unsafe { gl.get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_color_attachments) };
     let attachments = [
         glw::GL_COLOR_ATTACHMENT0,
         glw::GL_COLOR_ATTACHMENT0 + max_color_attachments as GLenum,
@@ -2229,8 +2229,8 @@ fn setup_invalidate_fbo(case: &mut ApiCase<'_>) -> (GLuint, GLuint, [GLenum; 2])
     // SAFETY: the texture is left with unspecified contents, as upstream's null
     // pointer asks for.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
-        gl.gen_textures(1, &mut texture);
+        gl.gen_framebuffers(1, &raw mut fbo);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
@@ -2279,8 +2279,8 @@ fn invalidate_framebuffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_textures(1, &texture);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_textures(1, &raw const texture);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -2306,8 +2306,8 @@ fn invalidate_sub_framebuffer(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_textures(1, &texture);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_textures(1, &raw const texture);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -2324,9 +2324,9 @@ fn renderbuffer_storage_multisample(case: &mut ApiCase<'_>) {
             glw::GL_RGBA4,
             glw::GL_SAMPLES,
             1,
-            &mut max_samples_supported_rgba4,
+            &raw mut max_samples_supported_rgba4,
         );
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
     }
 
@@ -2348,7 +2348,7 @@ fn renderbuffer_storage_multisample(case: &mut ApiCase<'_>) {
             glw::GL_RGBA4,
             1,
             1,
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -2394,7 +2394,7 @@ fn renderbuffer_storage_multisample(case: &mut ApiCase<'_>) {
     let mut max_size: GLint = 0;
     // SAFETY: one integer of output, then a size past the limit on purpose.
     unsafe {
-        gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &mut max_size);
+        gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &raw mut max_size);
         gl.renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 4, glw::GL_RGBA4, 1, max_size + 1);
         case.expect_error(glw::GL_INVALID_VALUE);
         gl.renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 4, glw::GL_RGBA4, max_size + 1, 1);
@@ -2404,7 +2404,7 @@ fn renderbuffer_storage_multisample(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_renderbuffers(1, &rbo) };
+    unsafe { gl.delete_renderbuffers(1, &raw const rbo) };
 }
 
 /// `NegativeBufferApiTests::init`

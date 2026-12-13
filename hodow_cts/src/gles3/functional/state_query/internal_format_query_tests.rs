@@ -126,7 +126,7 @@ fn samples_buffer_size(case: &mut ApiCase<'_>, internal_format: GLenum) {
             internal_format,
             glw::GL_NUM_SAMPLE_COUNTS,
             0,
-            &mut query_target_value,
+            &raw mut query_target_value,
         );
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -185,12 +185,12 @@ pub fn create_tests() -> TestCaseGroup {
 
     for (name, format, is_integer_format) in INTERNAL_FORMATS {
         add_api_case(&mut group, format!("{name}_samples"), move |case| {
-            samples(case, format, is_integer_format)
+            samples(case, format, is_integer_format);
         });
     }
 
     add_api_case(&mut group, "rgba8_samples_buffer", |case| {
-        samples_buffer_size(case, glw::GL_RGBA8)
+        samples_buffer_size(case, glw::GL_RGBA8);
     });
 
     group

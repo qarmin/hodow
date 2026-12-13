@@ -7,6 +7,7 @@ twin) and `createTestsForAllStages` runs them in each of the five stages. The `C
 gen_spirv_assembly_convert_manifest.py (read out of upstream), the stage templates and pipelines from gen_spirv_assembly_type_manifest.py.
 
 A pure text generator: no spirv-as and no cargo."""
+
 import re
 import sys
 from pathlib import Path
@@ -18,7 +19,16 @@ import gen_spirv_assembly_type_manifest as stages  # noqa: E402
 
 CRATE = HERE.parent
 OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_convert_graphics.toml"
-CPP = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsmInstructionTests.cpp"
+CPP = (
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "spirv_assembly"
+    / "vktSpvAsmInstructionTests.cpp"
+)
 CASES = CRATE / "tmp_unused"
 
 DECORATION = (
@@ -51,7 +61,9 @@ TESTFUN_NO_STORAGE = (
 def fragments(instruction, case):
     params = dict(case.asm_types)
     params["instruction"] = instruction
-    params["datatype_extensions"] = params["datatype_extensions"] + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
+    params["datatype_extensions"] = (
+        params["datatype_extensions"] + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
+    )
 
     def specialize(text):
         return re.sub(r"\$\{(\w+)\}", lambda m: params[m.group(1)], text)
@@ -101,8 +113,15 @@ def main():
         for line in (HERE.parent.parent / "tmp" / "missing" / "spirv_assembly.txt").read_text().splitlines()
         if "instruction.graphics." in line and any(f".graphics.{g}." in line for _, g in conv.GROUPS)
     }
-    got = {line.split('name = "', 1)[1].rstrip('"\n') for line in "".join(entries).splitlines() if line.startswith("name = ")}
-    print(f"mustpass {len(want)}, generated {len(got)}, missing {len(want - got)}, extra {len(got - want)}", file=sys.stderr)
+    got = {
+        line.split('name = "', 1)[1].rstrip('"\n')
+        for line in "".join(entries).splitlines()
+        if line.startswith("name = ")
+    }
+    print(
+        f"mustpass {len(want)}, generated {len(got)}, missing {len(want - got)}, extra {len(got - want)}",
+        file=sys.stderr,
+    )
     for name in sorted(want - got)[:5]:
         print("  missing", name, file=sys.stderr)
     for name in sorted(got - want)[:5]:

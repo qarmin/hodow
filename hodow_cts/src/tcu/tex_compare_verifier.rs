@@ -244,7 +244,6 @@ fn bilinear_interpolate(values: [f32; 4], x: f32, y: f32) -> f32 {
 /// *set* of possible compare outcomes (`exec_compare`'s `CmpResultSet`), so every
 /// combination of "endpoint 0 true/false" x "endpoint 1 true/false" that the reference's
 /// own uncertainty window allows has to be tried as its own line segment.
-#[allow(clippy::too_many_arguments)]
 fn is_linear_compare_valid(
     compare_mode: CompareMode,
     prec: &TexComparePrecision,
@@ -334,7 +333,7 @@ fn is_bilinear_any_compare_valid(
 /// combinations the four taps' own uncertainty windows allow is tried as its own
 /// bilinear-interpolated value, same two-level search shape `is_linear_compare_valid`
 /// uses for two taps.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_bilinear_pcf_compare_valid(
     compare_mode: CompareMode,
     prec: &TexComparePrecision,
@@ -389,7 +388,7 @@ fn is_bilinear_pcf_compare_valid(
 }
 
 /// `isBilinearCompareValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_bilinear_compare_valid(
     compare_mode: CompareMode,
     prec: &TexComparePrecision,
@@ -452,7 +451,7 @@ fn is_trilinear_any_compare_valid(
 /// per level) and an outer blend across the two levels' own bilinear ranges by
 /// `f_bounds`, min-to-min and max-to-max (a driver may pick the extreme of either
 /// level's own range at either end of the mip blend).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_trilinear_pcf_compare_valid(
     compare_mode: CompareMode,
     prec: &TexComparePrecision,
@@ -532,7 +531,7 @@ fn is_trilinear_pcf_compare_valid(
 }
 
 /// `isTrilinearCompareValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_trilinear_compare_valid(
     compare_mode: CompareMode,
     prec: &TexComparePrecision,
@@ -576,7 +575,7 @@ fn is_trilinear_compare_valid(
 }
 
 /// `isNearestCompareResultValid` (the `(Vec2, coordZ)` overload)
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_nearest_compare_result_valid(
     level: &ConstPixelBufferAccess<'_>,
     sampler: &Sampler,
@@ -631,7 +630,7 @@ fn is_nearest_compare_result_valid(
 }
 
 /// `isLinearCompareResultValid` (the `(Vec2, coordZ)` overload)
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_linear_compare_result_valid(
     level: &ConstPixelBufferAccess<'_>,
     sampler: &Sampler,
@@ -704,7 +703,7 @@ fn is_linear_compare_result_valid(
 }
 
 /// `isLevelCompareResultValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_level_compare_result_valid(
     level: &ConstPixelBufferAccess<'_>,
     sampler: &Sampler,
@@ -746,7 +745,7 @@ fn is_level_compare_result_valid(
 }
 
 /// `isNearestMipmapLinearCompareResultValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_nearest_mipmap_linear_compare_result_valid(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -835,7 +834,7 @@ fn is_nearest_mipmap_linear_compare_result_valid(
 }
 
 /// `isLinearMipmapLinearCompareResultValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_linear_mipmap_linear_compare_result_valid(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -947,7 +946,7 @@ fn is_linear_mipmap_linear_compare_result_valid(
 }
 
 /// `isMipmapLinearCompareResultValid`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_mipmap_linear_compare_result_valid(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -1000,7 +999,7 @@ fn is_mipmap_linear_compare_result_valid(
 /// as separate parameters, since nothing about shadow comparison needs them split out
 /// the way the lookup verifier's own API happens to take them - a straight translation
 /// would have threaded four more parameters through every function above for no reason).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_tex_compare_result_valid_2d(
     levels: &[ConstPixelBufferAccess<'_>],
     sampler: &Sampler,
@@ -1016,7 +1015,7 @@ pub fn is_tex_compare_result_valid_2d(
     result: f32,
 ) -> bool {
     debug_assert!(!levels.is_empty());
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
     let (min_lod, max_lod) = lod_bounds;
     let can_be_magnified = min_lod <= lod_threshold;
     let can_be_minified = max_lod > lod_threshold;
@@ -1112,7 +1111,7 @@ pub fn is_tex_compare_result_valid_2d(
 /// own body, looped over every layer the `z` coordinate's own uncertainty window could
 /// have rounded to. See this module's top doc comment for why the layer-range formula
 /// here is its own thing, not `tex_verifier::compute_layer_range`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_tex_compare_result_valid_2d_array(
     levels: &[ConstPixelBufferAccess<'_>],
     num_layers: i32,
@@ -1129,7 +1128,7 @@ pub fn is_tex_compare_result_valid_2d_array(
     result: f32,
 ) -> bool {
     debug_assert!(!levels.is_empty());
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
 
     let depth_err =
         compute_floating_point_error(coord[2], prec.coord_bits[2]) + compute_fixed_point_error(prec.uvw_bits[2]);
@@ -1239,7 +1238,7 @@ pub fn is_tex_compare_result_valid_2d_array(
 /// agree with their own slot in `result` simultaneously for a given `(i, j)` to validate
 /// it - a driver may still have computed `(i, j)` anywhere in the coordinate's own
 /// uncertainty window, same as the NEAREST-filter search above.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_gather_offsets_compare_result_valid(
     texture: &ConstPixelBufferAccess<'_>,
     sampler: &Sampler,
@@ -1304,7 +1303,7 @@ fn is_gather_offsets_compare_result_valid(
 }
 
 /// `isGatherOffsetsCompareResultValid` for `Texture2DView`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_compare_result_valid_2d(
     texture: &ConstPixelBufferAccess<'_>,
     sampler: &Sampler,
@@ -1316,7 +1315,7 @@ pub fn is_gather_offsets_compare_result_valid_2d(
     cmp_reference: f32,
     result: [f32; 4],
 ) -> bool {
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
     is_gather_offsets_compare_result_valid(
         texture,
         sampler,
@@ -1334,7 +1333,7 @@ pub fn is_gather_offsets_compare_result_valid_2d(
 /// `isGatherOffsetsCompareResultValid` for `Texture2DArrayView` - textureGather has no
 /// mipmap axis at all (always the base level), so this is only the layer loop, no
 /// level-selection ladder the way `is_tex_compare_result_valid_2d_array` needs one.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_gather_offsets_compare_result_valid_2d_array(
     texture_level0: &ConstPixelBufferAccess<'_>,
     num_layers: i32,
@@ -1347,7 +1346,7 @@ pub fn is_gather_offsets_compare_result_valid_2d_array(
     cmp_reference: f32,
     result: [f32; 4],
 ) -> bool {
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
 
     let depth_err =
         compute_floating_point_error(coord[2], prec.coord_bits[2]) + compute_fixed_point_error(prec.uvw_bits[2]);
@@ -1539,7 +1538,7 @@ fn is_cube_level_compare_result_valid(
 /// a finite enumeration over `CmpResultSet` combinations, not a continuous blend-factor
 /// walk). A texel pair landing on a true corner makes the whole candidate quad
 /// undefined - accepted unconditionally, same as the plain seamless search.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_seamless_linear_mipmap_linear_compare_result_valid(
     faces0: &[ConstPixelBufferAccess<'_>; 6],
     faces1: &[ConstPixelBufferAccess<'_>; 6],
@@ -1667,7 +1666,7 @@ fn is_seamless_linear_mipmap_linear_compare_result_valid(
 /// level filter). When not seamless, a `LINEAR` level filter is a plain two-level
 /// trilinear compare confined to one face - `is_linear_mipmap_linear_compare_result_valid`,
 /// same reasoning as `is_cube_level_compare_result_valid`'s own non-seamless arm.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn is_cube_mipmap_linear_compare_result_valid(
     level0: &ConstPixelBufferAccess<'_>,
     level1: &ConstPixelBufferAccess<'_>,
@@ -1727,7 +1726,7 @@ fn is_cube_mipmap_linear_compare_result_valid(
 /// `tex_verifier::is_lookup_result_valid_cube`'s own magnified/minified dispatch, tried
 /// against every face `get_possible_cube_faces` returns (accepting if any one of them
 /// explains the result).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_tex_compare_result_valid_cube(
     levels: &[ConstPixelBufferAccess<'_>],
     sampler: &Sampler,
@@ -1741,7 +1740,7 @@ pub fn is_tex_compare_result_valid_cube(
     result: f32,
 ) -> bool {
     debug_assert!(!levels.is_empty());
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
 
     let possible_faces = get_possible_cube_faces(coord, prec.coord_bits);
     if possible_faces.is_empty() {
@@ -1829,7 +1828,7 @@ pub fn is_tex_compare_result_valid_cube(
 
 /// `isTexCompareResultValid` for `TextureCubeArrayView` - `is_tex_compare_result_valid_cube` looped over every layer the `w` coordinate's
 /// uncertainty window could have rounded to (upstream loops inside each level check, the or over layers commutes with the rest).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn is_tex_compare_result_valid_cube_array(
     levels: &[ConstPixelBufferAccess<'_>],
     sampler: &Sampler,
@@ -1955,7 +1954,7 @@ pub fn is_gather_compare_result_valid_cube(
     cmp_reference: f32,
     result: [f32; 4],
 ) -> bool {
-    debug_assert!(sampler.compare != CompareMode::None);
+    debug_assert_ne!(sampler.compare, CompareMode::None);
     let faces = split_cube_level_faces(level0);
     let possible_faces = get_possible_cube_faces(coord, prec.coord_bits);
     if possible_faces.is_empty() {

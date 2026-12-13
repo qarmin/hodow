@@ -175,7 +175,7 @@ fn is_srgb_format(format: vk::Format) -> bool {
 
 fn pixel_size(format: vk::Format) -> Result<u32, TestError> {
     map_vk_format(format)
-        .and_then(|tcu_format| tcu_format.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .ok_or_else(|| TestError::NotPorted(format!("{format:?} has no pixel size")))
 }
 
@@ -293,9 +293,7 @@ fn get_max_available_sample_count(
             flags,
         )
     };
-    let image_sample_counts = properties
-        .map(|properties| properties.sample_counts.bits())
-        .unwrap_or(0);
+    let image_sample_counts = properties.map_or(0, |properties| properties.sample_counts.bits());
 
     for possible_sample_count in possible {
         if supported_sample_count & possible_sample_count.bits() != 0
@@ -375,7 +373,7 @@ fn generate_expected_image(image: &mut PixelBufferAccess<'_>, case_def: &CaseDef
 }
 
 /// `makeImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_image<'a>(
     context: &'a Context<'a>,
     device: &'a Device,
@@ -436,14 +434,14 @@ fn create_host_vertex_buffer<'a>(
 }
 
 /// `makeImageView`, with a `VkImageViewUsageCreateInfo` chained when `usage` is given.
-fn make_image_view<'a>(
-    device: &'a Device,
+fn make_image_view(
+    device: &Device,
     image: vk::Image,
     view_type: vk::ImageViewType,
     format: vk::Format,
     subresource_range: vk::ImageSubresourceRange,
     usage: Option<vk::ImageUsageFlags>,
-) -> Result<Unique<'a, vk::ImageView>, TestError> {
+) -> Result<Unique<'_, vk::ImageView>, TestError> {
     let mut usage_info = vk::ImageViewUsageCreateInfo::builder().usage(usage.unwrap_or_default());
     let mut builder = vk::ImageViewCreateInfo::builder()
         .image(image)
@@ -463,11 +461,11 @@ fn make_image_view<'a>(
     Ok(Unique::new(device, view))
 }
 
-fn make_compute_pipeline<'a>(
-    device: &'a Device,
+fn make_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -479,13 +477,13 @@ fn make_compute_pipeline<'a>(
 }
 
 /// `makeRenderPass`: one subpass per layer, each with its color attachment and (for a resolve test) its resolve attachment.
-fn make_render_pass<'a>(
-    device: &'a Device,
+fn make_render_pass(
+    device: &Device,
     view_format: vk::Format,
     num_layers: u32,
     sample_count: vk::SampleCountFlags,
     resolve_test: ResolveAttachmentTestType,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let is_resolve_test = resolve_test != ResolveAttachmentTestType::None;
 
     let color_attachment = vk::AttachmentDescription::builder()
@@ -660,7 +658,7 @@ impl<'a> UploadDownloadExecutor<'a> {
                 &[] as &[vk::MemoryBarrier],
                 buffer_barriers,
                 image_barriers,
-            )
+            );
         };
     }
 
@@ -684,7 +682,7 @@ impl<'a> UploadDownloadExecutor<'a> {
             .collect();
         unsafe {
             self.device
-                .update_descriptor_sets(&descriptor_writes, &[] as &[vk::CopyDescriptorSet])
+                .update_descriptor_sets(&descriptor_writes, &[] as &[vk::CopyDescriptorSet]);
         };
     }
 
@@ -893,7 +891,7 @@ impl<'a> UploadDownloadExecutor<'a> {
                     required_image_layout,
                     &clear_color,
                     &[layer_subresource_range],
-                )
+                );
             };
         }
 
@@ -1087,7 +1085,7 @@ impl<'a> UploadDownloadExecutor<'a> {
                 self.image,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &[region],
-            )
+            );
         };
 
         let image_post_init_barrier = make_image_memory_barrier(
@@ -1647,7 +1645,7 @@ impl<'a> UploadDownloadExecutor<'a> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer,
                 &[region],
-            )
+            );
         };
 
         let buffer_barrier = vk::BufferMemoryBarrier {
@@ -1847,8 +1845,7 @@ impl TestCase for ImageMutableCase {
         ALL_SHARED_PROGRAM
             .iter()
             .find(|program| program.name == key)
-            .map(|program| program.programs)
-            .unwrap_or_else(|| BinaryCollection::new(&[]))
+            .map_or_else(|| BinaryCollection::new(&[]), |program| program.programs)
     }
 
     fn create_instance<'a>(&'a self, context: &'a Context<'a>) -> Box<dyn TestInstance + 'a> {

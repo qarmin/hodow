@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::compute::cooperative_matrix_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("khr_r_subgroupscope_mul_sint8.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("khr_r_subgroupscope_mul_sint8.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("khr_r_subgroupscope_mul_sint8.glsl")
+} else {
+    ""
+};
 
 static SPV_COOPMAT_8200_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 1118);
 static PROGRAMS_COOPMAT_8200: [ProgramBinary; 1] = [ProgramBinary {

@@ -19,7 +19,7 @@ raw-window-handle = { version = "0.6.2", optional = true }
 
 # Vulkan compute testing (pure-Rust: ash = libvulkan FFI, naga = WGSL->SPIR-V, no C deps)
 ash = { version = "0.38", optional = true }
-naga = { version = "30", optional = true, features = ["wgsl-in", "spv-out", "glsl-out"] }
+naga = { version = "31", optional = true, features = ["wgsl-in", "spv-out", "glsl-out"] }
 
 # Linux only (context.rs gates its use the same way); wayland-sys does not build for Windows.
 # wayland-client only hands EGL a real `wl_display` on a Wayland-only system, and like x11-dl

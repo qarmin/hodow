@@ -122,7 +122,7 @@ fn host_copy_thread(
         dst_image: image,
         dst_image_layout: image_layout,
         region_count: 1,
-        regions: &region,
+        regions: &raw const region,
     };
     unsafe { device.copy_memory_to_image_ext(&copy_info) }.vk_check("vkCopyMemoryToImageEXT")?;
 
@@ -152,7 +152,7 @@ fn host_copy_thread(
             src_image: image,
             src_image_layout: image_layout,
             region_count: 1,
-            regions: &read_region,
+            regions: &raw const read_region,
         };
 
         unsafe { device.copy_image_to_memory_ext(&read_info) }.vk_check("vkCopyImageToMemoryEXT")?;
@@ -211,7 +211,7 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
     );
 
     let pixel_size = crate::tcu::texture::map_vk_format(params.format)
-        .and_then(|f| f.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .ok_or_else(|| TestError::InternalError("no pixel size".to_string()))?;
     let buffer_size = width * height * depth * pixel_size;
     let mut test_data = vec![0u8; buffer_size as usize];
@@ -258,7 +258,7 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
             test_data.as_ptr(),
             src_buffer_alloc.get_host_ptr(),
             buffer_size as usize,
-        )
+        );
     };
     flush_alloc(vk, src_buffer_alloc)?;
 
@@ -296,7 +296,11 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
     let mut widths = Vec::new();
     let mut heights = Vec::new();
     let mut depths = Vec::new();
-    if !params.create_2d_array_compatible {
+    if params.create_2d_array_compatible {
+        widths.push(width);
+        heights.push(height);
+        split_region(&mut random_gen, depth, &mut depths);
+    } else {
         split_region(&mut random_gen, width, &mut widths);
         split_region(&mut random_gen, height, &mut heights);
         if params.image_type == vk::ImageType::_2D {
@@ -304,10 +308,6 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
         } else {
             split_region(&mut random_gen, depth, &mut depths);
         }
-    } else {
-        widths.push(width);
-        heights.push(height);
-        split_region(&mut random_gen, depth, &mut depths);
     }
 
     let mut regions: Vec<vk::BufferImageCopy> = Vec::new();
@@ -511,7 +511,7 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
                         image.get(),
                         image_layout,
                         std::slice::from_ref(region),
-                    )
+                    );
                 };
             }
         }
@@ -520,50 +520,7 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
     }
 
     begin_command_buffer(vk, cmd)?;
-    if !params.create_2d_array_compatible {
-        let post_image_memory_barrier = make_image_memory_barrier(
-            vk::AccessFlags::TRANSFER_WRITE,
-            vk::AccessFlags::TRANSFER_READ,
-            image_layout,
-            vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
-            image.get(),
-            subresource_range,
-        );
-        unsafe {
-            vk.cmd_pipeline_barrier(
-                cmd,
-                vk::PipelineStageFlags::TRANSFER,
-                vk::PipelineStageFlags::TRANSFER,
-                vk::DependencyFlags::empty(),
-                &[] as &[vk::MemoryBarrier],
-                &[] as &[vk::BufferMemoryBarrier],
-                &[post_image_memory_barrier],
-            );
-        }
-
-        let region = vk::BufferImageCopy {
-            buffer_offset: 0,
-            buffer_row_length: 0,
-            buffer_image_height: 0,
-            image_subresource: vk::ImageSubresourceLayers {
-                aspect_mask: vk::ImageAspectFlags::COLOR,
-                mip_level: 0,
-                base_array_layer: 0,
-                layer_count: 1,
-            },
-            image_offset: vk::Offset3D { x: 0, y: 0, z: 0 },
-            image_extent: vk::Extent3D { width, height, depth },
-        };
-        unsafe {
-            vk.cmd_copy_image_to_buffer(
-                cmd,
-                image.get(),
-                vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
-                dst_buffer.get(),
-                &[region],
-            )
-        };
-    } else {
+    if params.create_2d_array_compatible {
         // Create a random order in which the layers will be copied
         let mut layer_ndx: Vec<u32> = (0..depth).collect();
         for i in 0..depth {
@@ -623,6 +580,49 @@ fn run_iterate(context: &Context<'_>, params: TestParameters) -> TestOutcome {
             };
             unsafe { vk.cmd_copy_image_to_buffer(cmd, image.get(), layout, dst_buffer.get(), &[region]) };
         }
+    } else {
+        let post_image_memory_barrier = make_image_memory_barrier(
+            vk::AccessFlags::TRANSFER_WRITE,
+            vk::AccessFlags::TRANSFER_READ,
+            image_layout,
+            vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+            image.get(),
+            subresource_range,
+        );
+        unsafe {
+            vk.cmd_pipeline_barrier(
+                cmd,
+                vk::PipelineStageFlags::TRANSFER,
+                vk::PipelineStageFlags::TRANSFER,
+                vk::DependencyFlags::empty(),
+                &[] as &[vk::MemoryBarrier],
+                &[] as &[vk::BufferMemoryBarrier],
+                &[post_image_memory_barrier],
+            );
+        }
+
+        let region = vk::BufferImageCopy {
+            buffer_offset: 0,
+            buffer_row_length: 0,
+            buffer_image_height: 0,
+            image_subresource: vk::ImageSubresourceLayers {
+                aspect_mask: vk::ImageAspectFlags::COLOR,
+                mip_level: 0,
+                base_array_layer: 0,
+                layer_count: 1,
+            },
+            image_offset: vk::Offset3D { x: 0, y: 0, z: 0 },
+            image_extent: vk::Extent3D { width, height, depth },
+        };
+        unsafe {
+            vk.cmd_copy_image_to_buffer(
+                cmd,
+                image.get(),
+                vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+                dst_buffer.get(),
+                &[region],
+            );
+        };
     }
     end_command_buffer(vk, cmd)?;
     submit_commands_and_wait(vk, queue, cmd)?;
@@ -703,7 +703,7 @@ impl TestCase for ConcurrentCopyTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             let mut src_layouts =
@@ -718,7 +718,7 @@ impl TestCase for ConcurrentCopyTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if !dst_layouts.contains(&required_dst_layout) {

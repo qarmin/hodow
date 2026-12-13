@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opatomic_compex.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opatomic_compex.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opatomic_compex.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPATOMIC_COMPEX_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 222);
 static PROGRAMS_SPVASM_OPATOMIC_COMPEX: [ProgramBinary; 1] = [ProgramBinary {

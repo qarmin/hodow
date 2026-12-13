@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_misc_ies_vtx_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_ies_vtx.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_ies_vtx.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_ies_vtx.glsl")
+} else {
+    ""
+};
 
 static SPV_IES_VTX_NORMAL_VERT0: &[u32] = spirv_words(SPIRV_BLOB, 0, 300);
 static SPV_IES_VTX_NORMAL_VERT1: &[u32] = spirv_words(SPIRV_BLOB, 300, 304);

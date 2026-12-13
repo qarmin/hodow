@@ -150,7 +150,7 @@ impl GetInfoInstance<'_> {
             garbage_buffer_info.pipeline_device_address_capture_replay,
         );
 
-        create_info.next = (&garbage_buffer_info as *const vk::ComputePipelineIndirectBufferInfoNV).cast();
+        create_info.next = (&raw const garbage_buffer_info).cast();
         let with_buffer_info_reqs = get_pipeline_indirect_memory_requirements_nv(device, &create_info);
 
         // The structure should not have been modified.
@@ -373,7 +373,7 @@ impl GetInfoInstance<'_> {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             max_sequences_count = properties.max_indirect_sequence_count;

@@ -60,7 +60,7 @@ fn build<'gl>(gl: &'gl glw::Functions, source: &str) -> Result<ShaderProgram<'gl
 struct EmptyComputeShaderCase;
 
 impl TestCase for EmptyComputeShaderCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "empty"
     }
 

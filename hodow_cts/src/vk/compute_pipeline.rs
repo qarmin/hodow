@@ -88,7 +88,7 @@ pub fn note_construction_type_independent() {
     WRAPPERS_BUILT.with(|built| built.set(built.get() + 1));
 }
 
-/// `vk::checkShaderObjectRequirements` - the VK_EXT_shader_object extension itself is checked by the case wrapper of the shader-object groups,
+/// `vk::checkShaderObjectRequirements` - the `VK_EXT_shader_object` extension itself is checked by the case wrapper of the shader-object groups,
 /// which has the context.
 pub fn check_shader_object_requirements(_construction_type: ComputePipelineConstructionType) -> Result<(), TestError> {
     Ok(())
@@ -218,7 +218,7 @@ impl<'a> ComputePipelineWrapper<'a> {
             required_subgroup_size: self.subgroup_size,
         };
         let subgroup_size_next: *const std::ffi::c_void = if self.subgroup_size != 0 {
-            (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast()
+            (&raw const subgroup_size_info).cast()
         } else {
             std::ptr::null()
         };
@@ -244,7 +244,7 @@ impl<'a> ComputePipelineWrapper<'a> {
             let create_info = vk::ComputePipelineCreateInfo {
                 s_type: vk::StructureType::COMPUTE_PIPELINE_CREATE_INFO,
                 next: if self.pipeline_flags2.is_some() {
-                    (&flags2_info as *const vk::PipelineCreateFlags2CreateInfo).cast()
+                    (&raw const flags2_info).cast()
                 } else {
                     std::ptr::null()
                 },

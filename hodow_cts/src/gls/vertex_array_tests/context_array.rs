@@ -135,7 +135,7 @@ impl ContextArray {
 
     /// `ContextArray::bind` - pure bookkeeping, no GL call (upstream's own body is
     /// exactly this: set the fields `glBind` later reads).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn bind(
         &mut self,
         attrib_ndx: i32,
@@ -197,7 +197,19 @@ impl ContextArray {
     /// name the generated shader input (`a_0`, `a_1`, ...) and is otherwise unrelated to
     /// where that input actually got bound.
     fn set_pointer(&self, ctx: &mut dyn Context, loc: u32, pointer: usize, has_pointer: bool) {
-        if !self.input_type.is_float_type() {
+        if self.input_type.is_float_type() {
+            // Input type is a float type; output type must be too.
+            debug_assert!(self.output_type.is_float_type());
+            ctx.vertex_attrib_pointer(
+                loc,
+                self.component_count,
+                self.input_type.to_gl(),
+                self.normalize,
+                self.stride,
+                pointer,
+                has_pointer,
+            );
+        } else {
             // Input is not a float type.
             if self.output_type.is_float_type() {
                 // Output type is a float type.
@@ -221,18 +233,6 @@ impl ContextArray {
                     has_pointer,
                 );
             }
-        } else {
-            // Input type is a float type; output type must be too.
-            debug_assert!(self.output_type.is_float_type());
-            ctx.vertex_attrib_pointer(
-                loc,
-                self.component_count,
-                self.input_type.to_gl(),
-                self.normalize,
-                self.stride,
-                pointer,
-                has_pointer,
-            );
         }
     }
 

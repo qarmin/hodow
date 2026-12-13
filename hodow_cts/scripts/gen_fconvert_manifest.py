@@ -7,13 +7,23 @@ The bodies that unpack the sub-byte types are read from the vendored C++, not re
 
 A pure text generator: no glslang and no cargo.   Run from hodow_cts/:  python3 scripts/gen_fconvert_manifest.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shaders" / "src" / "fconvert"
 MANIFEST = ROOT / "shaders" / "manifest" / "shader_fconvert.toml"
-CPP = ROOT / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "shaderexecutor" / "vktShaderFConvertTests.cpp"
+CPP = (
+    ROOT
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "shaderexecutor"
+    / "vktShaderFConvertTests.cpp"
+)
 
 NAMES = {
     "f16": "float16_t",
@@ -47,7 +57,17 @@ VEC_PREFIX = {
 }
 # getInputValues: interesting + 240 random normals + other normals + exhaustive, padded to a multiple of 48.
 INTERESTING = {"fue8m0": 3}
-EXHAUSTIVE = {"f16": 65536, "bf16": 65536, "fe5m2": 256, "fe4m3": 256, "fe2m1": 256, "fe3m2": 256, "fe2m3": 256, "fue8m0": 256, "fmxint8": 256}
+EXHAUSTIVE = {
+    "f16": 65536,
+    "bf16": 65536,
+    "fe5m2": 256,
+    "fe4m3": 256,
+    "fe2m1": 256,
+    "fe3m2": 256,
+    "fe2m3": 256,
+    "fue8m0": 256,
+    "fmxint8": 256,
+}
 OTHER = {"f16": 480, "bf16": 480, "f32": 960, "f64": 1200}
 
 
@@ -65,7 +85,9 @@ def glsl_type(t, k):
 
 
 def u8_type(k):
-    return glsl_type("u8", k) if False else ("uint8_t" if k == 1 else f"u8vec{k}" if k <= 4 else f"vector<uint8_t, {k}>")
+    return (
+        glsl_type("u8", k) if False else ("uint8_t" if k == 1 else f"u8vec{k}" if k <= 4 else f"vector<uint8_t, {k}>")
+    )
 
 
 def unpack_bodies():
@@ -160,7 +182,9 @@ def cases():
                             continue
                         if to in ("fe2m1", "fe3m2", "fe2m3", "fue8m0", "fmxint8"):
                             continue
-                        name = f"{frm}_to_{to}_size_{k}" + ("_sat" if sat else "") + ("_bitcastextract" if bitcast else "")
+                        name = (
+                            f"{frm}_to_{to}_size_{k}" + ("_sat" if sat else "") + ("_bitcastextract" if bitcast else "")
+                        )
                         result.append((name, frm, to, k, sat, bitcast))
     for f in float_types:
         if f in ("fe2m1", "fe3m2", "fe2m3", "fue8m0", "fmxint8"):

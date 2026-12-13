@@ -30,13 +30,25 @@ def main():
     tc = "vec4"
     sources = {
         "src_vert": swz.VERT.replace("{tctype}", tc),
-        "src_frag": swz.FRAG.replace("{fragprec}", "mediump").replace("{tctype}", tc).replace("{sampler}", SAMPLER).replace("{swz}", "").replace("{lookup}", LOOKUP),
-        "src_comp": swz.COMP.replace("{imgfmt}", "rgba8").replace("{tctype}", tc).replace("{sampler}", SAMPLER).replace("{swz}", "").replace("{lookup}", LOOKUP),
+        "src_frag": swz.FRAG.replace("{fragprec}", "mediump")
+        .replace("{tctype}", tc)
+        .replace("{sampler}", SAMPLER)
+        .replace("{swz}", "")
+        .replace("{lookup}", LOOKUP),
+        "src_comp": swz.COMP.replace("{imgfmt}", "rgba8")
+        .replace("{tctype}", tc)
+        .replace("{sampler}", SAMPLER)
+        .replace("{swz}", "")
+        .replace("{lookup}", LOOKUP),
     }
     program = "CUBE_ARRAY_SHADOW"
     programs = ", ".join(
         f'{{ name = "{stage}_{program}", template = "texture_shadow_cube_array/{key}.glsl", stage = "{short}" }}'
-        for stage, key, short in (("vertex", "src_vert", "vert"), ("fragment", "src_frag", "frag"), ("compute", "src_comp", "comp"))
+        for stage, key, short in (
+            ("vertex", "src_vert", "vert"),
+            ("fragment", "src_frag", "frag"),
+            ("compute", "src_comp", "comp"),
+        )
     )
     derived = ", ".join(f"{key} = {json.dumps(repr(src))}" for key, src in sources.items())
     OUT.write_text(

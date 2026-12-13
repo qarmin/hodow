@@ -81,7 +81,7 @@ def main() -> int:
             f'name = "{name}"',
             f'rust_const = "{name.upper()}"',
             'rust_type = "UnusedClearProgram"',
-            'programs = [',
+            "programs = [",
             '    { name = "vert_shader", template = "renderpass/generated/unused_clear.vert", stage = "vert" },',
             f'    {{ name = "frag_shader", template = "renderpass/generated/{name}.frag", stage = "frag" }},',
             "]",

@@ -77,7 +77,24 @@ derived = {{ declspec = "'{declspec}'", formula = "'{formula}'" }}
 """
 
 
-TYPES = ["float", "vec2", "vec3", "vec4", "double", "dvec2", "dvec3", "dvec4", "int", "ivec2", "ivec3", "ivec4", "uint", "uvec2", "uvec3", "uvec4"]
+TYPES = [
+    "float",
+    "vec2",
+    "vec3",
+    "vec4",
+    "double",
+    "dvec2",
+    "dvec3",
+    "dvec4",
+    "int",
+    "ivec2",
+    "ivec3",
+    "ivec4",
+    "uint",
+    "uvec2",
+    "uvec3",
+    "uvec4",
+]
 
 DATA_TOPOLOGIES = [
     "point_list",
@@ -166,7 +183,9 @@ def scalar_type(dtype: str) -> tuple:
     return 1, dtype
 
 
-def data_attributes(topology: str, provoking_last: bool, dynamic: bool, clip: bool, aggregate: int, dtype: str, interp: bool, flat: bool) -> dict:
+def data_attributes(
+    topology: str, provoking_last: bool, dynamic: bool, clip: bool, aggregate: int, dtype: str, interp: bool, flat: bool
+) -> dict:
     """What `initDataPrograms` puts in its `attributes` map, with the conditional lines of the templates as ready made blocks."""
     scalar_size, scalar = scalar_type(dtype)
     type_prefix = "DataStruct" if aggregate == 1 else dtype
@@ -256,11 +275,15 @@ def data_attributes(topology: str, provoking_last: bool, dynamic: bool, clip: bo
         "teseData0": fetch("inData", indices[0]),
         "teseData1": fetch("inData", indices[1]),
         "teseData2": fetch("inData", indices[2]),
-        "vertInterpOut": f"layout(location = {loc_interp}) out {type_prefix} dataInterp{type_suffix};\n" if interp else "",
+        "vertInterpOut": f"layout(location = {loc_interp}) out {type_prefix} dataInterp{type_suffix};\n"
+        if interp
+        else "",
         "vertFlatOut": f"layout(location = {loc_flat}) out {type_prefix} dataFlat{type_suffix};\n" if flat else "",
         "vertInterpAssign": f"    dataInterp    = {value};\n" if interp else "",
         "vertFlatAssign": f"    dataFlat      = {value};\n" if flat else "",
-        "meshInterpOut": f"layout(location = {loc_interp}) out {type_prefix} dataInterp[]{type_suffix};\n" if interp else "",
+        "meshInterpOut": f"layout(location = {loc_interp}) out {type_prefix} dataInterp[]{type_suffix};\n"
+        if interp
+        else "",
         "meshFlatOut": f"layout(location = {loc_flat}) out {type_prefix} dataFlat[]{type_suffix};\n" if flat else "",
         "meshInterpAssign": f"    dataInterp[vertex]    = {value};\n" if interp else "",
         "meshFlatAssign": f"    dataFlat[vertex]      = {value};\n" if flat else "",
@@ -290,8 +313,12 @@ def data_attributes(topology: str, provoking_last: bool, dynamic: bool, clip: bo
         )
         if flat
         else "",
-        "fragCheckInterp": f"    for (int i = 0; i<{component_count} / 3; i++)\n        if (abs(eIntrp[i] - vIntrp[i]) < 0.001)\n            mask.y = mask.y | (1<<i);\n" if interp else "",
-        "fragCheckFlat": f"    for (int i = 0; i<{component_count} / 3; i++)\n        if (eFlat[i] == vFlat[i])\n            mask.z = mask.z | (1<<i);\n" if flat else "",
+        "fragCheckInterp": f"    for (int i = 0; i<{component_count} / 3; i++)\n        if (abs(eIntrp[i] - vIntrp[i]) < 0.001)\n            mask.y = mask.y | (1<<i);\n"
+        if interp
+        else "",
+        "fragCheckFlat": f"    for (int i = 0; i<{component_count} / 3; i++)\n        if (eFlat[i] == vFlat[i])\n            mask.z = mask.z | (1<<i);\n"
+        if flat
+        else "",
     }
     return attributes
 
@@ -319,7 +346,8 @@ def data_case(name: str, programs: list, attributes: dict) -> str:
     assert not missing, (name, missing)
     attributes = {key: value for key, value in attributes.items() if key in needed}
     entries = ", ".join(
-        f'{{ name = "{pname}", template = "{DATA_T}/{template}", stage = "{stage}"{extra} }}' for pname, template, stage, extra in programs
+        f'{{ name = "{pname}", template = "{DATA_T}/{template}", stage = "{stage}"{extra} }}'
+        for pname, template, stage, extra in programs
     )
     const = "DATA_" + name.upper()
     return f"""
@@ -332,7 +360,11 @@ derived = {toml_derived(attributes)}
 """
 
 
-MESH_TEMPLATES = {"point_list": "mesh_point_list.mesh", "line_list": "mesh_line_list.mesh", "triangle_list": "mesh_triangle_list.mesh"}
+MESH_TEMPLATES = {
+    "point_list": "mesh_point_list.mesh",
+    "line_list": "mesh_line_list.mesh",
+    "triangle_list": "mesh_triangle_list.mesh",
+}
 
 DATA_HEADER = """# Shader manifest for dEQP-VK.fragment_shading_barycentric.data.*
 #
@@ -372,14 +404,28 @@ def data_manifest() -> str:
                                         "mesh_shader" if mesh else "vertex_shader",
                                     ]
                                     name = "__".join(path)
-                                    attributes = data_attributes(topology, provoking_last, dynamic, clip, aggregate, dtype, interp, flat)
-                                    first = plain(MESH_TEMPLATES[topology], "mesh", "mesh", ', spirv_version = "spirv1.4"') if mesh else plain("data.vert", "vert", "vert")
+                                    attributes = data_attributes(
+                                        topology, provoking_last, dynamic, clip, aggregate, dtype, interp, flat
+                                    )
+                                    first = (
+                                        plain(MESH_TEMPLATES[topology], "mesh", "mesh", ', spirv_version = "spirv1.4"')
+                                        if mesh
+                                        else plain("data.vert", "vert", "vert")
+                                    )
                                     programs = [first, plain("data.frag", "frag", "frag")]
                                     if provoking_last and topology == "triangle_strip":
-                                        forced = data_attributes(topology, False, dynamic, clip, aggregate, dtype, interp, flat)
+                                        forced = data_attributes(
+                                            topology, False, dynamic, clip, aggregate, dtype, interp, flat
+                                        )
                                         programs.append(plain("data.vert", "vert", "vert-forced"))
                                         programs.append(plain("data_forced.frag", "frag", "frag-forced"))
-                                        attributes.update({f"forced{key[0].upper()}{key[1:]}": value for key, value in forced.items() if key.startswith("vertexFormula")})
+                                        attributes.update(
+                                            {
+                                                f"forced{key[0].upper()}{key[1:]}": value
+                                                for key, value in forced.items()
+                                                if key.startswith("vertexFormula")
+                                            }
+                                        )
                                     out.append(data_case(name, programs, attributes))
 
     out.append(misc_cases())
@@ -390,13 +436,20 @@ def misc_cases() -> str:
     text = []
     programs = [("vert", "misc.vert", "vert", ""), ("frag", "misc.frag", "frag", "")]
     text.append(data_case("misc__pervertex_correctness", programs, {}))
-    for subtype, label, topology in (("tess", "with_tess_shader", "patch_list"), ("geom", "with_geom_shader", "triangle_list"), ("tessgeom", "with_tess_geom_shader", "patch_list")):
+    for subtype, label, topology in (
+        ("tess", "with_tess_shader", "patch_list"),
+        ("geom", "with_geom_shader", "triangle_list"),
+        ("tessgeom", "with_tess_geom_shader", "patch_list"),
+    ):
         for aggregate in range(3):
             for dtype in TYPES:
                 attributes = data_attributes(topology, False, False, False, aggregate, dtype, False, False)
                 has_tess = subtype in ("tess", "tessgeom")
                 has_geom = subtype in ("geom", "tessgeom")
-                programs = [("vert", "data.vert", "vert", ""), ("frag", "data_tess.frag" if has_tess else "data.frag", "frag", "")]
+                programs = [
+                    ("vert", "data.vert", "vert", ""),
+                    ("frag", "data_tess.frag" if has_tess else "data.frag", "frag", ""),
+                ]
                 if has_tess:
                     programs += [("tess_ctrl", "tess.tesc", "tesc", ""), ("tess_eval", "tess.tese", "tese", "")]
                 if has_geom:
@@ -414,10 +467,26 @@ def main() -> None:
         for sub, formula, qualifier in SUBTYPES:
             out.append(case(f"vertex_{persp}_{sub}", vert, decl + qualifier, formula(bary)))
     for persp, bary, decl in PERSPECTIVES:
-        out.append(qualifier_case(f"vertex_{persp}_centroid_qualifier", vert, decl + " centroid", bary + "KHR", "Centroid", ""))
-        out.append(qualifier_case(f"vertex_{persp}_sample_qualifier", vert, decl + " sample", bary + "KHR", "Sample", "OpCapability SampleRateShading\n"))
+        out.append(
+            qualifier_case(f"vertex_{persp}_centroid_qualifier", vert, decl + " centroid", bary + "KHR", "Centroid", "")
+        )
+        out.append(
+            qualifier_case(
+                f"vertex_{persp}_sample_qualifier",
+                vert,
+                decl + " sample",
+                bary + "KHR",
+                "Sample",
+                "OpCapability SampleRateShading\n",
+            )
+        )
     for topo in MESH_TOPOLOGIES:
-        mesh = {"name": "mesh", "template": f"mesh_{topo}.mesh", "stage": "mesh", "extra": ', spirv_version = "spirv1.4"'}
+        mesh = {
+            "name": "mesh",
+            "template": f"mesh_{topo}.mesh",
+            "stage": "mesh",
+            "extra": ', spirv_version = "spirv1.4"',
+        }
         for persp, bary, decl in PERSPECTIVES:
             out.append(case(f"mesh_{topo}_{persp}", mesh, decl, f"gl_{bary}EXT"))
     (MANIFEST_DIR / "fragment_shading_barycentric_weights.toml").write_text("".join(out))

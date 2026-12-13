@@ -123,7 +123,7 @@ impl Params {
 
         let y_top = normalize(row_index, extent_y);
         let y_bot = normalize(row_index + 1, extent_y);
-        let y_mid = (y_top + y_bot) / 2.0;
+        let y_mid = f32::midpoint(y_top, y_bot);
 
         let topology = self.topology;
         let adj: Vec4 = [0.0, 0.0, 0.0, 1.0];
@@ -151,7 +151,7 @@ impl Params {
         for i in 0..extent_x {
             let x_left = normalize(i, extent_x);
             let x_right = normalize(i + 1, extent_x);
-            let x_mid = (x_left + x_right) / 2.0;
+            let x_mid = f32::midpoint(x_left, x_right);
 
             match topology {
                 vk::PrimitiveTopology::POINT_LIST => vertices.push([x_mid, y_mid, 0.0, 1.0]),
@@ -211,7 +211,7 @@ impl Params {
         } else if self.index_type == vk::IndexType::UINT16 {
             0xFFFF
         } else {
-            debug_assert!(self.index_type == vk::IndexType::UINT8);
+            debug_assert_eq!(self.index_type, vk::IndexType::UINT8);
             0xFF
         }
     }
@@ -258,12 +258,12 @@ impl Params {
                 | vk::PrimitiveTopology::LINE_STRIP_WITH_ADJACENCY
                 | vk::PrimitiveTopology::TRIANGLE_FAN => append_index(&mut indices, 1),
                 vk::PrimitiveTopology::LINE_LIST | vk::PrimitiveTopology::TRIANGLE_STRIP => {
-                    append_index(&mut indices, 2)
+                    append_index(&mut indices, 2);
                 }
                 vk::PrimitiveTopology::LINE_LIST_WITH_ADJACENCY
                 | vk::PrimitiveTopology::TRIANGLE_STRIP_WITH_ADJACENCY => append_index(&mut indices, 4),
                 vk::PrimitiveTopology::TRIANGLE_LIST | vk::PrimitiveTopology::PATCH_LIST => {
-                    append_index(&mut indices, 3)
+                    append_index(&mut indices, 3);
                 }
                 vk::PrimitiveTopology::TRIANGLE_LIST_WITH_ADJACENCY => append_index(&mut indices, 6),
                 _ => debug_assert!(false),
@@ -306,7 +306,7 @@ fn query_features<T: vk::ExtendsPhysicalDeviceFeatures2 + vk::Cast<Target = T> +
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -410,7 +410,7 @@ fn index_bytes(indices: &[u32], index_type: vk::IndexType) -> Vec<u8> {
     } else if index_type == vk::IndexType::UINT16 {
         indices.iter().flat_map(|&index| (index as u16).to_ne_bytes()).collect()
     } else {
-        debug_assert!(index_type == vk::IndexType::UINT8);
+        debug_assert_eq!(index_type, vk::IndexType::UINT8);
         indices.iter().map(|&index| index as u8).collect()
     }
 }
@@ -467,7 +467,7 @@ impl TestInstance for RestartIndexInstance<'_> {
         } else if params.restart_index == RestartIndex::One {
             std::mem::swap(&mut vertex_offset, &mut manual_offset);
         }
-        debug_assert!(vertex_offset + manual_offset == PAD_VERTEX_COUNT);
+        debug_assert_eq!(vertex_offset + manual_offset, PAD_VERTEX_COUNT);
 
         let color_buffer = ImageWithBuffer::new(
             context,
@@ -491,7 +491,7 @@ impl TestInstance for RestartIndexInstance<'_> {
             None
         };
 
-        #[allow(unused_assignments)]
+        #[expect(unused_assignments)]
         let mut vertices_per_row = 0u32;
         let mut all_vertices: Vec<Vec4> = Vec::new();
         let mut padding_vertex: Vec4 = [0.0; 4];
@@ -543,7 +543,7 @@ impl TestInstance for RestartIndexInstance<'_> {
                 }
             }
 
-            for v in row_indices.iter_mut() {
+            for v in &mut row_indices {
                 *v += manual_offset;
             }
 
@@ -552,7 +552,7 @@ impl TestInstance for RestartIndexInstance<'_> {
 
             // getRowIndices always gives 0-based indices, so shift them past the vertices of the previous rows.
             let prev_vertex_count = all_vertices.len() as u32;
-            for v in row_indices.iter_mut() {
+            for v in &mut row_indices {
                 if *v != restart_index {
                     *v += prev_vertex_count;
                 }
@@ -674,7 +674,7 @@ impl TestInstance for RestartIndexInstance<'_> {
         let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
         let cmd = *cmd_buffer;
 
-        assert!(height % BLOCK_COUNT == 0);
+        assert_eq!(height % BLOCK_COUNT, 0);
         let block_rows = height / BLOCK_COUNT;
         let clear_color = Params::clear_color();
         let indices_per_draw = block_rows * row_index_count;

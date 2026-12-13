@@ -111,7 +111,7 @@ impl TestCase for ConditionalCase {
                         unsafe {
                             context
                                 .get_instance()
-                                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                                .get_physical_device_features2(context.get_physical_device(), &mut features2);
                         };
                     }
                     if features.inherited_conditional_rendering == vk::FALSE {
@@ -195,7 +195,7 @@ fn begin_secondary_command_buffer(
         ..Default::default()
     };
     if inherit_conditional_rendering {
-        inheritance.next = (&icr_info as *const vk::CommandBufferInheritanceConditionalRenderingInfoEXT).cast();
+        inheritance.next = (&raw const icr_info).cast();
     }
     let info = vk::CommandBufferBeginInfo::builder()
         .flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT)
@@ -203,11 +203,11 @@ fn begin_secondary_command_buffer(
     unsafe { device.begin_command_buffer(cmd_buffer, &info) }.vk_check("vkBeginCommandBuffer")
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -433,14 +433,14 @@ impl ConditionalInstance<'_> {
         let cmd_pool = make_command_pool(device, qf_index)?;
         let cmd_buffer_owner = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
         let cmd_buffer = cmd_buffer_owner.get();
-        let secondary_owner = if params.use_secondaries != UseSecondaries::No {
+        let secondary_owner = if params.use_secondaries == UseSecondaries::No {
+            None
+        } else {
             Some(allocate_command_buffer(
                 device,
                 *cmd_pool,
                 vk::CommandBufferLevel::SECONDARY,
             )?)
-        } else {
-            None
         };
 
         // Binds the normal pipeline or updates the indirect buffer for the DGC pipeline and sets the proper barrier.
@@ -516,10 +516,10 @@ impl ConditionalInstance<'_> {
         let output_value = unsafe { std::ptr::read_unaligned(output_alloc.get_host_ptr().cast::<u32>()) };
 
         // Note the expected value is a logical xor of the condition value and the inverted flag.
-        let expected_value = if params.condition_value != params.inverted {
-            PC_VALUE
-        } else {
+        let expected_value = if params.condition_value == params.inverted {
             0
+        } else {
+            PC_VALUE
         };
         if output_value != expected_value {
             return Ok(TestStatus::fail(format!(
@@ -717,10 +717,10 @@ impl ConditionalInstance<'_> {
         let output_value = unsafe { std::ptr::read_unaligned(output_alloc.get_host_ptr().cast::<u32>()) };
 
         // Note the expected value is a logical xor of the condition value and the inverted flag.
-        let expected_value = if params.condition_value != params.inverted {
-            PC_VALUE
-        } else {
+        let expected_value = if params.condition_value == params.inverted {
             0
+        } else {
+            PC_VALUE
         };
         if output_value != expected_value {
             return Ok(TestStatus::fail(format!(

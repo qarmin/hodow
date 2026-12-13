@@ -583,9 +583,9 @@ impl<'a> RenderingHarness<'a> {
             let positions = to_floats(position_data);
             let colors = to_floats(color_data);
             unsafe {
-                std::ptr::copy_nonoverlapping(positions.as_ptr() as *const u8, host_ptr, attribute_batch_size);
+                std::ptr::copy_nonoverlapping(positions.as_ptr().cast::<u8>(), host_ptr, attribute_batch_size);
                 std::ptr::copy_nonoverlapping(
-                    colors.as_ptr() as *const u8,
+                    colors.as_ptr().cast::<u8>(),
                     host_ptr.add(attribute_batch_size),
                     std::mem::size_of_val(colors.as_slice()),
                 );
@@ -615,7 +615,7 @@ impl<'a> RenderingHarness<'a> {
             )?;
             unsafe {
                 std::ptr::copy_nonoverlapping(
-                    full_offscreen_data.as_ptr() as *const u8,
+                    full_offscreen_data.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of_val(full_offscreen_data.as_slice()),
                 );
@@ -722,7 +722,7 @@ impl<'a> RenderingHarness<'a> {
         let copy_source = self
             .resolved_image
             .as_ref()
-            .map_or_else(|| self.image.get(), |resolved| resolved.get());
+            .map_or_else(|| self.image.get(), hodow_cts_base::vk::ImageWithMemory::get);
         copy_image_to_buffer(
             device,
             cmd,
@@ -739,7 +739,7 @@ impl<'a> RenderingHarness<'a> {
                 state.point_size.to_ne_bytes().as_ptr(),
                 self.uniform_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of::<f32>(),
-            )
+            );
         };
         flush_alloc(device, self.uniform_buffer.get_allocation())?;
 
@@ -848,9 +848,9 @@ impl<'a> RenderingHarness<'a> {
             let positions = to_floats(position_data);
             let colors = to_floats(color_data);
             unsafe {
-                std::ptr::copy_nonoverlapping(positions.as_ptr() as *const u8, host_ptr, attribute_batch_size);
+                std::ptr::copy_nonoverlapping(positions.as_ptr().cast::<u8>(), host_ptr, attribute_batch_size);
                 std::ptr::copy_nonoverlapping(
-                    colors.as_ptr() as *const u8,
+                    colors.as_ptr().cast::<u8>(),
                     host_ptr.add(attribute_batch_size),
                     std::mem::size_of_val(colors.as_slice()),
                 );
@@ -960,7 +960,7 @@ impl<'a> RenderingHarness<'a> {
             harness
                 .resolved_image
                 .as_ref()
-                .map_or_else(|| harness.image.get(), |resolved| resolved.get())
+                .map_or_else(|| harness.image.get(), hodow_cts_base::vk::ImageWithMemory::get)
         };
         copy_image_to_buffer(
             device,
@@ -986,7 +986,7 @@ impl<'a> RenderingHarness<'a> {
                 state.point_size.to_ne_bytes().as_ptr(),
                 self.uniform_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of::<f32>(),
-            )
+            );
         };
         flush_alloc(device, self.uniform_buffer.get_allocation())?;
 
@@ -1320,10 +1320,10 @@ impl RenderingHarness<'_> {
         ];
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertex.as_ptr() as *const u8,
+                vertex.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertex),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -1403,7 +1403,7 @@ impl RenderingHarness<'_> {
                 point_size.to_ne_bytes().as_ptr(),
                 self.uniform_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of::<f32>(),
-            )
+            );
         };
         flush_alloc(device, self.uniform_buffer.get_allocation())?;
 
@@ -1723,11 +1723,11 @@ fn generate_interpolation_vertices(
     for vtx_ndx in 0..6 {
         let x = rnd.get_float_range(-0.9, 0.9);
         let y = rnd.get_float_range(-0.9, 0.9);
-        let vertex = if !projective {
-            Vec4::new(x, y, 0.0, 1.0)
-        } else {
+        let vertex = if projective {
             let w = rnd.get_float_range(0.2, 4.0);
             Vec4::new(x * w, y * w, 0.0, w)
+        } else {
+            Vec4::new(x, y, 0.0, 1.0)
         };
         out_vertices.push(vertex);
         out_colors.push(colors[vtx_ndx % colors.len()]);

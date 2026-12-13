@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_x86_instr_info_determinant_min.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_x86_instr_info_determinant_min.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_x86_instr_info_determinant_min.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_X86_INSTR_INFO_DETERMINANT_MIN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_X86_INSTR_INFO_DETERMINANT_MIN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 644);

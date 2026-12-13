@@ -110,64 +110,28 @@ pub(super) fn amount_of_components_for_internalformat(internalformat: GLenum) ->
 /// `TextureViewUtilities::getComponentSizeForInternalformat`: bits of R, G, B and A.
 pub(super) fn component_size_for_internalformat(internalformat: GLenum) -> Result<[u32; 4], TestError> {
     Ok(match internalformat {
-        glw::GL_RGBA32F
-        | glw::GL_RGBA32I
-        | glw::GL_RGBA32UI => [32, 32, 32, 32],
-        glw::GL_RGBA16F
-        | glw::GL_RGBA16I
-        | glw::GL_RGBA16UI
-        | glw::GL_RGBA16
-        | glw::GL_RGBA16_SNORM => [16, 16, 16, 16],
-        glw::GL_RGBA8I
-        | glw::GL_RGBA8UI
-        | glw::GL_RGBA8
-        | glw::GL_RGBA8_SNORM
-        | glw::GL_SRGB8_ALPHA8 => [8, 8, 8, 8],
-        glw::GL_RGB10_A2
-        | glw::GL_RGB10_A2UI => [10, 10, 10, 2],
+        glw::GL_RGBA32F | glw::GL_RGBA32I | glw::GL_RGBA32UI => [32, 32, 32, 32],
+        glw::GL_RGBA16F | glw::GL_RGBA16I | glw::GL_RGBA16UI | glw::GL_RGBA16 | glw::GL_RGBA16_SNORM => {
+            [16, 16, 16, 16]
+        }
+        glw::GL_RGBA8I | glw::GL_RGBA8UI | glw::GL_RGBA8 | glw::GL_RGBA8_SNORM | glw::GL_SRGB8_ALPHA8 => [8, 8, 8, 8],
+        glw::GL_RGB10_A2 | glw::GL_RGB10_A2UI => [10, 10, 10, 2],
         glw::GL_RGB5_A1 => [5, 5, 5, 1],
         glw::GL_RGBA4 => [4, 4, 4, 4],
         glw::GL_RGB9_E5 => [9, 9, 9, 5],
         glw::GL_R11F_G11F_B10F => [11, 11, 10, 0],
         glw::GL_RGB565 => [5, 6, 5, 0],
-        glw::GL_RGB32F
-        | glw::GL_RGB32I
-        | glw::GL_RGB32UI => [32, 32, 32, 0],
-        glw::GL_RGB16_SNORM
-        | glw::GL_RGB16F
-        | glw::GL_RGB16I
-        | glw::GL_RGB16UI
-        | glw::GL_RGB16 => [16, 16, 16, 0],
-        glw::GL_RGB8_SNORM
-        | glw::GL_RGB8
-        | glw::GL_RGB8I
-        | glw::GL_RGB8UI
-        | glw::GL_SRGB8 => [8, 8, 8, 0],
-        glw::GL_RG32F
-        | glw::GL_RG32I
-        | glw::GL_RG32UI => [32, 32, 0, 0],
-        glw::GL_RG16
-        | glw::GL_RG16F
-        | glw::GL_RG16I
-        | glw::GL_RG16UI
-        | glw::GL_RG16_SNORM => [16, 16, 0, 0],
-        glw::GL_RG8
-        | glw::GL_RG8I
-        | glw::GL_RG8UI
-        | glw::GL_RG8_SNORM => [8, 8, 0, 0],
-        glw::GL_R32F
-        | glw::GL_R32I
-        | glw::GL_R32UI => [32, 0, 0, 0],
-        glw::GL_R16F
-        | glw::GL_R16I
-        | glw::GL_R16UI
-        | glw::GL_R16
-        | glw::GL_R16_SNORM
-        | glw::GL_DEPTH_COMPONENT16 => [16, 0, 0, 0],
-        glw::GL_R8
-        | glw::GL_R8I
-        | glw::GL_R8UI
-        | glw::GL_R8_SNORM => [8, 0, 0, 0],
+        glw::GL_RGB32F | glw::GL_RGB32I | glw::GL_RGB32UI => [32, 32, 32, 0],
+        glw::GL_RGB16_SNORM | glw::GL_RGB16F | glw::GL_RGB16I | glw::GL_RGB16UI | glw::GL_RGB16 => [16, 16, 16, 0],
+        glw::GL_RGB8_SNORM | glw::GL_RGB8 | glw::GL_RGB8I | glw::GL_RGB8UI | glw::GL_SRGB8 => [8, 8, 8, 0],
+        glw::GL_RG32F | glw::GL_RG32I | glw::GL_RG32UI => [32, 32, 0, 0],
+        glw::GL_RG16 | glw::GL_RG16F | glw::GL_RG16I | glw::GL_RG16UI | glw::GL_RG16_SNORM => [16, 16, 0, 0],
+        glw::GL_RG8 | glw::GL_RG8I | glw::GL_RG8UI | glw::GL_RG8_SNORM => [8, 8, 0, 0],
+        glw::GL_R32F | glw::GL_R32I | glw::GL_R32UI => [32, 0, 0, 0],
+        glw::GL_R16F | glw::GL_R16I | glw::GL_R16UI | glw::GL_R16 | glw::GL_R16_SNORM | glw::GL_DEPTH_COMPONENT16 => {
+            [16, 0, 0, 0]
+        }
+        glw::GL_R8 | glw::GL_R8I | glw::GL_R8UI | glw::GL_R8_SNORM => [8, 0, 0, 0],
         glw::GL_DEPTH_COMPONENT24 => [24, 0, 0, 0],
         glw::GL_DEPTH32F_STENCIL8 => [32, 8, 0, 0],
         glw::GL_DEPTH24_STENCIL8 => [24, 8, 0, 0],
@@ -178,15 +142,10 @@ pub(super) fn component_size_for_internalformat(internalformat: GLenum) -> Resul
 /// `TextureViewUtilities::getComponentSizeForType`: bits of R, G, B and A.
 pub(super) fn component_size_for_type(type_: GLenum) -> Result<[u32; 4], TestError> {
     Ok(match type_ {
-        glw::GL_BYTE
-        | glw::GL_UNSIGNED_BYTE => [8, 8, 8, 8],
-        glw::GL_FLOAT
-        | glw::GL_UNSIGNED_INT
-        | glw::GL_INT => [32, 32, 32, 32],
+        glw::GL_BYTE | glw::GL_UNSIGNED_BYTE => [8, 8, 8, 8],
+        glw::GL_FLOAT | glw::GL_UNSIGNED_INT | glw::GL_INT => [32, 32, 32, 32],
         glw::GL_FLOAT_32_UNSIGNED_INT_24_8_REV => [8, 24, 32, 0],
-        glw::GL_HALF_FLOAT
-        | glw::GL_UNSIGNED_SHORT
-        | glw::GL_SHORT => [16, 16, 16, 16],
+        glw::GL_HALF_FLOAT | glw::GL_UNSIGNED_SHORT | glw::GL_SHORT => [16, 16, 16, 16],
         glw::GL_UNSIGNED_INT_10_10_10_2 => [10, 10, 10, 2],
         glw::GL_UNSIGNED_INT_10F_11F_11F_REV => [11, 11, 10, 0],
         glw::GL_UNSIGNED_INT_24_8 => [24, 8, 0, 0],
@@ -311,49 +270,27 @@ pub(super) fn gl_format_of_internalformat(internalformat: GLenum) -> Result<GLen
         | glw::GL_RGB8_SNORM
         | glw::GL_RGB9_E5
         | glw::GL_SRGB8 => glw::GL_RGB,
-        glw::GL_RGB16I
-        | glw::GL_RGB16UI
-        | glw::GL_RGB32I
-        | glw::GL_RGB32UI
-        | glw::GL_RGB8I
-        | glw::GL_RGB8UI => glw::GL_RGB_INTEGER,
+        glw::GL_RGB16I | glw::GL_RGB16UI | glw::GL_RGB32I | glw::GL_RGB32UI | glw::GL_RGB8I | glw::GL_RGB8UI => {
+            glw::GL_RGB_INTEGER
+        }
         glw::GL_COMPRESSED_RG_RGTC2
         | glw::GL_COMPRESSED_RG11_EAC
         | glw::GL_COMPRESSED_SIGNED_RG_RGTC2
         | glw::GL_COMPRESSED_SIGNED_RG11_EAC => glw::GL_COMPRESSED_RG,
-        glw::GL_RG16
-        | glw::GL_RG16_SNORM
-        | glw::GL_RG16F
-        | glw::GL_RG32F
-        | glw::GL_RG8
-        | glw::GL_RG8_SNORM => glw::GL_RG,
-        glw::GL_RG16I
-        | glw::GL_RG16UI
-        | glw::GL_RG32I
-        | glw::GL_RG32UI
-        | glw::GL_RG8I
-        | glw::GL_RG8UI => glw::GL_RG_INTEGER,
+        glw::GL_RG16 | glw::GL_RG16_SNORM | glw::GL_RG16F | glw::GL_RG32F | glw::GL_RG8 | glw::GL_RG8_SNORM => {
+            glw::GL_RG
+        }
+        glw::GL_RG16I | glw::GL_RG16UI | glw::GL_RG32I | glw::GL_RG32UI | glw::GL_RG8I | glw::GL_RG8UI => {
+            glw::GL_RG_INTEGER
+        }
         glw::GL_COMPRESSED_R11_EAC
         | glw::GL_COMPRESSED_RED_RGTC1
         | glw::GL_COMPRESSED_SIGNED_R11_EAC
         | glw::GL_COMPRESSED_SIGNED_RED_RGTC1 => glw::GL_COMPRESSED_RED,
-        glw::GL_R16
-        | glw::GL_R16F
-        | glw::GL_R16_SNORM
-        | glw::GL_R32F
-        | glw::GL_R8
-        | glw::GL_R8_SNORM => glw::GL_RED,
-        glw::GL_R16I
-        | glw::GL_R16UI
-        | glw::GL_R32I
-        | glw::GL_R32UI
-        | glw::GL_R8I
-        | glw::GL_R8UI => glw::GL_RED_INTEGER,
-        glw::GL_DEPTH_COMPONENT16
-        | glw::GL_DEPTH_COMPONENT24
-        | glw::GL_DEPTH_COMPONENT32F => glw::GL_DEPTH_COMPONENT,
-        glw::GL_DEPTH24_STENCIL8
-        | glw::GL_DEPTH32F_STENCIL8 => glw::GL_DEPTH_STENCIL,
+        glw::GL_R16 | glw::GL_R16F | glw::GL_R16_SNORM | glw::GL_R32F | glw::GL_R8 | glw::GL_R8_SNORM => glw::GL_RED,
+        glw::GL_R16I | glw::GL_R16UI | glw::GL_R32I | glw::GL_R32UI | glw::GL_R8I | glw::GL_R8UI => glw::GL_RED_INTEGER,
+        glw::GL_DEPTH_COMPONENT16 | glw::GL_DEPTH_COMPONENT24 | glw::GL_DEPTH_COMPONENT32F => glw::GL_DEPTH_COMPONENT,
+        glw::GL_DEPTH24_STENCIL8 | glw::GL_DEPTH32F_STENCIL8 => glw::GL_DEPTH_STENCIL,
         _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),
     })
 }
@@ -551,20 +488,14 @@ pub(super) fn type_compatible_with_internalformat(internalformat: GLenum) -> Res
         | glw::GL_R8I => glw::GL_BYTE,
         glw::GL_DEPTH24_STENCIL8 => glw::GL_UNSIGNED_INT_24_8,
         glw::GL_DEPTH32F_STENCIL8 => glw::GL_FLOAT_32_UNSIGNED_INT_24_8_REV,
-        glw::GL_RGBA16F
-        | glw::GL_RGB16F
-        | glw::GL_RG16F
-        | glw::GL_R16F => glw::GL_HALF_FLOAT,
+        glw::GL_RGBA16F | glw::GL_RGB16F | glw::GL_RG16F | glw::GL_R16F => glw::GL_HALF_FLOAT,
         glw::GL_DEPTH_COMPONENT32F
         | glw::GL_RGBA32F
         | glw::GL_RGB32F
         | glw::GL_RG32F
         | glw::GL_R11F_G11F_B10F
         | glw::GL_R32F => glw::GL_FLOAT,
-        glw::GL_RGBA16_SNORM
-        | glw::GL_RGB16_SNORM
-        | glw::GL_RG16_SNORM
-        | glw::GL_R16_SNORM => glw::GL_SHORT,
+        glw::GL_RGBA16_SNORM | glw::GL_RGB16_SNORM | glw::GL_RG16_SNORM | glw::GL_R16_SNORM => glw::GL_SHORT,
         glw::GL_RGBA4
         | glw::GL_RGBA8
         | glw::GL_RGB10_A2
@@ -580,10 +511,7 @@ pub(super) fn type_compatible_with_internalformat(internalformat: GLenum) -> Res
         | glw::GL_RGB8UI
         | glw::GL_RG8UI
         | glw::GL_R8UI => glw::GL_UNSIGNED_BYTE,
-        glw::GL_R16I
-        | glw::GL_RGBA16I
-        | glw::GL_RGB16I
-        | glw::GL_RG16I => glw::GL_SHORT,
+        glw::GL_R16I | glw::GL_RGBA16I | glw::GL_RGB16I | glw::GL_RG16I => glw::GL_SHORT,
         glw::GL_DEPTH_COMPONENT16
         | glw::GL_RGBA16
         | glw::GL_RGB16
@@ -593,15 +521,10 @@ pub(super) fn type_compatible_with_internalformat(internalformat: GLenum) -> Res
         | glw::GL_RGB16UI
         | glw::GL_RG16UI
         | glw::GL_R16UI => glw::GL_UNSIGNED_SHORT,
-        glw::GL_RGBA32I
-        | glw::GL_RGB32I
-        | glw::GL_RG32I
-        | glw::GL_R32I => glw::GL_INT,
-        glw::GL_DEPTH_COMPONENT24
-        | glw::GL_RGBA32UI
-        | glw::GL_RGB32UI
-        | glw::GL_RG32UI
-        | glw::GL_R32UI => glw::GL_UNSIGNED_INT,
+        glw::GL_RGBA32I | glw::GL_RGB32I | glw::GL_RG32I | glw::GL_R32I => glw::GL_INT,
+        glw::GL_DEPTH_COMPONENT24 | glw::GL_RGBA32UI | glw::GL_RGB32UI | glw::GL_RG32UI | glw::GL_R32UI => {
+            glw::GL_UNSIGNED_INT
+        }
         glw::GL_RGB10_A2UI => glw::GL_UNSIGNED_INT_2_10_10_10_REV,
         _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),
     })
@@ -612,22 +535,22 @@ pub(super) fn is_internalformat_compressed(internalformat: GLenum) -> bool {
     matches!(
         internalformat,
         glw::GL_COMPRESSED_RED_RGTC1
-        | glw::GL_COMPRESSED_SIGNED_RED_RGTC1
-        | glw::GL_COMPRESSED_RG_RGTC2
-        | glw::GL_COMPRESSED_SIGNED_RG_RGTC2
-        | glw::GL_COMPRESSED_RGBA_BPTC_UNORM
-        | glw::GL_COMPRESSED_SRGB_ALPHA_BPTC_UNORM
-        | glw::GL_COMPRESSED_RGB_BPTC_SIGNED_FLOAT
-        | glw::GL_COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT
-        | glw::GL_COMPRESSED_RGB8_ETC2
-        | glw::GL_COMPRESSED_SRGB8_ETC2
-        | glw::GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2
-        | glw::GL_COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2
-        | glw::GL_COMPRESSED_RGBA8_ETC2_EAC
-        | glw::GL_COMPRESSED_SRGB8_ALPHA8_ETC2_EAC
-        | glw::GL_COMPRESSED_R11_EAC
-        | glw::GL_COMPRESSED_SIGNED_R11_EAC
-        | glw::GL_COMPRESSED_RG11_EAC
-        | glw::GL_COMPRESSED_SIGNED_RG11_EAC
+            | glw::GL_COMPRESSED_SIGNED_RED_RGTC1
+            | glw::GL_COMPRESSED_RG_RGTC2
+            | glw::GL_COMPRESSED_SIGNED_RG_RGTC2
+            | glw::GL_COMPRESSED_RGBA_BPTC_UNORM
+            | glw::GL_COMPRESSED_SRGB_ALPHA_BPTC_UNORM
+            | glw::GL_COMPRESSED_RGB_BPTC_SIGNED_FLOAT
+            | glw::GL_COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT
+            | glw::GL_COMPRESSED_RGB8_ETC2
+            | glw::GL_COMPRESSED_SRGB8_ETC2
+            | glw::GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2
+            | glw::GL_COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2
+            | glw::GL_COMPRESSED_RGBA8_ETC2_EAC
+            | glw::GL_COMPRESSED_SRGB8_ALPHA8_ETC2_EAC
+            | glw::GL_COMPRESSED_R11_EAC
+            | glw::GL_COMPRESSED_SIGNED_R11_EAC
+            | glw::GL_COMPRESSED_RG11_EAC
+            | glw::GL_COMPRESSED_SIGNED_RG11_EAC
     )
 }

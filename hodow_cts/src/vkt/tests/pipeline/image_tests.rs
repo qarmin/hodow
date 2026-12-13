@@ -114,14 +114,14 @@ impl ImageCase {
         params
     }
 
-    /// The key of the manifest entry of the case, see gen_pipeline_sampler_manifest.py.
+    /// The key of the manifest entry of the case, see `gen_pipeline_sampler_manifest.py`.
     fn program_key(&self) -> String {
         let tcu_format = if is_compressed_format(self.image_format) {
             crate::tcu::compressed_texture::get_uncompressed_format(self.image_format)
         } else {
             map_vk_format(self.image_format)
         };
-        let prefix = match tcu_format.map(|format| format.channel_class()) {
+        let prefix = match tcu_format.map(hodow_cts_base::tcu::TextureFormat::channel_class) {
             Some(TextureChannelClass::UnsignedInteger) => "u",
             Some(TextureChannelClass::SignedInteger) => "i",
             _ => "f",
@@ -180,7 +180,7 @@ impl TestCase for ImageCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if features.pipeline_protected_access == vk::FALSE {
@@ -218,7 +218,7 @@ fn get_size_name(
     }
     match view_type {
         vk::ImageViewType::_1D | vk::ImageViewType::_2D | vk::ImageViewType::CUBE => {
-            name += &format!("{}x{}", size[0], size[1])
+            name += &format!("{}x{}", size[0], size[1]);
         }
         vk::ImageViewType::_3D => name += &format!("{}x{}x{}", size[0], size[1], size[2]),
         _ => name += &format!("{}x{}_array_of_{}", size[0], size[1], array_size),

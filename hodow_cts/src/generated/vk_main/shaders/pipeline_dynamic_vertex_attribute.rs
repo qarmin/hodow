@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::dynamic_vertex_attribute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_dynamic_vertex_attribute.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_dynamic_vertex_attribute.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_dynamic_vertex_attribute.glsl")
+} else {
+    ""
+};
 
 static SPV_DYNAMIC_VERTEX_ATTRIBUTE_NONSEQUENTIAL_VERT_0: &[u32] = spirv_words(SPIRV_BLOB, 0, 211);
 static SPV_DYNAMIC_VERTEX_ATTRIBUTE_NONSEQUENTIAL_VERT_1: &[u32] = spirv_words(SPIRV_BLOB, 211, 211);

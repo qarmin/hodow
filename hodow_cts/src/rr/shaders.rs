@@ -41,7 +41,7 @@ pub struct VertexInputInfo {
 
 /// `rr::VertexVaryingInfo` (aliased upstream as `VertexOutputInfo`/`FragmentInputInfo`/
 /// `GeometryInputInfo`/`GeometryOutputInfo` - kept as one type here too).
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct VertexVaryingInfo {
     pub type_: Option<GenericVecType>,
     pub flatshade: bool,

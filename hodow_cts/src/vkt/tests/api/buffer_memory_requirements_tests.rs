@@ -235,7 +235,7 @@ fn is_buffer_device_address_supported(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     bda.buffer_device_address != vk::FALSE
 }
@@ -249,7 +249,7 @@ fn read_video_codec_operation_flags(context: &Context<'_>) -> u32 {
     unsafe {
         (instance.commands().get_physical_device_queue_family_properties2)(
             physical_device,
-            &mut count,
+            &raw mut count,
             std::ptr::null_mut(),
         );
     }
@@ -257,13 +257,13 @@ fn read_video_codec_operation_flags(context: &Context<'_>) -> u32 {
     let mut video_props = vec![vk::QueueFamilyVideoPropertiesKHR::default(); count as usize];
     let mut props = vec![vk::QueueFamilyProperties2::default(); count as usize];
     for (p, v) in props.iter_mut().zip(video_props.iter_mut()) {
-        p.next = (v as *mut vk::QueueFamilyVideoPropertiesKHR).cast::<c_void>();
+        p.next = std::ptr::from_mut::<vk::QueueFamilyVideoPropertiesKHR>(v).cast::<c_void>();
     }
 
     unsafe {
         (instance.commands().get_physical_device_queue_family_properties2)(
             physical_device,
-            &mut count,
+            &raw mut count,
             props.as_mut_ptr(),
         );
     }
@@ -339,13 +339,7 @@ fn build_usage_flags(context: &Context<'_>, config: &TestConfig) -> (Vec<u32>, V
         }
 
         if any(flags, &[USAGE_VIDEO_DECODE_SRC, USAGE_VIDEO_DECODE_DST, USAGE_VIDEO_ENCODE_SRC, USAGE_VIDEO_ENCODE_DST]) {
-            if !context.is_device_functionality_supported("VK_KHR_video_queue") {
-                if !msgs[2] {
-                    notes.push("VK_KHR_video_queue not supported by device".to_string());
-                    msgs[2] = true;
-                }
-                not_supported = true;
-            } else {
+            if context.is_device_functionality_supported("VK_KHR_video_queue") {
                 let video_flags = *video_flags_cache.get_or_init(|| read_video_codec_operation_flags(context));
 
                 if any(flags, &[USAGE_VIDEO_ENCODE_SRC, USAGE_VIDEO_ENCODE_DST]) {
@@ -384,6 +378,12 @@ fn build_usage_flags(context: &Context<'_>, config: &TestConfig) -> (Vec<u32>, V
                         not_supported = true;
                     }
                 }
+            } else {
+                if !msgs[2] {
+                    notes.push("VK_KHR_video_queue not supported by device".to_string());
+                    msgs[2] = true;
+                }
+                not_supported = true;
             }
         }
 
@@ -426,7 +426,7 @@ fn check_support(context: &Context<'_>, config: &TestConfig) -> Result<(), TestE
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut ext_features)
+            .get_physical_device_features2(context.get_physical_device(), &mut ext_features);
     };
 
     let features = ext_features.features;
@@ -665,10 +665,10 @@ fn iterate(context: &Context<'_>, config: &TestConfig) -> TestOutcome {
                     profiles.profiles = video_profiles.as_ptr();
                 } else if encode {
                     profiles.profile_count = 1;
-                    profiles.profiles = &video_profiles[0];
+                    profiles.profiles = &raw const video_profiles[0];
                 } else {
                     profiles.profile_count = 1;
-                    profiles.profiles = &video_profiles[1];
+                    profiles.profiles = &raw const video_profiles[1];
                 }
                 next = (&raw const profiles).cast();
             }
@@ -708,7 +708,7 @@ fn iterate(context: &Context<'_>, config: &TestConfig) -> TestOutcome {
                     context.get_instance().get_physical_device_properties2(
                         context.get_physical_device(),
                         &mut physical_device_properties2,
-                    )
+                    );
                 };
 
                 let max_buffer_size = maintenance4_properties.max_buffer_size;

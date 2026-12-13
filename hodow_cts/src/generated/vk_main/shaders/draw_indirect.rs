@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::indirect_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_indirect.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_indirect.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_indirect.glsl")
+} else {
+    ""
+};
 
 static SPV_INDIRECT_DRAW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 246);
 static SPV_INDIRECT_DRAW_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 246, 95);

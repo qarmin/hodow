@@ -287,10 +287,10 @@ impl<'a> StateObjects<'a> {
     fn set_vertices(&self, device: &Device, vertices: &[[f32; 4]]) -> Result<(), TestError> {
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 self.vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(vertices),
-            )
+            );
         };
         flush_alloc(device, self.vertex_buffer.get_allocation())
     }
@@ -392,7 +392,7 @@ fn verify_counting_pool(device: &Device, pool: vk::QueryPool) -> Result<bool, Te
     Ok(passed)
 }
 
-/// Timestamp slot 0 was never written, so it is neither available nor non-zero, and the call reports NOT_READY.
+/// Timestamp slot 0 was never written, so it is neither available nor non-zero, and the call reports `NOT_READY`.
 fn verify_timestamp_pool(device: &Device, pool: vk::QueryPool) -> Result<bool, TestError> {
     let mut result_bytes = [0u8; 32];
     let query_result = unsafe {
@@ -537,69 +537,7 @@ impl TestInstance for ConcurrentInstance<'_> {
         // secondary command buffer holder, kept alive until the submission has completed
         let mut cmd_buffer_secondary = None;
 
-        if !self.secondary {
-            begin_command_buffer(device, primary)?;
-            record_initial_transitions(primary);
-
-            for pool_index in 0..NUM_QUERY_POOLS {
-                if supported[pool_index] {
-                    unsafe { device.cmd_reset_query_pool(primary, pool(pool_index), 0, NUM_QUERIES_IN_POOL) };
-                }
-            }
-
-            begin_render_pass(primary, vk::SubpassContents::INLINE);
-            unsafe {
-                device.cmd_bind_pipeline(primary, bind_point, *state_objects.pipeline);
-                device.cmd_bind_vertex_buffers(primary, 0, &[vertex_buffer], &[0]);
-
-                // Begin all queries
-                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
-                    if supported[pool_index] {
-                        device.cmd_begin_query(
-                            primary,
-                            pool(pool_index),
-                            QUERY_INDEX_CAPTURE_EMPTY,
-                            vk::QueryControlFlags::empty(),
-                        );
-                    }
-                }
-
-                // End first capture (should not have any result). Start the second one.
-                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
-                    if supported[pool_index] {
-                        device.cmd_end_query(primary, pool(pool_index), QUERY_INDEX_CAPTURE_EMPTY);
-                        device.cmd_begin_query(
-                            primary,
-                            pool(pool_index),
-                            QUERY_INDEX_CAPTURE_DRAWCALL,
-                            vk::QueryControlFlags::empty(),
-                        );
-                    }
-                }
-
-                device.cmd_draw(primary, NUM_VERTICES_IN_DRAWCALL, 1, 0, 0);
-
-                if supported[QUERY_TYPE_TIMESTAMP] {
-                    device.cmd_write_timestamp(
-                        primary,
-                        vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
-                        pool(QUERY_TYPE_TIMESTAMP),
-                        QUERY_INDEX_CAPTURE_DRAWCALL,
-                    );
-                }
-
-                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
-                    if supported[pool_index] {
-                        device.cmd_end_query(primary, pool(pool_index), QUERY_INDEX_CAPTURE_DRAWCALL);
-                    }
-                }
-
-                device.cmd_end_render_pass(primary);
-            }
-
-            record_final_transition(primary);
-            end_command_buffer(device, primary)?;
-        } else {
+        if self.secondary {
             let inherited_queries = context.get_device_features().inherited_queries != vk::FALSE;
             let secondary = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::SECONDARY)?;
             let sec = *secondary;
@@ -683,7 +621,7 @@ impl TestInstance for ConcurrentInstance<'_> {
                                 pool(pool_index),
                                 QUERY_INDEX_CAPTURE_EMPTY,
                                 vk::QueryControlFlags::empty(),
-                            )
+                            );
                         };
                     }
                 }
@@ -702,7 +640,7 @@ impl TestInstance for ConcurrentInstance<'_> {
                             pool(QUERY_TYPE_OCCLUSION),
                             QUERY_INDEX_CAPTURE_DRAWCALL,
                             vk::QueryControlFlags::empty(),
-                        )
+                        );
                     };
                 }
 
@@ -720,6 +658,68 @@ impl TestInstance for ConcurrentInstance<'_> {
                 end_command_buffer(device, primary)?;
             }
             cmd_buffer_secondary = Some(secondary);
+        } else {
+            begin_command_buffer(device, primary)?;
+            record_initial_transitions(primary);
+
+            for pool_index in 0..NUM_QUERY_POOLS {
+                if supported[pool_index] {
+                    unsafe { device.cmd_reset_query_pool(primary, pool(pool_index), 0, NUM_QUERIES_IN_POOL) };
+                }
+            }
+
+            begin_render_pass(primary, vk::SubpassContents::INLINE);
+            unsafe {
+                device.cmd_bind_pipeline(primary, bind_point, *state_objects.pipeline);
+                device.cmd_bind_vertex_buffers(primary, 0, &[vertex_buffer], &[0]);
+
+                // Begin all queries
+                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
+                    if supported[pool_index] {
+                        device.cmd_begin_query(
+                            primary,
+                            pool(pool_index),
+                            QUERY_INDEX_CAPTURE_EMPTY,
+                            vk::QueryControlFlags::empty(),
+                        );
+                    }
+                }
+
+                // End first capture (should not have any result). Start the second one.
+                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
+                    if supported[pool_index] {
+                        device.cmd_end_query(primary, pool(pool_index), QUERY_INDEX_CAPTURE_EMPTY);
+                        device.cmd_begin_query(
+                            primary,
+                            pool(pool_index),
+                            QUERY_INDEX_CAPTURE_DRAWCALL,
+                            vk::QueryControlFlags::empty(),
+                        );
+                    }
+                }
+
+                device.cmd_draw(primary, NUM_VERTICES_IN_DRAWCALL, 1, 0, 0);
+
+                if supported[QUERY_TYPE_TIMESTAMP] {
+                    device.cmd_write_timestamp(
+                        primary,
+                        vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+                        pool(QUERY_TYPE_TIMESTAMP),
+                        QUERY_INDEX_CAPTURE_DRAWCALL,
+                    );
+                }
+
+                for pool_index in 0..QUERY_TYPE_TIMESTAMP {
+                    if supported[pool_index] {
+                        device.cmd_end_query(primary, pool(pool_index), QUERY_INDEX_CAPTURE_DRAWCALL);
+                    }
+                }
+
+                device.cmd_end_render_pass(primary);
+            }
+
+            record_final_transition(primary);
+            end_command_buffer(device, primary)?;
         }
 
         submit_commands_and_wait(device, queue, primary)?;

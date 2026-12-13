@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::robustness_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_robustness.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_robustness.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_robustness.glsl")
+} else {
+    ""
+};
 
 static SPV_RB_R64_UINT_R1_READ: &[u32] = spirv_words(SPIRV_BLOB, 0, 518);
 static SPV_RB_R64_UINT_R1_WRITE: &[u32] = spirv_words(SPIRV_BLOB, 518, 497);

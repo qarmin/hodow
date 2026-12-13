@@ -227,12 +227,16 @@ pub fn map_gl_pure_integer_vertex_attribute_type(type_: GLenum) -> Option<Vertex
 
 /// `sglr::rr_util::mapGLFloatVertexAttributeType` - narrowed to GLES. Upstream's
 /// `useClampingNormalization` depends on the context being ES >= 3.0 or desktop GL >=
-/// 4.2; this project has no desktop-GL root (see CLAUDE.md's "hodow_cts" section), and
+/// 4.2; this project has no desktop-GL root (see CLAUDE.md's "`hodow_cts`" section), and
 /// every GLES root here is already >= 3.0 where it is ported at all, so the flag is
 /// unconditionally `true`. `bgraComponentOrder` is unconditionally `false` for the same
 /// reason - `GL_BGRA` is `GL_ARB_vertex_array_bgra`, a desktop-only extension.
 pub fn map_gl_float_vertex_attribute_type(type_: GLenum, normalized_integer: bool) -> Option<VertexAttribType> {
-    use VertexAttribType::*;
+    use VertexAttribType::{
+        Double, Fixed, Float, Half, NonpureInt8, NonpureInt16, NonpureInt32, NonpureInt2101010Rev, NonpureSnorm8Clamp,
+        NonpureSnorm16Clamp, NonpureSnorm32Clamp, NonpureSnorm2101010RevClamp, NonpureUint8, NonpureUint16,
+        NonpureUint32, NonpureUint2101010Rev, NonpureUnorm8, NonpureUnorm16, NonpureUnorm32, NonpureUnorm2101010Rev,
+    };
     Some(match type_ {
         glw::GL_FLOAT => Float,
         glw::GL_HALF_FLOAT => Half,
@@ -240,59 +244,59 @@ pub fn map_gl_float_vertex_attribute_type(type_: GLenum, normalized_integer: boo
         glw::GL_DOUBLE => Double,
 
         glw::GL_UNSIGNED_BYTE => {
-            if !normalized_integer {
-                NonpureUint8
-            } else {
+            if normalized_integer {
                 NonpureUnorm8
+            } else {
+                NonpureUint8
             }
         }
         glw::GL_UNSIGNED_SHORT => {
-            if !normalized_integer {
-                NonpureUint16
-            } else {
+            if normalized_integer {
                 NonpureUnorm16
+            } else {
+                NonpureUint16
             }
         }
         glw::GL_UNSIGNED_INT => {
-            if !normalized_integer {
-                NonpureUint32
-            } else {
+            if normalized_integer {
                 NonpureUnorm32
+            } else {
+                NonpureUint32
             }
         }
         glw::GL_UNSIGNED_INT_2_10_10_10_REV => {
-            if !normalized_integer {
-                NonpureUint2101010Rev
-            } else {
+            if normalized_integer {
                 NonpureUnorm2101010Rev
+            } else {
+                NonpureUint2101010Rev
             }
         }
         glw::GL_BYTE => {
-            if !normalized_integer {
-                NonpureInt8
-            } else {
+            if normalized_integer {
                 NonpureSnorm8Clamp
+            } else {
+                NonpureInt8
             }
         }
         glw::GL_SHORT => {
-            if !normalized_integer {
-                NonpureInt16
-            } else {
+            if normalized_integer {
                 NonpureSnorm16Clamp
+            } else {
+                NonpureInt16
             }
         }
         glw::GL_INT => {
-            if !normalized_integer {
-                NonpureInt32
-            } else {
+            if normalized_integer {
                 NonpureSnorm32Clamp
+            } else {
+                NonpureInt32
             }
         }
         glw::GL_INT_2_10_10_10_REV => {
-            if !normalized_integer {
-                NonpureInt2101010Rev
-            } else {
+            if normalized_integer {
                 NonpureSnorm2101010RevClamp
+            } else {
+                NonpureInt2101010Rev
             }
         }
         _ => return None,
@@ -316,8 +320,13 @@ pub fn map_gl_size(size: i32) -> Option<i32> {
 /// `_RG8`) - kept even though nothing here produces them yet, since the table is
 /// ported as a whole rather than filtered to only the entries today's callers reach.
 pub fn map_gl_internal_format(internal_format: GLenum) -> Option<TextureFormat> {
-    use ChannelOrder::*;
-    use ChannelType::*;
+    use ChannelOrder::{BGRA, D, DS, R, RG, RGB, RGBA, S, sR, sRG, sRGB, sRGBA};
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SNORM_INT8,
+        SNORM_INT16, UNORM_INT_1010102_REV, UNORM_INT8, UNORM_INT16, UNORM_SHORT_565, UNORM_SHORT_4444,
+        UNORM_SHORT_5551, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_24_8, UNSIGNED_INT_999_E5_REV,
+        UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+    };
     Some(match internal_format {
         glw::GL_RGB5_A1 => TextureFormat::new(RGBA, UNORM_SHORT_5551),
         glw::GL_RGBA4 => TextureFormat::new(RGBA, UNORM_SHORT_4444),
@@ -404,7 +413,12 @@ pub fn map_gl_internal_format(internal_format: GLenum) -> Option<TextureFormat> 
 /// `normalized` bit is ignored for types where it does not apply, matching upstream's
 /// own note.
 fn map_gl_channel_type(data_type: GLenum, normalized: bool) -> Option<ChannelType> {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SNORM_INT8,
+        SNORM_INT16, SNORM_INT32, UNORM_INT_1010102_REV, UNORM_INT8, UNORM_INT16, UNORM_INT32, UNORM_SHORT_565,
+        UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_24_8, UNSIGNED_INT_999_E5_REV,
+        UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+    };
     Some(match data_type {
         glw::GL_UNSIGNED_BYTE => {
             if normalized {
@@ -472,7 +486,7 @@ fn map_gl_channel_type(data_type: GLenum, normalized: bool) -> Option<ChannelTyp
 
 /// `glu::mapGLTransferFormat`
 pub fn map_gl_transfer_format(format: GLenum, data_type: GLenum) -> Option<TextureFormat> {
-    use ChannelOrder::*;
+    use ChannelOrder::{A, BGRA, D, DS, L, LA, R, RG, RGB, RGBA, sRGB, sRGBA};
     let (order, normalized) = match format {
         glw::GL_ALPHA => (A, true),
         glw::GL_LUMINANCE => (L, true),
@@ -499,7 +513,7 @@ pub fn map_gl_transfer_format(format: GLenum, data_type: GLenum) -> Option<Textu
 /// the unsized GLES2-style formats `texImage2D`'s own `internalFormat` parameter still
 /// accepts, falling back to [`map_gl_internal_format`] (the *sized* formats) otherwise.
 pub fn map_gl_tex_internal_format(internal_format: GLenum) -> Option<TextureFormat> {
-    use ChannelOrder::*;
+    use ChannelOrder::{A, L, LA, RGB, RGBA};
     use ChannelType::UNORM_INT8;
     Some(match internal_format {
         glw::GL_ALPHA => TextureFormat::new(A, UNORM_INT8),

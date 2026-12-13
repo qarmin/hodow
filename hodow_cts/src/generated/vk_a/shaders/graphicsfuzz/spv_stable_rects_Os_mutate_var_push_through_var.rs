@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spv_stable_rects_Os_mutate_var_push_through_var.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("spv_stable_rects_Os_mutate_var_push_through_var.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("spv_stable_rects_Os_mutate_var_push_through_var.glsl")
 } else {

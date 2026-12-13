@@ -111,7 +111,7 @@ impl BindingParams {
 #[derive(Clone)]
 struct LegacyVertexAttributesParams {
     use_device_address_commands: bool,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     set_stride_with_dac: bool,
     bindings: Vec<BindingParams>,
 }
@@ -342,7 +342,7 @@ impl TestInstance for LegacyVertexAttributesInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     vb_size as usize,
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             vertex_buffers.push(buffer);
@@ -371,7 +371,7 @@ impl TestInstance for LegacyVertexAttributesInstance<'_> {
                     input_data.as_ptr(),
                     buffer.get_allocation().get_host_ptr(),
                     input_data.len(),
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             vertex_buffers.push(buffer);

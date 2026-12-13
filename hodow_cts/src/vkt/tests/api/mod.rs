@@ -101,8 +101,8 @@ use crate::vkt::TestCaseGroup;
 
 /// `createApiTests`.
 ///
-/// The groups upstream registers here that are absent - copy_and_blit,
-/// image_clearing, descriptor_set, external, ... - are absent rather than
+/// The groups upstream registers here that are absent - `copy_and_blit`,
+/// `image_clearing`, `descriptor_set`, external, ... - are absent rather than
 /// present-and-skipped, so a comparison against `deqp-vk` reports them as missing
 /// instead of as passing.
 pub fn create_tests() -> TestCaseGroup {

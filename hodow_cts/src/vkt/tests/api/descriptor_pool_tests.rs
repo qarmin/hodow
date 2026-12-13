@@ -80,8 +80,10 @@ fn reset_descriptor_pool_test(context: &Context<'_>, params: ResetDescriptorPool
                 ));
             }
 
-            let descriptor_set_layouts_raw: Vec<vk::DescriptorSetLayout> =
-                descriptor_set_layouts.iter().map(|layout| layout.get()).collect();
+            let descriptor_set_layouts_raw: Vec<vk::DescriptorSetLayout> = descriptor_set_layouts
+                .iter()
+                .map(hodow_cts_base::vk::Unique::get)
+                .collect();
 
             let descriptor_set_info = vk::DescriptorSetAllocateInfo::builder()
                 .descriptor_pool(*descriptor_pool)
@@ -197,10 +199,10 @@ fn out_of_pool_memory_test(context: &Context<'_>) -> TestOutcome {
                     .vk_check("vkCreateDescriptorPool")?,
             );
 
-            let stage_flags = if descriptor_type != vk::DescriptorType::INPUT_ATTACHMENT {
-                vk::ShaderStageFlags::ALL
-            } else {
+            let stage_flags = if descriptor_type == vk::DescriptorType::INPUT_ATTACHMENT {
                 vk::ShaderStageFlags::FRAGMENT
+            } else {
+                vk::ShaderStageFlags::ALL
             };
 
             let mut descriptor_set_layout_bindings = vec![

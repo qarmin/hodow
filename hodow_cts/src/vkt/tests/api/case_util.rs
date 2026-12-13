@@ -87,7 +87,7 @@ pub fn add_case(group: &mut TestCaseGroup, case: impl TestCase + 'static) {
 }
 
 /// `findQueueFamilyIndexWithCaps`: the first family with every `required` flag and none of
-/// the `excluded` ones. Throws NotSupported upstream when there is none, as here.
+/// the `excluded` ones. Throws `NotSupported` upstream when there is none, as here.
 pub fn find_queue_family_index_with_caps(
     instance: &vulkanalia::Instance,
     physical_device: vulkanalia::vk::PhysicalDevice,
@@ -194,23 +194,22 @@ pub fn create_custom_instance(context: &Context<'_>, extensions: &[&str]) -> Res
         })
         .or_else(|| physical_devices.first().copied());
 
-    match chosen {
-        Some(physical_device) => Ok(CustomInstance {
+    if let Some(physical_device) = chosen {
+        Ok(CustomInstance {
             instance,
             physical_device,
-        }),
-        None => {
-            unsafe { instance.destroy_instance(None) };
-            Err(TestError::NotSupported(
-                "no physical device in the custom instance".to_string(),
-            ))
-        }
+        })
+    } else {
+        unsafe { instance.destroy_instance(None) };
+        Err(TestError::NotSupported(
+            "no physical device in the custom instance".to_string(),
+        ))
     }
 }
 
 /// A case that is registered so the case tree matches upstream but whose body is not
 /// ported. It reports itself through `is_stub`, so `cts-coverage` does not count it, and
-/// running it yields NotPorted rather than a verdict.
+/// running it yields `NotPorted` rather than a verdict.
 pub struct StubCase {
     name: &'static str,
     what: &'static str,

@@ -181,7 +181,7 @@ fn max_attribute_locations(context: &Context) -> Result<i32, TestError> {
     let gl = context.gl();
     let mut max_attribs = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_attribs) };
+    unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_attribs) };
     glu::expect_no_error(gl, "glGetIntegerv()")?;
     Ok(max_attribs)
 }
@@ -199,10 +199,10 @@ fn generate_attribute_definitions(attributes: &[Attribute]) -> String {
             "${{VTX_INPUT}} mediump {} {}{};\n",
             attrib.ty.name,
             attrib.name,
-            if attrib.array_size != NOT_ARRAY {
-                format!("[{}]", attrib.array_size)
-            } else {
+            if attrib.array_size == NOT_ARRAY {
                 String::new()
+            } else {
+                format!("[{}]", attrib.array_size)
             }
         ));
     }
@@ -227,10 +227,10 @@ fn generate_condition_uniform_definitions(attributes: &[Attribute]) -> String {
 /// `generateToVec4Expression` - `id` is `None` where upstream passes its default `-1`,
 /// which only ever reaches a non-array attribute.
 fn generate_to_vec4_expression(attrib: &Attribute, id: Option<i32>) -> String {
-    let variable_name = if attrib.array_size != NOT_ARRAY {
-        format!("{}[{}]", attrib.name, id.unwrap_or(-1))
-    } else {
+    let variable_name = if attrib.array_size == NOT_ARRAY {
         attrib.name.clone()
+    } else {
+        format!("{}[{}]", attrib.name, id.unwrap_or(-1))
     };
 
     match attrib.ty.gl_type_enum {
@@ -360,14 +360,14 @@ fn create_fragment_shader_source(context: &Context, attribute_aliasing: bool) ->
 fn shader_compile_status(gl: &glw::Functions, shader: GLuint) -> bool {
     let mut status = 0;
     // SAFETY: one GLint out for a shader this module created.
-    unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status) };
+    unsafe { gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status) };
     status == glw::TRUE as GLint
 }
 
 fn program_link_status(gl: &glw::Functions, program: GLuint) -> bool {
     let mut status = 0;
     // SAFETY: one GLint out for a program this module created.
-    unsafe { gl.get_programiv(program, glw::GL_LINK_STATUS, &mut status) };
+    unsafe { gl.get_programiv(program, glw::GL_LINK_STATUS, &raw mut status) };
     status == glw::TRUE as GLint
 }
 
@@ -376,7 +376,7 @@ fn shader_info_log(gl: &glw::Functions, shader: GLuint) -> String {
     let mut length = 0;
     // SAFETY: one GLint out, then a buffer of exactly the length it reported.
     unsafe {
-        gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &mut length);
+        gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &raw mut length);
         let mut buf = vec![0u8; length.max(0) as usize];
         gl.get_shader_info_log(shader, buf.len() as i32, std::ptr::null_mut(), buf.as_mut_ptr().cast());
         String::from_utf8_lossy(&buf).trim_end_matches('\0').to_string()
@@ -387,7 +387,7 @@ fn program_info_log(gl: &glw::Functions, program: GLuint) -> String {
     let mut length = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_programiv(program, glw::GL_INFO_LOG_LENGTH, &mut length);
+        gl.get_programiv(program, glw::GL_INFO_LOG_LENGTH, &raw mut length);
         let mut buf = vec![0u8; length.max(0) as usize];
         gl.get_program_info_log(program, buf.len() as i32, std::ptr::null_mut(), buf.as_mut_ptr().cast());
         String::from_utf8_lossy(&buf).trim_end_matches('\0').to_string()
@@ -416,7 +416,7 @@ fn create_and_attach_shaders(
         for (shader, source) in [(vertex_shader, &vertex_source), (fragment_shader, &fragment_source)] {
             let c_source = std::ffi::CString::new(source.as_str()).expect("generated GLSL has no interior nul");
             let ptr = c_source.as_ptr();
-            gl.shader_source(shader, 1, &ptr, std::ptr::null());
+            gl.shader_source(shader, 1, &raw const ptr, std::ptr::null());
         }
         glu::expect_no_error(gl, "glShaderSource()")?;
 
@@ -475,7 +475,7 @@ fn check_active_attrib_query(
     let mut is_ok = true;
 
     // SAFETY: one GLint out for a linked program.
-    unsafe { gl.get_programiv(program, glw::GL_ACTIVE_ATTRIBUTES, &mut active_attrib_count) };
+    unsafe { gl.get_programiv(program, glw::GL_ACTIVE_ATTRIBUTES, &raw mut active_attrib_count) };
     glu::expect_no_error(gl, "glGetProgramiv(program, GL_ACTIVE_ATTRIBUTES, &activeAttribCount)")?;
 
     for active_attrib_ndx in 0..active_attrib_count.max(0) {
@@ -492,9 +492,9 @@ fn check_active_attrib_query(
                 program,
                 active_attrib_ndx as GLuint,
                 name.len() as i32 - 1,
-                &mut length,
-                &mut size,
-                &mut ty,
+                &raw mut length,
+                &raw mut size,
+                &raw mut ty,
                 name.as_mut_ptr().cast(),
             );
         }
@@ -505,27 +505,24 @@ fn check_active_attrib_query(
             "glGetActiveAttrib(program, index={active_attrib_ndx}, length={length}, size={size}, type={ty:#x}, name='{name}')"
         );
 
-        match attributes.iter().find(|a| a.name == name) {
-            Some(attrib) => {
-                if ty != attrib.ty.gl_type_enum {
-                    log::warn!("Error: Wrong type {ty:#x} expected {:#x}", attrib.ty.gl_type_enum);
-                    is_ok = false;
-                }
-
-                let expected_size = if attrib.array_size == NOT_ARRAY {
-                    1
-                } else {
-                    attrib.array_size
-                };
-                if size != expected_size {
-                    log::warn!("Error: Wrong size {size} expected {expected_size}");
-                    is_ok = false;
-                }
-            }
-            None => {
-                log::warn!("Error: Unknown attribute '{name}' returned by glGetActiveAttrib().");
+        if let Some(attrib) = attributes.iter().find(|a| a.name == name) {
+            if ty != attrib.ty.gl_type_enum {
+                log::warn!("Error: Wrong type {ty:#x} expected {:#x}", attrib.ty.gl_type_enum);
                 is_ok = false;
             }
+
+            let expected_size = if attrib.array_size == NOT_ARRAY {
+                1
+            } else {
+                attrib.array_size
+            };
+            if size != expected_size {
+                log::warn!("Error: Wrong size {size} expected {expected_size}");
+                is_ok = false;
+            }
+        } else {
+            log::warn!("Error: Unknown attribute '{name}' returned by glGetActiveAttrib().");
+            is_ok = false;
         }
 
         active_attributes.insert(name);
@@ -563,10 +560,10 @@ fn check_attrib_location_query(
     for attrib in attributes {
         // A layout qualifier wins over a bind, which is the whole point of the `mixed`
         // sub-groups.
-        let expected_location = if attrib.layout_location != LOC_UNDEF {
-            attrib.layout_location
-        } else {
+        let expected_location = if attrib.layout_location == LOC_UNDEF {
             bound_location(bindings, &attrib.name)
+        } else {
+            attrib.layout_location
         };
 
         let name = std::ffi::CString::new(attrib.name.as_str()).expect("generated name has no interior nul");
@@ -628,10 +625,10 @@ fn run_test(context: &Context, plan: &TestPlan) -> TestOutcome {
             "Type: {}, Name: {}{}",
             attrib.ty.name,
             attrib.name,
-            if attrib.layout_location != LOC_UNDEF {
-                format!(", Layout location {}", attrib.layout_location)
-            } else {
+            if attrib.layout_location == LOC_UNDEF {
                 String::new()
+            } else {
+                format!(", Layout location {}", attrib.layout_location)
             }
         );
     }
@@ -796,7 +793,7 @@ pub enum CaseKind {
 /// Each case class's `iterate` body, up to the `runTest` call.
 fn build_plan(kind: CaseKind, ty: AttribType, array_size: i32, context: &Context) -> Result<TestPlan, TestError> {
     let mut plan = TestPlan::default();
-    let array_element_count = if array_size != NOT_ARRAY { array_size } else { 1 };
+    let array_element_count = if array_size == NOT_ARRAY { 1 } else { array_size };
 
     match kind {
         CaseKind::Bind => {
@@ -1005,10 +1002,10 @@ impl TestCase for AttributeLocationCase {
 
 /// `generateTestName`
 fn generate_test_name(ty: AttribType, array_size: i32) -> String {
-    if array_size != NOT_ARRAY {
-        format!("{}_array_{array_size}", ty.name)
-    } else {
+    if array_size == NOT_ARRAY {
         ty.name.to_string()
+    } else {
+        format!("{}_array_{array_size}", ty.name)
     }
 }
 

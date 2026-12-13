@@ -460,7 +460,7 @@ fn query_chain(context: &Context<'_>, structs: &[(i32, usize, Vec<usize>)], fill
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     buffers
 }

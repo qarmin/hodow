@@ -12,7 +12,7 @@
 // combination of the case flags each program depends on (`scripts/gen_fsr_basic_manifest.py`), found by `vertex_key`, `mesh_key`,
 // `fragment_key` and `compute_key` below. `GraphicsPipelineWrapper` is `DrawPipelineState` with a pipeline construction type, and
 // `RenderPassWrapper` is a render pass created with `vkCreateRenderPass2`, its framebuffer and the begin and end commands written out
-// here. Not ported: `garbageAttachment`, which only the attachment rate tests set. The three `multipass` groups draw a quad in a second
+// here. The three `multipass` groups draw a quad in a second
 // subpass without a shading rate (`vert_simple`/`frag_simple`) into a second colour image, which is read back by a copy.
 //
 // A frame of 81 triangles is drawn with a pipeline, primitive and attachment shading rate each, the fragment shader records the rate
@@ -122,7 +122,7 @@ pub enum AttachmentUsage {
     NoAttachment,
     NoAttachmentPtr,
     WithAttachment,
-    /// No imageview at VkRenderingFragmentShadingRateAttachmentInfoKHR.
+    /// No imageview at `VkRenderingFragmentShadingRateAttachmentInfoKHR`.
     WithAttachmentWithoutImageView,
 }
 
@@ -165,6 +165,8 @@ pub struct CaseDef {
     pub maintenance6: bool,
     pub helper_invocation: bool,
     pub multi_subpasses: bool,
+    /// Creates the pipeline with ten UNDEFINED colour attachment formats in its rendering info
+    pub garbage_attachment: bool,
 }
 
 impl CaseDef {
@@ -190,7 +192,7 @@ fn flag(value: bool) -> u32 {
     u32::from(value)
 }
 
-/// The key of the `vs_*` manifest entry (vert, vert_1_2 and geom).
+/// The key of the `vs_*` manifest entry (vert, `vert_1_2` and geom).
 fn vertex_key(data: &CaseDef) -> String {
     format!(
         "vs_w{}_g{}_p{}_l{}_d{}",
@@ -230,7 +232,7 @@ fn fragment_key(data: &CaseDef) -> String {
     )
 }
 
-/// The key of the `simple_*` manifest entry (vert_simple and frag_simple).
+/// The key of the `simple_*` manifest entry (`vert_simple` and `frag_simple`).
 fn simple_key(data: &CaseDef) -> String {
     format!(
         "simple_fd{}_fs{}_vd{}",
@@ -1057,7 +1059,7 @@ impl<'a> FsrInstance<'a> {
                 0,
                 args.descriptor_sets,
                 &[] as &[u32],
-            )
+            );
         };
 
         let stage_modules: Vec<(vk::ShaderStageFlags, vk::ShaderModule)> = if use_mesh {
@@ -1109,7 +1111,7 @@ impl<'a> FsrInstance<'a> {
                 state.dynamic_states = vec![vk::DynamicState::FRAGMENT_SHADING_RATE_KHR];
             }
             state.rasterization = rasterization_state(if data.conservative_enable {
-                (&cons_rast_state as *const vk::PipelineRasterizationConservativeStateCreateInfoEXT).cast::<c_void>()
+                (&raw const cons_rast_state).cast::<c_void>()
             } else {
                 std::ptr::null()
             });
@@ -1141,6 +1143,9 @@ impl<'a> FsrInstance<'a> {
             });
             if data.group_params.use_dynamic_rendering {
                 state.rendering_format = Some(CB_FORMAT);
+                if data.garbage_attachment {
+                    state.rendering_formats = vec![vk::Format::UNDEFINED; 10];
+                }
                 state.depth_rendering_format = args.ds_format;
                 state.stencil_rendering_format = args.ds_format;
                 state.view_mask = if data.multi_view { 0x3 } else { 0 };
@@ -1182,7 +1187,7 @@ impl<'a> FsrInstance<'a> {
                     all_shader_stages,
                     0,
                     &push_constant_bytes[..args.push_constant_size as usize],
-                )
+                );
             };
 
             if data.use_dynamic_state {
@@ -1208,7 +1213,7 @@ impl<'a> FsrInstance<'a> {
     }
 
     /// `FSRTestInstance::drawCommandsOnNormalSubpass`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn draw_commands_on_normal_subpass(
         &self,
         cmd: vk::CommandBuffer,
@@ -1336,14 +1341,14 @@ impl<'a> FsrInstance<'a> {
             flags: rendering_flags,
             view_mask: if data.multi_view { 0x3 } else { 0 },
             color_attachment_count: 1,
-            color_attachment_formats: &cb_format,
+            color_attachment_formats: &raw const cb_format,
             depth_attachment_format: ds_format,
             stencil_attachment_format: ds_format,
             rasterization_samples: data.samples,
             ..Default::default()
         };
         let buffer_inheritance_info = vk::CommandBufferInheritanceInfo {
-            next: (&inheritance_rendering_info as *const vk::CommandBufferInheritanceRenderingInfo).cast::<c_void>(),
+            next: (&raw const inheritance_rendering_info).cast::<c_void>(),
             ..Default::default()
         };
 
@@ -1357,14 +1362,14 @@ impl<'a> FsrInstance<'a> {
 
         let begin_info = vk::CommandBufferBeginInfo {
             flags: usage_flags,
-            inheritance_info: &buffer_inheritance_info,
+            inheritance_info: &raw const buffer_inheritance_info,
             ..Default::default()
         };
         unsafe { self.context.get_device().begin_command_buffer(cmd, &begin_info) }.vk_check("vkBeginCommandBuffer")
     }
 
     /// `FSRTestInstance::beginDynamicRender`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn begin_dynamic_render(
         &self,
         cmd: vk::CommandBuffer,
@@ -1418,9 +1423,7 @@ impl<'a> FsrInstance<'a> {
         let use_sr_info = data.use_attachment() || data.use_attachment_without_image_view();
         let rendering_info = vk::RenderingInfo {
             next: if use_sr_info {
-                (&mut shading_rate_attachment_info as *mut vk::RenderingFragmentShadingRateAttachmentInfoKHR)
-                    .cast::<c_void>()
-                    .cast_const()
+                (&raw mut shading_rate_attachment_info).cast::<c_void>().cast_const()
             } else {
                 std::ptr::null()
             },
@@ -1429,14 +1432,14 @@ impl<'a> FsrInstance<'a> {
             layer_count: if data.multi_view { 1 } else { data.num_color_layers },
             view_mask: if data.multi_view { 0x3 } else { 0 },
             color_attachment_count: 1,
-            color_attachments: &color_attachment,
+            color_attachments: &raw const color_attachment,
             depth_attachment: if data.use_depth_stencil {
-                &depth_stencil_attachment
+                &raw const depth_stencil_attachment
             } else {
                 std::ptr::null()
             },
             stencil_attachment: if data.use_depth_stencil {
-                &depth_stencil_attachment
+                &raw const depth_stencil_attachment
             } else {
                 std::ptr::null()
             },
@@ -1447,7 +1450,7 @@ impl<'a> FsrInstance<'a> {
     }
 
     /// `FSRTestInstance::preRenderCommands`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn pre_render_commands(
         &self,
         cmd: vk::CommandBuffer,
@@ -1526,7 +1529,7 @@ impl<'a> FsrInstance<'a> {
                 uint32: [1 << i, 0, 0, 0],
             };
             unsafe {
-                device.cmd_clear_color_image(cmd, deriv_image, vk::ImageLayout::GENERAL, &clear_level_color, &[range])
+                device.cmd_clear_color_image(cmd, deriv_image, vk::ImageLayout::GENERAL, &clear_level_color, &[range]);
             };
         }
 
@@ -1570,7 +1573,7 @@ impl<'a> FsrInstance<'a> {
                         vk::ImageLayout::GENERAL,
                         &depth_stencil,
                         &[range],
-                    )
+                    );
                 };
             }
         }
@@ -1624,7 +1627,7 @@ impl<'a> FsrInstance<'a> {
                     sr_image,
                     vk::ImageLayout::GENERAL,
                     &[copy_region],
-                )
+                );
             };
 
             let mut pre_shading_rate_barrier = image_barrier;
@@ -1667,14 +1670,14 @@ impl<'a> FsrInstance<'a> {
                 &[mem_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         Ok(())
     }
 }
 
-impl<'a> TestInstance for FsrInstance<'a> {
+impl TestInstance for FsrInstance<'_> {
     /// `FSRTestInstance::iterate`
     fn iterate(&mut self) -> TestOutcome {
         let context = self.context;
@@ -1904,7 +1907,9 @@ impl<'a> TestInstance for FsrInstance<'a> {
             )?),
             None => None,
         };
-        let sec_cb_image_handle = sec_cb_image.as_ref().map_or_else(vk::Image::null, |image| image.get());
+        let sec_cb_image_handle = sec_cb_image
+            .as_ref()
+            .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get);
         let sec_cb_image_view_handle = sec_cb_image_view
             .as_ref()
             .map_or_else(vk::ImageView::null, |view| **view);
@@ -2174,8 +2179,10 @@ impl<'a> TestInstance for FsrInstance<'a> {
                         for set_layout in &descriptor_set_layouts {
                             descriptor_sets.push(make_descriptor_set(device, *descriptor_pool, **set_layout)?);
                         }
-                        let descriptor_sets_raw: Vec<vk::DescriptorSet> =
-                            descriptor_sets.iter().map(|set| set.get()).collect();
+                        let descriptor_sets_raw: Vec<vk::DescriptorSet> = descriptor_sets
+                            .iter()
+                            .map(hodow_cts_base::vk::UniqueDescriptorSet::get)
+                            .collect();
                         let main_descriptor_set = descriptor_sets_raw[0];
 
                         let sr_usage = vk::ImageUsageFlags::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR
@@ -2216,7 +2223,9 @@ impl<'a> TestInstance for FsrInstance<'a> {
                         } else {
                             (None, None)
                         };
-                        let sr_image_handle = sr_image.as_ref().map_or_else(vk::Image::null, |image| image.get());
+                        let sr_image_handle = sr_image
+                            .as_ref()
+                            .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get);
                         let sr_image_view_handle =
                             sr_image_view.as_ref().map_or_else(vk::ImageView::null, |view| **view);
 
@@ -2331,7 +2340,7 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 fragment_shading_rate_attachment: if no_attachment_ptr {
                                     std::ptr::null()
                                 } else {
-                                    &fragment_shading_rate_attachment
+                                    &raw const fragment_shading_rate_attachment
                                 },
                                 shading_rate_attachment_texel_size: vk::Extent2D {
                                     width: sr_texel_width,
@@ -2343,8 +2352,7 @@ impl<'a> TestInstance for FsrInstance<'a> {
                             let use_attachment_info = data.attachment_usage != AttachmentUsage::NoAttachment;
                             let subpass_desc = vk::SubpassDescription2 {
                                 next: if use_attachment_info {
-                                    (&shading_rate_attachment_info as *const vk::FragmentShadingRateAttachmentInfoKHR)
-                                        .cast::<c_void>()
+                                    (&raw const shading_rate_attachment_info).cast::<c_void>()
                                 } else {
                                     std::ptr::null()
                                 },
@@ -2354,10 +2362,10 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 input_attachment_count: 0,
                                 input_attachments: std::ptr::null(),
                                 color_attachment_count: 1,
-                                color_attachments: &color_attachment_reference,
+                                color_attachments: &raw const color_attachment_reference,
                                 resolve_attachments: std::ptr::null(),
                                 depth_stencil_attachment: if data.use_depth_stencil {
-                                    &depth_attachment_reference
+                                    &raw const depth_attachment_reference
                                 } else {
                                     std::ptr::null()
                                 },
@@ -2374,10 +2382,10 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 input_attachment_count: 0,
                                 input_attachments: std::ptr::null(),
                                 color_attachment_count: 1,
-                                color_attachments: &color_attachment_reference2,
+                                color_attachments: &raw const color_attachment_reference2,
                                 resolve_attachments: std::ptr::null(),
                                 depth_stencil_attachment: if data.use_depth_stencil {
-                                    &depth_attachment_reference
+                                    &raw const depth_attachment_reference
                                 } else {
                                     std::ptr::null()
                                 },
@@ -2509,7 +2517,7 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 },
                                 correlated_view_mask_count: u32::from(data.correlation_mask),
                                 correlated_view_masks: if data.correlation_mask {
-                                    &correlated_view_mask
+                                    &raw const correlated_view_mask
                                 } else {
                                     std::ptr::null()
                                 },
@@ -2579,9 +2587,7 @@ impl<'a> TestInstance for FsrInstance<'a> {
 
                             let framebuffer_params = vk::FramebufferCreateInfo {
                                 next: if imageless_fb {
-                                    (&framebuffer_attachments_create_info
-                                        as *const vk::FramebufferAttachmentsCreateInfo)
-                                        .cast::<c_void>()
+                                    (&raw const framebuffer_attachments_create_info).cast::<c_void>()
                                 } else {
                                     std::ptr::null()
                                 },
@@ -2723,7 +2729,9 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 cmd,
                                 cb_image.get(),
                                 sec_cb_image_handle,
-                                ds_image.as_ref().map_or_else(vk::Image::null, |image| image.get()),
+                                ds_image
+                                    .as_ref()
+                                    .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get),
                                 deriv_image.get(),
                                 deriv_num_levels,
                                 sr_image_handle,
@@ -2853,12 +2861,11 @@ impl<'a> TestInstance for FsrInstance<'a> {
                                 attachment_initial_sample_locations_count: 0,
                                 attachment_initial_sample_locations: std::ptr::null(),
                                 post_subpass_sample_locations_count: 1,
-                                post_subpass_sample_locations: &subpass_sample_locations,
+                                post_subpass_sample_locations: &raw const subpass_sample_locations,
                                 ..Default::default()
                             };
                             let p_next: *const c_void = if data.sample_locations {
-                                (&sample_locations_begin_info as *const vk::RenderPassSampleLocationsBeginInfoEXT)
-                                    .cast::<c_void>()
+                                (&raw const sample_locations_begin_info).cast::<c_void>()
                             } else {
                                 std::ptr::null()
                             };
@@ -2892,8 +2899,7 @@ impl<'a> TestInstance for FsrInstance<'a> {
 
                             let begin_info = vk::RenderPassBeginInfo {
                                 next: if imageless_fb {
-                                    (&render_pass_attachment_begin_info as *const vk::RenderPassAttachmentBeginInfo)
-                                        .cast::<c_void>()
+                                    (&raw const render_pass_attachment_begin_info).cast::<c_void>()
                                 } else {
                                     p_next
                                 },
@@ -3851,6 +3857,7 @@ pub fn create_basic_tests(parent_group: &mut TestCaseGroup, group_params: GroupP
                                             maintenance6,
                                             helper_invocation: false,
                                             multi_subpasses: multi_pass,
+                                            garbage_attachment: false,
                                         };
                                         seed += 1;
                                         samp_group.add_child(Box::new(FsrTestCase {
@@ -3922,9 +3929,58 @@ pub fn create_basic_tests(parent_group: &mut TestCaseGroup, group_params: GroupP
                 maintenance6: false,
                 helper_invocation,
                 multi_subpasses: false,
+                garbage_attachment: false,
             };
             group.add_child(Box::new(FsrTestCase {
                 name: name.to_string(),
+                data,
+            }) as Box<dyn TestCase>);
+        }
+        if group_params.use_dynamic_rendering && group_params.construction != PipelineConstructionType::Monolithic {
+            let data = CaseDef {
+                group_params,
+                seed: 123,
+                framebuffer_dim: vk::Extent2D { width: 32, height: 33 },
+                samples: vk::SampleCountFlags::_1,
+                combiner_op: [
+                    vk::FragmentShadingRateCombinerOpKHR::KEEP,
+                    vk::FragmentShadingRateCombinerOpKHR::KEEP,
+                ],
+                attachment_usage: AttachmentUsage::NoAttachment,
+                shader_writes_rate: false,
+                geometry_shader: false,
+                mesh_shader: false,
+                use_dynamic_state: false,
+                use_api_sample_mask: false,
+                use_sample_mask_in: false,
+                use_sample_mask_out: false,
+                conservative_enable: false,
+                conservative_mode: vk::ConservativeRasterizationModeEXT::UNDERESTIMATE,
+                use_depth_stencil: false,
+                frag_depth: false,
+                frag_stencil: false,
+                multi_viewport: false,
+                color_layered: false,
+                sr_layered: false,
+                num_color_layers: 1,
+                multi_view: false,
+                correlation_mask: false,
+                interlock: false,
+                sample_locations: false,
+                sample_shading_enable: false,
+                sample_shading_input: false,
+                sample_mask_test: false,
+                early_and_late_test: false,
+                ds_clear_op: false,
+                ds_base_mip_level: 0,
+                ds_base_layer: 0,
+                maintenance6: false,
+                helper_invocation: false,
+                multi_subpasses: false,
+                garbage_attachment: true,
+            };
+            group.add_child(Box::new(FsrTestCase {
+                name: "garbage_color_attachment".to_string(),
                 data,
             }) as Box<dyn TestCase>);
         }

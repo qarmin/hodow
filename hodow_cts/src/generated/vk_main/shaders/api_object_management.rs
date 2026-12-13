@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::object_management_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_object_management.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_object_management.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_object_management.glsl")
+} else {
+    ""
+};
 
 static SPV_OBJECT_MANAGEMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_OBJECT_MANAGEMENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 139, 94);

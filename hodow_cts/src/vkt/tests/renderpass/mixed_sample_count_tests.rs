@@ -42,7 +42,7 @@ const RENDER_WIDTH: u32 = 256;
 const RENDER_HEIGHT: u32 = 256;
 const CLEAR_COLOR: [f32; 4] = [0.02, 0.02, 0.05, 1.0];
 
-/// One attachment of the three render passes: always R8G8B8A8_UNORM, cleared on load, with undefined initial layout.
+/// One attachment of the three render passes: always `R8G8B8A8_UNORM`, cleared on load, with undefined initial layout.
 struct AttDesc {
     samples: vk::SampleCountFlags,
     store_op: vk::AttachmentStoreOp,
@@ -112,10 +112,10 @@ fn create_render_pass<'a>(
                 input_attachment_count: 0,
                 input_attachments: std::ptr::null(),
                 color_attachment_count: 1,
-                color_attachments: &color_references[ndx],
+                color_attachments: &raw const color_references[ndx],
                 resolve_attachments: resolve_references[ndx]
                     .as_ref()
-                    .map_or(std::ptr::null(), |r| r as *const _),
+                    .map_or(std::ptr::null(), std::ptr::from_ref),
                 depth_stencil_attachment: std::ptr::null(),
                 preserve_attachment_count: 0,
                 preserve_attachments: std::ptr::null(),
@@ -354,9 +354,9 @@ fn create_render_pass_compare(
 }
 
 /// A pipeline of the test: no vertex input, triangle list, default rasterization and colour blend state, one scissor.
-#[allow(clippy::too_many_arguments)]
-fn create_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+fn create_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     subpass: u32,
@@ -364,7 +364,7 @@ fn create_pipeline<'a>(
     fragment_module: vk::ShaderModule,
     samples: vk::SampleCountFlags,
     scissor: vk::Rect2D,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entry = c"main";
     let stages = [
         vk::PipelineShaderStageCreateInfo::builder()

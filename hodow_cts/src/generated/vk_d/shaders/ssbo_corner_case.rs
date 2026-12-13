@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::ssbo::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("ssbo_corner_case.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("ssbo_corner_case.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("ssbo_corner_case.glsl")
+} else {
+    ""
+};
 
 static SPV_LONG_SHADER_BITWISE_AND_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 46289);
 static PROGRAMS_LONG_SHADER_BITWISE_AND: [ProgramBinary; 1] = [ProgramBinary {

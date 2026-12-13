@@ -1,25 +1,33 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svcvtlt_f64_f32_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svfloat64_t_to_f64_array(svcvtlt_f64_f32_m(create_svfloat64_t_from(1.0f64), create_svbool_t(), create_svfloat32_t_from(3.0f32)));
+        let result = unpack_svfloat64_t_to_f64_array(svcvtlt_f64_f32_m(
+            create_svfloat64_t_from(1.0f64),
+            create_svbool_t(),
+            create_svfloat32_t_from(3.0f32),
+        ));
         check_float_array_equality(&result, &[3.0]).map_err(|e| crate::cpu::with_call(e, "svcvtlt_f64_f32_m(create_svfloat64_t_from(1.0f64), create_svbool_t(), create_svfloat32_t_from(3.0f32))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = svcvtlt_f64_f32_m(create_random_svfloat64_t(), create_svbool_t(), create_random_svfloat32_t());
+            let _ = svcvtlt_f64_f32_m(
+                create_random_svfloat64_t(),
+                create_svbool_t(),
+                create_random_svfloat32_t(),
+            );
         });
         Ok(Verdict::Checked)
     }
@@ -31,12 +39,18 @@ pub(super) fn test_aarch64_sve2_svcvtlt_f64_f32_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svcvtlt_f64_f32_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svfloat64_t_to_f64_array(svcvtlt_f64_f32_x(create_svbool_t(), create_svfloat32_t_from(2.0f32)));
-        check_float_array_equality(&result, &[2.0]).map_err(|e| crate::cpu::with_call(e, "svcvtlt_f64_f32_x(create_svbool_t(), create_svfloat32_t_from(2.0f32))"))?;
+        let result =
+            unpack_svfloat64_t_to_f64_array(svcvtlt_f64_f32_x(create_svbool_t(), create_svfloat32_t_from(2.0f32)));
+        check_float_array_equality(&result, &[2.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svcvtlt_f64_f32_x(create_svbool_t(), create_svfloat32_t_from(2.0f32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svcvtlt_f64_f32_x(create_svbool_t(), create_random_svfloat32_t());

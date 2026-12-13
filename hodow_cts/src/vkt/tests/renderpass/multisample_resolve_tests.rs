@@ -101,7 +101,7 @@ impl TestCase for MultisampleResolveTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features);
             };
             if portability.multisample_array_image != vk::TRUE && c.sample_count != 1 && c.layer_count != 1 {
                 return Err(TestError::NotSupported(
@@ -206,7 +206,14 @@ fn is_alpha_only_format(format: vk::Format) -> bool {
 
 /// `getFormatComponentWidth`
 fn get_format_component_width(format: vk::Format, component_ndx: u32) -> u32 {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, FLOAT64, HALF_FLOAT, SIGNED_INT_1010102_REV, SIGNED_INT8, SIGNED_INT16,
+        SIGNED_INT32, SIGNED_INT64, SNORM_INT_1010102_REV, SNORM_INT8, SNORM_INT16, SNORM_INT32, UNORM_INT_1010102_REV,
+        UNORM_INT8, UNORM_INT16, UNORM_INT24, UNORM_INT32, UNORM_SHORT_10, UNORM_SHORT_12, UNORM_SHORT_565,
+        UNORM_SHORT_1555, UNORM_SHORT_4444, UNSIGNED_INT_24_8, UNSIGNED_INT_24_8_REV, UNSIGNED_INT_1010102_REV,
+        UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT24, UNSIGNED_INT32, UNSIGNED_INT64, UNSIGNED_SHORT_565,
+        UNSIGNED_SHORT_4444,
+    };
 
     let tcu_format = map_vk_format(format).expect("multisample_resolve formats all map");
     match tcu_format.type_ {
@@ -468,7 +475,7 @@ impl MultisampleRenderPassTestBase<'_> {
     /// `getPixelSize`
     fn get_pixel_size(&self) -> u32 {
         map_vk_format(self.config.format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .expect("multisample_resolve formats all map")
     }
 
@@ -798,7 +805,7 @@ impl MultisampleRenderPassTestInstance<'_> {
     }
 
     /// `submit`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit(
         &self,
         command_pool: vk::CommandPool,
@@ -974,7 +981,7 @@ impl MultisampleRenderPassTestInstance<'_> {
     }
 
     /// `submitDynamicRendering`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit_dynamic_rendering(
         &self,
         command_pool: vk::CommandPool,
@@ -1578,15 +1585,15 @@ impl MultisampleRenderPassTestInstance<'_> {
                     let diff: [f32; 4] = std::array::from_fn(|ch| (average[ch] - expected_average[ch]).abs());
 
                     let over = |d: [f32; 4]| (0..4).any(|ch| d[ch] > threshold[ch]);
-                    let fail_threshold = if !format.order.is_srgb() {
-                        over(diff)
-                    } else {
+                    let fail_threshold = if format.order.is_srgb() {
                         // Spec doesn't restrict implementation to downsample in linear color space. So, comparing both non linear and
                         // linear diff's in case of srgb formats.
                         let average_srgb: [f32; 4] = std::array::from_fn(|ch| state.sum_srgb[i][ch] / divisor);
                         let diff_srgb: [f32; 4] =
                             std::array::from_fn(|ch| (average_srgb[ch] - expected_average[ch]).abs());
                         over(diff) && over(diff_srgb)
+                    } else {
+                        over(diff)
                     };
 
                     if fail_threshold {
@@ -2167,7 +2174,7 @@ impl MaxAttachmenstsRenderPassTestInstance<'_> {
     }
 
     /// `submit`, including `postRenderCommands`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit(
         &self,
         command_pool: vk::CommandPool,
@@ -2431,7 +2438,7 @@ impl MaxAttachmenstsRenderPassTestInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     buffer.get(),
                     &[region],
-                )
+                );
             };
         }
 
@@ -2462,7 +2469,7 @@ impl MaxAttachmenstsRenderPassTestInstance<'_> {
     }
 
     /// `beginSecondaryCmdBuffer` of the free function form: the colour attachment formats it inherits are always
-    /// R8G8B8A8_UNORM upstream, whatever the test's format is.
+    /// `R8G8B8A8_UNORM` upstream, whatever the test's format is.
     fn begin_secondary_cmd_buffer_for(
         &self,
         cmd_buffer: vk::CommandBuffer,
@@ -2490,7 +2497,7 @@ impl MaxAttachmenstsRenderPassTestInstance<'_> {
 
     /// `submitDynamicRendering`, with `preRenderCommands`, `inbetweenRenderCommands`, `drawFirstSubpass` and `drawSecondSubpass`.
     /// The two "subpasses" are two dynamic render passes, the second reading the resolved images through local read.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit_dynamic_rendering(
         &self,
         command_pool: vk::CommandPool,

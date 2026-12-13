@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_integer_constant_mod_variable_increased_condition_array_element.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_integer_constant_mod_variable_increased_condition_array_element.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_integer_constant_mod_variable_increased_condition_array_element.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 527);
+static SPV_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 527);
 static PROGRAMS_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_
     },
 ];
 
-pub static GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-integer-constant-mod-variable-increased-condition-array-element",
-    passes: "256,256,0,0,0,255/0:u:020000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT),
-};
+pub static GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-integer-constant-mod-variable-increased-condition-array-element",
+        passes: "256,256,0,0,0,255/0:u:020000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_INTEGER_CONSTANT_MOD_VARIABLE_INCREASED_CONDITION_ARRAY_ELEMENT,
+        ),
+    };

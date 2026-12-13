@@ -687,7 +687,7 @@ fn generate_internal_format_texture_generation_group(group: &mut Vec<TextureGene
             bind_target: target,
             query_target,
             immutable: true,
-            sample_count: if is_multisample_target(target) { 1 } else { 0 },
+            sample_count: i32::from(is_multisample_target(target)),
             description: format!(
                 "{}, internal format {}",
                 texture_target_str(target),
@@ -1022,11 +1022,11 @@ impl LevelCase {
                 generate_color_texture_generation_group(&mut iterations, target, max_samples, internal_format);
             }
             Self::InternalFormat | Self::Size(_) | Self::Type(_) => {
-                generate_internal_format_texture_generation_group(&mut iterations, target)
+                generate_internal_format_texture_generation_group(&mut iterations, target);
             }
             Self::Compressed => generate_compressed_texture_generation_group(&mut iterations, target),
             Self::BufferDataStore | Self::BufferDataOffset | Self::BufferDataSize => {
-                generate_texture_buffer_generation_group(&mut iterations, target)
+                generate_texture_buffer_generation_group(&mut iterations, target);
             }
         }
         iterations
@@ -1412,7 +1412,7 @@ fn get_format_samples(case: &mut ApiCase<'_>, target: GLenum, internal_format: G
             glw::GL_NUM_SAMPLE_COUNTS,
             1,
             &raw mut sample_count,
-        )
+        );
     };
 
     if sample_count < 0 {
@@ -1433,7 +1433,7 @@ fn get_format_samples(case: &mut ApiCase<'_>, target: GLenum, internal_format: G
                 glw::GL_SAMPLES,
                 sample_count,
                 samples.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get max samples");
     }

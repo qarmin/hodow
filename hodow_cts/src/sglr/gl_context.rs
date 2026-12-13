@@ -141,19 +141,19 @@ impl Drop for GLContext<'_> {
     fn drop(&mut self) {
         let gl = self.gl;
         for &fbo in &self.allocated_fbos {
-            unsafe { gl.delete_framebuffers(1, &fbo) };
+            unsafe { gl.delete_framebuffers(1, &raw const fbo) };
         }
         for &rbo in &self.allocated_rbos {
-            unsafe { gl.delete_renderbuffers(1, &rbo) };
+            unsafe { gl.delete_renderbuffers(1, &raw const rbo) };
         }
         for &tex in &self.allocated_textures {
-            unsafe { gl.delete_textures(1, &tex) };
+            unsafe { gl.delete_textures(1, &raw const tex) };
         }
         for &buf in &self.allocated_buffers {
-            unsafe { gl.delete_buffers(1, &buf) };
+            unsafe { gl.delete_buffers(1, &raw const buf) };
         }
         for &vao in &self.allocated_vaos {
-            unsafe { gl.delete_vertex_arrays(1, &vao) };
+            unsafe { gl.delete_vertex_arrays(1, &raw const vao) };
         }
         // `self.programs` drops here too (each `glu::ShaderProgram`'s own `Drop`
         // deletes its GL program), replicating upstream's explicit `delete` loop.
@@ -202,7 +202,7 @@ impl Context for GLContext<'_> {
     fn invalidate_framebuffer(&mut self, target: GLenum, attachments: &[GLenum]) {
         unsafe {
             self.gl
-                .invalidate_framebuffer(target, attachments.len() as i32, attachments.as_ptr())
+                .invalidate_framebuffer(target, attachments.len() as i32, attachments.as_ptr());
         };
     }
 
@@ -225,7 +225,7 @@ impl Context for GLContext<'_> {
                 y + draw_y,
                 width,
                 height,
-            )
+            );
         };
     }
 
@@ -256,7 +256,7 @@ impl Context for GLContext<'_> {
                 draw_y + dst_y1,
                 mask,
                 filter,
-            )
+            );
         };
     }
 
@@ -351,7 +351,7 @@ impl Context for GLContext<'_> {
     fn buffer_sub_data(&mut self, target: GLenum, offset: isize, data: &[u8]) {
         unsafe {
             self.gl
-                .buffer_sub_data(target, offset, data.len() as isize, data.as_ptr().cast::<c_void>())
+                .buffer_sub_data(target, offset, data.len() as isize, data.as_ptr().cast::<c_void>());
         };
     }
 
@@ -385,7 +385,7 @@ impl Context for GLContext<'_> {
                 normalized as glw::GLboolean,
                 stride,
                 pointer as *const c_void,
-            )
+            );
         };
     }
 
@@ -402,7 +402,7 @@ impl Context for GLContext<'_> {
         // vertex_attrib_pointer above applies here identically.
         unsafe {
             self.gl
-                .vertex_attrib_i_pointer(index, size, type_, stride, pointer as *const c_void)
+                .vertex_attrib_i_pointer(index, size, type_, stride, pointer as *const c_void);
         };
     }
 
@@ -450,7 +450,7 @@ impl Context for GLContext<'_> {
     fn uniform_matrix3fv(&mut self, location: i32, count: i32, transpose: bool, v: &[f32]) {
         unsafe {
             self.gl
-                .uniform_matrix_3fv(location, count, transpose as glw::GLboolean, v.as_ptr())
+                .uniform_matrix_3fv(location, count, transpose as glw::GLboolean, v.as_ptr());
         };
     }
 
@@ -505,7 +505,7 @@ impl Context for GLContext<'_> {
     fn draw_elements(&mut self, mode: GLenum, count: i32, type_: GLenum, indices_offset: usize) {
         unsafe {
             self.gl
-                .draw_elements(mode, count, type_, indices_offset as *const c_void)
+                .draw_elements(mode, count, type_, indices_offset as *const c_void);
         };
     }
 
@@ -519,7 +519,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .draw_elements_base_vertex(mode, count, type_, indices_offset as *const c_void, base_vertex)
+                .draw_elements_base_vertex(mode, count, type_, indices_offset as *const c_void, base_vertex);
         };
     }
 
@@ -533,7 +533,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .draw_elements_instanced(mode, count, type_, indices_offset as *const c_void, instance_count)
+                .draw_elements_instanced(mode, count, type_, indices_offset as *const c_void, instance_count);
         };
     }
 
@@ -554,7 +554,7 @@ impl Context for GLContext<'_> {
                 indices_offset as *const c_void,
                 instance_count,
                 base_vertex,
-            )
+            );
         };
     }
 
@@ -569,7 +569,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .draw_range_elements(mode, start, end, count, type_, indices_offset as *const c_void)
+                .draw_range_elements(mode, start, end, count, type_, indices_offset as *const c_void);
         };
     }
 
@@ -592,7 +592,7 @@ impl Context for GLContext<'_> {
                 type_,
                 indices_offset as *const c_void,
                 base_vertex,
-            )
+            );
         };
     }
 
@@ -603,7 +603,7 @@ impl Context for GLContext<'_> {
     fn draw_elements_indirect(&mut self, mode: GLenum, type_: GLenum, indirect_offset: usize) {
         unsafe {
             self.gl
-                .draw_elements_indirect(mode, type_, indirect_offset as *const c_void)
+                .draw_elements_indirect(mode, type_, indirect_offset as *const c_void);
         };
     }
 
@@ -623,12 +623,11 @@ impl Context for GLContext<'_> {
         drop(program);
 
         let built = GlShaderProgram::new(self.gl, &sources);
-        if !built.is_ok() {
-            panic!(
-                "sglr::GLContext::createProgram: compile/link failed (TCU_FAIL upstream): {:?}",
-                built.build_failure_summary()
-            );
-        }
+        assert!(
+            built.is_ok(),
+            "sglr::GLContext::createProgram: compile/link failed (TCU_FAIL upstream): {:?}",
+            built.build_failure_summary()
+        );
         let id = built.program();
         self.programs.push(built);
         id
@@ -741,7 +740,7 @@ impl Context for GLContext<'_> {
                 g as glw::GLboolean,
                 b as glw::GLboolean,
                 a as glw::GLboolean,
-            )
+            );
         };
     }
 
@@ -802,7 +801,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 ptr,
-            )
+            );
         };
     }
 
@@ -829,7 +828,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 data.as_ptr().cast::<c_void>(),
-            )
+            );
         };
     }
 
@@ -859,7 +858,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 ptr,
-            )
+            );
         };
     }
 
@@ -890,7 +889,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 data.as_ptr().cast::<c_void>(),
-            )
+            );
         };
     }
 
@@ -907,7 +906,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .copy_tex_image_2d(target, level, internal_format, x, y, width, height, border)
+                .copy_tex_image_2d(target, level, internal_format, x, y, width, height, border);
         };
     }
 
@@ -924,7 +923,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .copy_tex_sub_image_2d(target, level, xoffset, yoffset, x, y, width, height)
+                .copy_tex_sub_image_2d(target, level, xoffset, yoffset, x, y, width, height);
         };
     }
 
@@ -951,7 +950,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 offset as usize as *const c_void,
-            )
+            );
         };
     }
 
@@ -978,7 +977,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 offset as usize as *const c_void,
-            )
+            );
         };
     }
 
@@ -1007,7 +1006,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 offset as usize as *const c_void,
-            )
+            );
         };
     }
 
@@ -1038,7 +1037,7 @@ impl Context for GLContext<'_> {
                 format,
                 type_,
                 offset as usize as *const c_void,
-            )
+            );
         };
     }
 
@@ -1057,14 +1056,14 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .tex_storage_3d(target, levels, internal_format, width, height, depth)
+                .tex_storage_3d(target, levels, internal_format, width, height, depth);
         };
     }
 
     fn framebuffer_texture_layer(&mut self, target: GLenum, attachment: GLenum, texture: u32, level: i32, layer: i32) {
         unsafe {
             self.gl
-                .framebuffer_texture_layer(target, attachment, texture, level, layer)
+                .framebuffer_texture_layer(target, attachment, texture, level, layer);
         };
     }
 
@@ -1095,7 +1094,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .renderbuffer_storage_multisample(target, samples, internal_format, width, height)
+                .renderbuffer_storage_multisample(target, samples, internal_format, width, height);
         };
     }
 
@@ -1155,7 +1154,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .framebuffer_renderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+                .framebuffer_renderbuffer(target, attachment, renderbuffertarget, renderbuffer);
         };
     }
 
@@ -1169,7 +1168,7 @@ impl Context for GLContext<'_> {
     ) {
         unsafe {
             self.gl
-                .framebuffer_texture_2d(target, attachment, textarget, texture, level)
+                .framebuffer_texture_2d(target, attachment, textarget, texture, level);
         };
     }
 

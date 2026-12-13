@@ -228,7 +228,7 @@ fn evaluate(name: &str, inputs: &[Vec<f64>], kinds: &[char]) -> Option<Vec<f64>>
                 .collect(),
         ),
         "selection" => (0..size)
-            .map(|ndx| Some(if at(0, 0) != 0.0 { at(1, ndx) } else { at(2, ndx) }))
+            .map(|ndx| Some(if at(0, 0) == 0.0 { at(2, ndx) } else { at(1, ndx) }))
             .collect(),
         _ => (0..size)
             .map(|ndx| {
@@ -285,7 +285,7 @@ fn attribute_transforms(inputs: &[OperatorInput]) -> Vec<AttribTransform> {
 /// The cases of `ShaderOperatorTests::init` that the generator reads
 pub fn create_operator_tests() -> TestCaseGroup {
     let mut tree: Vec<(&str, Vec<(&str, TestCaseGroup)>)> = Vec::new();
-    for data in OPERATOR_CASES.iter() {
+    for data in &OPERATOR_CASES {
         if !tree.iter().any(|(name, _)| *name == data.group) {
             tree.push((data.group, Vec::new()));
         }

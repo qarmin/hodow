@@ -168,7 +168,7 @@ impl<'gl> RenderHarness<'gl> {
 
         let mut subpixel_bits: GLint = 0;
         // SAFETY: one query, one GLint of output.
-        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &mut subpixel_bits) };
+        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &raw mut subpixel_bits) };
 
         let (num_samples, pixel_format, fbo, texture, rbo, blit_dst_fbo, blit_dst_rbo) = if target == FboTarget::Default
         {
@@ -181,12 +181,12 @@ impl<'gl> RenderHarness<'gl> {
             // SAFETY: plain object creation/binding on a current context, error-checked
             // right after via `gl.get_error()`/`expect_no_error`.
             unsafe {
-                gl.gen_framebuffers(1, &mut fbo);
+                gl.gen_framebuffers(1, &raw mut fbo);
                 gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
 
                 match target {
                     FboTarget::Texture2d => {
-                        gl.gen_textures(1, &mut texture);
+                        gl.gen_textures(1, &raw mut texture);
                         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
                         gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, glw::GL_RGBA8, render_size, render_size);
                         gl.framebuffer_texture_2d(
@@ -198,7 +198,7 @@ impl<'gl> RenderHarness<'gl> {
                         );
                     }
                     FboTarget::RboSinglesample => {
-                        gl.gen_renderbuffers(1, &mut rbo);
+                        gl.gen_renderbuffers(1, &raw mut rbo);
                         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
                         gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA8, render_size, render_size);
                         gl.framebuffer_renderbuffer(
@@ -209,7 +209,7 @@ impl<'gl> RenderHarness<'gl> {
                         );
                     }
                     FboTarget::RboMultisample { .. } => {
-                        gl.gen_renderbuffers(1, &mut rbo);
+                        gl.gen_renderbuffers(1, &raw mut rbo);
                         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
                         // `samples` is resolved to a concrete count further down, once
                         // this unsafe block (and its own error check) is behind us -
@@ -228,8 +228,8 @@ impl<'gl> RenderHarness<'gl> {
                         glw::GL_RGBA8,
                         glw::GL_SAMPLES,
                         1,
-                        &mut max_samples,
-                    )
+                        &raw mut max_samples,
+                    );
                 };
                 let target_samples = if requested_samples == SAMPLE_COUNT_MAX {
                     max_samples
@@ -240,8 +240,8 @@ impl<'gl> RenderHarness<'gl> {
                     unsafe {
                         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
                         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-                        gl.delete_renderbuffers(1, &rbo);
-                        gl.delete_framebuffers(1, &fbo);
+                        gl.delete_renderbuffers(1, &raw const rbo);
+                        gl.delete_framebuffers(1, &raw const fbo);
                     }
                     return Err(TestError::NotSupported(format!(
                         "Test requires {requested_samples}x msaa rbo"
@@ -271,12 +271,12 @@ impl<'gl> RenderHarness<'gl> {
                 // SAFETY: cleaning up exactly what was just created above.
                 unsafe {
                     gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-                    gl.delete_framebuffers(1, &fbo);
+                    gl.delete_framebuffers(1, &raw const fbo);
                     if texture != 0 {
-                        gl.delete_textures(1, &texture);
+                        gl.delete_textures(1, &raw const texture);
                     }
                     if rbo != 0 {
-                        gl.delete_renderbuffers(1, &rbo);
+                        gl.delete_renderbuffers(1, &raw const rbo);
                     }
                 }
                 return Err(TestError::NotSupported(
@@ -292,9 +292,9 @@ impl<'gl> RenderHarness<'gl> {
                 let mut blit_dst_rbo: GLuint = 0;
                 // SAFETY: plain object creation/binding, error-checked right after.
                 unsafe {
-                    gl.gen_framebuffers(1, &mut blit_dst_fbo);
+                    gl.gen_framebuffers(1, &raw mut blit_dst_fbo);
                     gl.bind_framebuffer(glw::GL_FRAMEBUFFER, blit_dst_fbo);
-                    gl.gen_renderbuffers(1, &mut blit_dst_rbo);
+                    gl.gen_renderbuffers(1, &raw mut blit_dst_rbo);
                     gl.bind_renderbuffer(glw::GL_RENDERBUFFER, blit_dst_rbo);
                     gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA8, render_size, render_size);
                     gl.framebuffer_renderbuffer(
@@ -321,7 +321,7 @@ impl<'gl> RenderHarness<'gl> {
                     gl.get_renderbuffer_parameteriv(
                         glw::GL_RENDERBUFFER,
                         glw::GL_RENDERBUFFER_SAMPLES,
-                        &mut num_samples,
+                        &raw mut num_samples,
                     );
                 }
                 expect_no_error(gl, "get RENDERBUFFER_SAMPLES")?;
@@ -510,18 +510,18 @@ impl Drop for RenderHarness<'_> {
             self.gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
             if self.texture != 0 {
                 self.gl.bind_texture(glw::GL_TEXTURE_2D, 0);
-                self.gl.delete_textures(1, &self.texture);
+                self.gl.delete_textures(1, &raw const self.texture);
             }
             if self.rbo != 0 {
                 self.gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
-                self.gl.delete_renderbuffers(1, &self.rbo);
+                self.gl.delete_renderbuffers(1, &raw const self.rbo);
             }
-            self.gl.delete_framebuffers(1, &self.fbo);
+            self.gl.delete_framebuffers(1, &raw const self.fbo);
             if self.blit_dst_rbo != 0 {
-                self.gl.delete_renderbuffers(1, &self.blit_dst_rbo);
+                self.gl.delete_renderbuffers(1, &raw const self.blit_dst_rbo);
             }
             if self.blit_dst_fbo != 0 {
-                self.gl.delete_framebuffers(1, &self.blit_dst_fbo);
+                self.gl.delete_framebuffers(1, &raw const self.blit_dst_fbo);
             }
         }
     }
@@ -674,13 +674,13 @@ impl TriangleInterpolationCase {
         for vtx_ndx in 0..6usize {
             let mut x = rnd.get_float_range(-0.9, 0.9);
             let mut y = rnd.get_float_range(-0.9, 0.9);
-            let w = if !self.projective {
-                1.0
-            } else {
+            let w = if self.projective {
                 let w = rnd.get_float_range(0.2, 4.0);
                 x *= w;
                 y *= w;
                 w
+            } else {
+                1.0
             };
             vertices.push(Vec4::new(x, y, 0.0, w));
             colors.push(Self::COLORS[vtx_ndx % Self::COLORS.len()]);
@@ -1111,7 +1111,7 @@ impl PointCase {
 }
 
 impl TestCase for PointCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "points"
     }
 
@@ -1343,13 +1343,13 @@ impl LineInterpolationCase {
         for vtx_ndx in 0..6usize {
             let mut x = rnd.get_float_range(-0.9, 0.9);
             let mut y = rnd.get_float_range(-0.9, 0.9);
-            let w = if !self.projective {
-                1.0
-            } else {
+            let w = if self.projective {
                 let w = rnd.get_float_range(0.2, 4.0);
                 x *= w;
                 y *= w;
                 w
+            } else {
+                1.0
             };
             vertices.push(Vec4::new(x, y, 0.0, w));
             colors.push(Self::COLORS[vtx_ndx % Self::COLORS.len()]);
@@ -1449,7 +1449,7 @@ impl TestCase for LineInterpolationCase {
                     "Interpolation was calculated using projected coordinateds".to_string(),
                 ),
                 LineInterpolationMethod::Incorrect => {
-                    result.add_result(TestResult::Fail, "Found invalid pixel values".to_string())
+                    result.add_result(TestResult::Fail, "Found invalid pixel values".to_string());
                 }
             }
         }

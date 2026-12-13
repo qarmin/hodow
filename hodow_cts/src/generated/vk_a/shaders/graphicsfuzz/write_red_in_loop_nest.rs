@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("write_red_in_loop_nest.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("write_red_in_loop_nest.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("write_red_in_loop_nest.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_WRITE_RED_IN_LOOP_NEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_WRITE_RED_IN_LOOP_NEST_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 761);

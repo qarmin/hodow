@@ -462,7 +462,7 @@ struct LookupSpec {
 }
 
 /// `CASE_SPEC`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn lookup(
     function: Function,
     min_coord: [f32; 4],
@@ -490,7 +490,7 @@ const fn lookup(
 }
 
 /// `GRAD_CASE_SPEC`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn grad_lookup(
     function: Function,
     min_coord: [f32; 4],
@@ -544,7 +544,10 @@ const fn cs(name: &'static str, lookup: LookupSpec, tex: TextureSpec, flags: Fla
 }
 
 use Flags::{Both, Fragment, Vertex};
-use Function::*;
+use Function::{
+    TexelFetch, Texture, TextureGrad, TextureLod, TextureProj, TextureProj3, TextureProjGrad, TextureProjGrad3,
+    TextureProjLod, TextureProjLod3,
+};
 
 const COORD_2D: [f32; 4] = [-0.2, -0.4, 0.0, 0.0];
 const COORD_2D_MAX: [f32; 4] = [1.5, 2.3, 0.0, 0.0];
@@ -5205,7 +5208,7 @@ fn upload_texture(gl: &glw::Functions, tex: TextureSpec, levels: &[TextureLevel]
     // SAFETY: one object is asked for and one `GLuint` of output is given; every call
     // below targets that same, just-bound object.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(target, texture);
         gl.tex_parameteri(target, glw::GL_TEXTURE_MIN_FILTER, min_filter as GLint);
         gl.tex_parameteri(target, glw::GL_TEXTURE_MAG_FILTER, mag_filter as GLint);
@@ -5313,10 +5316,7 @@ fn compute_lod_exact(dudx: f32, dvdy: f32) -> f32 {
 /// `computeLodFromGrad2D`/`computeLodFromGradCube` need, since a grad-based lookup's two
 /// screen-space derivative vectors are arbitrary rather than axis-aligned.
 fn compute_lod_exact4(dudx: f32, dvdx: f32, dudy: f32, dvdy: f32) -> f32 {
-    (dudx * dudx + dvdx * dvdx)
-        .sqrt()
-        .max((dudy * dudy + dvdy * dvdy).sqrt())
-        .log2()
+    dudx.hypot(dvdx).max(dudy.hypot(dvdy)).log2()
 }
 
 /// `computeLodFromDerivates(LODMODE_EXACT, dudx, dvdx, dwdx, dudy, dvdy, dwdy)` - the 3D
@@ -5435,7 +5435,7 @@ fn coord_transform(min_coord: [f32; 4], max_coord: [f32; 4]) -> Mat4 {
     m
 }
 
-/// The `hasLodBias` transform (a_in1: explicit LOD or bias).
+/// The `hasLodBias` transform (`a_in1`: explicit LOD or bias).
 fn lod_transform(min_lod_bias: f32, max_lod_bias: f32) -> Mat4 {
     let mut m = Mat4::zero();
     let s = max_lod_bias - min_lod_bias;
@@ -5445,7 +5445,7 @@ fn lod_transform(min_lod_bias: f32, max_lod_bias: f32) -> Mat4 {
     m
 }
 
-/// The `isGrad` pair of transforms (a_in1/a_in2: `dFdx`/`dFdy`). Upstream's own
+/// The `isGrad` pair of transforms (`a_in1/a_in2`: `dFdx`/`dFdy`). Upstream's own
 /// `gradDyTrans` biases off `maxDY`, not `minDY` (asymmetric with `gradDxTrans`'s `minDX`) -
 /// transcribed as written, not "fixed"; every case in this file's scope has `minDY ==
 /// maxDY == 0`, so the asymmetry has no observable effect here regardless.
@@ -5552,7 +5552,7 @@ impl ShaderRenderCaseSpec for ShaderTextureFunctionCase {
             let gl = context.gl();
             let mut units: GLint = 0;
             // SAFETY: `units` is a valid destination for one `GLint`.
-            unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &mut units) };
+            unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &raw mut units) };
             if units < 1 {
                 return Err(TestError::NotSupported(
                     "Vertex shader texture access is not supported".to_string(),
@@ -5615,7 +5615,7 @@ impl ShaderRenderCaseSpec for ShaderTextureFunctionCase {
         if let Some(&texture) = self.gl_texture.get() {
             let gl = context.gl();
             // SAFETY: `texture` is this case's own, deleted at most once.
-            unsafe { gl.delete_textures(1, &texture) };
+            unsafe { gl.delete_textures(1, &raw const texture) };
         }
     }
 
@@ -6238,7 +6238,7 @@ impl TextureSizeCase {
         // SAFETY: one texture object is generated and bound before every call that
         // configures or fills it, matching `upload_texture`'s own gen/bind ordering.
         unsafe {
-            gl.gen_textures(1, &mut tex_id);
+            gl.gen_textures(1, &raw mut tex_id);
             gl.bind_texture(target, tex_id);
             gl.tex_parameteri(target, glw::GL_TEXTURE_MIN_FILTER, glw::GL_NEAREST as GLint);
             gl.tex_parameteri(target, glw::GL_TEXTURE_MAG_FILTER, glw::GL_NEAREST as GLint);
@@ -6334,7 +6334,7 @@ impl TextureSizeCase {
         // SAFETY: the same object bound and generated above.
         unsafe {
             gl.bind_texture(target, 0);
-            gl.delete_textures(1, &tex_id);
+            gl.delete_textures(1, &raw const tex_id);
             gl.use_program(0);
         }
 

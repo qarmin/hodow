@@ -418,7 +418,7 @@ impl Verifier {
     }
 
     /// `verifyIntegerGreaterOrEqual2` - a two-component minimum, for
-    /// GL_MAX_VIEWPORT_DIMS.
+    /// `GL_MAX_VIEWPORT_DIMS`.
     fn verify_integer_greater_or_equal2(self, case: &mut ApiCase<'_>, name: GLenum, reference: [i32; 2]) {
         let gl = case.gl();
         match self {
@@ -630,7 +630,7 @@ impl Verifier {
     }
 
     /// `gls::StateQueryUtil::verifyStateInteger` - the binding cases' check. Unlike
-    /// `verify_integer` it rejects a boolean that is neither GL_TRUE nor GL_FALSE, and
+    /// `verify_integer` it rejects a boolean that is neither `GL_TRUE` nor `GL_FALSE`, and
     /// accepts a float anywhere between the reference rounded down and rounded up.
     fn verify_state_integer(self, case: &mut ApiCase<'_>, name: GLenum, reference: i32) {
         let gl = case.gl();
@@ -1137,7 +1137,7 @@ fn pixel_store_align(case: &mut ApiCase<'_>, verifier: Verifier, target: GLenum)
     }
 }
 
-/// The fifteen blend functions. Upstream does not skip GL_SRC_ALPHA_SATURATE for the
+/// The fifteen blend functions. Upstream does not skip `GL_SRC_ALPHA_SATURATE` for the
 /// destination states here, unlike its ES 2.0 sibling - reproduced as written.
 const BLEND_FUNC_VALUES: [GLenum; 15] = [
     glw::GL_ZERO,
@@ -1188,8 +1188,8 @@ fn blend_func(case: &mut ApiCase<'_>, verifier: Verifier, target: GLenum, initia
     }
 }
 
-/// `BlendEquationTestCase` / `BlendEquationSeparateTestCase` - ES 3.0 adds GL_MIN and
-/// GL_MAX to the three equations ES 2.0 has.
+/// `BlendEquationTestCase` / `BlendEquationSeparateTestCase` - ES 3.0 adds `GL_MIN` and
+/// `GL_MAX` to the three equations ES 2.0 has.
 fn blend_equation(case: &mut ApiCase<'_>, verifier: Verifier, target: GLenum, initial: GLenum, separate: bool) {
     let gl = case.gl();
     verifier.verify_integer(case, target, initial as i32);
@@ -1234,7 +1234,7 @@ fn implementation_array(
 
     let mut length = 0;
     // SAFETY: the length target writes one integer.
-    unsafe { gl.get_integerv(length_target, &mut length) };
+    unsafe { gl.get_integerv(length_target, &raw mut length) };
     case.expect_error(glw::GL_NO_ERROR);
 
     if length > 0 {
@@ -1270,7 +1270,7 @@ fn active_texture(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut texture_units = 0;
     // SAFETY: the limit writes one integer.
-    unsafe { gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut texture_units) };
+    unsafe { gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut texture_units) };
     case.expect_error(glw::GL_NO_ERROR);
 
     for ndx in 0..texture_units as u32 {
@@ -1339,7 +1339,7 @@ fn implementation_color_read(case: &mut ApiCase<'_>, verifier: Verifier) {
     case.expect_error(glw::GL_NO_ERROR);
 }
 
-/// `ReadBufferCase` - the ES path throughout: the default read buffer is GL_BACK.
+/// `ReadBufferCase` - the ES path throughout: the default read buffer is `GL_BACK`.
 fn read_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
     let gl = case.gl();
     let color_attachment = glw::GL_BACK;
@@ -1363,12 +1363,12 @@ fn read_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut framebuffer = 0;
     // SAFETY: a fresh framebuffer name, deleted below.
-    unsafe { gl.gen_framebuffers(1, &mut framebuffer) };
+    unsafe { gl.gen_framebuffers(1, &raw mut framebuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 
     let mut renderbuffer = 0;
     // SAFETY: a fresh renderbuffer name, deleted below.
-    unsafe { gl.gen_renderbuffers(1, &mut renderbuffer) };
+    unsafe { gl.gen_renderbuffers(1, &raw mut renderbuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 
     // SAFETY: the renderbuffer was just generated.
@@ -1392,7 +1392,7 @@ fn read_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_RENDERBUFFER,
             renderbuffer,
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -1402,8 +1402,8 @@ fn read_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
     // default read buffer.
     // SAFETY: as above.
     unsafe {
-        gl.delete_framebuffers(1, &framebuffer);
-        gl.delete_renderbuffers(1, &renderbuffer);
+        gl.delete_framebuffers(1, &raw const framebuffer);
+        gl.delete_renderbuffers(1, &raw const renderbuffer);
     }
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -1424,20 +1424,20 @@ fn draw_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut bufs = glw::GL_NONE;
     // SAFETY: one buffer enum, which is the count passed.
-    unsafe { gl.draw_buffers(1, &bufs) };
+    unsafe { gl.draw_buffers(1, &raw const bufs) };
     verifier.verify_integer(case, glw::GL_DRAW_BUFFER0, glw::GL_NONE as i32);
     case.expect_error(glw::GL_NO_ERROR);
 
     bufs = glw::GL_BACK;
     // SAFETY: as above.
-    unsafe { gl.draw_buffers(1, &bufs) };
+    unsafe { gl.draw_buffers(1, &raw const bufs) };
     let valid_draw0 = [glw::GL_FRONT_LEFT as i32, glw::GL_BACK as i32];
     verifier.verify_integer_any_of(case, glw::GL_DRAW_BUFFER0, &valid_draw0);
     case.expect_error(glw::GL_NO_ERROR);
 
     let mut framebuffer = 0;
     // SAFETY: a fresh framebuffer name, deleted below.
-    unsafe { gl.gen_framebuffers(1, &mut framebuffer) };
+    unsafe { gl.gen_framebuffers(1, &raw mut framebuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 
     let mut renderbuffers = [0u32; 2];
@@ -1490,7 +1490,7 @@ fn draw_buffer(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     // SAFETY: as above.
     unsafe {
-        gl.delete_framebuffers(1, &framebuffer);
+        gl.delete_framebuffers(1, &raw const framebuffer);
         gl.delete_renderbuffers(2, renderbuffers.as_ptr());
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -1509,7 +1509,7 @@ fn shader_source(case: &ApiCase<'_>, shader: GLuint, source: &str) {
     // `length` means "null-terminated".
     unsafe {
         case.gl()
-            .shader_source(shader, 1 as GLsizei, &raw const pointer, std::ptr::null())
+            .shader_source(shader, 1 as GLsizei, &raw const pointer, std::ptr::null());
     };
 }
 
@@ -1521,13 +1521,13 @@ fn buffer_binding(case: &mut ApiCase<'_>, verifier: Verifier, binding_target: GL
     let mut buffer = 0;
     // SAFETY: every handle here is this case's own.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(buffer_target, buffer);
     }
     verifier.verify_state_integer(case, binding_target, buffer as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
     verifier.verify_state_integer(case, binding_target, 0);
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1542,13 +1542,13 @@ fn element_array_buffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut buffer = 0;
     // SAFETY: every handle here is this case's own.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(glw::GL_ELEMENT_ARRAY_BUFFER, buffer);
     }
     verifier.verify_state_integer(case, glw::GL_ELEMENT_ARRAY_BUFFER_BINDING, buffer as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
     verifier.verify_state_integer(case, glw::GL_ELEMENT_ARRAY_BUFFER_BINDING, 0);
 
     case.section("Test with VAO");
@@ -1606,7 +1606,7 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut transform_feedback = 0;
     // SAFETY: a fresh name, deleted below.
-    unsafe { gl.gen_transform_feedbacks(1, &mut transform_feedback) };
+    unsafe { gl.gen_transform_feedbacks(1, &raw mut transform_feedback) };
     case.expect_error(glw::GL_NO_ERROR);
 
     case.section("Vertex Shader");
@@ -1618,7 +1618,7 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     case.expect_error(glw::GL_NO_ERROR);
     let mut compile_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     case.section("Fragment Shader");
@@ -1629,7 +1629,7 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     unsafe { gl.compile_shader(shader_frag) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     case.section("Create and bind program");
@@ -1647,7 +1647,7 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     case.expect_error(glw::GL_NO_ERROR);
     let mut link_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &mut link_status) };
+    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &raw mut link_status) };
     case.check_booleans(link_status, glw::TRUE);
 
     // SAFETY: the object was just generated.
@@ -1657,7 +1657,7 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut feedback_buffer = 0;
     // SAFETY: a fresh buffer bound to the feedback binding point at index 0.
     unsafe {
-        gl.gen_buffers(1, &mut feedback_buffer);
+        gl.gen_buffers(1, &raw mut feedback_buffer);
         gl.bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, feedback_buffer);
         gl.buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -1678,14 +1678,14 @@ fn transform_feedback_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     unsafe {
         gl.use_program(0);
         gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, 0);
-        gl.delete_transform_feedbacks(1, &transform_feedback);
+        gl.delete_transform_feedbacks(1, &raw const transform_feedback);
     }
 
     verifier.verify_state_integer(case, glw::GL_TRANSFORM_FEEDBACK_BINDING, 0);
 
     // SAFETY: as above.
     unsafe {
-        gl.delete_buffers(1, &feedback_buffer);
+        gl.delete_buffers(1, &raw const feedback_buffer);
         gl.delete_shader(shader_vert);
         gl.delete_shader(shader_frag);
         gl.delete_program(shader_prog);
@@ -1711,7 +1711,7 @@ fn current_program_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     case.expect_error(glw::GL_NO_ERROR);
     let mut compile_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     case.section("Fragment Shader");
@@ -1722,7 +1722,7 @@ fn current_program_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     unsafe { gl.compile_shader(shader_frag) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     case.section("Create and bind program");
@@ -1737,7 +1737,7 @@ fn current_program_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     case.expect_error(glw::GL_NO_ERROR);
     let mut link_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &mut link_status) };
+    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &raw mut link_status) };
     case.check_booleans(link_status, glw::TRUE);
 
     // SAFETY: the program linked successfully.
@@ -1771,7 +1771,7 @@ fn vertex_array_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut vao = 0;
     // SAFETY: a fresh name, deleted below.
-    unsafe { gl.gen_vertex_arrays(1, &mut vao) };
+    unsafe { gl.gen_vertex_arrays(1, &raw mut vao) };
     case.expect_error(glw::GL_NO_ERROR);
 
     // SAFETY: the name was just generated.
@@ -1779,7 +1779,7 @@ fn vertex_array_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     verifier.verify_state_integer(case, glw::GL_VERTEX_ARRAY_BINDING, vao as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_vertex_arrays(1, &vao) };
+    unsafe { gl.delete_vertex_arrays(1, &raw const vao) };
     verifier.verify_state_integer(case, glw::GL_VERTEX_ARRAY_BINDING, 0);
 }
 
@@ -1791,13 +1791,13 @@ fn renderbuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut renderbuffer = 0;
     // SAFETY: a fresh name, deleted below.
     unsafe {
-        gl.gen_renderbuffers(1, &mut renderbuffer);
+        gl.gen_renderbuffers(1, &raw mut renderbuffer);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
     }
     verifier.verify_state_integer(case, glw::GL_RENDERBUFFER_BINDING, renderbuffer as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_renderbuffers(1, &renderbuffer) };
+    unsafe { gl.delete_renderbuffers(1, &raw const renderbuffer) };
     verifier.verify_state_integer(case, glw::GL_RENDERBUFFER_BINDING, 0);
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1811,14 +1811,14 @@ fn sampler_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut sampler = 0;
     // SAFETY: a fresh name, deleted below.
     unsafe {
-        gl.gen_samplers(1, &mut sampler);
+        gl.gen_samplers(1, &raw mut sampler);
         gl.bind_sampler(0, sampler);
     }
     case.expect_error(glw::GL_NO_ERROR);
     verifier.verify_state_integer(case, glw::GL_SAMPLER_BINDING, sampler as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_samplers(1, &sampler) };
+    unsafe { gl.delete_samplers(1, &raw const sampler) };
     verifier.verify_state_integer(case, glw::GL_SAMPLER_BINDING, 0);
 
     case.section("Multiple units");
@@ -1826,8 +1826,8 @@ fn sampler_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut sampler_b = 0;
     // SAFETY: two fresh names, deleted below.
     unsafe {
-        gl.gen_samplers(1, &mut sampler_a);
-        gl.gen_samplers(1, &mut sampler_b);
+        gl.gen_samplers(1, &raw mut sampler_a);
+        gl.gen_samplers(1, &raw mut sampler_b);
         gl.bind_sampler(1, sampler_a);
         gl.bind_sampler(2, sampler_b);
     }
@@ -1846,8 +1846,8 @@ fn sampler_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_samplers(1, &sampler_b);
-        gl.delete_samplers(1, &sampler_a);
+        gl.delete_samplers(1, &raw const sampler_b);
+        gl.delete_samplers(1, &raw const sampler_a);
     }
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1860,20 +1860,20 @@ fn texture_binding(case: &mut ApiCase<'_>, verifier: Verifier, binding_target: G
     let mut texture = 0;
     // SAFETY: a fresh name, deleted below.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(texture_type, texture);
     }
     case.expect_error(glw::GL_NO_ERROR);
     verifier.verify_state_integer(case, binding_target, texture as i32);
 
     // SAFETY: as above.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
     case.expect_error(glw::GL_NO_ERROR);
     verifier.verify_state_integer(case, binding_target, 0);
 }
 
 /// `FrameBufferBindingTestCase` - ES 3.0 has separate draw and read bindings, and
-/// GL_FRAMEBUFFER_BINDING is an alias of the draw one.
+/// `GL_FRAMEBUFFER_BINDING` is an alias of the draw one.
 fn framebuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let gl = case.gl();
     verifier.verify_state_integer(case, glw::GL_DRAW_FRAMEBUFFER_BINDING, 0);
@@ -1882,7 +1882,7 @@ fn framebuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut framebuffer = 0;
     // SAFETY: a fresh name, deleted below.
-    unsafe { gl.gen_framebuffers(1, &mut framebuffer) };
+    unsafe { gl.gen_framebuffers(1, &raw mut framebuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 
     // SAFETY: GL_FRAMEBUFFER binds both the draw and the read binding.
@@ -1919,7 +1919,7 @@ fn framebuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     // Deleting a bound framebuffer unbinds it from both binding points.
     // SAFETY: as above.
-    unsafe { gl.delete_framebuffers(1, &framebuffer) };
+    unsafe { gl.delete_framebuffers(1, &raw const framebuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 
     verifier.verify_state_integer(case, glw::GL_DRAW_FRAMEBUFFER_BINDING, 0);
@@ -2054,7 +2054,7 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("samples{}", verifier.postfix()), move |case| {
-            samples(case, verifier)
+            samples(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -2077,7 +2077,7 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("depth_func{}", verifier.postfix()), move |case| {
-            depth_func(case, verifier)
+            depth_func(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -2096,12 +2096,12 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("viewport{}", verifier.postfix()), move |case| {
-            viewport(case, verifier)
+            viewport(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("scissor_box{}", verifier.postfix()), move |case| {
-            scissor_box(case, verifier)
+            scissor_box(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -2121,7 +2121,7 @@ pub fn create_tests() -> TestCaseGroup {
     ] {
         for verifier in NORMAL_VERIFIERS {
             add_api_case(&mut group, format!("{name}{}", verifier.postfix()), move |case| {
-                stencil_ref(case, verifier, target)
+                stencil_ref(case, verifier, target);
             });
         }
     }
@@ -2217,7 +2217,7 @@ pub fn create_tests() -> TestCaseGroup {
     // Stencil functions.
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("stencil_func{}", verifier.postfix()), move |case| {
-            stencil_func(case, verifier)
+            stencil_func(case, verifier);
         });
     }
     for (name, target, face) in [
@@ -2248,7 +2248,7 @@ pub fn create_tests() -> TestCaseGroup {
     ] {
         for verifier in NORMAL_VERIFIERS {
             add_api_case(&mut group, format!("{name}{}", verifier.postfix()), move |case| {
-                stencil_mask(case, verifier, target)
+                stencil_mask(case, verifier, target);
             });
         }
     }
@@ -2582,12 +2582,12 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("read_buffer{}", verifier.postfix()), move |case| {
-            read_buffer(case, verifier)
+            read_buffer(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("draw_buffer{}", verifier.postfix()), move |case| {
-            draw_buffer(case, verifier)
+            draw_buffer(case, verifier);
         });
     }
 

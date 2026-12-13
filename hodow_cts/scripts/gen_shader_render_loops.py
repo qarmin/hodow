@@ -9,6 +9,7 @@ C++ (the `numIters`/`iterCount` assignments and the `op << "..."` strings), so t
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_loops.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -21,14 +22,60 @@ TABLE = ROOT / "src" / "vkt" / "tests" / "glsl" / "shader_render_loop_cases.rs"
 LOOP_TYPES = ["for", "while", "do_while"]
 COUNT_TYPES = ["constant", "uniform", "dynamic"]
 LOOP_CASES = [
-    "empty_body", "infinite_with_unconditional_break_first", "infinite_with_unconditional_break_last", "infinite_with_conditional_break", "single_statement",
-    "compound_statement", "sequence_statement", "no_iterations", "single_iteration", "select_iteration_count", "conditional_continue", "unconditional_continue",
-    "only_continue", "double_continue", "conditional_break", "unconditional_break", "pre_increment", "post_increment", "mixed_break_continue", "vector_counter",
-    "101_iterations", "sequence", "nested", "nested_sequence", "nested_tricky_dataflow_1", "nested_tricky_dataflow_2", "pre_fallthrough", "post_fallthrough",
-    "dowhile_trap", "ifblock", "elseblock",
+    "empty_body",
+    "infinite_with_unconditional_break_first",
+    "infinite_with_unconditional_break_last",
+    "infinite_with_conditional_break",
+    "single_statement",
+    "compound_statement",
+    "sequence_statement",
+    "no_iterations",
+    "single_iteration",
+    "select_iteration_count",
+    "conditional_continue",
+    "unconditional_continue",
+    "only_continue",
+    "double_continue",
+    "conditional_break",
+    "unconditional_break",
+    "pre_increment",
+    "post_increment",
+    "mixed_break_continue",
+    "vector_counter",
+    "101_iterations",
+    "sequence",
+    "nested",
+    "nested_sequence",
+    "nested_tricky_dataflow_1",
+    "nested_tricky_dataflow_2",
+    "pre_fallthrough",
+    "post_fallthrough",
+    "dowhile_trap",
+    "ifblock",
+    "elseblock",
 ]
-INT_UNIFORM_NAMES = {0: "ui_zero", 1: "ui_one", 2: "ui_two", 3: "ui_three", 4: "ui_four", 5: "ui_five", 6: "ui_six", 7: "ui_seven", 8: "ui_eight", 101: "ui_oneHundredOne"}
-FLOAT_FRACTION_NAMES = {1: "uf_one", 2: "uf_half", 3: "uf_third", 4: "uf_fourth", 5: "uf_fifth", 6: "uf_sixth", 7: "uf_seventh", 8: "uf_eight"}
+INT_UNIFORM_NAMES = {
+    0: "ui_zero",
+    1: "ui_one",
+    2: "ui_two",
+    3: "ui_three",
+    4: "ui_four",
+    5: "ui_five",
+    6: "ui_six",
+    7: "ui_seven",
+    8: "ui_eight",
+    101: "ui_oneHundredOne",
+}
+FLOAT_FRACTION_NAMES = {
+    1: "uf_one",
+    2: "uf_half",
+    3: "uf_third",
+    4: "uf_fourth",
+    5: "uf_fifth",
+    6: "uf_sixth",
+    7: "uf_seventh",
+    8: "uf_eight",
+}
 
 
 def int_uniform(number):
@@ -55,7 +102,11 @@ def parse_special_blocks():
     start = text.index("createSpecialLoopCase(tcu::TestContext")
     body = text[start:]
     sections = {}
-    for loop_type, marker in (("for", "if (loopType == LOOPTYPE_FOR)"), ("while", "else if (loopType == LOOPTYPE_WHILE)"), ("do_while", "DE_ASSERT(loopType == LOOPTYPE_DO_WHILE);")):
+    for loop_type, marker in (
+        ("for", "if (loopType == LOOPTYPE_FOR)"),
+        ("while", "else if (loopType == LOOPTYPE_WHILE)"),
+        ("do_while", "DE_ASSERT(loopType == LOOPTYPE_DO_WHILE);"),
+    ):
         sections[loop_type] = body.index(marker)
     order = sorted(sections.items(), key=lambda item: item[1])
     ends = {}
@@ -65,7 +116,7 @@ def parse_special_blocks():
     for loop_type, begin in sections.items():
         chunk = body[begin : ends[loop_type]]
         cases = {}
-        for match in re.finditer(r"case LOOPCASE_([A-Z0-9_]+):\n(.*?)\n\s*break;\n", chunk, re.S):
+        for match in re.finditer(r"case LOOPCASE_([A-Z0-9_]+):\n(.*?)\n\s*break;\n", chunk, re.DOTALL):
             name = match.group(1).lower()
             block = match.group(2)
             statements = [s for s in re.split(r";\s*\n", block + ";\n") if s.strip()]
@@ -151,7 +202,11 @@ def generic_case(is_vertex, loop_type, count_type, precision, data_type):
     body += "    ${PRECISION} vec4 res = coords;\n"
 
     if is_int:
-        iter_max = {"constant": str(num_loop_iters), "uniform": INT_UNIFORM_NAMES[num_loop_iters], "dynamic": INT_UNIFORM_NAMES[num_loop_iters] + "*one"}[count_type]
+        iter_max = {
+            "constant": str(num_loop_iters),
+            "uniform": INT_UNIFORM_NAMES[num_loop_iters],
+            "dynamic": INT_UNIFORM_NAMES[num_loop_iters] + "*one",
+        }[count_type]
     else:
         iter_max = {"constant": "1.0", "uniform": "uf_one", "dynamic": "uf_one*one"}[count_type]
     init_value = "0" if is_int else "0.05"
@@ -214,10 +269,18 @@ def special_case(is_vertex, loop_case, loop_type, count_type, blocks):
     body += "    res -= vec4(${NUM_ITERS});\n"
 
     counter_precision = "mediump"
-    count_expr = {"constant": str(iter_count), "uniform": INT_UNIFORM_NAMES[iter_count] if iter_count in INT_UNIFORM_NAMES else "???", "dynamic": "one*" + INT_UNIFORM_NAMES.get(iter_count, "???")}[count_type]
+    count_expr = {
+        "constant": str(iter_count),
+        "uniform": INT_UNIFORM_NAMES[iter_count] if iter_count in INT_UNIFORM_NAMES else "???",
+        "dynamic": "one*" + INT_UNIFORM_NAMES.get(iter_count, "???"),
+    }[count_type]
     for_loop = f"for ({counter_precision} int i = 0; i < {count_expr}; i++)"
     while_loop = f"\t{counter_precision} int i = 0;\n    while(i++ < {count_expr})"
-    post_count = {"constant": str(iter_count), "uniform": INT_UNIFORM_NAMES.get(iter_count, "???"), "dynamic": "one*" + INT_UNIFORM_NAMES.get(iter_count, "???")}[count_type]
+    post_count = {
+        "constant": str(iter_count),
+        "uniform": INT_UNIFORM_NAMES.get(iter_count, "???"),
+        "dynamic": "one*" + INT_UNIFORM_NAMES.get(iter_count, "???"),
+    }[count_type]
     do_while_pre = f"\t{counter_precision} int i = 0;\n\tdo "
     do_while_post = f" while (++i < {post_count});\n"
     if count_type == "constant":
@@ -225,7 +288,12 @@ def special_case(is_vertex, loop_case, loop_type, count_type, blocks):
     elif count_type == "uniform":
         one, two, three, iter_str = "ui_one", "ui_two", "ui_three", INT_UNIFORM_NAMES.get(iter_count, "???")
     else:
-        one, two, three, iter_str = "one*ui_one", "one*ui_two", "one*ui_three", "one*" + INT_UNIFORM_NAMES.get(iter_count, "???")
+        one, two, three, iter_str = (
+            "one*ui_one",
+            "one*ui_two",
+            "one*ui_three",
+            "one*" + INT_UNIFORM_NAMES.get(iter_count, "???"),
+        )
 
     if is_vertex:
         vtx += op + vtx_main + body + "    v_color = res.rgb;\n"
@@ -235,8 +303,17 @@ def special_case(is_vertex, loop_case, loop_type, count_type, blocks):
         frag += op + frag_main + body + "    o_color = vec4(res.rgb, 1.0);\n"
 
     params = {
-        "PRECISION": "mediump", "ITER_COUNT": iter_str, "NUM_ITERS": str(num_iters), "COUNTER_PRECISION": counter_precision, "FOR_LOOP": for_loop,
-        "WHILE_LOOP": while_loop, "DO_WHILE_PRE": do_while_pre, "DO_WHILE_POST": do_while_post, "ONE": one, "TWO": two, "THREE": three,
+        "PRECISION": "mediump",
+        "ITER_COUNT": iter_str,
+        "NUM_ITERS": str(num_iters),
+        "COUNTER_PRECISION": counter_precision,
+        "FOR_LOOP": for_loop,
+        "WHILE_LOOP": while_loop,
+        "DO_WHILE_PRE": do_while_pre,
+        "DO_WHILE_POST": do_while_post,
+        "ONE": one,
+        "TWO": two,
+        "THREE": three,
     }
     return specialize(vtx + "}\n", params), specialize(frag + "}\n", params), num_iters, uniforms
 
@@ -244,7 +321,11 @@ def special_case(is_vertex, loop_case, loop_type, count_type, blocks):
 def uniform_literal(uniforms):
     items = []
     for binding, (kind, value) in enumerate(uniforms):
-        items.append(f"(%d, UniformValue::Int(%d))" % (binding, value) if kind == "Int" else f"({binding}, UniformValue::Float({value!r}_f32))")
+        items.append(
+            "(%d, UniformValue::Int(%d))" % (binding, value)
+            if kind == "Int"
+            else f"({binding}, UniformValue::Float({value!r}_f32))"
+        )
     return "&[" + ", ".join(items) + "]"
 
 
@@ -258,14 +339,31 @@ def main():
             for precision in ("mediump", "highp"):
                 for data_type in ("int", "float"):
                     for shader in ("vertex", "fragment"):
-                        vtx, frag, iters, uniforms = generic_case(shader == "vertex", loop_type, count_type, precision, data_type)
-                        cases.append(("generic", group_name, f"basic_{precision}_{data_type}_{shader}", shader == "vertex", vtx, frag, iters, uniforms))
+                        vtx, frag, iters, uniforms = generic_case(
+                            shader == "vertex", loop_type, count_type, precision, data_type
+                        )
+                        cases.append(
+                            (
+                                "generic",
+                                group_name,
+                                f"basic_{precision}_{data_type}_{shader}",
+                                shader == "vertex",
+                                vtx,
+                                frag,
+                                iters,
+                                uniforms,
+                            )
+                        )
             for loop_case in LOOP_CASES:
                 if loop_case == "no_iterations" and loop_type == "do_while":
                     continue
                 for shader in ("vertex", "fragment"):
-                    vtx, frag, iters, uniforms = special_case(shader == "vertex", loop_case, loop_type, count_type, blocks)
-                    cases.append(("special", group_name, f"{loop_case}_{shader}", shader == "vertex", vtx, frag, iters, uniforms))
+                    vtx, frag, iters, uniforms = special_case(
+                        shader == "vertex", loop_case, loop_type, count_type, blocks
+                    )
+                    cases.append(
+                        ("special", group_name, f"{loop_case}_{shader}", shader == "vertex", vtx, frag, iters, uniforms)
+                    )
 
     out = [
         "# Shader manifest for dEQP-VK.glsl.loops.",
@@ -288,12 +386,22 @@ def main():
     ]
     for kind, group_name, name, is_vertex, vtx, frag, iters, uniforms in cases:
         key = f"sr_loops_{kind}_{group_name}_{name}"
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", vtx), ("frag", "frag", frag)):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_loops/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_loops/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
-        table.append(f'    LoopCaseData {{ path: ["{kind}", "{group_name}"], name: "{name}", is_vertex: {str(is_vertex).lower()}, iterations: {iters}, uniforms: {uniform_literal(uniforms)} }},')
+        table.append(
+            f'    LoopCaseData {{ path: ["{kind}", "{group_name}"], name: "{name}", is_vertex: {str(is_vertex).lower()}, iterations: {iters}, uniforms: {uniform_literal(uniforms)} }},'
+        )
     table.append("];")
     MANIFEST.write_text("\n".join(out))
     TABLE.write_text("\n".join(table) + "\n")

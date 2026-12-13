@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::geometry::builtin_variable_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("geometry_builtin_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("geometry_builtin_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("geometry_builtin_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_PRIMITIVE_ID_MATCHING_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 341);
 static SPV_PRIMITIVE_ID_MATCHING_TESC: &[u32] = spirv_words(SPIRV_BLOB, 341, 509);

@@ -7,6 +7,7 @@ Written: shaders/manifest/reconvergence_fragment.toml, shaders/src/reconvergence
 
 Run from hodow_cts/:  python3 scripts/gen_reconvergence_fragment_amber.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -16,11 +17,13 @@ SRC = ROOT / "shaders" / "src" / "reconvergence_fragment"
 MANIFEST = ROOT / "shaders" / "manifest" / "reconvergence_fragment.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "reconvergence" / "maximal_fragment_cases.rs"
 
-PASSTHROUGH_VERTEX = "#version 450\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+PASSTHROUGH_VERTEX = (
+    "#version 450\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+)
 
 
 def numbers(text, name):
-    match = re.search(rf"BUFFER {name} DATA_TYPE \w+ DATA\s+(.*?)\s*END", text, re.S)
+    match = re.search(rf"BUFFER {name} DATA_TYPE \w+ DATA\s+(.*?)\s*END", text, re.DOTALL)
     return [int(token) for token in match.group(1).split()]
 
 
@@ -47,18 +50,26 @@ def main():
     for path in sorted(AMBER.glob("*.amber")):
         name = path.stem
         text = path.read_text()
-        match = re.search(r"SHADER fragment frag_shader GLSL TARGET_ENV spv(\d)\.(\d)\n(.*?)\nEND\n", text, re.S)
+        match = re.search(r"SHADER fragment frag_shader GLSL TARGET_ENV spv(\d)\.(\d)\n(.*?)\nEND\n", text, re.DOTALL)
         spirv = f"spirv{match.group(1)}.{match.group(2)}"
         fragment = match.group(3) + "\n"
         key = f"reconvergence_fragment_{name}"
-        vertices = re.search(r"BUFFER vertices DATA_TYPE R32G32_SFLOAT DATA\s+(.*?)\s*END", text, re.S).group(1).split()
+        vertices = re.search(r"BUFFER vertices DATA_TYPE R32G32_SFLOAT DATA\s+(.*?)\s*END", text, re.DOTALL).group(1).split()
         fragments = numbers(text, "fragments")
         size = tuple(int(v) for v in re.search(r"FRAMEBUFFER_SIZE (\d+) (\d+)", text).groups())
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", PASSTHROUGH_VERTEX), ("frag", "frag", fragment)):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
             spirv_field = f', spirv_version = "{spirv}"' if stage == "frag" else ""
-            out.append(f'    {{ name = "{program_name}", template = "reconvergence_fragment/{key}_{program_name}.{stage}", stage = "{stage}"{spirv_field} }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "reconvergence_fragment/{key}_{program_name}.{stage}", stage = "{stage}"{spirv_field} }},'
+            )
         out += ["]", ""]
         table.append(
             f'    MaximalFragmentCase {{ name: "{name}", key: "{key}", vertices: [{", ".join(v + "_f32" if "." in v else v + ".0_f32" for v in vertices)}], '

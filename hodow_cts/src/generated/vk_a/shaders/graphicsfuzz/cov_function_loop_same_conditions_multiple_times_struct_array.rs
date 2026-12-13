@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_loop_same_conditions_multiple_times_struct_array.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_loop_same_conditions_multiple_times_struct_array.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_loop_same_conditions_multiple_times_struct_array.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_LOOP_SAME_CONDITIONS_MULTIPLE_TIMES_STRUCT_ARRAY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_LOOP_SAME_CONDITIONS_MULTIPLE_TIMES_STRUCT_ARRAY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 759);
+static SPV_GFZ_COV_FUNCTION_LOOP_SAME_CONDITIONS_MULTIPLE_TIMES_STRUCT_ARRAY_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_LOOP_SAME_CONDITIONS_MULTIPLE_TIMES_STRUCT_ARRAY_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 759);
 static PROGRAMS_GFZ_COV_FUNCTION_LOOP_SAME_CONDITIONS_MULTIPLE_TIMES_STRUCT_ARRAY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

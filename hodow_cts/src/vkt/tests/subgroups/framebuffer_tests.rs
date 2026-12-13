@@ -217,7 +217,8 @@ fn make_pipeline<'a>(
             {
                 info.flags = options.flags;
                 if options.required_subgroup_size != 0 {
-                    info.next = (size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast();
+                    info.next =
+                        std::ptr::from_ref::<vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo>(size_info).cast();
                 }
             }
             info
@@ -335,11 +336,11 @@ fn make_frame_buffer_test(context: &Context<'_>, params: &Params, stage: Stage, 
     let geometry_point_size = if context
         .get_device_features()
         .shader_tessellation_and_geometry_point_size
-        != vk::FALSE
+        == vk::FALSE
     {
-        "_ps"
-    } else {
         ""
+    } else {
+        "_ps"
     };
     let test_program = if own_pipeline {
         stage.token().to_string()
@@ -510,7 +511,7 @@ fn make_frame_buffer_test(context: &Context<'_>, params: &Params, stage: Stage, 
                 pair[1][0] = left_hand_position;
             }
         } else {
-            for vertex in data.iter_mut() {
+            for vertex in &mut data {
                 vertex[0] = left_hand_position + pixel_size / 2.0;
                 left_hand_position += pixel_size;
             }
@@ -521,7 +522,7 @@ fn make_frame_buffer_test(context: &Context<'_>, params: &Params, stage: Stage, 
                 data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(vk, vertex_buffer.get_allocation())?;
     }

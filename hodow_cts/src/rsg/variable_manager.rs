@@ -158,7 +158,7 @@ impl VariableScope {
     /// `Vec<Box<Variable>>`, not `Vec<Variable>` - see the field doc comment on
     /// `VariableManager::variables` for why the extra indirection is deliberate here,
     /// not the redundant one `clippy::vec_box` normally warns about.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     pub fn allocate(
         &mut self,
         arena: &mut Vec<Box<Variable>>,
@@ -276,7 +276,7 @@ pub struct VariableManager<'a> {
     // doc comment for the caveat this resolves) once `rsg::expression`'s
     // `VariableRead`/`VariableWrite` hold a variable across more than one `allocate`
     // call.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     variables: Vec<Box<Variable>>,
     value_entries: Vec<ValueEntry>,
 
@@ -309,7 +309,7 @@ impl<'a> VariableManager<'a> {
 
     /// Rebuilds a manager around an arena `into_variables` handed out earlier, so a finished
     /// shader's `VariableId`s resolve again after the generator's own manager is gone.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     pub fn from_variables(name_allocator: &'a mut NameAllocator, variables: Vec<Box<Variable>>) -> Self {
         let mut manager = Self::new(name_allocator);
         manager.variables = variables;
@@ -317,7 +317,7 @@ impl<'a> VariableManager<'a> {
     }
 
     /// Gives the variable arena back, see `rsg::shader::Shader::set_variables`.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     pub fn into_variables(self) -> Vec<Box<Variable>> {
         self.variables
     }
@@ -649,13 +649,13 @@ impl<'a> VariableManager<'a> {
                         };
 
                         let top_ndx = self.value_scope_stack.len() - 1;
-                        let top_entry_id = match self.value_scope_stack[top_ndx].find_entry(&self.value_entries, var) {
-                            Some(id) => id,
-                            None => {
+                        let top_entry_id =
+                            if let Some(id) = self.value_scope_stack[top_ndx].find_entry(&self.value_entries, var) {
+                                id
+                            } else {
                                 let variable_ref = &self.variables[var.0];
                                 self.value_scope_stack[top_ndx].allocate(&mut self.value_entries, var, variable_ref)
-                            }
-                        };
+                            };
 
                         {
                             let src_min = intersected.get_min_const().value();
@@ -746,7 +746,7 @@ mod tests {
     use super::*;
     use crate::rsg::variable_type::Type;
 
-    fn setup<'a>(alloc: &'a mut NameAllocator) -> VariableManager<'a> {
+    fn setup(alloc: &mut NameAllocator) -> VariableManager<'_> {
         let mut mgr = VariableManager::new(alloc);
         mgr.push_variable_scope(VariableScope::new());
         mgr.push_value_scope(ValueScope::new());

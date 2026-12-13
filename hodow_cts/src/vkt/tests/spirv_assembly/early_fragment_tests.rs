@@ -254,7 +254,7 @@ impl TestInstance for EarlyFragmentInstance<'_> {
             dst_array_element: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-            image_info: &image_descriptor,
+            image_info: &raw const image_descriptor,
             buffer_info: std::ptr::null(),
             texel_buffer_view: std::ptr::null(),
         };
@@ -277,7 +277,7 @@ impl TestInstance for EarlyFragmentInstance<'_> {
                 position_bytes.as_ptr(),
                 position_buffer.get_allocation().get_host_ptr(),
                 position_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, position_buffer.get_allocation())?;
 

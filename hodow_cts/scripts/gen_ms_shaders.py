@@ -58,7 +58,9 @@ def load_tables() -> dict:
     pixel = PIXEL_RS.read_text()
 
     map_vk = {}
-    for m in re.finditer(r"vk::Format::(\w+) => Some\(TextureFormat::new\(ChannelOrder::(\w+), ChannelType::(\w+)\)\)", texture):
+    for m in re.finditer(
+        r"vk::Format::(\w+) => Some\(TextureFormat::new\(ChannelOrder::(\w+), ChannelType::(\w+)\)\)", texture
+    ):
         map_vk[m.group(1)] = (m.group(2), m.group(3))
 
     body = fn_body(texture, "pub fn num_used_channels")
@@ -68,10 +70,15 @@ def load_tables() -> dict:
     channel_class = {m.group(1): m.group(2) for m in re.finditer(r"(\w+) => TextureChannelClass::(\w+),", body)}
 
     body = fn_body(pixel, "fn get_channel_read_swizzle")
-    read_swizzle = {m.group(1): list(m.groups()[1:]) for m in re.finditer(r"(\w+) => \[(\w+), (\w+), (\w+), (\w+)\],", body)}
+    read_swizzle = {
+        m.group(1): list(m.groups()[1:]) for m in re.finditer(r"(\w+) => \[(\w+), (\w+), (\w+), (\w+)\],", body)
+    }
 
     body = fn_body(pixel, "pub fn get_channel_bit_depth")
-    bit_depth = {m.group(1): [int(v) for v in m.groups()[1:]] for m in re.finditer(r"(\w+) => \[(-?\d+), (-?\d+), (-?\d+), (-?\d+)\],", body)}
+    bit_depth = {
+        m.group(1): [int(v) for v in m.groups()[1:]]
+        for m in re.finditer(r"(\w+) => \[(-?\d+), (-?\d+), (-?\d+), (-?\d+)\],", body)
+    }
 
     body = fn_body(pixel, "fn get_channel_mantissa_bit_depth")
     mantissa = dict(bit_depth)
@@ -81,9 +88,14 @@ def load_tables() -> dict:
         mantissa[m.group(1)] = [int(v) for v in m.groups()[1:]]
 
     body = fn_body(pixel, "pub fn get_float_channel_value_range")
-    value_range = {m.group(1): (float(m.group(2)), float(m.group(3))) for m in re.finditer(r"(\w+) => \((-?[\d.e+-]+), (-?[\d.e+-]+)\),", body)}
+    value_range = {
+        m.group(1): (float(m.group(2)), float(m.group(3)))
+        for m in re.finditer(r"(\w+) => \((-?[\d.e+-]+), (-?[\d.e+-]+)\),", body)
+    }
 
-    formats = [(m.group(1), m.group(2)) for m in re.finditer(r"\(vk::Format::(\w+), \"([\w\d_]+)\"\),", TESTS_RS.read_text())]
+    formats = [
+        (m.group(1), m.group(2)) for m in re.finditer(r"\(vk::Format::(\w+), \"([\w\d_]+)\"\),", TESTS_RS.read_text())
+    ]
     if len(formats) != 57:
         raise SystemExit(f"expected 57 formats in {TESTS_RS.name}, found {len(formats)}")
 
@@ -264,7 +276,9 @@ def color_frag(order: str, type_: str, is_alpha_only: bool) -> str:
         spread_bits(
             bits,
             T["num_used_channels"][order],
-            lambda c, divider, var, bit: body.append(f"\tcolor[{c}] += {rng[c] // divider} * bitfieldExtract({var}, {bit}, 1);\n"),
+            lambda c, divider, var, bit: body.append(
+                f"\tcolor[{c}] += {rng[c] // divider} * bitfieldExtract({var}, {bit}, 1);\n"
+            ),
         )
         out += "".join(body)
         out += "\to_color = uvec4(color[0], color[1], color[2], color[3]);\n}\n"
@@ -296,7 +310,9 @@ def color_frag(order: str, type_: str, is_alpha_only: bool) -> str:
         spread_bits(
             bits,
             T["num_used_channels"][order],
-            lambda c, divider, var, bit: body.append(f"\tcolor[{c}] += {int(rng[c] / divider)} * int(bitfieldExtract({var}, {bit}, 1));\n"),
+            lambda c, divider, var, bit: body.append(
+                f"\tcolor[{c}] += {int(rng[c] / divider)} * int(bitfieldExtract({var}, {bit}, 1));\n"
+            ),
         )
         out += "".join(body)
         out += (
@@ -329,7 +345,9 @@ def color_frag(order: str, type_: str, is_alpha_only: bool) -> str:
     spread_bits(
         bits,
         4 if is_alpha_only else T["num_used_channels"][order],
-        lambda c, divider, var, bit: body.append(f"\tcolor[{c}] += {fstr(rng[c] / divider)} * float(bitfieldExtract({var}, {bit}, 1));\n"),
+        lambda c, divider, var, bit: body.append(
+            f"\tcolor[{c}] += {fstr(rng[c] / divider)} * float(bitfieldExtract({var}, {bit}, 1));\n"
+        ),
     )
     out += "".join(body)
     out += "\to_color = vec4(color[0], color[1], color[2], color[3]);\n}\n"
@@ -441,7 +459,9 @@ def main() -> int:
     ]
     for name, stage, source in programs:
         (SRC_DIR / f"ms_{name}.{stage}").write_text(source)
-        lines.append(f'    {{ name = "{name}", template = "renderpass/generated/ms_{name}.{stage}", stage = "{stage}" }},')
+        lines.append(
+            f'    {{ name = "{name}", template = "renderpass/generated/ms_{name}.{stage}", stage = "{stage}" }},'
+        )
     lines += ["]", ""]
 
     MANIFEST.write_text("\n".join(lines))

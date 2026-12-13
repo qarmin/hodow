@@ -301,10 +301,10 @@ impl ShaderAtomicOpCase {
                 "    sb_inout.outputValues[offset] = {func_name}(sb_inout.groupValues[globalNdx], sb_inout.inputValues[offset]);\n"
             ));
         } else {
-            let (cast_beg, cast_end) = if out_type != self.ty {
-                (format!("{out_type_name}("), ")")
-            } else {
+            let (cast_beg, cast_end) = if out_type == self.ty {
                 (String::new(), "")
+            } else {
+                (format!("{out_type_name}("), ")")
             };
             src.push_str(&format!(
                 "    if (gl_LocalInvocationIndex == 0u)\n        \

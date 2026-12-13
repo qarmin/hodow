@@ -903,7 +903,7 @@ impl TestInstance for BufferAccessInstance<'_> {
 
         let set_handles: Vec<vk::DescriptorSet> = sets.iter().map(|s| **s).collect();
         let dynamic_offsets: Vec<u32> = if p.set_dynamic_offset {
-            bind_time_offsets.clone()
+            bind_time_offsets
         } else {
             Vec::new()
         };
@@ -1286,7 +1286,7 @@ impl BufferAccessInstance<'_> {
 
         let (_modules, stages) = graphics_modules(device, &p.program().programs, p.stage_flags)?;
         let dynamic_offsets: Vec<u32> = if p.set_dynamic_offset {
-            bind_time_offsets.clone()
+            bind_time_offsets
         } else {
             Vec::new()
         };

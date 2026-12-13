@@ -101,7 +101,7 @@ pub fn resolve_multisample_color_buffer(dst: &mut PixelBufferAccess<'_>, src: &C
                     sum[c] += p[c];
                 }
             }
-            for c in sum.iter_mut() {
+            for c in &mut sum {
                 *c *= inv_num_samples;
             }
             dst.set_pixel(sum, x, y, 0);
@@ -186,7 +186,7 @@ pub fn resolve_multisample_pixel(access: &ConstPixelBufferAccess<'_>, x: u32, y:
         }
     }
     let inv_num_samples = 1.0 / num_samples as f32;
-    for c in sum.iter_mut() {
+    for c in &mut sum {
         *c *= inv_num_samples;
     }
     sum

@@ -258,7 +258,7 @@ impl TestCase for FragDepthCompareCase {
             for x in half..reference_frame.get_width() {
                 let xf = (x as f32 + 0.5) / reference_frame.get_width() as f32;
                 let xh = ((x - half) as f32 + 0.5) / (reference_frame.get_width() - half) as f32;
-                let rd = 1.0 - (xh + yf) * 0.5;
+                let rd = 1.0 - f32::midpoint(xh, yf);
                 let d = (self.eval_func)([xf, yf]);
                 let dpass = compare(self.compare_func, d, rd);
 
@@ -452,15 +452,15 @@ fn eval_const_depth(_coord: [f32; 2]) -> f32 {
 }
 
 fn eval_dynamic_depth(coord: [f32; 2]) -> f32 {
-    (coord[0] + coord[1]) * 0.5
+    f32::midpoint(coord[0], coord[1])
 }
 
 fn eval_no_write(coord: [f32; 2]) -> f32 {
-    1.0 - (coord[0] + coord[1]) * 0.5
+    1.0 - f32::midpoint(coord[0], coord[1])
 }
 
 fn eval_dynamic_conditional_depth(coord: [f32; 2]) -> f32 {
-    let d = (coord[0] + coord[1]) * 0.5;
+    let d = f32::midpoint(coord[0], coord[1]);
     if coord[1] < 0.5 { d } else { 1.0 - d }
 }
 

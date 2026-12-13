@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_uvec2geometry.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_uvec2geometry.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_uvec2geometry.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 0, 4024);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4024, 4048);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 4024);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4024, 4048);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -28,8 +32,9 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY:
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_uvec2geometry",
-    spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_uvec2geometry",
+        spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_UVEC2GEOMETRY),
+    };

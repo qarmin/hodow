@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::inheritance_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_inheritance.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_inheritance.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_inheritance.glsl")
+} else {
+    ""
+};
 
 static SPV_INHERITANCE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 341);
 static SPV_INHERITANCE_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 341, 799);

@@ -713,7 +713,7 @@ impl TestInstance for PixelConsistencyInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 color_output_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         let buffer_barrier = vk::BufferMemoryBarrier {

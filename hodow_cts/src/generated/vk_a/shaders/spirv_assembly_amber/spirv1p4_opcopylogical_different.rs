@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_opcopylogical_different.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_opcopylogical_different.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_opcopylogical_different.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_DIFFERENT_MATRIX_LAYOUT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 131);
 static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_DIFFERENT_MATRIX_LAYOUT: [ProgramBinary; 1] = [ProgramBinary {

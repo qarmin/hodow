@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::large_viewport_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_large_viewport.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_large_viewport.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_large_viewport.glsl")
+} else {
+    ""
+};
 
 static SPV_LARGE_VIEWPORT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 284);
 static SPV_LARGE_VIEWPORT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 284, 88);

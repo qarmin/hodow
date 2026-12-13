@@ -91,7 +91,7 @@ fn buffer_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above; the buffer is this function's own and is deleted at the end.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buffer);
+        ctx.gl().gen_buffers(1, &raw mut buffer);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_ARRAY_BUFFER or GL_ELEMENT_ARRAY_BUFFER.");
@@ -120,7 +120,7 @@ fn buffer_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buffer);
+        ctx.gl().delete_buffers(1, &raw const buffer);
     }
     Ok(())
 }
@@ -130,7 +130,7 @@ fn buffer_sub_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buffer);
+        ctx.gl().gen_buffers(1, &raw mut buffer);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
         ctx.gl()
             .buffer_data(glw::GL_ARRAY_BUFFER, 10, std::ptr::null(), glw::GL_STREAM_DRAW);
@@ -156,7 +156,7 @@ fn buffer_sub_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buffer);
+        ctx.gl().delete_buffers(1, &raw const buffer);
     }
     Ok(())
 }
@@ -166,7 +166,7 @@ fn buffer_sub_data_size_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), 
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buffer);
+        ctx.gl().gen_buffers(1, &raw mut buffer);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
         ctx.gl()
             .buffer_data(glw::GL_ARRAY_BUFFER, 10, std::ptr::null(), glw::GL_STREAM_DRAW);
@@ -181,7 +181,7 @@ fn buffer_sub_data_size_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), 
         }
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buffer);
+        ctx.gl().delete_buffers(1, &raw const buffer);
     }
     Ok(())
 }
@@ -226,7 +226,7 @@ fn read_pixels(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_FRAMEBUFFER_OPERATION is generated if the currently bound framebuffer is not framebuffer complete.");
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
         ctx.gl()
@@ -234,7 +234,7 @@ fn read_pixels(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_FRAMEBUFFER_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -301,7 +301,7 @@ fn readn_pixels(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_FRAMEBUFFER_OPERATION is generated if the currently bound framebuffer is not framebuffer complete.");
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
         ctx.gl()
@@ -309,7 +309,7 @@ fn readn_pixels(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_FRAMEBUFFER_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -354,9 +354,9 @@ fn read_pixels_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<(), 
             .read_pixels(0, 0, 1, 1, glw::GL_RGBA, glw::GL_UNSIGNED_BYTE, ubyte_dst);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_FORMAT, &mut read_format);
+            .get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_FORMAT, &raw mut read_format);
         ctx.gl()
-            .get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_TYPE, &mut read_type);
+            .get_integerv(glw::GL_IMPLEMENTATION_COLOR_READ_TYPE, &raw mut read_type);
         ctx.gl()
             .read_pixels(0, 0, 1, 1, read_format as GLenum, read_type as GLenum, ubyte_dst);
         ctx.expect_error(glw::GL_NO_ERROR);
@@ -378,7 +378,7 @@ fn read_pixels_fbo_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<
         let ubyte_dst = ubyte_data.as_mut_ptr().cast::<c_void>();
         let float_dst = float_data.as_mut_ptr().cast::<c_void>();
 
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -391,7 +391,7 @@ fn read_pixels_fbo_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -458,7 +458,7 @@ fn read_pixels_fbo_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<
         let mut sample_buffers: GLint = 0;
         let mut rbo: GLuint = 0;
 
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
         ctx.gl()
             .renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 4, glw::GL_RGBA8, 32, 32);
@@ -469,10 +469,11 @@ fn read_pixels_fbo_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<
             rbo,
         );
 
-        ctx.gl().get_integerv(glw::GL_READ_FRAMEBUFFER_BINDING, &mut binding);
+        ctx.gl()
+            .get_integerv(glw::GL_READ_FRAMEBUFFER_BINDING, &raw mut binding);
         log::debug!("// GL_READ_FRAMEBUFFER_BINDING: {binding}");
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
-        ctx.gl().get_integerv(glw::GL_SAMPLE_BUFFERS, &mut sample_buffers);
+        ctx.gl().get_integerv(glw::GL_SAMPLE_BUFFERS, &raw mut sample_buffers);
         log::debug!("// GL_SAMPLE_BUFFERS: {sample_buffers}");
         ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -492,9 +493,9 @@ fn read_pixels_fbo_format_mismatch(ctx: &mut NegativeTestContext<'_>) -> Result<
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, 0);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        ctx.gl().delete_framebuffers(1, &fbo);
-        ctx.gl().delete_textures(1, &texture);
-        ctx.gl().delete_renderbuffers(1, &rbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
     }
     Ok(())
 }
@@ -509,12 +510,12 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
 
     // SAFETY: as above; the three buffers are this function's own.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf_u);
+        ctx.gl().gen_buffers(1, &raw mut buf_u);
         ctx.gl().bind_buffer(glw::GL_UNIFORM_BUFFER, buf_u);
         ctx.gl()
             .buffer_data(glw::GL_UNIFORM_BUFFER, 16, std::ptr::null(), glw::GL_STREAM_DRAW);
 
-        ctx.gl().gen_buffers(1, &mut buf_tf);
+        ctx.gl().gen_buffers(1, &raw mut buf_tf);
         ctx.gl().bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf_tf);
         ctx.gl().buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -523,7 +524,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             glw::GL_STREAM_DRAW,
         );
 
-        ctx.gl().gen_buffers(1, &mut buf_ac);
+        ctx.gl().gen_buffers(1, &raw mut buf_ac);
         ctx.gl().bind_buffer(glw::GL_ATOMIC_COUNTER_BUFFER, buf_ac);
         ctx.gl()
             .buffer_data(glw::GL_ATOMIC_COUNTER_BUFFER, 16, std::ptr::null(), glw::GL_STREAM_DRAW);
@@ -537,7 +538,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             "GL_INVALID_VALUE is generated if target is GL_TRANSFORM_FEEDBACK_BUFFER and index is greater than or equal to GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS.",
         );
         ctx.gl()
-            .get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &mut max_tf_size);
+            .get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &raw mut max_tf_size);
         ctx.gl()
             .bind_buffer_range(glw::GL_TRANSFORM_FEEDBACK_BUFFER, max_tf_size as GLuint, buf_tf, 0, 4);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -545,7 +546,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
 
         ctx.begin_section("GL_INVALID_VALUE is generated if target is GL_UNIFORM_BUFFER and index is greater than or equal to GL_MAX_UNIFORM_BUFFER_BINDINGS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_u_size);
+            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &raw mut max_u_size);
         ctx.gl()
             .bind_buffer_range(glw::GL_UNIFORM_BUFFER, max_u_size as GLuint, buf_u, 0, 4);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -573,7 +574,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
 
         ctx.begin_section("GL_INVALID_VALUE is generated if target is GL_UNIFORM_BUFFER and offset is not a multiple of GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT.");
         ctx.gl()
-            .get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &mut u_alignment);
+            .get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &raw mut u_alignment);
         ctx.gl()
             .bind_buffer_range(glw::GL_UNIFORM_BUFFER, 0, buf_u, (u_alignment + 1) as isize, 4);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -585,7 +586,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
 
         ctx.begin_section("GL_INVALID_VALUE is generated if target is GL_ATOMIC_COUNTER_BUFFER and index is greater than or equal to GL_MAX_ATOMIC_COUNTER_BUFFER_BINDINGS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_ATOMIC_COUNTER_BUFFER_BINDINGS, &mut max_ac_size);
+            .get_integerv(glw::GL_MAX_ATOMIC_COUNTER_BUFFER_BINDINGS, &raw mut max_ac_size);
         ctx.gl()
             .bind_buffer_range(glw::GL_ATOMIC_COUNTER_BUFFER, max_ac_size as GLuint, buf_u, 0, 4);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -593,7 +594,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
 
         ctx.begin_section("GL_INVALID_VALUE is generated if target is GL_SHADER_STORAGE_BUFFER and index is greater than or equal to GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS, &mut max_s_size);
+            .get_integerv(glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS, &raw mut max_s_size);
         ctx.gl()
             .bind_buffer_range(glw::GL_SHADER_STORAGE_BUFFER, max_s_size as GLuint, buf_u, 0, 4);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -608,7 +609,7 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
         ctx.end_section();
 
         ctx.gl()
-            .get_integerv(glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT, &mut ss_alignment);
+            .get_integerv(glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT, &raw mut ss_alignment);
 
         if ss_alignment != 1 {
             ctx.begin_section(
@@ -620,9 +621,9 @@ fn bind_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             ctx.end_section();
         }
 
-        ctx.gl().delete_buffers(1, &buf_u);
-        ctx.gl().delete_buffers(1, &buf_tf);
-        ctx.gl().delete_buffers(1, &buf_ac);
+        ctx.gl().delete_buffers(1, &raw const buf_u);
+        ctx.gl().delete_buffers(1, &raw const buf_tf);
+        ctx.gl().delete_buffers(1, &raw const buf_ac);
     }
     Ok(())
 }
@@ -635,12 +636,12 @@ fn bind_buffer_base(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf_u);
+        ctx.gl().gen_buffers(1, &raw mut buf_u);
         ctx.gl().bind_buffer(glw::GL_UNIFORM_BUFFER, buf_u);
         ctx.gl()
             .buffer_data(glw::GL_UNIFORM_BUFFER, 16, std::ptr::null(), glw::GL_STREAM_DRAW);
 
-        ctx.gl().gen_buffers(1, &mut buf_tf);
+        ctx.gl().gen_buffers(1, &raw mut buf_tf);
         ctx.gl().bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf_tf);
         ctx.gl().buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -659,7 +660,7 @@ fn bind_buffer_base(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
 
         ctx.begin_section("GL_INVALID_VALUE is generated if target is GL_UNIFORM_BUFFER and index is greater than or equal to GL_MAX_UNIFORM_BUFFER_BINDINGS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_u_size);
+            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &raw mut max_u_size);
         ctx.gl()
             .bind_buffer_base(glw::GL_UNIFORM_BUFFER, max_u_size as GLuint, buf_u);
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -669,14 +670,14 @@ fn bind_buffer_base(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
             "GL_INVALID_VALUE is generated if target is GL_TRANSFORM_FEEDBACK_BUFFER andindex is greater than or equal to GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS.",
         );
         ctx.gl()
-            .get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &mut max_tf_size);
+            .get_integerv(glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS, &raw mut max_tf_size);
         ctx.gl()
             .bind_buffer_base(glw::GL_TRANSFORM_FEEDBACK_BUFFER, max_tf_size as GLuint, buf_tf);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf_u);
-        ctx.gl().delete_buffers(1, &buf_tf);
+        ctx.gl().delete_buffers(1, &raw const buf_u);
+        ctx.gl().delete_buffers(1, &raw const buf_tf);
     }
     Ok(())
 }
@@ -696,7 +697,7 @@ fn with_clear_buffer_fbo(
 
     // SAFETY: as above; the texture and framebuffer are this function's own.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -709,7 +710,7 @@ fn with_clear_buffer_fbo(
             ty,
             std::ptr::null(),
         );
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -720,15 +721,16 @@ fn with_clear_buffer_fbo(
         );
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
         ctx.expect_error(glw::GL_NO_ERROR);
-        ctx.gl().get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+        ctx.gl()
+            .get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
     }
 
     body(ctx, max_draw_buffers);
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().delete_framebuffers(1, &fbo);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
     }
 }
 
@@ -995,8 +997,9 @@ fn draw_buffers(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     // deliberately oversized `n` below is derived from.
     unsafe {
         ctx.gl()
-            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_color_attachments);
-        ctx.gl().get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_color_attachments);
+        ctx.gl()
+            .get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
 
         let mut values = vec![0 as GLenum; (max_draw_buffers + 1) as usize];
         values[0] = glw::GL_NONE;
@@ -1010,7 +1013,7 @@ fn draw_buffers(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
             glw::GL_NONE,
         ];
 
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -1023,7 +1026,7 @@ fn draw_buffers(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -1077,8 +1080,8 @@ fn draw_buffers(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_textures(1, &texture);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -1089,7 +1092,7 @@ fn flush_mapped_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
 
     // SAFETY: as above; the 32-byte store is filled from a 128-byte source.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         ctx.gl()
             .buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_STATIC_READ);
@@ -1132,7 +1135,7 @@ fn flush_mapped_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
         ctx.end_section();
 
         let _ = ctx.gl().unmap_buffer(glw::GL_ARRAY_BUFFER);
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1143,7 +1146,7 @@ fn map_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         ctx.gl()
             .buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_DYNAMIC_COPY);
@@ -1233,7 +1236,7 @@ fn map_buffer_range(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1246,8 +1249,8 @@ fn read_buffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     // SAFETY: as above.
     unsafe {
         ctx.gl()
-            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_color_attachments);
-        ctx.gl().gen_textures(1, &mut texture);
+            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_color_attachments);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -1260,7 +1263,7 @@ fn read_buffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -1318,8 +1321,8 @@ fn read_buffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_textures(1, &texture);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -1330,7 +1333,7 @@ fn unmap_buffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
         ctx.gl()
             .buffer_data(glw::GL_ARRAY_BUFFER, 32, data.as_ptr().cast(), glw::GL_DYNAMIC_COPY);
@@ -1343,7 +1346,7 @@ fn unmap_buffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1443,9 +1446,9 @@ fn framebuffer_renderbuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not one of the accepted tokens.");
         ctx.gl()
@@ -1484,8 +1487,8 @@ fn framebuffer_renderbuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_renderbuffers(1, &rbo);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -1500,7 +1503,7 @@ fn framebuffer_texture(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().gen_textures(2, texture.as_mut_ptr());
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture[0]);
@@ -1541,7 +1544,7 @@ fn framebuffer_texture(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
         ctx.gl().delete_buffers(2, texture.as_ptr());
     }
     Ok(())
@@ -1557,17 +1560,17 @@ fn framebuffer_texture2d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
-        ctx.gl().gen_textures(1, &mut tex2d);
+        ctx.gl().gen_textures(1, &raw mut tex2d);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, tex2d);
-        ctx.gl().gen_textures(1, &mut tex_cube);
+        ctx.gl().gen_textures(1, &raw mut tex_cube);
         ctx.gl().bind_texture(glw::GL_TEXTURE_CUBE_MAP, tex_cube);
-        ctx.gl().gen_textures(1, &mut tex2dms);
+        ctx.gl().gen_textures(1, &raw mut tex2dms);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D_MULTISAMPLE, tex2dms);
-        ctx.gl().get_integerv(glw::GL_MAX_TEXTURE_SIZE, &mut max_tex_size);
+        ctx.gl().get_integerv(glw::GL_MAX_TEXTURE_SIZE, &raw mut max_tex_size);
         ctx.gl()
-            .get_integerv(glw::GL_MAX_CUBE_MAP_TEXTURE_SIZE, &mut max_tex_cube_size);
+            .get_integerv(glw::GL_MAX_CUBE_MAP_TEXTURE_SIZE, &raw mut max_tex_cube_size);
         ctx.expect_error(glw::GL_NO_ERROR);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not one of the accepted tokens.");
@@ -1706,9 +1709,9 @@ fn framebuffer_texture2d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
             0,
         );
         ctx.expect_error(glw::GL_INVALID_OPERATION);
-        ctx.gl().delete_textures(1, &tex2d);
-        ctx.gl().delete_textures(1, &tex_cube);
-        ctx.gl().delete_textures(1, &tex2dms);
+        ctx.gl().delete_textures(1, &raw const tex2d);
+        ctx.gl().delete_textures(1, &raw const tex_cube);
+        ctx.gl().delete_textures(1, &raw const tex2dms);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if zero is bound to target.");
@@ -1721,7 +1724,7 @@ fn framebuffer_texture2d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         if ctx.context_supports(3, 2) {
             let mut tex_buf: GLuint = 0;
             ctx.begin_section("GL_INVALID_OPERATION error is generated if texture is the name of a buffer texture.");
-            ctx.gl().gen_textures(1, &mut tex_buf);
+            ctx.gl().gen_textures(1, &raw mut tex_buf);
             ctx.gl().bind_texture(glw::GL_TEXTURE_BUFFER, tex_buf);
             ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
             ctx.expect_error(glw::GL_NO_ERROR);
@@ -1736,7 +1739,7 @@ fn framebuffer_texture2d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
             ctx.end_section();
         }
 
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -1749,7 +1752,7 @@ fn renderbuffer_storage(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErr
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_RENDERBUFFER.");
@@ -1784,14 +1787,14 @@ fn renderbuffer_storage(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErr
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if width or height is greater than GL_MAX_RENDERBUFFER_SIZE.");
-        ctx.gl().get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &mut max_size);
+        ctx.gl().get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &raw mut max_size);
         for (w, h) in [(1, max_size + 1), (max_size + 1, 1), (max_size + 1, max_size + 1)] {
             ctx.gl().renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA4, w, h);
             ctx.expect_error(glw::GL_INVALID_VALUE);
         }
         ctx.end_section();
 
-        ctx.gl().delete_renderbuffers(1, &rbo);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
     }
     Ok(())
 }
@@ -1804,7 +1807,7 @@ fn blit_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
 
     // SAFETY: as above; every object below is this function's own and is deleted at the end.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut blank_framebuffer);
+        ctx.gl().gen_framebuffers(1, &raw mut blank_framebuffer);
         ctx.gl().gen_framebuffers(2, fbo.as_mut_ptr());
         ctx.gl().gen_textures(2, texture.as_mut_ptr());
         ctx.gl().gen_renderbuffers(2, rbo.as_mut_ptr());
@@ -2035,7 +2038,7 @@ fn blit_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
         ctx.gl().delete_framebuffers(2, fbo.as_ptr());
-        ctx.gl().delete_framebuffers(1, &blank_framebuffer);
+        ctx.gl().delete_framebuffers(1, &raw const blank_framebuffer);
         ctx.gl().delete_textures(2, texture.as_ptr());
         ctx.gl().delete_renderbuffers(2, rbo.as_ptr());
     }
@@ -2133,15 +2136,16 @@ fn framebuffer_texture_layer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().get_integerv(glw::GL_MAX_3D_TEXTURE_SIZE, &mut max3d_tex_size);
-        ctx.gl().get_integerv(glw::GL_MAX_TEXTURE_SIZE, &mut max_tex_size);
         ctx.gl()
-            .get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &mut max_array_tex_layers);
+            .get_integerv(glw::GL_MAX_3D_TEXTURE_SIZE, &raw mut max3d_tex_size);
+        ctx.gl().get_integerv(glw::GL_MAX_TEXTURE_SIZE, &raw mut max_tex_size);
+        ctx.gl()
+            .get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &raw mut max_array_tex_layers);
 
-        ctx.gl().gen_framebuffers(1, &mut fbo);
-        ctx.gl().gen_textures(1, &mut tex3d);
-        ctx.gl().gen_textures(1, &mut tex2d_array);
-        ctx.gl().gen_textures(1, &mut tex2d);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
+        ctx.gl().gen_textures(1, &raw mut tex3d);
+        ctx.gl().gen_textures(1, &raw mut tex2d_array);
+        ctx.gl().gen_textures(1, &raw mut tex2d);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
 
         for (target, texture) in [(glw::GL_TEXTURE_3D, tex3d), (glw::GL_TEXTURE_2D_ARRAY, tex2d_array)] {
@@ -2262,9 +2266,9 @@ fn framebuffer_texture_layer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
             let mut tex2dms_array: GLuint = 0;
             let mut tex_cube_array: GLuint = 0;
             let mut tex_buffer: GLuint = 0;
-            ctx.gl().gen_textures(1, &mut tex2dms_array);
-            ctx.gl().gen_textures(1, &mut tex_cube_array);
-            ctx.gl().gen_textures(1, &mut tex_buffer);
+            ctx.gl().gen_textures(1, &raw mut tex2dms_array);
+            ctx.gl().gen_textures(1, &raw mut tex_cube_array);
+            ctx.gl().gen_textures(1, &raw mut tex_buffer);
             ctx.gl()
                 .bind_texture(glw::GL_TEXTURE_2D_MULTISAMPLE_ARRAY, tex2dms_array);
             ctx.gl().bind_texture(glw::GL_TEXTURE_CUBE_MAP_ARRAY, tex_cube_array);
@@ -2303,15 +2307,15 @@ fn framebuffer_texture_layer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
             ctx.expect_error(glw::GL_INVALID_OPERATION);
             ctx.end_section();
 
-            ctx.gl().delete_textures(1, &tex2dms_array);
-            ctx.gl().delete_textures(1, &tex_cube_array);
-            ctx.gl().delete_textures(1, &tex_buffer);
+            ctx.gl().delete_textures(1, &raw const tex2dms_array);
+            ctx.gl().delete_textures(1, &raw const tex_cube_array);
+            ctx.gl().delete_textures(1, &raw const tex_buffer);
         }
 
-        ctx.gl().delete_textures(1, &tex3d);
-        ctx.gl().delete_textures(1, &tex2d_array);
-        ctx.gl().delete_textures(1, &tex2d);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_textures(1, &raw const tex3d);
+        ctx.gl().delete_textures(1, &raw const tex2d_array);
+        ctx.gl().delete_textures(1, &raw const tex2d);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -2329,15 +2333,15 @@ fn with_invalidate_fbo(
     // SAFETY: as above.
     unsafe {
         ctx.gl()
-            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_color_attachments);
+            .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_color_attachments);
         let attachments: [GLenum; 3] = [
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_COLOR_ATTACHMENT0 + max_color_attachments as GLenum,
             glw::GL_DEPTH_STENCIL_ATTACHMENT,
         ];
 
-        ctx.gl().gen_framebuffers(1, &mut fbo);
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgba8_2d(ctx, glw::GL_RGBA as GLint, glw::GL_RGBA, glw::GL_UNSIGNED_BYTE);
@@ -2353,8 +2357,8 @@ fn with_invalidate_fbo(
 
         body(ctx, &attachments);
 
-        ctx.gl().delete_textures(1, &texture);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -2363,22 +2367,24 @@ fn invalidate_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
         // SAFETY: as above; each call names one attachment and passes one element.
         unsafe {
             ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_FRAMEBUFFER, GL_READ_FRAMEBUFFER or GL_DRAW_FRAMEBUFFER.");
-            ctx.gl().invalidate_framebuffer(BAD_ENUM, 1, &attachments[0]);
+            ctx.gl().invalidate_framebuffer(BAD_ENUM, 1, &raw const attachments[0]);
             ctx.expect_error(glw::GL_INVALID_ENUM);
-            ctx.gl().invalidate_framebuffer(glw::GL_BACK, 1, &attachments[0]);
+            ctx.gl()
+                .invalidate_framebuffer(glw::GL_BACK, 1, &raw const attachments[0]);
             ctx.expect_error(glw::GL_INVALID_ENUM);
             ctx.end_section();
 
             ctx.begin_section(
                 "GL_INVALID_OPERATION is generated if attachments contains GL_COLOR_ATTACHMENTm and m is greater than or equal to the value of GL_MAX_COLOR_ATTACHMENTS.",
             );
-            ctx.gl().invalidate_framebuffer(glw::GL_FRAMEBUFFER, 1, &attachments[1]);
+            ctx.gl()
+                .invalidate_framebuffer(glw::GL_FRAMEBUFFER, 1, &raw const attachments[1]);
             ctx.expect_error(glw::GL_INVALID_OPERATION);
             ctx.end_section();
 
             ctx.begin_section("GL_INVALID_VALUE is generated if numAttachments is negative.");
             ctx.gl()
-                .invalidate_framebuffer(glw::GL_FRAMEBUFFER, -1, &attachments[0]);
+                .invalidate_framebuffer(glw::GL_FRAMEBUFFER, -1, &raw const attachments[0]);
             ctx.expect_error(glw::GL_INVALID_VALUE);
             ctx.end_section();
 
@@ -2386,7 +2392,8 @@ fn invalidate_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
                 "GL_INVALID_ENUM is generated if the default framebuffer is bound to target and any elements of attachments are not one of the accepted attachments.",
             );
             ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-            ctx.gl().invalidate_framebuffer(glw::GL_FRAMEBUFFER, 1, &attachments[2]);
+            ctx.gl()
+                .invalidate_framebuffer(glw::GL_FRAMEBUFFER, 1, &raw const attachments[2]);
             ctx.expect_error(glw::GL_INVALID_ENUM);
             ctx.end_section();
         }
@@ -2400,10 +2407,10 @@ fn invalidate_sub_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
         unsafe {
             ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_FRAMEBUFFER, GL_READ_FRAMEBUFFER or GL_DRAW_FRAMEBUFFER.");
             ctx.gl()
-                .invalidate_sub_framebuffer(BAD_ENUM, 1, &attachments[0], 0, 0, 16, 16);
+                .invalidate_sub_framebuffer(BAD_ENUM, 1, &raw const attachments[0], 0, 0, 16, 16);
             ctx.expect_error(glw::GL_INVALID_ENUM);
             ctx.gl()
-                .invalidate_sub_framebuffer(glw::GL_BACK, 1, &attachments[0], 0, 0, 16, 16);
+                .invalidate_sub_framebuffer(glw::GL_BACK, 1, &raw const attachments[0], 0, 0, 16, 16);
             ctx.expect_error(glw::GL_INVALID_ENUM);
             ctx.end_section();
 
@@ -2411,7 +2418,7 @@ fn invalidate_sub_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
                 "GL_INVALID_OPERATION is generated if attachments contains GL_COLOR_ATTACHMENTm and m is greater than or equal to the value of GL_MAX_COLOR_ATTACHMENTS.",
             );
             ctx.gl()
-                .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, 1, &attachments[1], 0, 0, 16, 16);
+                .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, 1, &raw const attachments[1], 0, 0, 16, 16);
             ctx.expect_error(glw::GL_INVALID_OPERATION);
             ctx.end_section();
 
@@ -2426,7 +2433,7 @@ fn invalidate_sub_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
                 (1, -1, -1),
             ] {
                 ctx.gl()
-                    .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, n, &attachments[0], 0, 0, w, h);
+                    .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, n, &raw const attachments[0], 0, 0, w, h);
                 ctx.expect_error(glw::GL_INVALID_VALUE);
             }
             ctx.end_section();
@@ -2436,7 +2443,7 @@ fn invalidate_sub_framebuffer(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
             );
             ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
             ctx.gl()
-                .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, 1, &attachments[2], 0, 0, 16, 16);
+                .invalidate_sub_framebuffer(glw::GL_FRAMEBUFFER, 1, &raw const attachments[2], 0, 0, 16, 16);
             ctx.expect_error(glw::GL_INVALID_ENUM);
             ctx.end_section();
         }
@@ -2459,17 +2466,17 @@ fn renderbuffer_storage_multisample(ctx: &mut NegativeTestContext<'_>) -> Result
             glw::GL_RGBA4,
             glw::GL_SAMPLES,
             1,
-            &mut max_samples_rgba4,
+            &raw mut max_samples_rgba4,
         );
         ctx.gl().get_internalformativ(
             glw::GL_RENDERBUFFER,
             glw::GL_RGBA8UI,
             glw::GL_SAMPLES,
             1,
-            &mut max_samples_rgba8ui,
+            &raw mut max_samples_rgba8ui,
         );
 
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_RENDERBUFFER.");
@@ -2528,7 +2535,7 @@ fn renderbuffer_storage_multisample(ctx: &mut NegativeTestContext<'_>) -> Result
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if width or height is greater than GL_MAX_RENDERBUFFER_SIZE.");
-        ctx.gl().get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &mut max_size);
+        ctx.gl().get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &raw mut max_size);
         for (w, h) in [(1, max_size + 1), (max_size + 1, 1), (max_size + 1, max_size + 1)] {
             ctx.gl()
                 .renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 4, glw::GL_RGBA4, w, h);
@@ -2536,7 +2543,7 @@ fn renderbuffer_storage_multisample(ctx: &mut NegativeTestContext<'_>) -> Result
         }
         ctx.end_section();
 
-        ctx.gl().delete_renderbuffers(1, &rbo);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
     }
     Ok(())
 }
@@ -2578,7 +2585,7 @@ fn copy_image_sub_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
     // SAFETY: as above.
     unsafe {
         ctx.gl().gen_textures(5, texture.as_mut_ptr());
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
 
         for name in [texture[0], texture[1]] {
@@ -2770,7 +2777,7 @@ fn copy_image_sub_data(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
         ctx.end_section();
 
         ctx.gl().delete_textures(5, texture.as_ptr());
-        ctx.gl().delete_renderbuffers(1, &rbo);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
     }
     Ok(())
 }

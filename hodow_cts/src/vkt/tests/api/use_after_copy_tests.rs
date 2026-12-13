@@ -74,13 +74,13 @@ struct AfterUsageParams {
     format: vk::Format,
     extent: [i32; 3],
     queue: QueueSelection,
-    /// General or transfer_dst.
+    /// General or `transfer_dst`.
     transfer_layout: vk::ImageLayout,
     /// By layer; the full image is copied if empty.
     copy_regions: Vec<vk::Rect2D>,
     /// Use indirect commands instead of the classic ones.
     indirect: bool,
-    /// The original image is 3D instead of 2D_ARRAY, and the view says what it is used as.
+    /// The original image is 3D instead of `2D_ARRAY`, and the view says what it is used as.
     image_is_3d: bool,
     view_is_3d: bool,
     /// Colour formats only: set the colour attachment usage bit.
@@ -385,7 +385,7 @@ impl TestCase for AfterUsageCase {
                     physical_device,
                     create_info.format,
                     &mut format_properties2,
-                )
+                );
             };
         }
 
@@ -711,7 +711,7 @@ fn make_custom_render_pass(
 
 /// `vk::makeGraphicsPipeline` with the defaults the C++ relies on: a `vec4` position at binding 0 unless the vertex input is given as empty,
 /// no culling, one colour blend attachment unless told otherwise.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_pipeline<'a>(
     device: &'a Device,
     layout: vk::PipelineLayout,
@@ -871,7 +871,7 @@ fn write_buffer(device: &Device, buffer: &BufferWithMemory<'_>, data: &[u8]) -> 
 }
 
 /// `AfterUsageInstance::iterate`
-#[allow(clippy::too_many_lines)]
+#[expect(clippy::too_many_lines)]
 fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutcome {
     let device = context.get_device();
     let allocator = context.get_default_allocator();
@@ -1149,7 +1149,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
         for &depth_buffer_value in &depth_buffer_values {
             match params.format {
                 vk::Format::D16_UNORM | vk::Format::D16_UNORM_S8_UINT => {
-                    depth_memory_bytes.extend_from_slice(&depth_buffer_value.to_le_bytes())
+                    depth_memory_bytes.extend_from_slice(&depth_buffer_value.to_le_bytes());
                 }
                 vk::Format::D24_UNORM_S8_UINT | vk::Format::X8_D24_UNORM_PACK32 => {
                     // Translated to 24 bits, stored as 32.
@@ -1469,7 +1469,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                         params.transfer_layout,
                         &clear_depth_value,
                         &[img_srr],
-                    )
+                    );
                 };
             } else if params.color_att_flag {
                 let render_pass = make_custom_render_pass(
@@ -1506,7 +1506,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                         params.transfer_layout,
                         &clear_color_value,
                         &[img_srr],
-                    )
+                    );
                 };
             }
 
@@ -1697,7 +1697,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                     aux_handle,
                     params.transfer_layout,
                     &[full_region],
-                )
+                );
             };
 
             pipeline_barrier_image(
@@ -1789,7 +1789,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                 image.get(),
                 params.transfer_layout,
                 &copy_regions,
-            )
+            );
         };
     } else {
         // The indirect commands, as the classic API.
@@ -1811,7 +1811,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                 image.get(),
                 params.transfer_layout,
                 &copy_regions,
-            )
+            );
         };
     }
 
@@ -2013,7 +2013,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color_vk,
                     &[att_srr],
-                )
+                );
             };
         }
 
@@ -2092,7 +2092,7 @@ fn run_after_usage(context: &Context<'_>, params: &AfterUsageParams) -> TestOutc
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 att_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         let buffer_barrier = crate::vk::obj_util::make_buffer_memory_barrier(

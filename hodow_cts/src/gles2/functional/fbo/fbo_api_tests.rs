@@ -34,9 +34,9 @@ impl Names {
         let mut renderbuffer = 0;
         // SAFETY: three name arrays out, each sized to its count.
         unsafe {
-            gl.gen_framebuffers(1, &mut framebuffer);
+            gl.gen_framebuffers(1, &raw mut framebuffer);
             gl.gen_textures(2, textures.as_mut_ptr());
-            gl.gen_renderbuffers(1, &mut renderbuffer);
+            gl.gen_renderbuffers(1, &raw mut renderbuffer);
         }
         Self {
             framebuffer,
@@ -51,9 +51,9 @@ impl Names {
         // silently ignored.
         unsafe {
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-            gl.delete_framebuffers(1, &self.framebuffer);
+            gl.delete_framebuffers(1, &raw const self.framebuffer);
             gl.delete_textures(2, self.textures.as_ptr());
-            gl.delete_renderbuffers(1, &self.renderbuffer);
+            gl.delete_renderbuffers(1, &raw const self.renderbuffer);
         }
     }
 }
@@ -75,7 +75,7 @@ fn check_fbo_attachment_param(case: &mut ApiCase<'_>, attachment: GLenum, pname:
     // Upstream seeds the output with 0xcdcdcdcd, so a driver that writes nothing fails.
     let mut value: GLint = 0xcdcd_cdcdu32 as GLint;
     // SAFETY: one GLint out.
-    unsafe { gl.get_framebuffer_attachment_parameteriv(glw::GL_FRAMEBUFFER, attachment, pname, &mut value) };
+    unsafe { gl.get_framebuffer_attachment_parameteriv(glw::GL_FRAMEBUFFER, attachment, pname, &raw mut value) };
     // SAFETY: glGetError needs only a current context.
     let err = unsafe { gl.get_error() };
 
@@ -157,7 +157,7 @@ fn texture_levels(case: &mut ApiCase<'_>) {
                 glw::GL_TEXTURE_2D,
                 tex,
                 level,
-            )
+            );
         };
         let ok = if has_render_to_mipmap {
             (0..16).contains(&level)
@@ -296,7 +296,7 @@ fn invalid_tex2d_attachments(case: &mut ApiCase<'_>) {
     case.section("Attaching deleted 2D texture object");
     // SAFETY: attaching a deleted name is the error being checked.
     unsafe {
-        gl.delete_textures(1, &tex2d);
+        gl.delete_textures(1, &raw const tex2d);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
@@ -336,7 +336,7 @@ fn invalid_texcube_attachments(case: &mut ApiCase<'_>) {
     case.section("Attaching deleted cube texture object");
     // SAFETY: attaching a deleted name is the error being checked.
     unsafe {
-        gl.delete_textures(1, &tex_cube);
+        gl.delete_textures(1, &raw const tex_cube);
         gl.framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
             glw::GL_COLOR_ATTACHMENT0,
@@ -370,7 +370,7 @@ fn invalid_rbo_attachments(case: &mut ApiCase<'_>) {
     case.section("Attaching deleted renderbuffer object");
     // SAFETY: attaching a deleted name is the error being checked.
     unsafe {
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
         gl.framebuffer_renderbuffer(
             glw::GL_FRAMEBUFFER,
             glw::GL_STENCIL_ATTACHMENT,
@@ -393,7 +393,7 @@ fn attach_names(case: &mut ApiCase<'_>) {
 
     let mut reserved_tex_name = 0;
     // SAFETY: one name out; never bound, so no object is created.
-    unsafe { gl.gen_textures(1, &mut reserved_tex_name) };
+    unsafe { gl.gen_textures(1, &raw mut reserved_tex_name) };
 
     case.section("Attaching allocated texture name to 2D target");
     // SAFETY: the name has no object behind it, which is the error being checked.
@@ -404,7 +404,7 @@ fn attach_names(case: &mut ApiCase<'_>) {
             glw::GL_TEXTURE_2D,
             reserved_tex_name,
             0,
-        )
+        );
     };
     check_error(case, glw::GL_INVALID_OPERATION);
 
@@ -423,7 +423,7 @@ fn attach_names(case: &mut ApiCase<'_>) {
 
     let mut reserved_rbo_name = 0;
     // SAFETY: one name out; never bound.
-    unsafe { gl.gen_renderbuffers(1, &mut reserved_rbo_name) };
+    unsafe { gl.gen_renderbuffers(1, &raw mut reserved_rbo_name) };
 
     case.section("Attaching allocated renderbuffer name");
     // SAFETY: as above.
@@ -433,14 +433,14 @@ fn attach_names(case: &mut ApiCase<'_>) {
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_RENDERBUFFER,
             reserved_rbo_name,
-        )
+        );
     };
     check_error(case, glw::GL_INVALID_OPERATION);
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_textures(1, &reserved_tex_name);
-        gl.delete_renderbuffers(1, &reserved_rbo_name);
+        gl.delete_textures(1, &raw const reserved_tex_name);
+        gl.delete_renderbuffers(1, &raw const reserved_rbo_name);
     }
     names.delete(case);
 }
@@ -463,8 +463,8 @@ fn attachment_query_default_fbo(case: &mut ApiCase<'_>) {
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
                 pname,
-                &mut unused,
-            )
+                &raw mut unused,
+            );
         };
         check_either_error(case, glw::GL_INVALID_ENUM, glw::GL_INVALID_OPERATION);
     }
@@ -473,8 +473,8 @@ fn attachment_query_default_fbo(case: &mut ApiCase<'_>) {
 /// `attachmentQueryEmptyFboTest`
 ///
 /// Upstream picks `es3AttachmentQueryEmptyFboTest` instead when the ES 2.0 context is
-/// created on ES 3 capable hardware, where OBJECT_NAME answers 0 and the two
-/// texture-only pnames raise GL_INVALID_OPERATION rather than GL_INVALID_ENUM.
+/// created on ES 3 capable hardware, where `OBJECT_NAME` answers 0 and the two
+/// texture-only pnames raise `GL_INVALID_OPERATION` rather than `GL_INVALID_ENUM`.
 fn attachment_query_empty_fbo(case: &mut ApiCase<'_>) {
     let is_es3_compatible = case.context().is_es3_compatible();
     let names = Names::new(case);
@@ -507,7 +507,7 @@ fn attachment_query_empty_fbo(case: &mut ApiCase<'_>) {
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME,
-                &mut unused,
+                &raw mut unused,
             );
         }
         check_error(case, glw::GL_INVALID_ENUM);
@@ -529,8 +529,8 @@ fn attachment_query_empty_fbo(case: &mut ApiCase<'_>) {
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
                 pname,
-                &mut unused,
-            )
+                &raw mut unused,
+            );
         };
         check_error(case, expected);
     }
@@ -675,8 +675,8 @@ fn attachment_query_rbo(case: &mut ApiCase<'_>) {
                 glw::GL_FRAMEBUFFER,
                 glw::GL_STENCIL_ATTACHMENT,
                 pname,
-                &mut unused,
-            )
+                &raw mut unused,
+            );
         };
         check_error(case, glw::GL_INVALID_ENUM);
     }
@@ -718,7 +718,7 @@ fn delete_tex_2d_attached_to_bound_fbo(case: &mut ApiCase<'_>) {
 
     // Deleting while attached to the *bound* framebuffer detaches it.
     // SAFETY: as above.
-    unsafe { gl.delete_textures(1, &tex2d) };
+    unsafe { gl.delete_textures(1, &raw const tex2d) };
 
     check_fbo_attachment_param(
         case,
@@ -763,7 +763,7 @@ fn delete_tex_cube_attached_to_bound_fbo(case: &mut ApiCase<'_>) {
     );
 
     // SAFETY: as above.
-    unsafe { gl.delete_textures(1, &tex_cube) };
+    unsafe { gl.delete_textures(1, &raw const tex_cube) };
 
     check_fbo_attachment_param(
         case,
@@ -807,7 +807,7 @@ fn delete_rbo_attached_to_bound_fbo(case: &mut ApiCase<'_>) {
     );
 
     // SAFETY: as above.
-    unsafe { gl.delete_renderbuffers(1, &rbo) };
+    unsafe { gl.delete_renderbuffers(1, &raw const rbo) };
 
     check_fbo_attachment_param(
         case,
@@ -855,7 +855,7 @@ fn delete_tex_2d_attached_to_not_bound_fbo(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_textures(1, &tex2d);
+        gl.delete_textures(1, &raw const tex2d);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, names.framebuffer);
     }
 
@@ -910,7 +910,7 @@ fn delete_tex_cube_attached_to_not_bound_fbo(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_textures(1, &tex_cube);
+        gl.delete_textures(1, &raw const tex_cube);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, names.framebuffer);
     }
 
@@ -964,7 +964,7 @@ fn delete_rbo_attached_to_not_bound_fbo(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, names.framebuffer);
     }
 

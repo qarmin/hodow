@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::query_pool::occlusion_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("query_pool_occlusion.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("query_pool_occlusion.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("query_pool_occlusion.glsl")
+} else {
+    ""
+};
 
 static SPV_OCCLUSION_KEEP_ALL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 159);
 static SPV_OCCLUSION_KEEP_ALL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 159, 97);

@@ -54,10 +54,8 @@ impl TessGeomType {
     /// `tessGeomTypeToFlags`
     fn flags(self) -> vk::ShaderStageFlags {
         match self {
-            TessGeomType::Tess => {
-                vk::ShaderStageFlags::TESSELLATION_CONTROL | vk::ShaderStageFlags::TESSELLATION_EVALUATION
-            }
-            TessGeomType::Geom => vk::ShaderStageFlags::GEOMETRY,
+            Self::Tess => vk::ShaderStageFlags::TESSELLATION_CONTROL | vk::ShaderStageFlags::TESSELLATION_EVALUATION,
+            Self::Geom => vk::ShaderStageFlags::GEOMETRY,
         }
     }
 }
@@ -67,7 +65,7 @@ struct TessGeomPCParams {
     kind: TessGeomType,
     /// Partial means the red value will be pushed outside execution of the indirect commands.
     partial: bool,
-    /// Use VK_EXT_descriptor_heap.
+    /// Use `VK_EXT_descriptor_heap`.
     descriptor_heap: bool,
 }
 
@@ -343,7 +341,7 @@ impl TestInstance for TessGeomPCInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

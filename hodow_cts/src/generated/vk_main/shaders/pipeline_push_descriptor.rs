@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::push_descriptor_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_push_descriptor.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_push_descriptor.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_push_descriptor.glsl")
+} else {
+    ""
+};
 
 static SPV_PD_BUFFER_GRAPHICS_UNIFORM_BINDING0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 210);
 static SPV_PD_BUFFER_GRAPHICS_UNIFORM_BINDING0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 210, 95);

@@ -12,9 +12,9 @@ also copies the reference PNGs those tests compare against from the upstream che
 
 Run from hodow_cts/:  python3 scripts/gen_geometry_programs.py   (then `just cts-shaders`)
 """
-from pathlib import Path
 
 import shutil
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shaders" / "src" / "geometry"
@@ -196,7 +196,9 @@ def emit_geometry(topology, emit_a, end_a, emit_b, end_b, point_size):
     for i in range(emit_a):
         if point_size:
             s += "    gl_PointSize = 1.0;\n"
-        s += f"    gl_Position = gl_in[0].gl_Position + position{i};\ngl_PrimitiveID = gl_PrimitiveIDIn;\n".replace("\ngl_", "\n    gl_")
+        s += f"    gl_Position = gl_in[0].gl_Position + position{i};\ngl_PrimitiveID = gl_PrimitiveIDIn;\n".replace(
+            "\ngl_", "\n    gl_"
+        )
         s += "    v_frag_FragColor = v_geom_FragColor[0];\n    EmitVertex();\n\n"
     for _ in range(end_a):
         s += "    EndPrimitive();\n"
@@ -361,14 +363,11 @@ def vary_geometry(test, instanced):
         s += (
             "layout(triangle_strip, max_vertices = 128) out;\n"
             "layout(location = 0) in highp vec4 v_geom_emitCount[];\n"
-            "layout(location = 0) out highp vec4 v_frag_FragColor;\n"
-            + per_vertex
-            + "void main (void)\n{\n"
+            "layout(location = 0) out highp vec4 v_frag_FragColor;\n" + per_vertex + "void main (void)\n{\n"
             "    highp vec4 attrEmitCounts = v_geom_emitCount[0];\n"
             f"    mediump int emitCount = int(attrEmitCounts[{'gl_InvocationID' if instanced else '0'}]);\n"
             "    highp vec4 color = vec4((emitCount < 10) ? (0.0) : (1.0), (emitCount > 10) ? (0.0) : (1.0), 1.0, 1.0);\n"
-            f"    highp vec4 basePos = {base_pos};\n"
-            + loop
+            f"    highp vec4 basePos = {base_pos};\n" + loop
         )
     elif test == "uniform":
         s += (
@@ -377,26 +376,19 @@ def vary_geometry(test, instanced):
             "layout(binding = 0) readonly uniform Input {\n"
             "    ivec4 u_emitCount;\n"
             "} emit;\n"
-            "layout(location = 0) out highp vec4 v_frag_FragColor;\n"
-            + per_vertex
-            + "void main (void)\n{\n"
+            "layout(location = 0) out highp vec4 v_frag_FragColor;\n" + per_vertex + "void main (void)\n{\n"
             f"    mediump int primitiveNdx = {'gl_InvocationID' if instanced else 'int(v_geom_vertexNdx[0].x)'};\n"
             "    mediump int emitCount = emit.u_emitCount[primitiveNdx];\n"
+            "\n" + colors + "    highp vec4 color = colors[int(primitiveNdx)];\n"
             "\n"
-            + colors
-            + "    highp vec4 color = colors[int(primitiveNdx)];\n"
-            "\n"
-            f"    highp vec4 basePos = {base_pos};\n"
-            + loop
+            f"    highp vec4 basePos = {base_pos};\n" + loop
         )
     else:
         s += (
             "layout(triangle_strip, max_vertices = 128) out;\n"
             "layout(location = 0) in highp vec4 v_geom_vertexNdx[];\n"
             "layout(binding = 0) uniform highp sampler2D u_sampler;\n"
-            "layout(location = 0) out highp vec4 v_frag_FragColor;\n"
-            + per_vertex
-            + "void main (void)\n{\n"
+            "layout(location = 0) out highp vec4 v_frag_FragColor;\n" + per_vertex + "void main (void)\n{\n"
             f"    highp float primitiveNdx = {'float(gl_InvocationID)' if instanced else 'v_geom_vertexNdx[0].x'};\n"
             "    highp vec2 texCoord = vec2(1.0 / 8.0 + primitiveNdx / 4.0, 0.5);\n"
             "    highp vec4 texColor = texture(u_sampler, texCoord);\n"
@@ -408,11 +400,8 @@ def vary_geometry(test, instanced):
             "    if (texColor.z > 0.0)\n"
             "        emitCount += 128;\n"
             "    if (texColor.w > 0.0)\n"
-            "        emitCount += 10;\n"
-            + colors
-            + "    highp vec4 color = colors[int(primitiveNdx)];\n"
-            f"    highp vec4 basePos = {base_pos};\n"
-            + loop
+            "        emitCount += 10;\n" + colors + "    highp vec4 color = colors[int(primitiveNdx)];\n"
+            f"    highp vec4 basePos = {base_pos};\n" + loop
         )
     return s
 
@@ -509,8 +498,7 @@ def add_builtin_variable(add):
             (
                 "vertex",
                 "builtin_point_size.vert",
-                BUILTIN_VERT_HEAD
-                + "layout(location = 1) in vec4 a_pointSize;\n"
+                BUILTIN_VERT_HEAD + "layout(location = 1) in vec4 a_pointSize;\n"
                 "layout(location = 0) out vec4 v_geom_pointSize;\n"
                 "void main (void)\n{\n    gl_Position = a_position;\n    gl_PointSize = 1.0;\n    v_geom_pointSize = a_pointSize;\n}\n",
                 "vert",
@@ -518,8 +506,7 @@ def add_builtin_variable(add):
             (
                 "geometry",
                 "builtin_point_size.geom",
-                BUILTIN_GEOM_HEAD
-                + "#extension GL_EXT_geometry_point_size : require\n"
+                BUILTIN_GEOM_HEAD + "#extension GL_EXT_geometry_point_size : require\n"
                 "layout(points) in;\n"
                 "layout(points, max_vertices = 1) out;\n"
                 "layout(location = 0) in vec4 v_geom_pointSize[];\n"
@@ -546,14 +533,11 @@ def add_builtin_variable(add):
         (
             "geometry",
             "builtin_primitive_id_in.geom",
-            BUILTIN_GEOM_HEAD
-            + "layout(lines) in;\n"
+            BUILTIN_GEOM_HEAD + "layout(lines) in;\n"
             "layout(triangle_strip, max_vertices = 10) out;\n"
             "layout(location = 0) out vec4 v_frag_FragColor;\n"
             "void main (void)\n"
-            "{\n"
-            + BUILTIN_COLORS
-            + "    const vec4 colors[4] = vec4[4](red, green, blue, yellow);\n"
+            "{\n" + BUILTIN_COLORS + "    const vec4 colors[4] = vec4[4](red, green, blue, yellow);\n"
             "    for (int counter = 0; counter < 3; ++counter)\n"
             "    {\n"
             "        float percent = 0.1 * counter;\n"
@@ -577,8 +561,7 @@ def add_builtin_variable(add):
             (
                 "vertex",
                 "builtin_primitive_id.vert",
-                BUILTIN_VERT_HEAD
-                + "layout(location = 1) in vec4 a_primitiveID;\n"
+                BUILTIN_VERT_HEAD + "layout(location = 1) in vec4 a_primitiveID;\n"
                 "layout(location = 0) out vec4 v_geom_primitiveID;\n"
                 "void main (void)\n{\n    gl_Position = a_position;\n    v_geom_primitiveID = a_primitiveID;\n}\n",
                 "vert",
@@ -586,8 +569,7 @@ def add_builtin_variable(add):
             (
                 "geometry",
                 "builtin_primitive_id.geom",
-                BUILTIN_GEOM_HEAD
-                + "layout(points, invocations=1) in;\n"
+                BUILTIN_GEOM_HEAD + "layout(points, invocations=1) in;\n"
                 "layout(triangle_strip, max_vertices = 3) out;\n"
                 "layout(location = 0) in vec4 v_geom_primitiveID[];\n"
                 "void main (void)\n"
@@ -610,9 +592,7 @@ def add_builtin_variable(add):
                 "#version 450\n"
                 "layout(location = 0) out vec4 fragColor;\n"
                 "void main (void)\n"
-                "{\n"
-                + BUILTIN_COLORS
-                + "    const vec4 colors[4] = vec4[4](yellow, red, green, blue);\n"
+                "{\n" + BUILTIN_COLORS + "    const vec4 colors[4] = vec4[4](yellow, red, green, blue);\n"
                 "    fragColor = colors[gl_PrimitiveID % 4];\n"
                 "}\n",
                 "frag",
@@ -627,8 +607,7 @@ def add_builtin_variable(add):
             (
                 "vertex",
                 "builtin_position.vert",
-                BUILTIN_VERT_HEAD
-                + "layout(location = 0) out vec4 v_position;\n"
+                BUILTIN_VERT_HEAD + "layout(location = 0) out vec4 v_position;\n"
                 "void main (void)\n{\n    v_position = a_position;\n    gl_Position = a_position;\n}\n",
                 "vert",
             ),
@@ -650,6 +629,7 @@ def add_builtin_variable(add):
             ),
         ],
     )
+
 
 def write_expander():
     cases = []  # (const, name, [(program name, file, stage)])
@@ -692,14 +672,24 @@ def write_expander():
     def input_programs(tag, input_type, output_type):
         programs = [vert, ("geometry", f"input_{tag}.geom", input_geometry(input_type, output_type, False), "geom")]
         if output_type == "POINT_LIST":
-            programs.append(("geometry_pointsize", f"input_{tag}_pointsize.geom", input_geometry(input_type, output_type, True), "geom"))
+            programs.append(
+                (
+                    "geometry_pointsize",
+                    f"input_{tag}_pointsize.geom",
+                    input_geometry(input_type, output_type, True),
+                    "geom",
+                )
+            )
         programs.append(input_frag)
         return programs
 
     for input_type, name, output_type in basic_primitives:
         add(f"input__basic_primitive__{name}", input_programs(name, input_type, output_type))
     for vertex_count in range(13):
-        add(f"input__triangle_strip_adjacency__vertex_count_{vertex_count}", input_programs("vertex_count", "TRIANGLE_STRIP_WITH_ADJACENCY", "TRIANGLE_STRIP"))
+        add(
+            f"input__triangle_strip_adjacency__vertex_count_{vertex_count}",
+            input_programs("vertex_count", "TRIANGLE_STRIP_WITH_ADJACENCY", "TRIANGLE_STRIP"),
+        )
     for input_type, name, output_type in conversions:
         add(f"input__conversion__{name}", input_programs(name, input_type, output_type))
 
@@ -750,9 +740,19 @@ def write_expander():
         name = f"{base}_emit_{emit_a}_end_{end_a}"
         if emit_b:
             name += f"_emit_{emit_b}_end_{end_b}"
-        programs = [vert, ("geometry", f"emit_{name}.geom", emit_geometry(topology, emit_a, end_a, emit_b, end_b, False), "geom")]
+        programs = [
+            vert,
+            ("geometry", f"emit_{name}.geom", emit_geometry(topology, emit_a, end_a, emit_b, end_b, False), "geom"),
+        ]
         if topology == "POINT_LIST":
-            programs.append(("geometry_pointsize", f"emit_{name}_pointsize.geom", emit_geometry(topology, emit_a, end_a, emit_b, end_b, True), "geom"))
+            programs.append(
+                (
+                    "geometry_pointsize",
+                    f"emit_{name}_pointsize.geom",
+                    emit_geometry(topology, emit_a, end_a, emit_b, end_b, True),
+                    "geom",
+                )
+            )
         programs.append(mediump_frag)
         add(f"emit__{name}", programs)
 
@@ -765,7 +765,10 @@ def write_expander():
         ("output_0_and_128", [0, 128]),
         ("output_128_and_0", [128, 0]),
     ]:
-        add(f"basic__{name}", [vert, ("geometry", f"basic_{name}.geom", output_count_geometry(pattern), "geom"), mediump_frag])
+        add(
+            f"basic__{name}",
+            [vert, ("geometry", f"basic_{name}.geom", output_count_geometry(pattern), "geom"), mediump_frag],
+        )
     for test in ("attribute", "uniform", "texture"):
         for instanced in (False, True):
             name = f"output_vary_by_{test}" + ("_instancing" if instanced else "")
@@ -801,7 +804,13 @@ def write_expander():
         "",
     ]
     for const, name, progs in cases:
-        lines += ["[[case]]", f'name = "{name}"', f'rust_const = "{const}"', 'rust_type = "SharedProgram"', "programs = ["]
+        lines += [
+            "[[case]]",
+            f'name = "{name}"',
+            f'rust_const = "{const}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for pname, fname, stage in progs:
             lines.append(f'    {{ name = "{pname}", template = "geometry/{fname}", stage = "{stage}" }},')
         lines += ["]", ""]

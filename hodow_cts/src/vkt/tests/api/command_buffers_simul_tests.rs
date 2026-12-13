@@ -87,7 +87,7 @@ impl<'a> IncrementSetup<'a> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-            buffer_info: &buffer_info,
+            buffer_info: &raw const buffer_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -357,7 +357,7 @@ fn check_nested(context: &Context<'_>) -> Result<(), TestError> {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if features.nested_command_buffer == vk::FALSE {
         return Err(TestError::NotSupported(

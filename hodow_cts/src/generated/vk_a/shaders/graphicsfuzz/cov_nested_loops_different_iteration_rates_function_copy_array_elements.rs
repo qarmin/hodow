@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_different_iteration_rates_function_copy_array_elements.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loops_different_iteration_rates_function_copy_array_elements.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loops_different_iteration_rates_function_copy_array_elements.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 781);
+static SPV_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 781);
 static PROGRAMS_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARR
     },
 ];
 
-pub static GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-nested-loops-different-iteration-rates-function-copy-array-elements",
-    passes: "16,16,0,0,0,255/0:u:02000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000/",
-    expects: "0,0,0,16,16,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS),
-};
+pub static GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-nested-loops-different-iteration-rates-function-copy-array-elements",
+        passes: "16,16,0,0,0,255/0:u:02000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000/",
+        expects: "0,0,0,16,16,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_NESTED_LOOPS_DIFFERENT_ITERATION_RATES_FUNCTION_COPY_ARRAY_ELEMENTS,
+        ),
+    };

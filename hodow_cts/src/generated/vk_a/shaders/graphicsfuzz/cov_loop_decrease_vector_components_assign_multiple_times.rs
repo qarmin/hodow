@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_decrease_vector_components_assign_multiple_times.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_loop_decrease_vector_components_assign_multiple_times.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_loop_decrease_vector_components_assign_multiple_times.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_LOOP_DECREASE_VECTOR_COMPONENTS_ASSIGN_MULTIPLE_TIMES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LOOP_DECREASE_VECTOR_COMPONENTS_ASSIGN_MULTIPLE_TIMES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 484);
+static SPV_GFZ_COV_LOOP_DECREASE_VECTOR_COMPONENTS_ASSIGN_MULTIPLE_TIMES_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 484);
 static PROGRAMS_GFZ_COV_LOOP_DECREASE_VECTOR_COMPONENTS_ASSIGN_MULTIPLE_TIMES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

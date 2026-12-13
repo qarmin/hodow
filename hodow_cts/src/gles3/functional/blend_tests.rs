@@ -98,11 +98,11 @@ fn create_srgb_fbo(case: &mut ApiCase<'_>, render_width: i32, render_height: i32
     let mut fbo: GLuint = 0;
     // SAFETY: plain object creation and binding on a current context.
     unsafe {
-        gl.gen_renderbuffers(1, &mut color_rbo);
+        gl.gen_renderbuffers(1, &raw mut color_rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, color_rbo);
         gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_SRGB8_ALPHA8, render_width, render_height);
 
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.framebuffer_renderbuffer(
             glw::GL_FRAMEBUFFER,
@@ -125,8 +125,8 @@ fn delete_srgb_fbo(gl: &glw::Functions, color_rbo: GLuint, fbo: GLuint) {
     unsafe {
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_renderbuffers(1, &color_rbo);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_renderbuffers(1, &raw const color_rbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -471,7 +471,7 @@ const DEFAULT_BLEND_COLOR: [f32; 4] = [0.2, 0.4, 0.6, 0.8];
 fn add_blend_case(group: &mut TestCaseGroup, name: String, param_sets: Vec<BlendParams>, use_srgb_fbo: bool) {
     let name_hash = de_string_hash(&name);
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        blend_case(case, name_hash, &param_sets, use_srgb_fbo)
+        blend_case(case, name_hash, &param_sets, use_srgb_fbo);
     });
 }
 
@@ -554,7 +554,7 @@ pub fn create_tests() -> TestCaseGroup {
 
                         // Swap src and dst params if this is a dst case.
                         if !is_src {
-                            for params in param_sets.iter_mut() {
+                            for params in &mut param_sets {
                                 std::mem::swap(&mut params.src_func_rgb, &mut params.dst_func_rgb);
                                 std::mem::swap(&mut params.src_func_alpha, &mut params.dst_func_alpha);
                             }

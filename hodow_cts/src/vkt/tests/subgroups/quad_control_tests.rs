@@ -292,7 +292,7 @@ impl<'a> QuadControlInstance<'a> {
                 let reference = 0.99f32;
                 let lambda = 0.01f32;
 
-                let check_condition = |x: u32, y: u32| ((x % 8) > 4) || (((x % 8) == 2) && (y % 2 != 0));
+                let check_condition = |x: u32, y: u32| ((x % 8) > 4) || (((x % 8) == 2) && !y.is_multiple_of(2));
 
                 for x in 0..size {
                     for y in 0..size {
@@ -395,7 +395,7 @@ impl TestInstance for QuadControlInstance<'_> {
                 vertex_bytes.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -615,7 +615,7 @@ impl TestInstance for QuadControlInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
 
         begin_command_buffer(device, cmd)?;
@@ -753,7 +753,7 @@ impl TestInstance for QuadControlInstance<'_> {
 /// `createSubgroupsQuadControlTests`
 pub fn create_quad_control_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("shader_quad_control");
-    for case in ALL_QUAD_CONTROL_CASE.iter() {
+    for case in &ALL_QUAD_CONTROL_CASE {
         group.add_child(Box::new(**case) as Box<dyn TestCase>);
     }
     group

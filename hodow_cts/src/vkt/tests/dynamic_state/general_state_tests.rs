@@ -312,7 +312,7 @@ fn static_stencil_mask_zero_run<'a>(context: &'a Context<'a>) -> TestOutcome {
             vertices.as_ptr().cast::<u8>(),
             vertex_buffer.get_allocation().get_host_ptr(),
             vb_size,
-        )
+        );
     };
     flush_alloc(device, vertex_buffer.get_allocation())?; // strictly speaking, not needed.
 

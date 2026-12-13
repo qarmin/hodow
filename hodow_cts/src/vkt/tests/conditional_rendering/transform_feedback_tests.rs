@@ -93,7 +93,7 @@ impl TestCase for ConditionalTransformFeedbackCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         if conditional_features.conditional_rendering == vk::FALSE {
@@ -123,7 +123,7 @@ impl TestCase for ConditionalTransformFeedbackCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
 
         if self.command == DrawCommandType::IndirectByteCountExt && xfb_properties.transform_feedback_draw == vk::FALSE
@@ -330,11 +330,11 @@ impl TestInstance for ConditionalTransformFeedbackDraw<'_> {
         let geom_name = if context
             .get_device_features()
             .shader_tessellation_and_geometry_point_size
-            != vk::FALSE
+            == vk::FALSE
         {
-            "VertexFetchWritePoint.geom"
-        } else {
             "VertexFetch.geom"
+        } else {
+            "VertexFetchWritePoint.geom"
         };
         let gs = create_shader_module(device, binaries.get(geom_name)?)?;
 
@@ -401,7 +401,7 @@ impl TestInstance for ConditionalTransformFeedbackDraw<'_> {
             &[0.0f32; 24],
             vk::BufferUsageFlags::TRANSFORM_FEEDBACK_BUFFER_EXT,
         )?;
-        debug_assert!(output_count == 24);
+        debug_assert_eq!(output_count, 24);
 
         let cmd_buffer = *base.cmd_buffer;
         begin_command_buffer(device, cmd_buffer)?;

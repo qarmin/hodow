@@ -112,7 +112,7 @@ fn vertex_attrib_pointer(case: &mut ApiCase<'_>) {
     let mut vao: GLuint = 0;
     // SAFETY: one name asked for, one GLuint of room; the name is deleted below.
     unsafe {
-        gl.gen_vertex_arrays(1, &mut vao);
+        gl.gen_vertex_arrays(1, &raw mut vao);
         gl.bind_vertex_array(0);
     }
 
@@ -181,7 +181,7 @@ fn vertex_attrib_pointer(case: &mut ApiCase<'_>) {
         case.expect_error(glw::GL_INVALID_OPERATION);
 
         gl.bind_vertex_array(0);
-        gl.delete_vertex_arrays(1, &vao);
+        gl.delete_vertex_arrays(1, &raw const vao);
         case.expect_error(glw::GL_NO_ERROR);
     }
 }
@@ -191,7 +191,7 @@ fn vertex_attrib_i_pointer(case: &mut ApiCase<'_>) {
     let mut vao: GLuint = 0;
     // SAFETY: as in `vertex_attrib_pointer`.
     unsafe {
-        gl.gen_vertex_arrays(1, &mut vao);
+        gl.gen_vertex_arrays(1, &raw mut vao);
         gl.bind_vertex_array(0);
     }
 
@@ -236,7 +236,7 @@ fn vertex_attrib_i_pointer(case: &mut ApiCase<'_>) {
         case.expect_error(glw::GL_INVALID_OPERATION);
 
         gl.bind_vertex_array(0);
-        gl.delete_vertex_arrays(1, &vao);
+        gl.delete_vertex_arrays(1, &raw const vao);
         case.expect_error(glw::GL_NO_ERROR);
     }
 }
@@ -265,7 +265,7 @@ fn gen_vertex_arrays(case: &mut ApiCase<'_>) {
     let mut arrays: GLuint = 0;
     // SAFETY: the negative count is the error being provoked; GL writes nothing when
     // it rejects the call, and the destination is a real GLuint either way.
-    unsafe { gl.gen_vertex_arrays(-1, &mut arrays) };
+    unsafe { gl.gen_vertex_arrays(-1, &raw mut arrays) };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
 
@@ -304,7 +304,7 @@ fn expect_incomplete_framebuffer(case: &mut ApiCase<'_>, draw: impl FnOnce()) {
     // SAFETY: the framebuffer is this case's own and is deleted here; it is left with
     // no attachment on purpose, which is what makes it incomplete.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -313,7 +313,7 @@ fn expect_incomplete_framebuffer(case: &mut ApiCase<'_>, draw: impl FnOnce()) {
     // SAFETY: as above.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -344,8 +344,8 @@ fn expect_transform_feedback_active(
     // SAFETY: both names are this case's own, the varying name is NUL-terminated and
     // the buffer is sized before it is bound as a transform-feedback target.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
-        gl.gen_transform_feedbacks(1, &mut tf_id);
+        gl.gen_buffers(1, &raw mut buf);
+        gl.gen_transform_feedbacks(1, &raw mut tf_id);
 
         gl.use_program(program);
         let varyings = [tf_varying.as_ptr()];
@@ -375,8 +375,8 @@ fn expect_transform_feedback_active(
     // SAFETY: as above.
     unsafe {
         gl.end_transform_feedback();
-        gl.delete_buffers(1, &buf);
-        gl.delete_transform_feedbacks(1, &tf_id);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_transform_feedbacks(1, &raw const tf_id);
     }
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -785,13 +785,13 @@ fn draw_elements_instanced(case: &mut ApiCase<'_>) {
         || {
             // SAFETY: as above.
             unsafe {
-                gl.draw_elements_instanced(glw::GL_POINTS, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1)
+                gl.draw_elements_instanced(glw::GL_POINTS, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1);
             };
         },
         || {
             // SAFETY: as above.
             unsafe {
-                gl.draw_elements_instanced(glw::GL_POINTS, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1)
+                gl.draw_elements_instanced(glw::GL_POINTS, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1);
             };
         },
     );
@@ -907,13 +907,13 @@ fn draw_elements_instanced_incomplete_primitive(case: &mut ApiCase<'_>) {
         || {
             // SAFETY: as above.
             unsafe {
-                gl.draw_elements_instanced(glw::GL_TRIANGLES, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1)
+                gl.draw_elements_instanced(glw::GL_TRIANGLES, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1);
             };
         },
         || {
             // SAFETY: as above.
             unsafe {
-                gl.draw_elements_instanced(glw::GL_TRIANGLES, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1)
+                gl.draw_elements_instanced(glw::GL_TRIANGLES, 1, glw::GL_UNSIGNED_BYTE, vertices.as_ptr().cast(), 1);
             };
         },
     );
@@ -958,7 +958,7 @@ fn draw_range_elements(case: &mut ApiCase<'_>) {
             -1,
             glw::GL_UNSIGNED_BYTE,
             vertices.as_ptr().cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -997,7 +997,7 @@ fn draw_range_elements(case: &mut ApiCase<'_>) {
                     1,
                     glw::GL_UNSIGNED_BYTE,
                     vertices_in_range.as_ptr().cast(),
-                )
+                );
             };
         },
     );
@@ -1037,7 +1037,7 @@ fn draw_range_elements_invalid_program(case: &mut ApiCase<'_>) {
             -1,
             glw::GL_UNSIGNED_BYTE,
             vertices.as_ptr().cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1090,7 +1090,7 @@ fn draw_range_elements_incomplete_primitive(case: &mut ApiCase<'_>) {
             -1,
             glw::GL_UNSIGNED_BYTE,
             vertices.as_ptr().cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1104,7 +1104,7 @@ fn draw_range_elements_incomplete_primitive(case: &mut ApiCase<'_>) {
             1,
             glw::GL_UNSIGNED_BYTE,
             vertices.as_ptr().cast(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1121,7 +1121,7 @@ fn draw_range_elements_incomplete_primitive(case: &mut ApiCase<'_>) {
                 1,
                 glw::GL_UNSIGNED_BYTE,
                 vertices.as_ptr().cast(),
-            )
+            );
         };
     });
 
@@ -1141,7 +1141,7 @@ fn draw_range_elements_incomplete_primitive(case: &mut ApiCase<'_>) {
                     1,
                     glw::GL_UNSIGNED_BYTE,
                     vertices.as_ptr().cast(),
-                )
+                );
             };
         },
         || {
@@ -1154,7 +1154,7 @@ fn draw_range_elements_incomplete_primitive(case: &mut ApiCase<'_>) {
                     1,
                     glw::GL_UNSIGNED_BYTE,
                     vertices_in_range.as_ptr().cast(),
-                )
+                );
             };
         },
     );

@@ -82,8 +82,8 @@ enum VertexData {
 impl Kind {
     fn vertex_data(self) -> VertexData {
         match self {
-            Kind::SampleQualifierDistinctValues | Kind::InterpolateAtSampleDistinctValues => VertexData::Ndc,
-            Kind::CentroidQualifierInsidePrimitive => VertexData::NdcBarycentric,
+            Self::SampleQualifierDistinctValues | Self::InterpolateAtSampleDistinctValues => VertexData::Ndc,
+            Self::CentroidQualifierInsidePrimitive => VertexData::NdcBarycentric,
             _ => VertexData::NdcScreen,
         }
     }

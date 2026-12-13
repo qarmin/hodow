@@ -202,7 +202,7 @@ impl FragmentShader for Es2GradientShader {
                 // SAFETY: the context was set up by the renderer for exactly these packets.
                 let coord = unsafe { read_varying(&packets[packet_ndx], context, 0, frag_ndx) };
                 let (x, y) = (coord.x(), coord.y());
-                let f0 = (x + y) * 0.5;
+                let f0 = f32::midpoint(x, y);
                 let f1 = 0.5 + (x - y) * 0.5;
                 // SAFETY: as above.
                 unsafe {
@@ -212,7 +212,7 @@ impl FragmentShader for Es2GradientShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(f0, f1, 1.0 - f0, 1.0 - f1)),
-                    )
+                    );
                 };
             }
         }
@@ -307,7 +307,7 @@ impl FragmentShader for Tex2DShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(color[0], color[1], color[2], color[3])),
-                    )
+                    );
                 };
             }
         }
@@ -430,7 +430,7 @@ impl FragmentShader for TexCubeShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(color[0], color[1], color[2], color[3])),
-                    )
+                    );
                 };
             }
         }
@@ -629,7 +629,7 @@ pub(crate) struct TextureSpecCase {
 /// `getRowPitch`
 fn get_row_pitch(transfer_format: TextureFormat, row_len: i32, alignment: i32) -> i32 {
     let base_pitch = transfer_format.pixel_size().unwrap_or(0) as i32 * row_len;
-    alignment * (base_pitch / alignment + if base_pitch % alignment != 0 { 1 } else { 0 })
+    alignment * (base_pitch / alignment + i32::from(base_pitch % alignment != 0))
 }
 
 /// A `(format, size)` access over `data` with an explicit row pitch, as upstream's
@@ -1593,7 +1593,7 @@ impl TextureSpecCase {
             Spec::TexStorage { levels } => {
                 match self.tex_type {
                     TextureType::Tex2D => {
-                        ctx.tex_storage_2d(glw::GL_TEXTURE_2D, levels, internal_format, self.width, self.height)
+                        ctx.tex_storage_2d(glw::GL_TEXTURE_2D, levels, internal_format, self.width, self.height);
                     }
                     TextureType::Cube => ctx.tex_storage_2d(
                         glw::GL_TEXTURE_CUBE_MAP,
@@ -2774,7 +2774,7 @@ pub fn create_tests() -> TestCaseGroup {
 }
 
 /// One ES 3.0 case: `internal_format` is the sized format, `(format, data_type)` its transfer format.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn make_es3_case(
     name: String,
     tex_type: TextureType,
@@ -2803,7 +2803,6 @@ pub(crate) fn make_es3_case(
 
 /// One ES 3.0 case on a sized internal format, with the transfer format `glu::getTransferFormat(mapGLInternalFormat(..))`
 /// derives - the sized-format constructors of upstream's cases.
-#[allow(clippy::too_many_arguments)]
 pub(crate) fn make_es3_sized_case(
     name: String,
     tex_type: TextureType,
@@ -2830,7 +2829,7 @@ pub(crate) fn make_es3_sized_case(
 }
 
 /// `make_es3_sized_case` for a texture with a third dimension (`tex_type` is `Array` or `ThreeD`).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn make_es3_sized_case_3d(
     name: String,
     tex_type: TextureType,

@@ -252,7 +252,7 @@ impl Default for DeviceAddressCommandsFeatures {
 unsafe impl vk::ExtendsPhysicalDeviceFeatures2 for DeviceAddressCommandsFeatures {}
 
 unsafe impl vk::Cast for DeviceAddressCommandsFeatures {
-    type Target = DeviceAddressCommandsFeatures;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -451,7 +451,7 @@ type DrawIndirectCount2Fn = unsafe extern "system" fn(vk::CommandBuffer, *const 
 type DispatchIndirect2Fn = unsafe extern "system" fn(vk::CommandBuffer, *const DispatchIndirect2Info);
 type BeginConditionalRendering2Fn = unsafe extern "system" fn(vk::CommandBuffer, *const ConditionalRenderingBeginInfo2);
 
-/// The entry points of VK_KHR_device_address_commands, loaded with `vkGetDeviceProcAddr`. The ones that belong to another extension
+/// The entry points of `VK_KHR_device_address_commands`, loaded with `vkGetDeviceProcAddr`. The ones that belong to another extension
 /// as well (conditional rendering, mesh shaders, draw indirect count) are `None` when that extension is not enabled.
 pub struct Commands {
     pub copy_memory: CopyMemoryFn,
@@ -601,7 +601,7 @@ pub fn check_support(context: &Context<'_>) -> Result<(), TestError> {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if features.device_address_commands == vk::FALSE {
         return Err(TestError::NotSupported(

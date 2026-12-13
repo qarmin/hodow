@@ -97,11 +97,11 @@ pub fn allocate_command_buffer(
 }
 
 /// `vk::makeDescriptorSet`
-pub fn make_descriptor_set<'a>(
-    device: &'a Device,
+pub fn make_descriptor_set(
+    device: &Device,
     pool: vk::DescriptorPool,
     layout: vk::DescriptorSetLayout,
-) -> Result<UniqueDescriptorSet<'a>, TestError> {
+) -> Result<UniqueDescriptorSet<'_>, TestError> {
     let layouts = [layout];
     let info = vk::DescriptorSetAllocateInfo::builder()
         .descriptor_pool(pool)
@@ -132,7 +132,7 @@ pub fn make_framebuffer<'a>(
 /// `vk::makeRenderPass`, single colour attachment.
 ///
 /// The attachment is cleared on load and stored, and the subpass leaves it in
-/// COLOR_ATTACHMENT_OPTIMAL - the shape every ported graphics test needs so far.
+/// `COLOR_ATTACHMENT_OPTIMAL` - the shape every ported graphics test needs so far.
 pub fn make_render_pass(device: &Device, color_format: vk::Format) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     make_render_pass_with_samples(device, color_format, vk::SampleCountFlags::_1)
 }
@@ -246,15 +246,15 @@ pub fn make_pipeline_layout_with_push_constants<'a>(
 /// this takes the two stages and the one state that has ever differed. Widening it is
 /// a matter of adding a parameter when a test needs one, rather than carrying twelve
 /// `None`s at every call site.
-pub fn make_graphics_pipeline<'a>(
-    device: &'a Device,
+pub fn make_graphics_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     vertex_shader_module: vk::ShaderModule,
     fragment_shader_module: vk::ShaderModule,
     render_pass: vk::RenderPass,
     render_size: (u32, u32),
     topology: vk::PrimitiveTopology,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     make_graphics_pipeline_with_samples(
         device,
         pipeline_layout,
@@ -268,9 +268,9 @@ pub fn make_graphics_pipeline<'a>(
 }
 
 /// The same with a chosen rasterisation sample count, which the resolve tests need.
-#[allow(clippy::too_many_arguments)]
-pub fn make_graphics_pipeline_with_samples<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+pub fn make_graphics_pipeline_with_samples(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     vertex_shader_module: vk::ShaderModule,
     fragment_shader_module: vk::ShaderModule,
@@ -278,7 +278,7 @@ pub fn make_graphics_pipeline_with_samples<'a>(
     render_size: (u32, u32),
     topology: vk::PrimitiveTopology,
     samples: vk::SampleCountFlags,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     make_graphics_pipeline_full(
         device,
         pipeline_layout,
@@ -296,7 +296,7 @@ pub fn make_graphics_pipeline_with_samples<'a>(
 
 /// The full form: a depth/stencil state may be supplied, and the colour-attachment
 /// count may be zero for a pass that only writes buffers.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn make_graphics_pipeline_full<'a>(
     device: &'a Device,
     pipeline_layout: vk::PipelineLayout,
@@ -348,7 +348,7 @@ pub struct GraphicsPipelineStages {
 /// A pipeline with tessellation needs a patch-control-point count and a `PATCH_LIST`
 /// topology; passing the two tessellation modules is what selects that here, so a
 /// caller cannot get one without the other.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn make_graphics_pipeline_staged<'a>(
     device: &'a Device,
     pipeline_layout: vk::PipelineLayout,

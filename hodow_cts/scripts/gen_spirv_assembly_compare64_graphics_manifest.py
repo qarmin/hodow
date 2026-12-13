@@ -4,6 +4,7 @@
 cases pair with are read out of the C++ into shaders/src/spirv_assembly/compare64_*; the substitutions are the ones `initPrograms` makes.
 
 A pure text generator: no spirv-as and no cargo."""
+
 import json
 import re
 import sys
@@ -11,7 +12,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CRATE = HERE.parent
-CPP = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsm64bitCompareTests.cpp"
+CPP = (
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "spirv_assembly"
+    / "vktSpvAsm64bitCompareTests.cpp"
+)
 SRC_DIR = CRATE / "shaders" / "src" / "spirv_assembly"
 OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_compare64_graphics.toml"
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsm64bitCompareTests.cpp"
@@ -34,9 +44,9 @@ def write_templates():
         ("frag", "single", "FragShaderSingle"),
         ("frag", "vector", "FragShaderVector"),
     ):
-        m = re.search(r'const tcu::StringTemplate ' + variable + r'\(R"\((.*?)\)"\);', text, re.S)
+        m = re.search(r"const tcu::StringTemplate " + variable + r'\(R"\((.*?)\)"\);', text, re.DOTALL)
         (SRC_DIR / f"compare64_{stage}_{kind}.spvasm").write_text(m.group(1), encoding="utf-8")
-    m = re.search(r'const std::string VertShaderPassThrough = R"\((.*?)\)";', text, re.S)
+    m = re.search(r'const std::string VertShaderPassThrough = R"\((.*?)\)";', text, re.DOTALL)
     (SRC_DIR / "compare64_frag_passthru.vert").write_text(m.group(1).lstrip("\n"), encoding="utf-8")
 
 
@@ -82,8 +92,15 @@ def main():
     )
     OUT.write_text(header + "".join(entries), encoding="utf-8")
     missing = (CRATE.parent / "tmp" / "missing" / "spirv_assembly.txt").read_text().splitlines()
-    want = {line.split("instruction.graphics.", 1)[1].replace(".", "/") for line in missing if "instruction.graphics.64bit_compare." in line}
-    print(f"{len(entries)} cases; mustpass {len(want)}, missing {len(want - set(names))}, extra {len(set(names) - want)}", file=sys.stderr)
+    want = {
+        line.split("instruction.graphics.", 1)[1].replace(".", "/")
+        for line in missing
+        if "instruction.graphics.64bit_compare." in line
+    }
+    print(
+        f"{len(entries)} cases; mustpass {len(want)}, missing {len(want - set(names))}, extra {len(set(names) - want)}",
+        file=sys.stderr,
+    )
 
 
 if __name__ == "__main__":

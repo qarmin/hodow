@@ -1,11 +1,11 @@
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "bmi2")]
 fn test_x86_64_bmi2_mulx_u64_impl() -> Result<Verdict, String> {
@@ -18,8 +18,10 @@ fn test_x86_64_bmi2_mulx_u64_impl() -> Result<Verdict, String> {
         let out_hi = ref_hi;
         let result = (ret_value, out_hi);
         let expected = (2, 0);
-        check_int_equality(result.0, expected.0).map_err(|e| crate::cpu::with_call(e, "_mulx_u64(a, b, &mut ref_hi)"))?;
-        check_int_equality(result.1, expected.1).map_err(|e| crate::cpu::with_call(e, "_mulx_u64(a, b, &mut ref_hi)"))?;
+        check_int_equality(result.0, expected.0)
+            .map_err(|e| crate::cpu::with_call(e, "_mulx_u64(a, b, &mut ref_hi)"))?;
+        check_int_equality(result.1, expected.1)
+            .map_err(|e| crate::cpu::with_call(e, "_mulx_u64(a, b, &mut ref_hi)"))?;
         Ok(Verdict::Checked)
     }
 }

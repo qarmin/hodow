@@ -523,7 +523,7 @@ impl DrawTestInstance<'_> {
 
 /// `DrawTestInstance::compare`
 fn compare(result: &[u8], reference: &[u8]) -> bool {
-    debug_assert!(result.len() == reference.len());
+    debug_assert_eq!(result.len(), reference.len());
 
     result
         .iter()

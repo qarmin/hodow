@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_sin_mul_mat_mat_mul_vec_mat.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_sin_mul_mat_mat_mul_vec_mat.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_sin_mul_mat_mat_mul_vec_mat.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_SIN_MUL_MAT_MAT_MUL_VEC_MAT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_SIN_MUL_MAT_MAT_MUL_VEC_MAT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 640);

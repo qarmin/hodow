@@ -335,7 +335,7 @@ fn negative_group() -> TestCaseGroup {
             // only illegal
             if !is_legal {
                 add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-                    negative_draw_case(case, input_type, primitive_type)
+                    negative_draw_case(case, input_type, primitive_type);
                 });
             }
         }
@@ -395,7 +395,7 @@ fn expect_query_error(case: &mut ApiCase<'_>, target: GLenum, program: GLuint) {
     let mut unused: GLint = 0;
     // SAFETY: one integer output; the query is expected to be refused.
     let error_code = unsafe {
-        case.gl().get_programiv(program, target, &mut unused);
+        case.gl().get_programiv(program, target, &raw mut unused);
         case.gl().get_error()
     };
 
@@ -414,11 +414,11 @@ fn compile_shader_raw(gl: &glw::Functions, shader_type: GLenum, source: &str) ->
     unsafe {
         let shader = gl.create_shader(shader_type);
         let ptr = c_source.as_ptr();
-        gl.shader_source(shader, 1, &ptr, std::ptr::null());
+        gl.shader_source(shader, 1, &raw const ptr, std::ptr::null());
         gl.compile_shader(shader);
 
         let mut status: GLint = 0;
-        gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status);
+        gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status);
         if status == 0 {
             gl.delete_shader(shader);
             return None;
@@ -696,7 +696,7 @@ enum PrimitivesGeneratedTest {
 }
 
 /// `PrimitivesGeneratedQueryCase::genProgram`
-fn primitives_generated_program<'gl>(context: &'gl Context, test: PrimitivesGeneratedTest) -> ShaderProgram<'gl> {
+fn primitives_generated_program(context: &Context, test: PrimitivesGeneratedTest) -> ShaderProgram<'_> {
     let vertex_source = "${GLSL_VERSION_DECL}\n\
         in highp vec4 a_position;\n\
         in highp vec4 a_one;\n\
@@ -833,7 +833,7 @@ fn primitives_generated_query_case(case: &mut ApiCase<'_>, test: PrimitivesGener
     let mut query: GLuint = 0;
     // SAFETY: one query name of output, and NUL-terminated attribute names against a linked program.
     let (position_location, one_location) = unsafe {
-        gl.gen_queries(1, &mut query);
+        gl.gen_queries(1, &raw mut query);
         (
             gl.get_attrib_location(program.program(), c"a_position".as_ptr()),
             gl.get_attrib_location(program.program(), c"a_one".as_ptr()),
@@ -888,7 +888,7 @@ fn primitives_generated_query_case(case: &mut ApiCase<'_>, test: PrimitivesGener
     case.expect_no_error("render and query");
 
     // SAFETY: one unsigned integer of output.
-    unsafe { gl.get_query_objectuiv(query, glw::GL_QUERY_RESULT, &mut primitives_generated) };
+    unsafe { gl.get_query_objectuiv(query, glw::GL_QUERY_RESULT, &raw mut primitives_generated) };
     case.expect_no_error("get query result");
 
     let expected_generated = match test {
@@ -905,7 +905,7 @@ fn primitives_generated_query_case(case: &mut ApiCase<'_>, test: PrimitivesGener
     }
 
     // SAFETY: the query created above.
-    unsafe { gl.delete_queries(1, &query) };
+    unsafe { gl.delete_queries(1, &raw const query) };
 }
 
 /// `GL_CURRENT_QUERY` for `GL_PRIMITIVES_GENERATED` (`verifyStateQueryInteger` with `QUERY_QUERY`).
@@ -914,7 +914,7 @@ fn verify_current_query(case: &mut ApiCase<'_>, expected: GLuint) {
     // SAFETY: one integer output, guarded on both sides.
     unsafe {
         case.gl()
-            .get_queryiv(glw::GL_PRIMITIVES_GENERATED, glw::GL_CURRENT_QUERY, state.as_mut_ptr())
+            .get_queryiv(glw::GL_PRIMITIVES_GENERATED, glw::GL_CURRENT_QUERY, state.as_mut_ptr());
     };
     case.expect_no_error("glGetQueryiv");
 
@@ -938,7 +938,7 @@ fn primitives_generated_query_object_query_case(case: &mut ApiCase<'_>) {
     verify_current_query(case, 0);
 
     // SAFETY: one query name of output.
-    unsafe { gl.gen_queries(1, &mut query) };
+    unsafe { gl.gen_queries(1, &raw mut query) };
     case.expect_no_error("glGenQueries");
 
     // SAFETY: the query just generated.
@@ -952,7 +952,7 @@ fn primitives_generated_query_object_query_case(case: &mut ApiCase<'_>) {
     case.expect_no_error("endQuery");
 
     // SAFETY: the query created above.
-    unsafe { gl.delete_queries(1, &query) };
+    unsafe { gl.delete_queries(1, &raw const query) };
 }
 
 /// `FramebufferDefaultLayersCase::iterate`
@@ -974,7 +974,7 @@ fn framebuffer_default_layers_case(case: &mut ApiCase<'_>) {
             gl.get_framebuffer_parameteriv(
                 glw::GL_DRAW_FRAMEBUFFER,
                 glw::GL_FRAMEBUFFER_DEFAULT_LAYERS,
-                &mut default_layers,
+                &raw mut default_layers,
             );
         }
         case.expect_no_error("getFramebufferParameteriv");
@@ -999,7 +999,7 @@ fn framebuffer_default_layers_case(case: &mut ApiCase<'_>) {
             gl.get_framebuffer_parameteriv(
                 glw::GL_DRAW_FRAMEBUFFER,
                 glw::GL_FRAMEBUFFER_DEFAULT_LAYERS,
-                &mut default_layers,
+                &raw mut default_layers,
             );
         }
         case.expect_no_error("getFramebufferParameteriv");
@@ -1179,7 +1179,7 @@ fn framebuffer_attachment_layered_case(case: &mut ApiCase<'_>) {
                 glw::GL_DRAW_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_LAYERED,
-                &mut layered,
+                &raw mut layered,
             );
         }
         case.expect_no_error("getFramebufferParameteriv");
@@ -1456,7 +1456,7 @@ fn query_group() -> TestCaseGroup {
     ];
     for (name, api_name, glsl_name, limit) in PROGRAM_LIMITS {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            geometry_program_limit_case(case, api_name, glsl_name, limit)
+            geometry_program_limit_case(case, api_name, glsl_name, limit);
         });
     }
 
@@ -1489,7 +1489,7 @@ fn query_group() -> TestCaseGroup {
         ),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            implementation_limit_case(case, target, min_value)
+            implementation_limit_case(case, target, min_value);
         });
     }
 
@@ -1514,7 +1514,7 @@ fn query_group() -> TestCaseGroup {
         ("primitives_generated_instanced", PrimitivesGeneratedTest::Instanced),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            primitives_generated_query_case(case, test)
+            primitives_generated_query_case(case, test);
         });
     }
 
@@ -1566,7 +1566,7 @@ fn query_group() -> TestCaseGroup {
 // ---------------------------------------------------------------------------------------
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[allow(clippy::enum_variant_names)]
+#[expect(clippy::enum_variant_names)]
 enum FeedbackMethod {
     DrawArrays,
     DrawArraysInstanced,
@@ -1789,10 +1789,10 @@ impl TestCase for VertexFeedbackCase {
                     gl.draw_arrays_instanced(output_primitive, 0, 3, 2);
                 }
                 FeedbackMethod::DrawElements => {
-                    gl.draw_elements(output_primitive, 4, glw::GL_UNSIGNED_SHORT, std::ptr::null())
+                    gl.draw_elements(output_primitive, 4, glw::GL_UNSIGNED_SHORT, std::ptr::null());
                 }
                 FeedbackMethod::DrawElementsInstanced => {
-                    gl.draw_elements_instanced(output_primitive, 3, glw::GL_UNSIGNED_SHORT, std::ptr::null(), 2)
+                    gl.draw_elements_instanced(output_primitive, 3, glw::GL_UNSIGNED_SHORT, std::ptr::null(), 2);
                 }
                 FeedbackMethod::DrawArraysIndirect => {
                     // count, instanceCount, first, reservedMustBeZero

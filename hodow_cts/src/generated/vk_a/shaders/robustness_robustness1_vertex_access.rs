@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::robustness1_vertex_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_robustness1_vertex_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_robustness1_vertex_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_robustness1_vertex_access.glsl")
+} else {
+    ""
+};
 
 static SPV_ROBUSTNESS1_VERTEX_TEST_VERTEX_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 1537);
 static SPV_ROBUSTNESS1_VERTEX_TEST_FRAGMENT_TEST: &[u32] = spirv_words(SPIRV_BLOB, 1537, 95);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::shader_builtin_var_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_builtin_var.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_builtin_var.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_builtin_var.glsl")
+} else {
+    ""
+};
 
 static SPV_NUM_WORK_GROUPS_COMPUTE_0: &[u32] = spirv_words(SPIRV_BLOB, 0, 350);
 static SPV_NUM_WORK_GROUPS_COMPUTE_5: &[u32] = spirv_words(SPIRV_BLOB, 350, 350);
@@ -880,9 +884,11 @@ pub static ALL_WORK_GROUP_SIZE_CASE: [&WorkGroupSizeCase; 2] = [&WORK_GROUP_SIZE
 
 pub static ALL_WORK_GROUP_ID_CASE: [&WorkGroupIdCase; 2] = [&WORK_GROUP_ID, &WORK_GROUP_ID_COMPONENT];
 
-pub static ALL_LOCAL_INVOCATION_ID_CASE: [&LocalInvocationIdCase; 2] = [&LOCAL_INVOCATION_ID, &LOCAL_INVOCATION_ID_COMPONENT];
+pub static ALL_LOCAL_INVOCATION_ID_CASE: [&LocalInvocationIdCase; 2] =
+    [&LOCAL_INVOCATION_ID, &LOCAL_INVOCATION_ID_COMPONENT];
 
-pub static ALL_GLOBAL_INVOCATION_ID_CASE: [&GlobalInvocationIdCase; 2] = [&GLOBAL_INVOCATION_ID, &GLOBAL_INVOCATION_ID_COMPONENT];
+pub static ALL_GLOBAL_INVOCATION_ID_CASE: [&GlobalInvocationIdCase; 2] =
+    [&GLOBAL_INVOCATION_ID, &GLOBAL_INVOCATION_ID_COMPONENT];
 
 pub static ALL_LOCAL_INVOCATION_INDEX_CASE: [&LocalInvocationIndexCase; 1] = [&LOCAL_INVOCATION_INDEX];
 
@@ -890,6 +896,11 @@ pub static ALL_DISPATCH_BASE_CASE: [&DispatchBaseCase; 2] = [&DISPATCH_BASE, &DI
 
 pub static ALL_DEVICE_INDEX_CASE: [&DeviceIndexCase; 1] = [&DEVICE_INDEX];
 
-pub static ALL_COPY_INVERT_SSBO64B_CASE: [&CopyInvertSsbo64bCase; 4] = [&COPY_SSBO_64B, &COPY_SSBO_64B_BOUNDS, &COPY_SSBO_64B_BOUNDS_LOCAL, &COPY_SSBO_64B_EXECUTION_MODE];
+pub static ALL_COPY_INVERT_SSBO64B_CASE: [&CopyInvertSsbo64bCase; 4] = [
+    &COPY_SSBO_64B,
+    &COPY_SSBO_64B_BOUNDS,
+    &COPY_SSBO_64B_BOUNDS_LOCAL,
+    &COPY_SSBO_64B_EXECUTION_MODE,
+];
 
 pub static ALL_UNTYPED_POINTER_CASE: [&UntypedPointerCase; 1] = [&UNTYPED_POINTERS];

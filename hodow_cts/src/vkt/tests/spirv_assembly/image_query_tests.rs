@@ -14,7 +14,7 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::spirv_assembly_image_query::*;
+use crate::generated::shaders::spirv_assembly_image_query::IMAGE_QUERY;
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -57,7 +57,7 @@ fn image_create_info() -> vk::ImageCreateInfo {
 struct SamplesStorageCase;
 
 impl TestCase for SamplesStorageCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "samples_storage"
     }
 

@@ -182,18 +182,15 @@ pub fn next_unit(state: &mut State, corpus: &Corpus, settings: &Settings, events
                 let count = cases.len().div_ceil(settings.batch);
                 if state.unit >= count {
                     finish_epoch(state, root, cases, events);
-                    match next_shuffled_api(state, corpus, settings, api) {
-                        Some(next) => {
-                            state.stage = Stage::Shuffle { api: next };
-                            state.unit = 0;
-                        }
-                        None => {
-                            state.stage = Stage::Full { api: 0 };
-                            state.unit = 0;
-                            events.push(Event::PhaseStarted(
-                                "phase 3: every API whole, in one process".to_string(),
-                            ));
-                        }
+                    if let Some(next) = next_shuffled_api(state, corpus, settings, api) {
+                        state.stage = Stage::Shuffle { api: next };
+                        state.unit = 0;
+                    } else {
+                        state.stage = Stage::Full { api: 0 };
+                        state.unit = 0;
+                        events.push(Event::PhaseStarted(
+                            "phase 3: every API whole, in one process".to_string(),
+                        ));
                     }
                     continue;
                 }

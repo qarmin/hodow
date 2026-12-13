@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("stable_binarysearch_tree_fragcoord_less_than_zero.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("stable_binarysearch_tree_fragcoord_less_than_zero.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("stable_binarysearch_tree_fragcoord_less_than_zero.glsl")
 } else {

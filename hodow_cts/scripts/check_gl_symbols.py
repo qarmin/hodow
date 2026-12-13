@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Text-only check of hodow_cts GL test files: every `gl.<fn>(` method and every `glw::GL_*` constant they use must exist in generated/glw.rs. Usage: check_gl_symbols.py <file.rs>..."""
-import re, sys, pathlib
+
+import pathlib
+import re
+import sys
 
 glw = pathlib.Path(__file__).resolve().parent.parent / "src/generated/glw.rs"
 text = glw.read_text()

@@ -92,19 +92,19 @@ pub struct Scalar(i32);
 
 impl Scalar {
     pub fn zero() -> Self {
-        Scalar(0)
+        Self(0)
     }
 
     pub fn from_float(v: f32) -> Self {
-        Scalar(v.to_bits() as i32)
+        Self(v.to_bits() as i32)
     }
 
     pub fn from_int(v: i32) -> Self {
-        Scalar(v)
+        Self(v)
     }
 
     pub fn from_bool(v: bool) -> Self {
-        Scalar(v as i32)
+        Self(v as i32)
     }
 
     pub fn as_float(self) -> f32 {
@@ -121,23 +121,23 @@ impl Scalar {
 
     /// `Scalar::min<float>` - the bit pattern `0xff800000`, negative infinity.
     pub fn min_float() -> Self {
-        Scalar(0xff800000u32 as i32)
+        Self(0xff800000u32 as i32)
     }
     /// `Scalar::max<float>` - the bit pattern `0x7f800000`, positive infinity.
     pub fn max_float() -> Self {
-        Scalar(0x7f800000u32 as i32)
+        Self(0x7f800000u32 as i32)
     }
     pub fn min_int() -> Self {
-        Scalar(i32::MIN)
+        Self(i32::MIN)
     }
     pub fn max_int() -> Self {
-        Scalar(i32::MAX)
+        Self(i32::MAX)
     }
     pub fn min_bool() -> Self {
-        Scalar::from_bool(false)
+        Self::from_bool(false)
     }
     pub fn max_bool() -> Self {
-        Scalar::from_bool(true)
+        Self::from_bool(true)
     }
 }
 
@@ -174,7 +174,7 @@ impl<'a> ConstStridedValueAccess<'a> {
         &self.type_
     }
 
-    pub fn component(&self, comp_ndx: i32) -> ConstStridedValueAccess<'a> {
+    pub fn component(&self, comp_ndx: i32) -> Self {
         ConstStridedValueAccess::new(
             self.type_.element_type(),
             &self.value[self.stride * comp_ndx as usize..],
@@ -182,7 +182,7 @@ impl<'a> ConstStridedValueAccess<'a> {
         )
     }
 
-    pub fn array_element(&self, element_ndx: i32) -> ConstStridedValueAccess<'a> {
+    pub fn array_element(&self, element_ndx: i32) -> Self {
         let offset = self.type_.element_scalar_offset(element_ndx) as usize;
         ConstStridedValueAccess::new(
             self.type_.element_type(),
@@ -191,7 +191,7 @@ impl<'a> ConstStridedValueAccess<'a> {
         )
     }
 
-    pub fn member(&self, member_ndx: i32) -> ConstStridedValueAccess<'a> {
+    pub fn member(&self, member_ndx: i32) -> Self {
         let offset = self.type_.member_scalar_offset(member_ndx) as usize;
         let member_type = self.type_.members()[member_ndx as usize].get_type().clone();
         ConstStridedValueAccess::new(member_type, &self.value[self.stride * offset..], self.stride)
@@ -376,7 +376,7 @@ impl<'a> StridedValueAccess<'a> {
     /// `DE_STATIC_ASSERT(SrcStride == Stride || SrcStride == 1)`).
     pub fn assign_from(&mut self, src: &StridedValueRead<'_>) {
         debug_assert!(src.stride == self.stride || src.stride == 1);
-        debug_assert!(self.type_ == src.type_);
+        debug_assert_eq!(self.type_, src.type_);
 
         let scalar_size = self.type_.scalar_size() as usize;
         if scalar_size == 0 {
@@ -425,17 +425,17 @@ impl<'a> ConstValueRangeAccess<'a> {
         ConstValueAccess::new(self.type_.clone(), self.max, 1)
     }
 
-    pub fn component(&self, comp_ndx: i32) -> ConstValueRangeAccess<'a> {
+    pub fn component(&self, comp_ndx: i32) -> Self {
         let i = comp_ndx as usize;
         ConstValueRangeAccess::new(self.type_.element_type(), &self.min[i..], &self.max[i..])
     }
 
-    pub fn array_element(&self, element_ndx: i32) -> ConstValueRangeAccess<'a> {
+    pub fn array_element(&self, element_ndx: i32) -> Self {
         let offset = self.type_.element_scalar_offset(element_ndx) as usize;
         ConstValueRangeAccess::new(self.type_.element_type(), &self.min[offset..], &self.max[offset..])
     }
 
-    pub fn member(&self, member_ndx: i32) -> ConstValueRangeAccess<'a> {
+    pub fn member(&self, member_ndx: i32) -> Self {
         let offset = self.type_.member_scalar_offset(member_ndx) as usize;
         let member_type = self.type_.members()[member_ndx as usize].get_type().clone();
         ConstValueRangeAccess::new(member_type, &self.min[offset..], &self.max[offset..])
@@ -537,7 +537,7 @@ fn compare_value_ranges_all_true(
     b: &ConstValueRangeAccess<'_>,
     op: &dyn RangeCompareOp,
 ) -> bool {
-    debug_assert!(*a.get_type() == *b.get_type());
+    debug_assert_eq!(*a.get_type(), *b.get_type());
 
     if a.get_type().is_struct() {
         (0..a.get_type().members().len() as i32)
@@ -712,7 +712,7 @@ impl ValueRange {
     }
 
     /// `ValueRange::computeIntersection` (the `ValueRange&` destination overload).
-    pub fn compute_intersection(dst: &mut ValueRange, a: &ConstValueRangeAccess<'_>, b: &ConstValueRangeAccess<'_>) {
+    pub fn compute_intersection(dst: &mut Self, a: &ConstValueRangeAccess<'_>, b: &ConstValueRangeAccess<'_>) {
         Self::compute_intersection_into(dst.as_access(), a, b);
     }
 }
@@ -780,7 +780,7 @@ impl<'a> VariableValue<'a> {
 /// copy paths collapse into one `Clone` impl, since nothing here distinguishes
 /// "copy-construct into fresh storage" from "copy-assign into existing storage" the way
 /// C++ does.
-impl<'a> Clone for VariableValue<'a> {
+impl Clone for VariableValue<'_> {
     fn clone(&self) -> Self {
         let mut copy = VariableValue::new(self.variable);
         let src = self.get_value_const().value();

@@ -73,9 +73,9 @@ enum CaseKind {
 }
 
 impl CaseKind {
-    /// `BlockType`: BLOCKTYPE_UNIFORM is 0, BLOCKTYPE_BUFFER 1.
+    /// `BlockType`: `BLOCKTYPE_UNIFORM` is 0, `BLOCKTYPE_BUFFER` 1.
     fn block_type(self) -> i32 {
-        if self == Self::Ubo { 0 } else { 1 }
+        i32::from(self != Self::Ubo)
     }
 
     fn group_key(self) -> &'static str {
@@ -396,7 +396,7 @@ impl TestInstance for OpaqueInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::UNIFORM_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_info,
+                buffer_info: &raw const buffer_info,
                 texel_buffer_view: std::ptr::null(),
             };
             unsafe { device.update_descriptor_sets(&[descriptor_write], &[] as &[vk::CopyDescriptorSet]) };
@@ -411,10 +411,10 @@ impl TestInstance for OpaqueInstance<'_> {
         } else {
             Vec::new()
         };
-        let input_refs: Vec<&[u8]> = input_bytes.iter().map(|bytes| bytes.as_slice()).collect();
+        let input_refs: Vec<&[u8]> = input_bytes.iter().map(std::vec::Vec::as_slice).collect();
         let mut output_bytes: Vec<Vec<u8>> = (0..count).map(|_| vec![0u8; NUM_INVOCATIONS * 4]).collect();
         {
-            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(|bytes| bytes.as_mut_slice()).collect();
+            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(std::vec::Vec::as_mut_slice).collect();
             execute(
                 context,
                 case.shader_type,
@@ -1076,7 +1076,7 @@ impl TestInstance for SamplerInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::UNIFORM_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_info,
+                buffer_info: &raw const buffer_info,
                 texel_buffer_view: std::ptr::null(),
             };
             unsafe { device.update_descriptor_sets(&[descriptor_write], &[] as &[vk::CopyDescriptorSet]) };
@@ -1091,10 +1091,10 @@ impl TestInstance for SamplerInstance<'_> {
                     .map(|&index| to_bytes(&vec![index; SAMPLER_NUM_INVOCATIONS])),
             );
         }
-        let input_refs: Vec<&[u8]> = input_bytes.iter().map(|bytes| bytes.as_slice()).collect();
+        let input_refs: Vec<&[u8]> = input_bytes.iter().map(std::vec::Vec::as_slice).collect();
         let mut output_bytes: Vec<Vec<u8>> = (0..NUM_LOOKUPS).map(|_| vec![0u8; out_lookup_stride * 4]).collect();
         {
-            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(|bytes| bytes.as_mut_slice()).collect();
+            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(std::vec::Vec::as_mut_slice).collect();
             execute(
                 context,
                 case.shader_type,

@@ -3,6 +3,7 @@
 (`data/vulkan/amber/<group>/*.amber`) into shaders/src/glsl/amber and the manifest shaders/manifest/glsl_amber_graphics.toml.
 
 Amber's PASSTHROUGH vertex shader is written out as `passthrough.vert`. Run with `--cts-dir tmp/VK-GL-CTS`."""
+
 import argparse
 import re
 from pathlib import Path
@@ -18,8 +19,13 @@ SCRIPTS = [
     ("combined_operations", "negintdivand"),
     ("combined_operations", "notxor"),
 ]
-STAGES = {"vertex": ("vert", "vert"), "fragment": ("frag", "frag"), "geometry": ("geom", "geom"),
-          "tessellation_control": ("tesc", "tesc"), "tessellation_evaluation": ("tese", "tese")}
+STAGES = {
+    "vertex": ("vert", "vert"),
+    "fragment": ("frag", "frag"),
+    "geometry": ("geom", "geom"),
+    "tessellation_control": ("tesc", "tesc"),
+    "tessellation_evaluation": ("tese", "tese"),
+}
 PASSTHROUGH = "#version 430\nlayout(location = 0) in vec4 position;\n\nvoid main()\n{\n    gl_Position = position;\n}\n"
 SHADER_RE = re.compile(r"^SHADER (\w+) (\w+) (GLSL|PASSTHROUGH)\s*$")
 

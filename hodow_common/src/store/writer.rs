@@ -83,7 +83,7 @@ impl RunWriter {
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, Inner> {
-        self.inner.lock().unwrap_or_else(|e| e.into_inner())
+        self.inner.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
     fn fail(inner: &mut Inner, what: &str, error: &io::Error) {
@@ -153,7 +153,7 @@ impl Sink for RunWriter {
 
 impl Drop for RunWriter {
     fn drop(&mut self) {
-        let mut inner = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        let mut inner = self.inner.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         if !inner.finished {
             let summary = inner.summary.clone();
             self.close(&mut inner, RunStatus::Interrupted, Some(summary), false);

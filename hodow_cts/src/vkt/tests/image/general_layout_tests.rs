@@ -184,11 +184,11 @@ fn full_viewport_state(topology: vk::PrimitiveTopology) -> DrawPipelineState {
     state
 }
 
-fn make_compute_pipeline<'a>(
-    device: &'a Device,
+fn make_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -266,7 +266,7 @@ fn run_astc_sample(context: &Context<'_>, test_type: AstcTestType) -> TestOutcom
             generated_data.as_ptr(),
             src_buffer.get_allocation().get_host_ptr(),
             src_len,
-        )
+        );
     };
     flush_alloc(device, src_buffer.get_allocation())?;
     unsafe {
@@ -274,7 +274,7 @@ fn run_astc_sample(context: &Context<'_>, test_type: AstcTestType) -> TestOutcom
             generated_data2.as_ptr(),
             src_buffer2.get_allocation().get_host_ptr(),
             src_len.min(generated_data2.len()),
-        )
+        );
     };
     flush_alloc(device, src_buffer2.get_allocation())?;
 
@@ -415,7 +415,7 @@ fn run_astc_sample(context: &Context<'_>, test_type: AstcTestType) -> TestOutcom
             sampled_image.get(),
             vk::ImageLayout::GENERAL,
             &[region],
-        )
+        );
     };
     let memory_barrier = make_memory_barrier(vk::AccessFlags::MEMORY_WRITE, vk::AccessFlags::MEMORY_READ);
     pipeline_barrier(
@@ -523,7 +523,7 @@ fn run_astc_sample(context: &Context<'_>, test_type: AstcTestType) -> TestOutcom
             vk::ImageLayout::GENERAL,
             output_buffer.get(),
             &[copy_region],
-        )
+        );
     };
     end_command_buffer(device, *cmd_finish)?;
 
@@ -934,7 +934,7 @@ fn run_memory_barrier(context: &Context<'_>, params: &MemoryBarrierParams) -> Te
             image.get(),
             vk::ImageLayout::GENERAL,
             &[buffer_image_copy],
-        )
+        );
     };
 
     barrier2(
@@ -952,7 +952,7 @@ fn run_memory_barrier(context: &Context<'_>, params: &MemoryBarrierParams) -> Te
             0,
             &[descriptor_set.get()],
             &[] as &[u32],
-        )
+        );
     };
 
     let (first, second) = if params.write_first {
@@ -990,7 +990,7 @@ fn run_memory_barrier(context: &Context<'_>, params: &MemoryBarrierParams) -> Te
             vk::ImageLayout::GENERAL,
             image_copy_buffer.get(),
             &[buffer_image_copy],
-        )
+        );
     };
     end_command_buffer(device, cmd)?;
     submit_commands_and_wait(device, queue, cmd)?;
@@ -1112,7 +1112,7 @@ struct InputAttachmentParams {
 
 /// `makeGraphicsPipeline` over a vertex and a fragment shader with the full-image viewport, a caller-built colour blend state and
 /// whatever `next` chains onto the create info.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_two_stage_pipeline<'a>(
     device: &'a Device,
     layout: vk::PipelineLayout,
@@ -1367,14 +1367,14 @@ fn run_input_attachment(context: &Context<'_>, params: &InputAttachmentParams) -
     };
     let attachment_location_info = vk::RenderingAttachmentLocationInfo {
         s_type: vk::StructureType::RENDERING_ATTACHMENT_LOCATION_INFO,
-        next: (&input_attachment_index_info as *const vk::RenderingInputAttachmentIndexInfo).cast(),
+        next: (&raw const input_attachment_index_info).cast(),
         color_attachment_count: 2,
         color_attachment_locations: locations.as_ptr(),
     };
     let formats = [format, format];
     let pipeline_rendering = vk::PipelineRenderingCreateInfo {
         s_type: vk::StructureType::PIPELINE_RENDERING_CREATE_INFO,
-        next: (&attachment_location_info as *const vk::RenderingAttachmentLocationInfo).cast(),
+        next: (&raw const attachment_location_info).cast(),
         view_mask: 0,
         color_attachment_count: 2,
         color_attachment_formats: formats.as_ptr(),
@@ -1382,10 +1382,7 @@ fn run_input_attachment(context: &Context<'_>, params: &InputAttachmentParams) -
         stencil_attachment_format: vk::Format::UNDEFINED,
     };
     let (render_pass_handle, next) = if params.dynamic_rendering {
-        (
-            vk::RenderPass::null(),
-            (&pipeline_rendering as *const vk::PipelineRenderingCreateInfo).cast(),
-        )
+        (vk::RenderPass::null(), (&raw const pipeline_rendering).cast())
     } else {
         (*render_pass, std::ptr::null())
     };
@@ -1499,7 +1496,7 @@ fn run_input_attachment(context: &Context<'_>, params: &InputAttachmentParams) -
             0,
             &[descriptor_set.get()],
             &[] as &[u32],
-        )
+        );
     };
 
     let rendering_attachment = |view: vk::ImageView, load_op: vk::AttachmentLoadOp| {
@@ -1720,7 +1717,7 @@ fn run_msaa(context: &Context<'_>, params: &MsaaParams) -> TestOutcome {
     let general = vk::ImageLayout::GENERAL;
     let max_color_attachments = params.attachment_count as usize;
     let render_count = max_color_attachments * 2;
-    let is_msaa = |i: usize| i % 2 == 0;
+    let is_msaa = |i: usize| i.is_multiple_of(2);
     let samples_of = |i: usize| {
         if is_msaa(i) {
             vk::SampleCountFlags::_4
@@ -2030,7 +2027,7 @@ fn run_msaa(context: &Context<'_>, params: &MsaaParams) -> TestOutcome {
                 general,
                 output_buffers[i].get(),
                 &[copy_region],
-            )
+            );
         };
     }
 
@@ -2051,7 +2048,7 @@ fn run_msaa(context: &Context<'_>, params: &MsaaParams) -> TestOutcome {
                     resolve_images[i].get(),
                     general,
                     &[resolve_region],
-                )
+                );
             };
         }
         let resolve_memory_barrier =
@@ -2073,7 +2070,7 @@ fn run_msaa(context: &Context<'_>, params: &MsaaParams) -> TestOutcome {
                     general,
                     output_buffers[max_color_attachments + i].get(),
                     &[copy_region],
-                )
+                );
             };
         }
     }

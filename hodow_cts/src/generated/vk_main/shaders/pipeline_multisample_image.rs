@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_image.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_image.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_image.glsl")
+} else {
+    ""
+};
 
 static SPV_IMG_SAMPLED_R8G8B8A8_UNORM_L1_S2_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 160);
 static SPV_IMG_SAMPLED_R8G8B8A8_UNORM_L1_S2_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 160, 94);

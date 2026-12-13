@@ -80,11 +80,11 @@ impl DrawFunction {
     fn is_indirect_draw(self) -> bool {
         matches!(
             self,
-            DrawFunction::DrawIndirect
-                | DrawFunction::DrawIndexedIndirect
-                | DrawFunction::DrawIndirectByteCountExt
-                | DrawFunction::DrawIndirectCount
-                | DrawFunction::DrawIndexedIndirectCount
+            Self::DrawIndirect
+                | Self::DrawIndexedIndirect
+                | Self::DrawIndirectByteCountExt
+                | Self::DrawIndirectCount
+                | Self::DrawIndexedIndirectCount
         )
     }
 
@@ -92,19 +92,13 @@ impl DrawFunction {
     fn is_indexed_draw(self) -> bool {
         matches!(
             self,
-            DrawFunction::DrawIndexed
-                | DrawFunction::DrawIndexedIndirect
-                | DrawFunction::DrawMultiIndexedExt
-                | DrawFunction::DrawIndexedIndirectCount
+            Self::DrawIndexed | Self::DrawIndexedIndirect | Self::DrawMultiIndexedExt | Self::DrawIndexedIndirectCount
         )
     }
 
     /// `isCountDraw`
     fn is_count_draw(self) -> bool {
-        matches!(
-            self,
-            DrawFunction::DrawIndirectCount | DrawFunction::DrawIndexedIndirectCount
-        )
+        matches!(self, Self::DrawIndirectCount | Self::DrawIndexedIndirectCount)
     }
 }
 
@@ -142,7 +136,7 @@ impl TestCase for VertexAttributeDivisorCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         let supports_non_zero_first_instance = || {
@@ -151,7 +145,7 @@ impl TestCase for VertexAttributeDivisorCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             properties.supports_non_zero_first_instance != vk::FALSE
         };
@@ -220,7 +214,7 @@ impl TestCase for VertexAttributeDivisorCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if xfb_features.transform_feedback == vk::FALSE {
                 return Err(TestError::NotSupported("transformFeedback not supported".to_string()));
@@ -231,7 +225,7 @@ impl TestCase for VertexAttributeDivisorCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if xfb_properties.transform_feedback_draw == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -284,7 +278,38 @@ fn prepare_vertex_data(
     let mut indexes = Vec::new();
     let mut instanced_color = Vec::new();
 
-    if !function.is_indexed_draw() {
+    if function.is_indexed_draw() {
+        for y in 0..=QUAD_GRID_SIZE {
+            for x in 0..=QUAD_GRID_SIZE {
+                let fx = -1.0 + (x as f32) / grid * 2.0 / instance_count as f32;
+                let fy = -1.0 + (y as f32) / grid * 2.0;
+
+                data.push(VertexPositionAndColor {
+                    position: [fx, fy, 1.0, 1.0],
+                    color: if y % 2 != 0 { blue } else { green },
+                });
+            }
+        }
+
+        for y in 0..QUAD_GRID_SIZE {
+            for x in 0..QUAD_GRID_SIZE {
+                let ndx00 = y * (QUAD_GRID_SIZE + 1) + x;
+                let ndx10 = y * (QUAD_GRID_SIZE + 1) + x + 1;
+                let ndx01 = (y + 1) * (QUAD_GRID_SIZE + 1) + x;
+                let ndx11 = (y + 1) * (QUAD_GRID_SIZE + 1) + x + 1;
+
+                // Lower-left triangle of a quad.
+                indexes.push(ndx00);
+                indexes.push(ndx10);
+                indexes.push(ndx01);
+
+                // Upper-right triangle of a quad.
+                indexes.push(ndx11);
+                indexes.push(ndx01);
+                indexes.push(ndx10);
+            }
+        }
+    } else {
         for y in 0..QUAD_GRID_SIZE {
             for x in 0..QUAD_GRID_SIZE {
                 let fx0 = -1.0 + (x as f32) / grid * 2.0 / instance_count as f32;
@@ -319,37 +344,6 @@ fn prepare_vertex_data(
                     position: [fx1, fy0, 1.0, 1.0],
                     color: blue,
                 });
-            }
-        }
-    } else {
-        for y in 0..QUAD_GRID_SIZE + 1 {
-            for x in 0..QUAD_GRID_SIZE + 1 {
-                let fx = -1.0 + (x as f32) / grid * 2.0 / instance_count as f32;
-                let fy = -1.0 + (y as f32) / grid * 2.0;
-
-                data.push(VertexPositionAndColor {
-                    position: [fx, fy, 1.0, 1.0],
-                    color: if y % 2 != 0 { blue } else { green },
-                });
-            }
-        }
-
-        for y in 0..QUAD_GRID_SIZE {
-            for x in 0..QUAD_GRID_SIZE {
-                let ndx00 = y * (QUAD_GRID_SIZE + 1) + x;
-                let ndx10 = y * (QUAD_GRID_SIZE + 1) + x + 1;
-                let ndx01 = (y + 1) * (QUAD_GRID_SIZE + 1) + x;
-                let ndx11 = (y + 1) * (QUAD_GRID_SIZE + 1) + x + 1;
-
-                // Lower-left triangle of a quad.
-                indexes.push(ndx00);
-                indexes.push(ndx10);
-                indexes.push(ndx01);
-
-                // Upper-right triangle of a quad.
-                indexes.push(ndx11);
-                indexes.push(ndx01);
-                indexes.push(ndx10);
             }
         }
     }
@@ -550,7 +544,7 @@ impl VertexAttributeDivisorInstance<'_> {
                     std::mem::size_of::<vk::DrawIndexedIndirectCommand>() as u32,
                 ),
                 DrawFunction::DrawIndirect => {
-                    device.cmd_draw_indirect(cmd_buffer, draw_data.indirect_buffer.expect("indirect buffer"), 0, 1, 0)
+                    device.cmd_draw_indirect(cmd_buffer, draw_data.indirect_buffer.expect("indirect buffer"), 0, 1, 0);
                 }
                 DrawFunction::DrawIndirectCount => device.cmd_draw_indirect_count_khr(
                     cmd_buffer,
@@ -648,15 +642,15 @@ impl VertexAttributeDivisorInstance<'_> {
             ),
         ];
 
-        let primitives = if !params.function.is_indexed_draw() {
-            PrimitiveList::from_arrays(PrimitiveType::TriangleStrip, vertices.len(), 0)
-        } else {
+        let primitives = if params.function.is_indexed_draw() {
             PrimitiveList::from_indices(
                 PrimitiveType::TriangleStrip,
                 vertex_data.indexes.len(),
                 DrawIndices::U32(&vertex_data.indexes, 0),
                 IndexType::Uint32,
             )
+        } else {
+            PrimitiveList::from_arrays(PrimitiveType::TriangleStrip, vertices.len(), 0)
         };
         let command = DrawCommand {
             state: &render_state,
@@ -881,11 +875,12 @@ impl TestInstance for VertexAttributeDivisorInstance<'_> {
                 };
 
                 let indirect_buffer = if params.function.is_indirect_draw() {
-                    if !params.function.is_indexed_draw() {
-                        let draw_commands = [vk::DrawIndirectCommand {
-                            vertex_count: vertex_data.data.len() as u32,
+                    if params.function.is_indexed_draw() {
+                        let draw_commands = [vk::DrawIndexedIndirectCommand {
+                            index_count: vertex_data.indexes.len() as u32,
                             instance_count,
-                            first_vertex: 0,
+                            first_index: 0,
+                            vertex_offset: 0,
                             first_instance,
                         }];
                         Some(create_host_buffer(
@@ -894,11 +889,10 @@ impl TestInstance for VertexAttributeDivisorInstance<'_> {
                             vk::BufferUsageFlags::INDIRECT_BUFFER,
                         )?)
                     } else {
-                        let draw_commands = [vk::DrawIndexedIndirectCommand {
-                            index_count: vertex_data.indexes.len() as u32,
+                        let draw_commands = [vk::DrawIndirectCommand {
+                            vertex_count: vertex_data.data.len() as u32,
                             instance_count,
-                            first_index: 0,
-                            vertex_offset: 0,
+                            first_vertex: 0,
                             first_instance,
                         }];
                         Some(create_host_buffer(
@@ -931,9 +925,15 @@ impl TestInstance for VertexAttributeDivisorInstance<'_> {
                 let draw_data = DrawData {
                     vertex_buffer: vertex_buffer.get(),
                     instanced_vertex_buffer: instanced_vertex_buffer.get(),
-                    index_buffer: index_buffer.as_ref().map(|buffer| buffer.get()),
-                    indirect_buffer: indirect_buffer.as_ref().map(|buffer| buffer.get()),
-                    count_buffer: count_buffer.as_ref().map(|buffer| buffer.get()),
+                    index_buffer: index_buffer
+                        .as_ref()
+                        .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
+                    indirect_buffer: indirect_buffer
+                        .as_ref()
+                        .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
+                    count_buffer: count_buffer
+                        .as_ref()
+                        .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
                     vertex_count: vertex_data.data.len() as u32,
                     index_count: vertex_data.indexes.len() as u32,
                     first_instance,

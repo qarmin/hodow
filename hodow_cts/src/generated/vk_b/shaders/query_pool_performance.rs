@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::query_pool::performance_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("query_pool_performance.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("query_pool_performance.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("query_pool_performance.glsl")
+} else {
+    ""
+};
 
 static SPV_PERFORMANCE_GRAPHIC_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 0, 89);
 static SPV_PERFORMANCE_GRAPHIC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 89, 159);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::provoking_vertex_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_provoking_vertex.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_provoking_vertex.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_provoking_vertex.glsl")
+} else {
+    ""
+};
 
 static SPV_PROVOKING_VERTEX_LINES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 0, 109);
 static SPV_PROVOKING_VERTEX_LINES_MESH: &[u32] = spirv_words(SPIRV_BLOB, 109, 592);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::common_edge_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_common_edge.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_common_edge.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_common_edge.glsl")
+} else {
+    ""
+};
 
 static SPV_COMMON_EDGE_TRIANGLES_EQUAL_SPACING_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_COMMON_EDGE_TRIANGLES_EQUAL_SPACING_TESC: &[u32] = spirv_words(SPIRV_BLOB, 139, 438);

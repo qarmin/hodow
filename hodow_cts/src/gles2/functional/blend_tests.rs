@@ -357,7 +357,7 @@ const DEFAULT_BLEND_COLOR: [f32; 4] = [0.2, 0.4, 0.6, 0.8];
 fn add_blend_case(group: &mut TestCaseGroup, name: String, param_sets: Vec<BlendParams>) {
     let name_hash = de_string_hash(&name);
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        blend_case(case, name_hash, &param_sets)
+        blend_case(case, name_hash, &param_sets);
     });
 }
 
@@ -435,7 +435,7 @@ pub fn create_tests() -> TestCaseGroup {
 
                     // Swap src and dst params if this is a dst case.
                     if !is_src {
-                        for params in param_sets.iter_mut() {
+                        for params in &mut param_sets {
                             std::mem::swap(&mut params.src_func_rgb, &mut params.dst_func_rgb);
                             std::mem::swap(&mut params.src_func_alpha, &mut params.dst_func_alpha);
                         }

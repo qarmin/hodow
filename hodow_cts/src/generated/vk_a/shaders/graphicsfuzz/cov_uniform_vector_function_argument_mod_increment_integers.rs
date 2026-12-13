@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_uniform_vector_function_argument_mod_increment_integers.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_uniform_vector_function_argument_mod_increment_integers.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_uniform_vector_function_argument_mod_increment_integers.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_UNIFORM_VECTOR_FUNCTION_ARGUMENT_MOD_INCREMENT_INTEGERS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_UNIFORM_VECTOR_FUNCTION_ARGUMENT_MOD_INCREMENT_INTEGERS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 705);
+static SPV_GFZ_COV_UNIFORM_VECTOR_FUNCTION_ARGUMENT_MOD_INCREMENT_INTEGERS_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_UNIFORM_VECTOR_FUNCTION_ARGUMENT_MOD_INCREMENT_INTEGERS_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 705);
 static PROGRAMS_GFZ_COV_UNIFORM_VECTOR_FUNCTION_ARGUMENT_MOD_INCREMENT_INTEGERS: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

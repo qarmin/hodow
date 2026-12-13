@@ -3,6 +3,7 @@
 
 A pure text generator: no glslang and no cargo.   Run from hodow_cts/:  python3 scripts/gen_bfloat16_constant_manifest.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -126,8 +127,17 @@ def main():
             programs = []
             for program_name, ext, source in files:
                 (SRC / f"{name}.{ext}").write_text(source)
-                programs.append(f'{{ name = "{program_name}", template = "bfloat16_constant/{name}.{ext}", stage = "{ext}" }}')
-            out += ["[[case]]", f'name = "{name}"', f'rust_const = "{name.upper()}"', 'rust_type = "SharedProgram"', f"programs = [{', '.join(programs)}]", ""]
+                programs.append(
+                    f'{{ name = "{program_name}", template = "bfloat16_constant/{name}.{ext}", stage = "{ext}" }}'
+                )
+            out += [
+                "[[case]]",
+                f'name = "{name}"',
+                f'rust_const = "{name.upper()}"',
+                'rust_type = "SharedProgram"',
+                f"programs = [{', '.join(programs)}]",
+                "",
+            ]
     MANIFEST.write_text("\n".join(out))
 
 

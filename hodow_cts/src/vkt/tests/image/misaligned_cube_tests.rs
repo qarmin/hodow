@@ -178,7 +178,7 @@ struct MisalignedCubeTestInstance<'a> {
 impl TestInstance for MisalignedCubeTestInstance<'_> {
     fn iterate(&mut self) -> TestOutcome {
         debug_assert!((6..=16).contains(&self.size[2]));
-        debug_assert!(self.format == vk::Format::R8G8B8A8_UNORM);
+        debug_assert_eq!(self.format, vk::Format::R8G8B8A8_UNORM);
 
         let vk = self.context.get_device();
         let allocator = self.context.get_default_allocator();
@@ -194,7 +194,7 @@ impl TestInstance for MisalignedCubeTestInstance<'_> {
             depth: 1,
         };
         let pixel_size = map_vk_format(self.format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::InternalError("no pixel size".to_string()))?;
         let layer_size = image_extent.width * image_extent.height * pixel_size;
         let eps = 1.0f32 / (2 * 256) as f32;
@@ -361,7 +361,7 @@ impl TestInstance for MisalignedCubeTestInstance<'_> {
                     image.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[buffer_image_copy_region],
-                )
+                );
             };
         }
 

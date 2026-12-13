@@ -91,7 +91,7 @@ pub fn process_cpu(args: &CpuArgs) {
     let progress_callback = move |progress: &TestProgress| {
         stepper_for_callback
             .lock()
-            .unwrap_or_else(|e| e.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .on_progress(progress);
         if overall_bar_clone.length() != Some(progress.total_features as u64) {
             overall_bar_clone.set_length(progress.total_features as u64);
@@ -125,7 +125,10 @@ pub fn process_cpu(args: &CpuArgs) {
 
             stats.features.sort_by_key(|f| Reverse(f.tests_run));
             crate::print_statistics(&stats);
-            stepper.lock().unwrap_or_else(|e| e.into_inner()).close();
+            stepper
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .close();
 
             let flows = run_flows(session.reporter());
             let flow_failures = flows.failed as usize;
@@ -157,7 +160,10 @@ pub fn process_cpu(args: &CpuArgs) {
             crate::bar_logger::set_active(None);
             let _ = multi.clear();
 
-            stepper.lock().unwrap_or_else(|e| e.into_inner()).close();
+            stepper
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .close();
             session
                 .reporter()
                 .log(hodow_common::Level::Error, format!("running tests failed: {e}"));

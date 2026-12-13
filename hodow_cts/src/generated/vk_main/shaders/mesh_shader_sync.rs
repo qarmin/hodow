@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::sync_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_sync.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_sync.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_sync.glsl")
+} else {
+    ""
+};
 
 static SPV_SYNC_V1628510124_TASK: &[u32] = spirv_words(SPIRV_BLOB, 0, 282);
 static SPV_SYNC_V1628510124_MESH: &[u32] = spirv_words(SPIRV_BLOB, 282, 407);

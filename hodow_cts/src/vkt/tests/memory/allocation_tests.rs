@@ -81,7 +81,7 @@ struct TestConfigRandom {
 /// The two failure kinds these paths raise, carried together.
 ///
 /// Upstream throws `tcu::TestError` (which the framework turns into a Fail verdict)
-/// and the `TestException` family (NotSupported, ResourceError, ...) from the same
+/// and the `TestException` family (`NotSupported`, `ResourceError`, ...) from the same
 /// functions. `TestError` here has no Fail variant, so `Fail` is spelled out and
 /// unwrapped where `iterate` can return a `TestStatus`.
 enum Bail {
@@ -165,7 +165,7 @@ fn de_int32_hash(a: i32) -> u32 {
     key
 }
 
-/// `Context::isDeviceFunctionalitySupported`, which hodow_cts's Context only exposes
+/// `Context::isDeviceFunctionalitySupported`, which `hodow_cts`'s Context only exposes
 /// in its throwing form.
 fn is_device_functionality_supported(context: &Context<'_>, extension: &str) -> bool {
     context.get_device_extensions().iter().any(|e| e == extension)
@@ -178,7 +178,7 @@ fn is_device_functionality_supported(context: &Context<'_>, extension: &str) -> 
 /// The custom device both test instances allocate from, plus the properties they read.
 ///
 /// The device is destroyed in `Drop`, which runs after the owning instance's own
-/// `Drop` has freed every VkDeviceMemory taken from it - freeing memory through a
+/// `Drop` has freed every `VkDeviceMemory` taken from it - freeing memory through a
 /// destroyed device would be a use-after-free.
 struct BaseAllocateTestInstance<'a> {
     context: &'a Context<'a>,
@@ -318,7 +318,7 @@ fn create_test_device(
     // Clippy sees a dead store here; it is not one. This struct was chained into
     // `features2.pNext` as a raw pointer above, so the write is read by
     // vkCreateDevice through that chain rather than through this binding.
-    #[allow(unused_assignments)]
+    #[expect(unused_assignments)]
     {
         pageable_device_local_memory_feature.pageable_device_local_memory =
             if use_pageable { vk::TRUE } else { vk::FALSE };
@@ -332,7 +332,7 @@ fn create_test_device(
     if enable_descriptor_buffer && is_device_functionality_supported(context, "VK_EXT_descriptor_buffer") {
         // vulkanalia marks this deprecated in favour of VK_EXT_descriptor_heap, but
         // the extension the test must enable is the one upstream names.
-        #[allow(deprecated)]
+        #[expect(deprecated)]
         device_extensions.push(vk::EXT_DESCRIPTOR_BUFFER_EXTENSION.name.as_ptr());
     }
 
@@ -743,7 +743,7 @@ fn make_memory_allocate_info(
     vk::MemoryAllocateInfo {
         s_type: vk::StructureType::MEMORY_ALLOCATE_INFO,
         next: if allocation_mode == AllocationMode::DeviceGroup {
-            (alloc_flags_info as *const vk::MemoryAllocateFlagsInfo).cast()
+            std::ptr::from_ref::<vk::MemoryAllocateFlagsInfo>(alloc_flags_info).cast()
         } else {
             std::ptr::null()
         },
@@ -777,7 +777,7 @@ impl AllocationCallbackRecorder {
     /// A poisoned lock would mean a panic crossed an `extern "system"` boundary, which
     /// is already fatal; recovering the map is strictly better than panicking again.
     fn lock(&self) -> MutexGuard<'_, HashMap<usize, (usize, usize)>> {
-        self.live.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+        self.live.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
     /// `getLiveSystemAllocationTotal`
@@ -950,7 +950,7 @@ fn choose_memory_type(rng: &mut Random, types: &[MemoryType]) -> Result<MemoryTy
     Ok(val)
 }
 
-/// `Context::getDescriptorBufferPropertiesEXT`, which hodow_cts's Context does not
+/// `Context::getDescriptorBufferPropertiesEXT`, which `hodow_cts`'s Context does not
 /// carry.
 fn get_descriptor_buffer_properties_ext(context: &Context<'_>) -> vk::PhysicalDeviceDescriptorBufferPropertiesEXT {
     let mut descriptor_buffer_properties = vk::PhysicalDeviceDescriptorBufferPropertiesEXT::default();
@@ -962,7 +962,7 @@ fn get_descriptor_buffer_properties_ext(context: &Context<'_>) -> vk::PhysicalDe
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     descriptor_buffer_properties
 }
@@ -1158,7 +1158,6 @@ impl<'a> RandomAllocFreeTestInstance<'a> {
             };
             let mut non_full_heaps: Vec<usize> = Vec::new();
             let mut non_empty_heaps: Vec<usize> = Vec::new();
-            let allocate_more;
 
             if self.op_ndx == 0 {
                 log::debug!(
@@ -1190,31 +1189,29 @@ impl<'a> RandomAllocFreeTestInstance<'a> {
                 }
             }
 
-            if self.op_ndx >= self.op_count {
+            let allocate_more = if self.op_ndx >= self.op_count {
                 if non_empty_heaps.is_empty() {
                     self.current_device_mask += 1;
                     if self.current_device_mask > self.total_device_mask_combinations {
                         return Ok(TestStatus::pass("Pass"));
-                    } else {
-                        self.op_ndx = 0;
-                        continue;
                     }
-                } else {
-                    allocate_more = false;
+                    self.op_ndx = 0;
+                    continue;
                 }
+                false
             } else if !non_empty_heaps.is_empty()
                 && !non_full_heaps.is_empty()
                 && self.memory_object_count < MAX_ALLOCATION_COUNT
                 && can_allocate_sys
             {
-                allocate_more = self.rng.get_bool(); // Randomize if both operations are doable.
+                self.rng.get_bool() // Randomize if both operations are doable.
             } else if non_empty_heaps.is_empty() {
-                allocate_more = true; // Allocate more if there are no objects to free.
+                true // Allocate more if there are no objects to free.
             } else if non_full_heaps.is_empty() || !can_allocate_sys {
-                allocate_more = false; // Free objects if there is no free space for new objects.
+                false // Free objects if there is no free space for new objects.
             } else {
                 return Err(TestError::InternalError("Fail".to_string()));
-            }
+            };
 
             if allocate_more {
                 let non_full_heap_ndx = random_index(&mut self.rng, non_full_heaps.len())?;

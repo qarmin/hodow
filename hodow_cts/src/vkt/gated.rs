@@ -14,7 +14,7 @@ use crate::tcu::{TestError, TestOutcome};
 use crate::vk::programs::BinaryCollection;
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
-/// A case whose body is not ported and which needs vendor extensions: NotSupported without them, NotPorted with them
+/// A case whose body is not ported and which needs vendor extensions: `NotSupported` without them, `NotPorted` with them
 struct GatedCase {
     name: String,
     extensions: &'static [&'static str],
@@ -56,7 +56,7 @@ impl TestInstance for NotPortedInstance {
 
 struct Node {
     name: String,
-    children: Vec<Node>,
+    children: Vec<Self>,
 }
 
 fn insert(children: &mut Vec<Node>, path: &[&str]) {
@@ -70,18 +70,17 @@ fn insert(children: &mut Vec<Node>, path: &[&str]) {
         });
         return;
     }
-    let index = match children
+    let index = if let Some(index) = children
         .iter()
         .rposition(|node| node.name == *head && !node.children.is_empty())
     {
-        Some(index) => index,
-        None => {
-            children.push(Node {
-                name: (*head).to_string(),
-                children: Vec::new(),
-            });
-            children.len() - 1
-        }
+        index
+    } else {
+        children.push(Node {
+            name: (*head).to_string(),
+            children: Vec::new(),
+        });
+        children.len() - 1
     };
     insert(&mut children[index].children, rest);
 }

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_shuffle_framebuffer_subgroupshuffleup_uvec4.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_shuffle_framebuffer_subgroupshuffleup_uvec4.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_shuffle_framebuffer_subgroupshuffleup_uvec4.glsl")
 } else {
@@ -26,8 +28,10 @@ pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_VERTEX),
 };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 690, 828);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1518, 848);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 690, 828);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1518, 848);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +45,17 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_tess_eval",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_tess_eval",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2366, 885);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 3251, 918);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2366, 885);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3251, 918);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +69,17 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_tess_control",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_tess_control",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4169, 766);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4935, 790);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4169, 766);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4935, 790);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -89,21 +99,28 @@ pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_GEOMETRY),
 };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5725, 672);
-static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 7173, 904),
-}];
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5725, 672);
+static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 7173, 904),
+    }];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_vertex",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_vertex",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_VERTEX,
+        ),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 6397, 806);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 7203, 826);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6397, 806);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7203, 826);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +134,19 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFO
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_tess_eval",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_tess_eval",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 8029, 863);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 8892, 896);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 8029, 863);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8892, 896);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +160,19 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFO
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_tess_control",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_tess_control",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 9788, 748);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 10536, 772);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 9788, 748);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 10536, 772);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +186,34 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFO
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_geometry",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_dynamically_uniform_geometry",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_DYNAMICALLY_UNIFORM_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 11308, 653);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 11308, 653);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 14045, 892),
 }];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_vertex",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_vertex",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_VERTEX),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 11961, 791);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 12752, 811);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11961, 791);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12752, 811);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +227,17 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVA
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_tess_eval",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_tess_eval",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_EVAL),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 13563, 848);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 14411, 881);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 13563, 848);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14411, 881);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +251,17 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CON
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_tess_control",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_tess_control",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_TESS_CONTROL),
+    };
 
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 15292, 729);
-static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 16021, 753);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 15292, 729);
+static SPV_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 16021, 753);
 static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,8 +275,9 @@ static PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY
     },
 ];
 
-pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_geometry",
-    spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY),
-};
+pub static SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/shuffle/framebuffer/subgroupshuffleup_uvec4_constant_geometry",
+        spec: "feature=shuffle_relative;type=u32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:u32:4:128:ubo|nonzero:std140:u32:1:1:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_FRAMEBUFFER_SUBGROUPSHUFFLEUP_UVEC4_CONSTANT_GEOMETRY),
+    };

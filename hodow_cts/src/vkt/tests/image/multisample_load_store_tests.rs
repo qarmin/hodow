@@ -124,7 +124,7 @@ impl TestCase for MultisampleLoadStoreCase {
                     physical_device,
                     case_def.format,
                     &mut format_properties2,
-                )
+                );
             };
 
             if !format_properties3
@@ -217,11 +217,11 @@ fn get_optimal_uniform_buffer_chunk_size(
     }
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -253,7 +253,7 @@ fn image_barriers(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -606,7 +606,7 @@ impl<'a> MultisampleLoadStoreInstance<'a> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     result_buffer.get(),
                     &[copy_region],
-                )
+                );
             };
 
             let buffer_barrier = make_buffer_memory_barrier(

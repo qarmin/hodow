@@ -16,7 +16,7 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::spirv_assembly_function_params::*;
+use crate::generated::shaders::spirv_assembly_function_params::FUNCTION_PARAMS;
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -38,7 +38,7 @@ const TARGET_SIZE: u32 = 64;
 struct SamplerParamCase;
 
 impl TestCase for SamplerParamCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sampler_param"
     }
 
@@ -245,7 +245,7 @@ impl TestInstance for SamplerParamInstance<'_> {
                 quad.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 quad_bytes,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

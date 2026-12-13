@@ -71,13 +71,9 @@ def compute_shader(buffer_type: str, mode: str, size: int) -> str:
         "#version 440\n"
         "\n"
         "layout(local_size_x = 1) in;\n"
-        "\n"
-        + declarations(buffer_type, mode, num_vec_elements)
-        + "\n"
+        "\n" + declarations(buffer_type, mode, num_vec_elements) + "\n"
         "void main (void)\n"
-        "{\n"
-        + copy_source(buffer_type, num_vec_elements)
-        + "}\n"
+        "{\n" + copy_source(buffer_type, num_vec_elements) + "}\n"
     )
 
 
@@ -131,13 +127,9 @@ def image_compute_shader(image_format: str, image_type: str, size: tuple[int, in
         "#version 440\n"
         "\n"
         "layout(local_size_x = 1) in;\n"
-        "\n"
-        + image_declarations(image_format, image_type)
-        + "\n"
+        "\n" + image_declarations(image_format, image_type) + "\n"
         "void main (void)\n"
-        "{\n"
-        + image_copy_source(image_type, size)
-        + "}\n"
+        "{\n" + image_copy_source(image_type, size) + "}\n"
     )
 
 
@@ -174,13 +166,9 @@ def graphics_shaders(decl: str, copy: str, stage: str) -> dict[str, str]:
                 "layout(location = 0) in vec4 v_in_position;\n"
                 "\n"
                 f"out {PER_VERTEX_BLOCK};\n"
-                "\n"
-                + (decl + "\n" if stage == "vertex" else "")
-                + "void main (void)\n"
+                "\n" + (decl + "\n" if stage == "vertex" else "") + "void main (void)\n"
                 "{\n"
-                "    gl_Position = v_in_position;\n"
-                + (copy if stage == "vertex" else "")
-                + "}\n"
+                "    gl_Position = v_in_position;\n" + (copy if stage == "vertex" else "") + "}\n"
             )
         elif name == "tesc":
             out[name] = (
@@ -191,9 +179,7 @@ def graphics_shaders(decl: str, copy: str, stage: str) -> dict[str, str]:
                 f"in {PER_VERTEX_BLOCK} gl_in[gl_MaxPatchVertices];\n"
                 "\n"
                 f"out {PER_VERTEX_BLOCK} gl_out[];\n"
-                "\n"
-                + (decl + "\n" if stage == "tess_control" else "")
-                + "void main (void)\n"
+                "\n" + (decl + "\n" if stage == "tess_control" else "") + "void main (void)\n"
                 "{\n"
                 "    gl_TessLevelInner[0] = 1.0;\n"
                 "    gl_TessLevelInner[1] = 1.0;\n"
@@ -216,16 +202,12 @@ def graphics_shaders(decl: str, copy: str, stage: str) -> dict[str, str]:
                 f"in {PER_VERTEX_BLOCK} gl_in[gl_MaxPatchVertices];\n"
                 "\n"
                 f"out {PER_VERTEX_BLOCK};\n"
-                "\n"
-                + (decl + "\n" if stage == "tess_eval" else "")
-                + "void main (void)\n"
+                "\n" + (decl + "\n" if stage == "tess_eval" else "") + "void main (void)\n"
                 "{\n"
                 "    vec3 px = gl_TessCoord.x * gl_in[0].gl_Position.xyz;\n"
                 "    vec3 py = gl_TessCoord.y * gl_in[1].gl_Position.xyz;\n"
                 "    vec3 pz = gl_TessCoord.z * gl_in[2].gl_Position.xyz;\n"
-                "    gl_Position = vec4(px + py + pz, 1.0);\n"
-                + (copy if stage == "tess_eval" else "")
-                + "}\n"
+                "    gl_Position = vec4(px + py + pz, 1.0);\n" + (copy if stage == "tess_eval" else "") + "}\n"
             )
         elif name == "geom":
             out[name] = (
@@ -237,9 +219,7 @@ def graphics_shaders(decl: str, copy: str, stage: str) -> dict[str, str]:
                 f"in {PER_VERTEX_BLOCK} gl_in[];\n"
                 "\n"
                 f"out {PER_VERTEX_BLOCK};\n"
-                "\n"
-                + (decl + "\n" if stage == "geometry" else "")
-                + "void main (void)\n"
+                "\n" + (decl + "\n" if stage == "geometry" else "") + "void main (void)\n"
                 "{\n"
                 "    gl_Position = gl_in[0].gl_Position;\n"
                 "    EmitVertex();\n"
@@ -248,22 +228,16 @@ def graphics_shaders(decl: str, copy: str, stage: str) -> dict[str, str]:
                 "    EmitVertex();\n"
                 "\n"
                 "    gl_Position = gl_in[2].gl_Position;\n"
-                "    EmitVertex();\n"
-                + ("\n" + copy if stage == "geometry" else "")
-                + "}\n"
+                "    EmitVertex();\n" + ("\n" + copy if stage == "geometry" else "") + "}\n"
             )
         else:
             out[name] = (
                 "#version 440\n"
                 "\n"
                 "layout(location = 0) out vec4 o_color;\n"
-                "\n"
-                + (decl + "\n" if stage == "fragment" else "")
-                + "void main (void)\n"
+                "\n" + (decl + "\n" if stage == "fragment" else "") + "void main (void)\n"
                 "{\n"
-                "    o_color = vec4(1.0);\n"
-                + ("\n" + copy if stage == "fragment" else "")
-                + "}\n"
+                "    o_color = vec4(1.0);\n" + ("\n" + copy if stage == "fragment" else "") + "}\n"
             )
     return out
 
@@ -448,14 +422,7 @@ def main() -> int:
     # SSBO the host reads back, so the shader depends only on how many uvec4 the
     # resource holds.
     input_frag = (
-        "#version 440\n"
-        "\n"
-        "layout(location = 0) out vec4 o_color;\n"
-        "\n"
-        "void main (void)\n"
-        "{\n"
-        "    o_color = vec4(1.0);\n"
-        "}\n"
+        "#version 440\n\nlayout(location = 0) out vec4 o_color;\n\nvoid main (void)\n{\n    o_color = vec4(1.0);\n}\n"
     )
     (SRC_DIR / "input.frag").write_text(input_frag)
 
@@ -537,36 +504,16 @@ def main() -> int:
         "layout(location = 0) in vec4 v_in_position;\n"
         "\n"
         f"out {PER_VERTEX_BLOCK};\n"
-        "\n"
-        + ib_decl
-        + "\n"
+        "\n" + ib_decl + "\n"
         "void main (void)\n"
         "{\n"
-        "    gl_Position = v_in_position;\n"
-        + ib_main
-        + "}\n"
+        "    gl_Position = v_in_position;\n" + ib_main + "}\n"
     )
     (SRC_DIR / "read_ib.frag").write_text(
-        "#version 440\n"
-        "\n"
-        "layout(location = 0) out vec4 o_color;\n"
-        "\n"
-        "void main (void)\n"
-        "{\n"
-        "    o_color = vec4(1.0);\n"
-        "}\n"
+        "#version 440\n\nlayout(location = 0) out vec4 o_color;\n\nvoid main (void)\n{\n    o_color = vec4(1.0);\n}\n"
     )
     (SRC_DIR / "read_ib.comp").write_text(
-        "#version 440\n"
-        "\n"
-        "layout(local_size_x = 1) in;\n"
-        "\n"
-        + ib_decl
-        + "\n"
-        "void main (void)\n"
-        "{\n"
-        + ib_main
-        + "}\n"
+        "#version 440\n\nlayout(local_size_x = 1) in;\n\n" + ib_decl + "\nvoid main (void)\n{\n" + ib_main + "}\n"
     )
     lines += [
         "[[case]]",

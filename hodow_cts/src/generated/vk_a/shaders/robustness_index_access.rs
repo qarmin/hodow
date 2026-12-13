@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::index_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_index_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_index_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_index_access.glsl")
+} else {
+    ""
+};
 
 static SPV_INDEX_ACCESS_VERT_FRAG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 197);
 static SPV_INDEX_ACCESS_VERT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 197, 92);

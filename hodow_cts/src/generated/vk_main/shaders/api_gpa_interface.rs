@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::gpa_interface_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_gpa_interface.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_gpa_interface.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_gpa_interface.glsl")
+} else {
+    ""
+};
 
 static SPV_COMP_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 181);
 static PROGRAMS_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -130,4 +134,10 @@ pub static VERT_TESS_GEOM_FRAG: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VERT_TESS_GEOM_FRAG),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [&COMP, &VERT_FRAG, &VERT_TESS_FRAG, &VERT_GEOM_FRAG, &VERT_TESS_GEOM_FRAG];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [
+    &COMP,
+    &VERT_FRAG,
+    &VERT_TESS_FRAG,
+    &VERT_GEOM_FRAG,
+    &VERT_TESS_GEOM_FRAG,
+];

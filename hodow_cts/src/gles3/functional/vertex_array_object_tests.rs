@@ -444,7 +444,7 @@ impl TestCase for VertexArrayObjectCase {
             // SAFETY: `name` is freshly generated and deleted at the end of this
             // function; `data` holds exactly `buffer_spec.size` bytes.
             unsafe {
-                gl.gen_buffers(1, &mut name);
+                gl.gen_buffers(1, &raw mut name);
                 gl.bind_buffer(glw::GL_ARRAY_BUFFER, name);
                 gl.buffer_data(
                     glw::GL_ARRAY_BUFFER,
@@ -502,7 +502,7 @@ impl TestCase for VertexArrayObjectCase {
 struct MultiVertexArrayObjectCase;
 
 impl TestCase for MultiVertexArrayObjectCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "all_attributes"
     }
 
@@ -514,7 +514,7 @@ impl TestCase for MultiVertexArrayObjectCase {
 
         let mut attrib_count: glw::GLint = 0;
         // SAFETY: a single scalar query.
-        unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut attrib_count) };
+        unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut attrib_count) };
         let attrib_count = attrib_count as usize;
 
         let short_coord_buffer_48 = BufferSpec {
@@ -600,7 +600,7 @@ impl TestCase for MultiVertexArrayObjectCase {
             // SAFETY: `name` is freshly generated and deleted at the end of this
             // function; `data` holds exactly `buffer_spec.size` bytes.
             unsafe {
-                gl.gen_buffers(1, &mut name);
+                gl.gen_buffers(1, &raw mut name);
                 gl.bind_buffer(glw::GL_ARRAY_BUFFER, name);
                 gl.buffer_data(
                     glw::GL_ARRAY_BUFFER,

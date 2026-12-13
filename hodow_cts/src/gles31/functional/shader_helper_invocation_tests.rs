@@ -101,7 +101,7 @@ fn gen_vertices(prim_type: PrimType, num_primitives: i32, rnd: &mut Random, dst:
 fn get_integer(gl: &glw::Functions, pname: GLenum) -> Result<i32, TestError> {
     let mut v = 0;
     // SAFETY: a single-valued pname and one GLint of output.
-    unsafe { gl.get_integerv(pname, &mut v) };
+    unsafe { gl.get_integerv(pname, &raw mut v) };
     glu::expect_no_error(gl, "glGetIntegerv()")?;
     Ok(v)
 }

@@ -11,7 +11,9 @@ A pure text generator: no glslang and no cargo.
 
 from pathlib import Path
 
-MANIFEST = Path(__file__).resolve().parent.parent / "shaders" / "manifest" / "fragment_shading_rate_attachment_rate.toml"
+MANIFEST = (
+    Path(__file__).resolve().parent.parent / "shaders" / "manifest" / "fragment_shading_rate_attachment_rate.toml"
+)
 
 HEADER = """# Shader manifest for dEQP-VK.fragment_shading_rate.*.attachment_rate.*
 #
@@ -25,8 +27,6 @@ rust_module = "fragment_shading_rate/attachment_rate_tests"
 
 T = "fragment_shading_rate/attachment_rate"
 RATES = sorted({(w.bit_length() - 1) << 2 | (h.bit_length() - 1) for w in (1, 2, 4) for h in (1, 2, 4)})
-
-
 
 
 def case(name: str, programs: list[str], derived: dict) -> str:
@@ -49,17 +49,48 @@ def main() -> None:
     program = lambda name, template, stage: f'{{ name = "{name}", template = "{T}/{template}", stage = "{stage}" }}'
     # The vertex shaders with another scale or translation are templates of their own (vert_setup, vert0, vert1), so a program set
     # holding two of them does not need two values of one placeholder.
-    out.append(case("ar_plain", [program("vert", "vert.vert", "vert"), program("frag", "frag.frag", "frag")], {"scale": "0.8", "translate": "0.0"}))
+    out.append(
+        case(
+            "ar_plain",
+            [program("vert", "vert.vert", "vert"), program("frag", "frag.frag", "frag")],
+            {"scale": "0.8", "translate": "0.0"},
+        )
+    )
     for rate in RATES:
-        out.append(case(f"ar_atomics_{rate}", [program("comp", "comp.comp", "comp"), program("vert", "vert.vert", "vert"), program("frag", "frag.frag", "frag")], {"scale": "0.8", "translate": "0.0", "rate_value": str(rate)}))
+        out.append(
+            case(
+                f"ar_atomics_{rate}",
+                [
+                    program("comp", "comp.comp", "comp"),
+                    program("vert", "vert.vert", "vert"),
+                    program("frag", "frag.frag", "frag"),
+                ],
+                {"scale": "0.8", "translate": "0.0", "rate_value": str(rate)},
+            )
+        )
         out.append(
             case(
                 f"ar_setup_{rate}",
-                [program("vert_setup", "vert_setup.vert", "vert"), program("frag_setup", "frag_setup.frag", "frag"), program("vert", "vert.vert", "vert"), program("frag", "frag.frag", "frag")],
+                [
+                    program("vert_setup", "vert_setup.vert", "vert"),
+                    program("frag_setup", "frag_setup.frag", "frag"),
+                    program("vert", "vert.vert", "vert"),
+                    program("frag", "frag.frag", "frag"),
+                ],
                 {"scale": "0.8", "translate": "0.0", "setup_scale": "9.0", "rate_value": str(rate)},
             )
         )
-    out.append(case("ar_two_subpass", [program("vert0", "vert0.vert", "vert"), program("vert1", "vert1.vert", "vert"), program("frag", "frag.frag", "frag")], {"scale": "0.4", "translate_0": "-0.5", "translate_1": "0.5"}))
+    out.append(
+        case(
+            "ar_two_subpass",
+            [
+                program("vert0", "vert0.vert", "vert"),
+                program("vert1", "vert1.vert", "vert"),
+                program("frag", "frag.frag", "frag"),
+            ],
+            {"scale": "0.4", "translate_0": "-0.5", "translate_1": "0.5"},
+        )
+    )
     MANIFEST.write_text("".join(out))
     print(f"{len(RATES) * 2 + 2} program sets -> {MANIFEST}")
 

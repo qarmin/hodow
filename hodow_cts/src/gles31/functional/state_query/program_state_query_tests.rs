@@ -124,7 +124,7 @@ fn verify_state_program_integer_vec3(case: &mut ApiCase<'_>, program: GLuint, pn
     // SAFETY: three GLints out, guarded on both sides.
     unsafe {
         case.gl()
-            .get_programiv(program, pname, state.as_mut_ptr().cast::<GLint>())
+            .get_programiv(program, pname, state.as_mut_ptr().cast::<GLint>());
     };
     if !state.verify_validity(case) {
         return;
@@ -252,7 +252,7 @@ fn geometry_shader_case(case: &mut ApiCase<'_>, verifier: QueryType) {
         case.section("points in, points out, 50 vertices");
         let sources = ProgramSources::default()
             .with(ShaderType::Vertex, vtx_frag.clone())
-            .with(ShaderType::Fragment, vtx_frag.clone())
+            .with(ShaderType::Fragment, vtx_frag)
             .with(ShaderType::Geometry, specialize(case, S_GEOMETRY_TEMPLATE3));
         let program = ShaderProgram::new(case.gl(), &sources);
         if !program.is_ok() {
@@ -398,7 +398,7 @@ fn tessellation_shader_case(case: &mut ApiCase<'_>, verifier: QueryType) {
         case.section("5 vertices, isolines, fractional_odd_spacing, ccw, point_mode");
         let sources = ProgramSources::default()
             .with(ShaderType::Vertex, vtx_frag.clone())
-            .with(ShaderType::Fragment, vtx_frag.clone())
+            .with(ShaderType::Fragment, vtx_frag)
             .with(ShaderType::TessControl, specialize(case, S_TESS_CTRL_TEMPLATE2))
             .with(ShaderType::TessEvaluation, specialize(case, S_TESS_EVAL_TEMPLATE3));
         let program = ShaderProgram::new(case.gl(), &sources);
@@ -489,7 +489,7 @@ fn program_separable_case(case: &mut ApiCase<'_>, verifier: QueryType) {
         // SAFETY: one GLint out.
         unsafe {
             case.gl()
-                .get_programiv(program.get_program(), glw::GL_LINK_STATUS, &raw mut link_status)
+                .get_programiv(program.get_program(), glw::GL_LINK_STATUS, &raw mut link_status);
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -761,7 +761,7 @@ fn program_log_case(case: &mut ApiCase<'_>, error_type: BuildErrorType) {
     // SAFETY: one GLint out, guarded on both sides.
     unsafe {
         case.gl()
-            .get_programiv(program.program(), glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr())
+            .get_programiv(program.program(), glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr());
     };
 
     if log_len.verify_validity(case) {
@@ -774,7 +774,7 @@ fn program_log_case(case: &mut ApiCase<'_>, error_type: BuildErrorType) {
                 LOG_BUF_SIZE as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -833,7 +833,7 @@ pub fn create_tests() -> TestCaseGroup {
         ("info_log_tessellation_link_fail", BuildErrorType::Tessellation),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            program_log_case(case, error_type)
+            program_log_case(case, error_type);
         });
     }
 

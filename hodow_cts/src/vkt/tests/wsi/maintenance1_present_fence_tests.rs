@@ -304,8 +304,8 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
 
     // Do iterations presents, each with an associated fence.  Destroy the wait semaphores as soon as the corresponding fence signals.
     let mut present_fences = vec![vk::Fence::null(); iterations * surface_count];
-    for fence in present_fences.iter_mut() {
-        if !config.null_handles || rng.get_u32() % 4 != 0 {
+    for fence in &mut present_fences {
+        if !config.null_handles || !rng.get_u32().is_multiple_of(4) {
             *fence = resources.create_fence()?;
         }
     }
@@ -391,7 +391,7 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[barrier],
-                )
+                );
             };
         }
 
@@ -412,7 +412,7 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_value,
                     &[range],
-                )
+                );
             };
         }
 
@@ -420,11 +420,11 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
         barrier.dst_access_mask = vk::AccessFlags::empty();
 
         for j in 0..surface_count {
-            if !is_shared[j] {
+            if is_shared[j] {
+                barrier.old_layout = vk::ImageLayout::SHARED_PRESENT_KHR;
+            } else {
                 barrier.old_layout = vk::ImageLayout::TRANSFER_DST_OPTIMAL;
                 barrier.new_layout = vk::ImageLayout::PRESENT_SRC_KHR;
-            } else {
-                barrier.old_layout = vk::ImageLayout::SHARED_PRESENT_KHR;
             }
             barrier.image = swapchain_images[j][image_index[j] as usize];
 
@@ -437,7 +437,7 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[barrier],
-                )
+                );
             };
         }
 
@@ -467,7 +467,7 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
             ..Default::default()
         };
         let mut present_modes: Vec<vk::PresentModeKHR> = Vec::new();
-        if config.change_present_modes && rng.get_u32() % 10 != 0 {
+        if config.change_present_modes && !rng.get_u32().is_multiple_of(10) {
             // Randomly switch modes.  This is randomly not done to test that the driver doens't expect it to be specified every time.
             for compatible in &compatible_present_modes {
                 let random_index = rng.get_u32() as usize % compatible.len();
@@ -480,7 +480,7 @@ pub(super) fn present_fence_test(context: &Context<'_>, config: &PresentFenceCon
         let present_info = vk::PresentInfoKHR {
             next: ptr::from_ref(&present_fence_info).cast::<c_void>(),
             wait_semaphore_count: 1,
-            wait_semaphores: &present_sem,
+            wait_semaphores: &raw const present_sem,
             swapchain_count: surface_count as u32,
             swapchains: resources.swapchains.as_ptr(),
             image_indices: image_index.as_ptr(),

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::replicated_composites_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_replicated_composites.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_replicated_composites.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_replicated_composites.glsl")
+} else {
+    ""
+};
 
 static SPV_RC_VECTOR_VALUE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 332);
 static PROGRAMS_RC_VECTOR_VALUE: [ProgramBinary; 1] = [ProgramBinary {

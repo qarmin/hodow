@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_condition_increment_zero_to_one_divide_by_two.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_condition_increment_zero_to_one_divide_by_two.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_condition_increment_zero_to_one_divide_by_two.glsl")
 } else {

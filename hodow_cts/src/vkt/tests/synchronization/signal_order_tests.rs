@@ -392,7 +392,7 @@ impl SignalOrderTestInstance<'_> {
     }
 
     /// The single read submit, waiting only on the last write's signal.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit_reads(
         &self,
         device: &Device,

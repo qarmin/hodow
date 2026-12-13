@@ -44,7 +44,7 @@ impl ContextInfo {
         let mut value = 0;
         // SAFETY: every use passes a limit glGetIntegerv defines as a single value, so
         // one i32 of output is enough; a name the driver rejects leaves it at 0.
-        unsafe { gl.get_integerv(name, &mut value) };
+        unsafe { gl.get_integerv(name, &raw mut value) };
         value
     }
 
@@ -60,7 +60,7 @@ impl ContextInfo {
     pub fn is_compressed_texture_format_supported(&self, gl: &glw::Functions, format: glw::GLenum) -> bool {
         let mut count = 0;
         // SAFETY: GL_NUM_COMPRESSED_TEXTURE_FORMATS is a single integer.
-        unsafe { gl.get_integerv(glw::GL_NUM_COMPRESSED_TEXTURE_FORMATS, &mut count) };
+        unsafe { gl.get_integerv(glw::GL_NUM_COMPRESSED_TEXTURE_FORMATS, &raw mut count) };
         if count <= 0 {
             return false;
         }
@@ -95,7 +95,7 @@ pub fn query_extensions(gl: &glw::Functions) -> BTreeSet<String> {
     let mut count = 0;
     // SAFETY: GL_NUM_EXTENSIONS is a single integer; an ES 2.0 context raises
     // GL_INVALID_ENUM and leaves it at 0, which the fallback below then covers.
-    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &mut count) };
+    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &raw mut count) };
 
     if count > 0 {
         let extensions = (0..count)
@@ -121,7 +121,7 @@ pub fn is_es3_compatible(gl: &glw::Functions) -> bool {
     // SAFETY: one GLint out, and the error queries take nothing.
     unsafe {
         gl.get_error();
-        gl.get_integerv(glw::GL_MAJOR_VERSION, &mut major_version);
+        gl.get_integerv(glw::GL_MAJOR_VERSION, &raw mut major_version);
         gl.get_error() == glw::GL_NO_ERROR
     }
 }

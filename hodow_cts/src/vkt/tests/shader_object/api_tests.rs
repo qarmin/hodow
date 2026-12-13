@@ -128,7 +128,7 @@ fn run_get_device_proc_addr(context: &Context<'_>) -> TestOutcome {
 struct ShaderObjectApiCase;
 
 impl TestCase for ShaderObjectApiCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "get_device_proc_addr"
     }
 

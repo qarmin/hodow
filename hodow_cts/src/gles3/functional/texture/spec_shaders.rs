@@ -45,7 +45,10 @@ use crate::tcu::{ChannelType, TextureFormat};
 
 /// `glu::getSampler2DType` / `glu::getSamplerCubeType` of a texture format.
 pub(crate) fn sampler_types(format: TextureFormat) -> (DataType, DataType) {
-    use ChannelType::*;
+    use ChannelType::{
+        SIGNED_INT_1010102_REV, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SIGNED_INT64, UNSIGNED_INT_1010102_REV,
+        UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT24, UNSIGNED_INT32, UNSIGNED_INT64,
+    };
 
     match format.type_ {
         SIGNED_INT8 | SIGNED_INT16 | SIGNED_INT32 | SIGNED_INT64 | SIGNED_INT_1010102_REV => {
@@ -218,7 +221,7 @@ impl FragmentShader for SpecTex2DShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(scale_bias(color, scale, bias)),
-                    )
+                    );
                 };
             }
         }
@@ -358,7 +361,7 @@ impl FragmentShader for SpecTexCubeShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(scale_bias(color, scale, bias)),
-                    )
+                    );
                 };
             }
         }
@@ -418,7 +421,7 @@ fn draw_and_read(
 }
 
 /// `TextureSpecCase::renderTex` with a `Texture2DShader` of `sampler_type`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn render_tex_2d(
     ctx: &mut dyn SglrContext,
     width: i32,
@@ -436,7 +439,7 @@ pub(crate) fn render_tex_2d(
 }
 
 /// `TextureSpecCase::renderTex` with a `TextureCubeShader` of `sampler_type` set to `face`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn render_tex_cube(
     ctx: &mut dyn SglrContext,
     width: i32,
@@ -589,7 +592,7 @@ impl FragmentShader for SpecTexVolumeShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(scale_bias(color, scale, bias)),
-                    )
+                    );
                 };
             }
         }
@@ -616,7 +619,7 @@ impl ShaderProgram for SpecTexVolumeShader {
 }
 
 /// `TextureSpecCase::renderTex` with a `Texture2DArrayShader` set to `layer`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn render_tex_array(
     ctx: &mut dyn SglrContext,
     width: i32,
@@ -643,7 +646,7 @@ pub(crate) fn render_tex_array(
 }
 
 /// `TextureSpecCase::renderTex` with a `Texture3DShader` set to `depth` (a normalised coordinate).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn render_tex_3d(
     ctx: &mut dyn SglrContext,
     width: i32,

@@ -458,7 +458,7 @@ fn upload_texture(gl: &glw::Functions, tex: TextureSpec, levels: &[TextureLevel]
     // SAFETY: one object is asked for and one `GLuint` of output is given; every call
     // below targets that same, just-bound object.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(target, texture);
         gl.tex_parameteri(target, glw::GL_TEXTURE_MIN_FILTER, tex.min_filter);
         gl.tex_parameteri(target, glw::GL_TEXTURE_MAG_FILTER, glw::GL_LINEAR as GLint);
@@ -649,7 +649,7 @@ impl ShaderRenderCaseSpec for ShaderTextureFunctionCase {
             let gl = context.gl();
             let mut units: GLint = 0;
             // SAFETY: `units` is a valid destination for one `GLint`.
-            unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &mut units) };
+            unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &raw mut units) };
             if units < 1 {
                 return Err(TestError::NotSupported(
                     "Vertex shader texture access is not supported".to_string(),
@@ -693,7 +693,7 @@ impl ShaderRenderCaseSpec for ShaderTextureFunctionCase {
         if let Some(&texture) = self.gl_texture.get() {
             let gl = context.gl();
             // SAFETY: `texture` is this case's own, deleted at most once.
-            unsafe { gl.delete_textures(1, &texture) };
+            unsafe { gl.delete_textures(1, &raw const texture) };
         }
     }
 

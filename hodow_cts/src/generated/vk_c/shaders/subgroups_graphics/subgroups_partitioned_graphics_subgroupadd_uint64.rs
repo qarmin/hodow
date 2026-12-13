@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_graphics_subgroupadd_uint64.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_partitioned_graphics_subgroupadd_uint64.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_graphics_subgroupadd_uint64.glsl")
 } else {
@@ -20,8 +21,10 @@ static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_LINES: &[u32] =
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 8125, 1979);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 10104, 2105);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 12209, 2125);
-static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 14334, 2007);
-static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 16341, 2007);
+static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14334, 2007);
+static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 16341, 2007);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 18348, 1716);
 static PROGRAMS_SG_PARTITIONED_GRAPHICS_SUBGROUPADD_UINT64_T: [ProgramBinary; 10] = [
     ProgramBinary {

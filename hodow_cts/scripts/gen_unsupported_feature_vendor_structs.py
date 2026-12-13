@@ -5,6 +5,7 @@ the structure type value, the owning extension and the size from vk.xml.
 
 Usage: python3 hodow_cts/scripts/gen_unsupported_feature_vendor_structs.py [--glcts tmp/glcts-src]
 """
+
 import argparse
 import re
 import xml.etree.ElementTree as ET
@@ -29,7 +30,9 @@ def main():
     wanted = [n for n in wanted if n != "core" and n not in known]
 
     inl = (args.glcts / "external/vulkancts/framework/vulkan/generated/vulkan/vkDeviceFeatureTest.inl").read_text()
-    function_of = dict(re.findall(r'addFunctionCase\(testGroup, "([a-z0-9_]+)", createDeviceWithUnsupportedFeaturesTest(\w+)\)', inl))
+    function_of = dict(
+        re.findall(r'addFunctionCase\(testGroup, "([a-z0-9_]+)", createDeviceWithUnsupportedFeaturesTest(\w+)\)', inl)
+    )
     root = ET.parse(args.glcts / "external/vulkan-docs/src/xml/vk.xml").getroot()
 
     ext_of_type, ext_number = {}, {}
@@ -45,7 +48,9 @@ def main():
         for require in ext.iter("require"):
             for e in require.iter("enum"):
                 if e.get("extends") == "VkStructureType" and e.get("offset") is not None:
-                    stype_value[e.get("name")] = 1000000000 + (int(e.get("extnumber", number)) - 1) * 1000 + int(e.get("offset"))
+                    stype_value[e.get("name")] = (
+                        1000000000 + (int(e.get("extnumber", number)) - 1) * 1000 + int(e.get("offset"))
+                    )
     structs = {t.get("name"): t for t in root.iter("type") if t.get("category") == "struct"}
 
     entries = []

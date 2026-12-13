@@ -17,7 +17,7 @@
 
 use std::cell::Cell;
 
-use super::*;
+use super::{AllocationKind, BinaryCollection, Context, TestCase, TestCaseGroup, TestError, TestInstance, TestStatus};
 use crate::vk::pipeline_construction::{PipelineConstructionType, check_pipeline_construction_requirements};
 
 thread_local! {

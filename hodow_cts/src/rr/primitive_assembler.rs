@@ -153,7 +153,7 @@ impl Line {
 
 /// `pa::Lines`
 pub fn assemble_lines(out: &mut Vec<Line>, vertices: &[usize], provoking: ProvokingVertex) {
-    let provoking_offset = if provoking == ProvokingVertex::First { 0 } else { 1 };
+    let provoking_offset = i32::from(provoking != ProvokingVertex::First);
     let mut ndx = 0;
     while ndx + 1 < vertices.len() {
         out.push(Line {
@@ -174,7 +174,7 @@ pub fn assemble_line_strip(out: &mut Vec<Line>, vertices: &[usize], provoking: P
     if vertices.is_empty() {
         return;
     }
-    let provoking_offset = if provoking == ProvokingVertex::First { 0 } else { 1 };
+    let provoking_offset = i32::from(provoking != ProvokingVertex::First);
     let mut prev = vertices[0];
     for &v in &vertices[1..] {
         out.push(Line {
@@ -195,7 +195,7 @@ pub fn assemble_line_loop(out: &mut Vec<Line>, vertices: &[usize], provoking: Pr
     if vertices.len() < 2 {
         return;
     }
-    let provoking_offset = if provoking == ProvokingVertex::First { 0 } else { 1 };
+    let provoking_offset = i32::from(provoking != ProvokingVertex::First);
     let mut prev = vertices[0];
     for &v in &vertices[1..] {
         out.push(Line {

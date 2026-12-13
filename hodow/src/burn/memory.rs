@@ -70,7 +70,7 @@ pub fn run(
 /// Done in steps so a multi-gigabyte lock still shows progress.
 fn lock_in_ram(buffer: &mut [u64], work: &AtomicU64) {
     let bytes = std::mem::size_of_val(buffer);
-    let base = buffer.as_mut_ptr() as *mut u8;
+    let base = buffer.as_mut_ptr().cast::<u8>();
     let mut offset = 0;
     while offset < bytes {
         let len = MLOCK_STEP.min(bytes - offset);
@@ -194,7 +194,7 @@ fn verify(region: &mut [u64], sink: &Sink, expected: &dyn Fn(usize) -> u64) {
 
 fn report(sink: &Sink, word: &u64, want: u64, got: u64) {
     sink.record(|| {
-        let address = word as *const u64 as usize;
+        let address = std::ptr::from_ref::<u64>(word) as usize;
         let physical = physical_address(address).map_or_default(|p| format!(" (phys {p:#x})"));
         let bits: Vec<String> = (0..64)
             .filter(|b| (want ^ got) & (1 << b) != 0)

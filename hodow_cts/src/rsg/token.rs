@@ -123,8 +123,8 @@ pub enum Token {
 }
 
 impl Token {
-    pub fn identifier(name: impl Into<String>) -> Token {
-        Token::Identifier(name.into())
+    pub fn identifier(name: impl Into<String>) -> Self {
+        Self::Identifier(name.into())
     }
 }
 
@@ -137,8 +137,8 @@ pub struct TokenStream {
 }
 
 impl TokenStream {
-    pub fn new() -> TokenStream {
-        TokenStream::default()
+    pub fn new() -> Self {
+        Self::default()
     }
 
     pub fn len(&self) -> usize {
@@ -149,7 +149,7 @@ impl TokenStream {
         self.tokens.is_empty()
     }
 
-    pub fn push(&mut self, token: Token) -> &mut TokenStream {
+    pub fn push(&mut self, token: Token) -> &mut Self {
         self.tokens.push(token);
         self
     }

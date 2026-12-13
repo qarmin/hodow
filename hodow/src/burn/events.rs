@@ -80,7 +80,7 @@ impl Journal {
             event,
         };
         let line = serde_json::to_string(&record).expect("event serializes");
-        let file = self.file.lock().unwrap_or_else(|e| e.into_inner());
+        let file = self.file.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let mut file = &*file;
         let _ = writeln!(file, "{line}");
         let _ = file.sync_data();

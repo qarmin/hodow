@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("scalar_u16_spec.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("scalar_u16_spec.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("scalar_u16_spec.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 736);
 static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 736, 408);
@@ -51,7 +55,8 @@ pub static TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_FRAG: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_FRAG),
 };
 
-static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2288, 749);
+static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 2288, 749);
 static PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -71,7 +76,8 @@ pub static TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_VERT: T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_VERT),
 };
 
-static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 3037, 708);
+static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 3037, 708);
 static PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

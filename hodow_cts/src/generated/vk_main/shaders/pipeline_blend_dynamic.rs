@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::blend_dynamic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_blend_dynamic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_blend_dynamic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_blend_dynamic.glsl")
+} else {
+    ""
+};
 
 static SPV_DUAL_DISABLE_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 288);
 static SPV_DUAL_DISABLE_1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 288, 88);
@@ -127,4 +131,11 @@ pub static REMAP: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_REMAP),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [&DUAL_DISABLE_1, &DUAL_DISABLE_2, &DUAL_DISABLE_3, &DUAL_DISABLE_8, &DUAL_DISABLE_9, &REMAP];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 6] = [
+    &DUAL_DISABLE_1,
+    &DUAL_DISABLE_2,
+    &DUAL_DISABLE_3,
+    &DUAL_DISABLE_8,
+    &DUAL_DISABLE_9,
+    &REMAP,
+];

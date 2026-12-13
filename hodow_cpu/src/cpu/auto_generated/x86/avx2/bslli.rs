@@ -4,17 +4,24 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[1, 2, 3, 4, 5, 6, 7, 8]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[1, 2, 3, 4, 5, 6, 7, 8]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<0>(create_random__m256i());
@@ -30,8 +37,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128() -> Result<Verdict, String> {
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7])));
-        check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            0, -1, 2, -3, 4, -5, 6, -7,
+        ])));
+        check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<0>(create_random__m256i());
@@ -47,8 +61,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_normal2() -> Result<Verdict, Stri
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800])));
-        check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            100, 200, 300, 400, 500, 600, 700, 800,
+        ])));
+        check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<0>(create_random__m256i());
@@ -64,7 +85,16 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_normal3() -> Result<Verdict, Stri
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN])));
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ])));
         check_array_equality(&result, &[-2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +111,16 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_boundary_min() -> Result<Verdict,
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX])));
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ])));
         check_array_equality(&result, &[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,8 +137,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_boundary_max() -> Result<Verdict,
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            0, 0, 0, 0, 0, 0, 0, 0,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<0>(create_random__m256i());
@@ -115,8 +161,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_boundary_zero() -> Result<Verdict
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1])));
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            -1, -1, -1, -1, -1, -1, -1, -1,
+        ])));
+        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<0>(create_random__m256i());
@@ -132,7 +185,16 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_boundary_allones() -> Result<Verd
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1])));
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+        ])));
         check_array_equality(&result, &[-2147483648, 2147483647, 0, -1, -2147483648, 2147483647, 0, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<0>(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,8 +211,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_boundary_mixed() -> Result<Verdic
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[256, 512, 768, 1024, 1280, 1536, 1792, 2048]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<1>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[256, 512, 768, 1024, 1280, 1536, 1792, 2048]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<1>(create_random__m256i());
@@ -166,8 +235,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_imm_1() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_imm_255_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<255>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<255>(create_random__m256i());
@@ -183,8 +259,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_imm_255() -> Result<Verdict, Stri
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_imm_31_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<31>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<31>(create_random__m256i());
@@ -200,8 +283,15 @@ pub(super) fn test_x86_avx2_mm256_bslli_epi128_imm_31() -> Result<Verdict, Strin
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_bslli_epi128_imm_32_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_bslli_epi128::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_bslli_epi128::<32>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_bslli_epi128::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_bslli_epi128::<32>(create_random__m256i());

@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_basic_mesh_subgroupmemorybarrierbuffer.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_basic_mesh_subgroupmemorybarrierbuffer.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_basic_mesh_subgroupmemorybarrierbuffer.glsl")
 } else {
@@ -26,11 +27,12 @@ pub static SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_MESH),
 };
 
-static PROGRAMS_SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1183),
-}];
+static PROGRAMS_SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1183),
+    }];
 
 pub static SG_BASIC_MESH_SUBGROUPMEMORYBARRIERBUFFER_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/basic/mesh/subgroupmemorybarrierbuffer_requiredsubgroupsize_mesh",

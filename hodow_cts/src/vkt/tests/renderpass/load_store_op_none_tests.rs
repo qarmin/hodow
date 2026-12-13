@@ -104,7 +104,7 @@ struct SubpassParams {
     num_draws: u32,
 }
 
-/// `ExtensionPreference`: both VK_EXT_load_store_op_none and VK_KHR_load_store_op_none are tested, KHR by default and EXT for
+/// `ExtensionPreference`: both `VK_EXT_load_store_op_none` and `VK_KHR_load_store_op_none` are tested, KHR by default and EXT for
 /// some tests. Either way, if one extension is not available, the other is always used.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ExtensionPreference {
@@ -347,7 +347,6 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
     }
 
     /// `clearColorImage` (vktRenderPassTestsUtil): clears `image` and leaves it in `new_layout`, in a submission of its own.
-    #[allow(clippy::too_many_arguments)]
     fn clear_color_image(
         &self,
         image: vk::Image,
@@ -407,7 +406,7 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
     }
 
     /// `clearDepthStencilImage` (vktRenderPassTestsUtil)
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn clear_depth_stencil_image(
         &self,
         image: vk::Image,
@@ -694,10 +693,10 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
 
             // Set final layout to transfer src if it's being verified. Otherwise just use the initial layout as it's known to be
             // supported by the usage flags.
-            let final_layout = if !att.verify_aspects.is_empty() {
-                vk::ImageLayout::TRANSFER_SRC_OPTIMAL
-            } else {
+            let final_layout = if att.verify_aspects.is_empty() {
                 initial_layout
+            } else {
+                vk::ImageLayout::TRANSFER_SRC_OPTIMAL
             };
 
             let sample_count = if att.usage & USAGE_MULTISAMPLE != 0 {
@@ -1207,7 +1206,7 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
                         0,
                         &[descriptor_sets[descriptor_set_idx].get()],
                         &[] as &[u32],
-                    )
+                    );
                 };
                 descriptor_set_idx += 1;
             }
@@ -1220,7 +1219,7 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
     }
 
     /// `createCommandBuffer<RenderpassSubpass>`: records into `cmd` between a render pass begin and end.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_render_pass(
         &self,
         cmd: vk::CommandBuffer,
@@ -1259,7 +1258,7 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
     }
 
     /// `createCommandBuffer` for dynamic rendering. Returns the secondary command buffer, which has to outlive the submission.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_dynamic_rendering(
         &self,
         command_pool: vk::CommandPool,
@@ -1420,7 +1419,7 @@ impl<'a> LoadStoreOpNoneInstance<'a> {
                     device.cmd_begin_rendering(
                         cmd,
                         &make_rendering_info(vk::RenderingFlags::CONTENTS_SECONDARY_COMMAND_BUFFERS),
-                    )
+                    );
                 };
             }
             unsafe { device.cmd_execute_commands(cmd, &[*sec_cmd]) };

@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_x86_isel_lowering_selection_dag_struct_array_clamp_index.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_x86_isel_lowering_selection_dag_struct_array_clamp_index.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_x86_isel_lowering_selection_dag_struct_array_clamp_index.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_X86_ISEL_LOWERING_SELECTION_DAG_STRUCT_ARRAY_CLAMP_INDEX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_X86_ISEL_LOWERING_SELECTION_DAG_STRUCT_ARRAY_CLAMP_INDEX_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 529);
+static SPV_GFZ_COV_X86_ISEL_LOWERING_SELECTION_DAG_STRUCT_ARRAY_CLAMP_INDEX_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_X86_ISEL_LOWERING_SELECTION_DAG_STRUCT_ARRAY_CLAMP_INDEX_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 529);
 static PROGRAMS_GFZ_COV_X86_ISEL_LOWERING_SELECTION_DAG_STRUCT_ARRAY_CLAMP_INDEX: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

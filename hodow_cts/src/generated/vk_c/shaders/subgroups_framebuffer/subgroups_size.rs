@@ -7,23 +7,31 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_size.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_size.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_size.glsl")
+} else {
+    ""
+};
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 276);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 276);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 294),
 }];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=1:none:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=1:none:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 276, 414);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 690, 434);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 276, 414);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 690, 434);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -37,14 +45,17 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZ
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=1:none:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=1:none:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 1124, 473);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 1597, 506);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1124, 473);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1597, 506);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -58,14 +69,17 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=1:none:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=1:none:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 2103, 348);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 2451, 376);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 2103, 348);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2451, 376);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -79,14 +93,17 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=1:none:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=1:none:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2827, 296);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 3123, 133);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 2827, 296);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3123, 133);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -100,27 +117,35 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=1:none:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=1:none:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3256, 276);
-static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 294),
-}];
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3256, 276);
+static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 294),
+    }];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 3532, 414);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 3946, 434);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3532, 414);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3946, 434);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -134,14 +159,19 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZ
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 4380, 473);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 4853, 506);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 4380, 473);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4853, 506);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -155,14 +185,19 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5359, 348);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 5707, 376);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5359, 348);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 5707, 376);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -176,14 +211,19 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6083, 296);
-static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 6379, 133);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6083, 296);
+static SPV_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6379, 133);
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -197,23 +237,30 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
-static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 294),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 294),
+    }];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=1:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/vertex_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=1:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -228,11 +275,14 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZ
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=1:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_eval_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=1:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -247,11 +297,14 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=1:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_control_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=1:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -266,11 +319,14 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=1:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/geometry_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=1:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -285,11 +341,14 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=1:none:plain:0:1",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/fragment_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=1:none:plain:0:1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
@@ -297,11 +356,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX: [
     glsl: glsl_text(GLSL_BLOB, 0, 294),
 }];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/vertex_required_subgroup_size_max",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:max:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/vertex_required_subgroup_size_max",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:max:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MAX),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
@@ -309,11 +369,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN: [
     glsl: glsl_text(GLSL_BLOB, 0, 294),
 }];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/vertex_required_subgroup_size_min",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:min:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/vertex_required_subgroup_size_min",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=vert;inputs=;sc=0:min:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_VERTEX_REQUIRED_SUBGROUP_SIZE_MIN),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -328,11 +389,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_eval_required_subgroup_size_max",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:max:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_eval_required_subgroup_size_max",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:max:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MAX),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -347,11 +409,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_eval_required_subgroup_size_min",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:min:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_eval_required_subgroup_size_min",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tese;inputs=;sc=0:min:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_EVAL_REQUIRED_SUBGROUP_SIZE_MIN),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -366,11 +429,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_control_required_subgroup_size_max",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:max:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MAX),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_control_required_subgroup_size_max",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:max:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MAX),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MIN: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -385,11 +449,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/tess_control_required_subgroup_size_min",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:min:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MIN),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/tess_control_required_subgroup_size_min",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=tesc;inputs=;sc=0:min:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_TESS_CONTROL_REQUIRED_SUBGROUP_SIZE_MIN),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -404,11 +469,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX:
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/geometry_required_subgroup_size_max",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:max:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/geometry_required_subgroup_size_max",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:max:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MAX),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -423,11 +489,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN:
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/geometry_required_subgroup_size_min",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:min:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/geometry_required_subgroup_size_min",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=geom;inputs=;sc=0:min:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_GEOMETRY_REQUIRED_SUBGROUP_SIZE_MIN),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -442,11 +509,12 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX:
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/fragment_required_subgroup_size_max",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:max:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/fragment_required_subgroup_size_max",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:max:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MAX),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -461,8 +529,9 @@ static PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN:
     },
 ];
 
-pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/size_control/framebuffer/fragment_required_subgroup_size_min",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:min:plain:0:0",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN),
-};
+pub static SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/size_control/framebuffer/fragment_required_subgroup_size_min",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;stage=frag;inputs=;sc=0:min:plain:0:0",
+        programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_FRAMEBUFFER_FRAGMENT_REQUIRED_SUBGROUP_SIZE_MIN),
+    };

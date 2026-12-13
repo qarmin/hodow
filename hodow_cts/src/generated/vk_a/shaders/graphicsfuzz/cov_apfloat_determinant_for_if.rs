@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_apfloat_determinant_for_if.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_apfloat_determinant_for_if.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_apfloat_determinant_for_if.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_APFLOAT_DETERMINANT_FOR_IF_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_APFLOAT_DETERMINANT_FOR_IF_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 493);

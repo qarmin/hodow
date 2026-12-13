@@ -44,7 +44,7 @@ pub struct ArraySpec {
 }
 
 impl ArraySpec {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         input_type: InputType,
         output_type: OutputType,
@@ -146,7 +146,7 @@ pub struct MultiVertexArrayTest {
 }
 
 impl MultiVertexArrayTest {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     pub fn new(spec: Spec, name: &str) -> Box<dyn TestCase> {
         Box::new(Self {
             name: name.to_string(),

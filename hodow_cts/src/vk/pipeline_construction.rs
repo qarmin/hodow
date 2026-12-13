@@ -105,7 +105,7 @@ pub fn check_pipeline_construction_requirements(
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if features.shader_object == vk::FALSE {
@@ -122,7 +122,7 @@ pub fn check_pipeline_construction_requirements(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if features.graphics_pipeline_library == vk::FALSE {
@@ -138,7 +138,7 @@ pub fn check_pipeline_construction_requirements(
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
         if properties.graphics_pipeline_library_fast_linking == vk::FALSE {

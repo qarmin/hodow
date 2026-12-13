@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_shape_compute_quad.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_shape_compute_quad.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_shape_compute_quad.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_SHAPE_COMPUTE_QUAD_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 713);
 static PROGRAMS_SG_SHAPE_COMPUTE_QUAD: [ProgramBinary; 1] = [ProgramBinary {

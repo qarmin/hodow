@@ -143,7 +143,7 @@ fn check_results(result: &[u8]) -> bool {
     float_threshold_compare(result, &reference, [threshold; 4])
 }
 
-/// Clears and transitions the image to COLOR_ATTACHMENT_OPTIMAL outside the render pass.
+/// Clears and transitions the image to `COLOR_ATTACHMENT_OPTIMAL` outside the render pass.
 fn clear_and_transition(device: &Device, cmd_buffer: vk::CommandBuffer, image: vk::Image) {
     let color_srr = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
     let pre_clear_barrier = make_image_memory_barrier(
@@ -193,7 +193,7 @@ fn clear_and_transition(device: &Device, cmd_buffer: vk::CommandBuffer, image: v
 }
 
 /// A render pass with one colour attachment that keeps the contents of the image (it was cleared before) and leaves it in
-/// COLOR_ATTACHMENT_OPTIMAL.
+/// `COLOR_ATTACHMENT_OPTIMAL`.
 fn make_load_render_pass(device: &Device) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachments = [vk::AttachmentDescription::builder()
         .format(FORMAT)

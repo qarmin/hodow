@@ -28,17 +28,16 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import zlib
 import shutil
-import struct
 import subprocess
 import sys
 import threading
 import tomllib
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import vk_crates  # noqa: E402
+import vk_crates
 
 CRATE_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_DIR = CRATE_DIR / "shaders" / "manifest"
@@ -54,13 +53,35 @@ def crate_shaders_dir(crate: str) -> Path:
     """Where the shaders of one Vulkan crate go: `src/generated/vk_<crate>/shaders.rs` is the root, its modules are beside it."""
     return GENERATED_BASE / f"vk_{crate}" / "shaders"
 
+
 # A module whose emitted text passes this is cut into `<module>/<group>.rs`, grouped by case name. Git hosts
 # warn above 50 MB and refuse a push above 100 MB, and one manifest
 # (binding_model_shader_access) is on its own bigger than either; the cap has to live
 # in the generator, because nothing else notices the file growing past it.
 PART_SIZE_LIMIT = 4_000_000
 
-STAGE_TO_GLSLANG = {"comp": "comp", "vert": "vert", "frag": "frag", "tesc": "tesc", "tese": "tese", "geom": "geom", "mesh": "mesh", "task": "task", "hlsl_comp": "hlsl", "hlsl_geom": "hlsl", "hlsl_vert": "hlsl", "hlsl_tesc": "hlsl", "hlsl_tese": "hlsl", "hlsl_frag": "hlsl", "rgen": "rgen", "ahit": "rahit", "chit": "rchit", "miss": "rmiss", "isec": "rint", "call": "rcall"}
+STAGE_TO_GLSLANG = {
+    "comp": "comp",
+    "vert": "vert",
+    "frag": "frag",
+    "tesc": "tesc",
+    "tese": "tese",
+    "geom": "geom",
+    "mesh": "mesh",
+    "task": "task",
+    "hlsl_comp": "hlsl",
+    "hlsl_geom": "hlsl",
+    "hlsl_vert": "hlsl",
+    "hlsl_tesc": "hlsl",
+    "hlsl_tese": "hlsl",
+    "hlsl_frag": "hlsl",
+    "rgen": "rgen",
+    "ahit": "rahit",
+    "chit": "rchit",
+    "miss": "rmiss",
+    "isec": "rint",
+    "call": "rcall",
+}
 
 # A program whose `stage` is this is SPIR-V assembly (upstream's `spirvAsmSources`), assembled with spirv-as instead of compiled.
 ASM_STAGE = "asm"
@@ -162,7 +183,9 @@ def assemble_spirv(source: str, where: str, spirv_version: str | None) -> bytes:
         src_path = Path(td) / "shader.spvasm"
         spv_path = Path(td) / "shader.spv"
         src_path.write_text(source, encoding="utf-8")
-        result = subprocess.run([SPIRV_AS, "--target-env", target, str(src_path), "-o", str(spv_path)], capture_output=True, text=True)
+        result = subprocess.run(
+            [SPIRV_AS, "--target-env", target, str(src_path), "-o", str(spv_path)], capture_output=True, text=True
+        )
         if result.returncode != 0:
             raise SystemExit(f"{where}: spirv-as failed\n{result.stdout}\n{result.stderr}")
         data = spv_path.read_bytes()
@@ -233,7 +256,7 @@ def compile_glsl_uncached(glslang: str, source: str, stage: str, where: str, spi
         cmd = [glslang, resource_conf(glslang), "-V", "--target-env", "vulkan1.1"]
         if stage.startswith("hlsl_"):
             # upstream's `hlslSources.add(..)`: HLSL entry point `main`, compiled as the stage the name says
-            cmd += ["-D", "-S", stage[len("hlsl_"):], "-e", "main"]
+            cmd += ["-D", "-S", stage[len("hlsl_") :], "-e", "main"]
         if spirv_version:
             cmd += ["--target-env", spirv_version]
         cmd += [str(src_path), "-o", str(spv_path)]
@@ -455,7 +478,45 @@ GEN_HEADER = [
 NON_SNAKE_ALLOW = "#[allow(non_snake_case)]\n"
 
 
-RUST_KEYWORDS = {"as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "async", "await", "dyn"}
+RUST_KEYWORDS = {
+    "as",
+    "break",
+    "const",
+    "continue",
+    "crate",
+    "else",
+    "enum",
+    "extern",
+    "false",
+    "fn",
+    "for",
+    "if",
+    "impl",
+    "in",
+    "let",
+    "loop",
+    "match",
+    "mod",
+    "move",
+    "mut",
+    "pub",
+    "ref",
+    "return",
+    "self",
+    "static",
+    "struct",
+    "super",
+    "trait",
+    "true",
+    "type",
+    "unsafe",
+    "use",
+    "where",
+    "while",
+    "async",
+    "await",
+    "dyn",
+}
 
 
 def split_case_name(name: str) -> tuple[list[str], int | None]:
@@ -584,7 +645,7 @@ def write_or_check(files: dict[Path, str | bytes], check: bool, scopes: list[tup
         if root_file.exists():
             existing.add(root_file)
     if scopes is not None:
-        existing = {p for p in existing if any(p.parent == d and p.stem == m or d / m in p.parents for d, m in scopes)}
+        existing = {p for p in existing if any((p.parent == d and p.stem == m) or d / m in p.parents for d, m in scopes)}
     stale = sorted(existing - set(files))
 
     if check:
@@ -631,7 +692,7 @@ def main() -> int:
     ap.add_argument(
         "--spirv-as",
         default=shutil.which("spirv-as"),
-        help="path to the spirv-as executable (only needed for programs with stage = \"asm\")",
+        help='path to the spirv-as executable (only needed for programs with stage = "asm")',
     )
     ap.add_argument("--check", action="store_true", help="fail if the generated output would change")
     ap.add_argument(
@@ -640,8 +701,18 @@ def main() -> int:
         metavar="MANIFEST",
         help="regenerate only these manifests (file stem, e.g. api_descriptor_set); the crate roots are left alone, so a new manifest needs a full run",
     )
-    ap.add_argument("--exclude", nargs="+", default=[], metavar="MANIFEST", help="leave these manifests out of the run entirely (file stem)")
-    ap.add_argument("--keep-going", action="store_true", help="compile everything, write nothing, and report every failing shader to tmp/shader_failures.txt")
+    ap.add_argument(
+        "--exclude",
+        nargs="+",
+        default=[],
+        metavar="MANIFEST",
+        help="leave these manifests out of the run entirely (file stem)",
+    )
+    ap.add_argument(
+        "--keep-going",
+        action="store_true",
+        help="compile everything, write nothing, and report every failing shader to tmp/shader_failures.txt",
+    )
     args = ap.parse_args()
     global KEEP_GOING
     KEEP_GOING = args.keep_going
@@ -691,11 +762,14 @@ def main() -> int:
                     key = (src, program["stage"], program.get("spirv_version", default_spv))
                     prescan.append(key)
                     where_of[key] = where
-            except (SystemExit, Exception) as exc:  # noqa: BLE001
+            except (SystemExit, Exception) as exc:
                 if not KEEP_GOING:
                     raise
                 FAILURES.append((where, f"{type(exc).__name__}: {exc}"))
-    print(f"compiling {len(set(prescan))} distinct shaders on {max(1, min(32, (os.cpu_count() or 4) // 2))} threads...", file=sys.stderr)
+    print(
+        f"compiling {len(set(prescan))} distinct shaders on {max(1, min(32, (os.cpu_count() or 4) // 2))} threads...",
+        file=sys.stderr,
+    )
     warm_spirv_cache(args.glslang, prescan, where_of)
     if KEEP_GOING:
         report = CRATE_DIR.parent / "tmp" / "shader_failures.txt"
@@ -761,7 +835,9 @@ def main() -> int:
             rust_type = case["rust_type"]
             params = case.get("params", {})
 
-            used_types.setdefault(crate, set()).update(v["type"] for v in params.values() if v["type"].startswith(("IVec", "Vec", "UVec")))
+            used_types.setdefault(crate, set()).update(
+                v["type"] for v in params.values() if v["type"].startswith(("IVec", "Vec", "UVec"))
+            )
             # Enum params name a type the test module defines; the `use ...::*` the
             # module emits already brings them into scope.
 
@@ -780,7 +856,9 @@ def main() -> int:
 
                 source = substitute(read_template(template_path), subst_env, where)
 
-                words = compile_glsl_cached(args.glslang, source, stage, where, program.get("spirv_version", spirv_version))
+                words = compile_glsl_cached(
+                    args.glslang, source, stage, where, program.get("spirv_version", spirv_version)
+                )
                 total_words += len(words) // 4
                 programs.append((pname, words, source))
 
@@ -811,7 +889,9 @@ def main() -> int:
                 if spv_sym is None:
                     spv_sym = f"SPV_{const}_{sym_suffix}"
                     emitted[words] = spv_sym
-                    out.append(f"static {spv_sym}: &[u32] = spirv_words(SPIRV_BLOB, {blob.add(words)}, {len(words) // 4});")
+                    out.append(
+                        f"static {spv_sym}: &[u32] = spirv_words(SPIRV_BLOB, {blob.add(words)}, {len(words) // 4});"
+                    )
 
                 glsl_offset, glsl_len = text.add(source)
                 program_entries.append(
@@ -912,7 +992,10 @@ def main() -> int:
                 files[part_dir / f"{part_name}.spv"] = part_blob.to_bytes()
                 files[part_dir / f"{part_name}.glsl"] = part_text.to_bytes()
 
-    scopes = [(crate_shaders_dir(vk_crates.crate_of_group(load_manifest(m)["rust_module"].split("/")[0])), m.stem) for m in manifests]
+    scopes = [
+        (crate_shaders_dir(vk_crates.crate_of_group(load_manifest(m)["rust_module"].split("/")[0])), m.stem)
+        for m in manifests
+    ]
     for crate, root in {} if args.only else roots.items():
         types = used_types.get(crate, set())
         imports = f"use crate::tcu::{{{', '.join(sorted(types))}}};" if types else ""

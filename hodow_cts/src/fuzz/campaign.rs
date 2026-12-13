@@ -304,7 +304,6 @@ impl Runner {
                     cases.len(),
                     finding
                         .culprit
-                        .clone()
                         .unwrap_or_else(|| "(past the end of the group)".to_string()),
                     dir.display()
                 )
@@ -643,8 +642,7 @@ impl Runner {
             outcome: outcome
                 .culprit
                 .as_ref()
-                .map(|c| kind_of(c.status))
-                .unwrap_or_else(|| "ok".to_string()),
+                .map_or_else(|| "ok".to_string(), |c| kind_of(c.status)),
             passed: outcome.summary.passed,
             failed: outcome.summary.failed,
             not_supported: outcome.summary.not_supported,
@@ -1019,7 +1017,7 @@ impl Runner {
             // Gated like a crash is, and for the same reason: a merely flaky case would
             // otherwise look order-dependent every time it happened to fail in company.
             let prefix = cases[..=completed].to_vec();
-            let case = od.case.clone();
+            let case = od.case;
             finding.repro = self.reproduce(id, api, &prefix, move |o| {
                 o.results
                     .iter()

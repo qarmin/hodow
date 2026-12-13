@@ -103,7 +103,7 @@ def distinct_keys():
 
 
 def format_list(text, name):
-    m = re.search(r"(?:const vk::VkFormat|const VkFormat) " + name + r"\[\] = \{(.*?)\n\};", text, re.S)
+    m = re.search(r"(?:const vk::VkFormat|const VkFormat) " + name + r"\[\] = \{(.*?)\n\};", text, re.DOTALL)
     return re.findall(r"VK_FORMAT_(\w+)", m.group(1))
 
 
@@ -154,7 +154,14 @@ def main():
 
     color_formats = format_list(text, "colorFormats")
     random_formats = format_list(text, "randomColorFormats")
-    depth_formats = ["D16_UNORM", "X8_D24_UNORM_PACK32", "D32_SFLOAT", "D16_UNORM_S8_UINT", "D24_UNORM_S8_UINT", "D32_SFLOAT_S8_UINT"]
+    depth_formats = [
+        "D16_UNORM",
+        "X8_D24_UNORM_PACK32",
+        "D32_SFLOAT",
+        "D16_UNORM_S8_UINT",
+        "D24_UNORM_S8_UINT",
+        "D32_SFLOAT_S8_UINT",
+    ]
 
     def vk_name(n):
         return re.sub(r"(\d)x(\d)", r"\1X\2", n)

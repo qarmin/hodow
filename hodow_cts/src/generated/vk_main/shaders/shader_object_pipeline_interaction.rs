@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::shader_object::pipeline_interaction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_object_pipeline_interaction.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_object_pipeline_interaction.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_object_pipeline_interaction.glsl")
+} else {
+    ""
+};
 
 static SPV_PIPELINE_INTERACTION_VERT1: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_PIPELINE_INTERACTION_VERT2: &[u32] = spirv_words(SPIRV_BLOB, 280, 280);

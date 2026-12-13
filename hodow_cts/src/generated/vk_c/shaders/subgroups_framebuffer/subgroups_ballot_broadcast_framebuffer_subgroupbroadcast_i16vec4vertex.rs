@@ -6,22 +6,26 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_i16vec4vertex.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_i16vec4vertex.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_i16vec4vertex.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 3981);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 3981);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 5761),
 }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_i16vec4vertex",
-    spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_i16vec4vertex",
+        spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_I16VEC4VERTEX),
+    };

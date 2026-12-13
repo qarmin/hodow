@@ -1,14 +1,14 @@
-#[cfg(target_arch = "arm")]
-use std::arch::arm::*;
 #[cfg(target_arch = "aarch64")]
 use std::arch::aarch64::*;
+#[cfg(target_arch = "arm")]
+use std::arch::arm::*;
 
+#[allow(unused_imports)]
+use crate::cpu::Verdict;
 #[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_arm_shared_crc_crc32ch() -> Result<Verdict, String> {
     unsafe {

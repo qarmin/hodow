@@ -7,7 +7,7 @@ A pure text module: no glslang and no cargo.
 """
 
 import struct
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass
 
 # VkDescriptorType values, plus upstream's phony VERTEX_ATTRIBUTE_FETCH
 UBO, SSBO, UBO_DYN, SSBO_DYN, UTB, STB, SIMG, CIS, VAF = 6, 7, 8, 9, 4, 5, 3, 1, 999
@@ -18,16 +18,68 @@ NULL_LEN = -1
 LV_NONE, LV_F32, LV_I32, LV_U32, LV_F16 = 0, 1, 2, 3, 4
 
 FORMATS = [
-    ("R32_SINT", "r32i"), ("R32_UINT", "r32ui"), ("R32_SFLOAT", "r32f"), ("R32G32_SINT", "rg32i"), ("R32G32_UINT", "rg32ui"), ("R32G32_SFLOAT", "rg32f"),
-    ("R32G32B32A32_SINT", "rgba32i"), ("R32G32B32A32_UINT", "rgba32ui"), ("R32G32B32A32_SFLOAT", "rgba32f"), ("R64_SINT", "r64i"), ("R64_UINT", "r64ui"),
+    ("R32_SINT", "r32i"),
+    ("R32_UINT", "r32ui"),
+    ("R32_SFLOAT", "r32f"),
+    ("R32G32_SINT", "rg32i"),
+    ("R32G32_UINT", "rg32ui"),
+    ("R32G32_SFLOAT", "rg32f"),
+    ("R32G32B32A32_SINT", "rgba32i"),
+    ("R32G32B32A32_UINT", "rgba32ui"),
+    ("R32G32B32A32_SFLOAT", "rgba32f"),
+    ("R64_SINT", "r64i"),
+    ("R64_UINT", "r64ui"),
 ]
-FULL_DESC = [(UBO, "uniform_buffer"), (SSBO, "storage_buffer"), (UBO_DYN, "uniform_buffer_dynamic"), (SSBO_DYN, "storage_buffer_dynamic"),
-             (UTB, "uniform_texel_buffer"), (STB, "storage_texel_buffer"), (SIMG, "storage_image"), (CIS, "sampled_image"), (VAF, "vertex_attribute_fetch")]
+FULL_DESC = [
+    (UBO, "uniform_buffer"),
+    (SSBO, "storage_buffer"),
+    (UBO_DYN, "uniform_buffer_dynamic"),
+    (SSBO_DYN, "storage_buffer_dynamic"),
+    (UTB, "uniform_texel_buffer"),
+    (STB, "storage_texel_buffer"),
+    (SIMG, "storage_image"),
+    (CIS, "sampled_image"),
+    (VAF, "vertex_attribute_fetch"),
+]
 IMG_DESC = [(SIMG, "storage_image"), (CIS, "sampled_image")]
-LEN32 = [(NULL_LEN, "null_descriptor"), (0, "img"), (4, "len_4"), (8, "len_8"), (12, "len_12"), (16, "len_16"), (20, "len_20"), (31, "len_31"), (32, "len_32"),
-         (33, "len_33"), (35, "len_35"), (36, "len_36"), (39, "len_39"), (40, "len_41"), (252, "len_252"), (256, "len_256"), (260, "len_260")]
-LEN64 = [(NULL_LEN, "null_descriptor"), (0, "img"), (8, "len_8"), (16, "len_16"), (24, "len_24"), (32, "len_32"), (40, "len_40"), (62, "len_62"), (64, "len_64"),
-         (66, "len_66"), (70, "len_70"), (72, "len_72"), (78, "len_78"), (80, "len_80"), (504, "len_504"), (512, "len_512"), (520, "len_520")]
+LEN32 = [
+    (NULL_LEN, "null_descriptor"),
+    (0, "img"),
+    (4, "len_4"),
+    (8, "len_8"),
+    (12, "len_12"),
+    (16, "len_16"),
+    (20, "len_20"),
+    (31, "len_31"),
+    (32, "len_32"),
+    (33, "len_33"),
+    (35, "len_35"),
+    (36, "len_36"),
+    (39, "len_39"),
+    (40, "len_41"),
+    (252, "len_252"),
+    (256, "len_256"),
+    (260, "len_260"),
+]
+LEN64 = [
+    (NULL_LEN, "null_descriptor"),
+    (0, "img"),
+    (8, "len_8"),
+    (16, "len_16"),
+    (24, "len_24"),
+    (32, "len_32"),
+    (40, "len_40"),
+    (62, "len_62"),
+    (64, "len_64"),
+    (66, "len_66"),
+    (70, "len_70"),
+    (72, "len_72"),
+    (78, "len_78"),
+    (80, "len_80"),
+    (504, "len_504"),
+    (512, "len_512"),
+    (520, "len_520"),
+]
 IMG_LEN = [(0, "img")]
 VIEWS = [V1D, V2D, V3D, VCUBE, V1DA, V2DA, VCUBEA]
 SAMPLES = [(1, "samples_1"), (4, "samples_4")]
@@ -110,7 +162,11 @@ def enumerate_cases(robustness2, pipeline_robustness, uses_64bit_indexing):
     for push, push_name in PUSHES:
         for temp, temp_name in TEMPS:
             for fmt, fmt_name in FORMATS:
-                if (pipeline_robustness or uses_64bit_indexing) and fmt not in ("R32_UINT", "R32G32B32A32_SFLOAT", "R64_SINT"):
+                if (pipeline_robustness or uses_64bit_indexing) and fmt not in (
+                    "R32_UINT",
+                    "R32G32B32A32_SFLOAT",
+                    "R64_SINT",
+                ):
                     continue
                 fmt_size = pixel_size(fmt)
                 for unroll, unroll_name in UNROLLS:
@@ -152,7 +208,11 @@ def enumerate_cases(robustness2, pipeline_robustness, uses_64bit_indexing):
                                         if desc in (STB, UTB) and ln != NULL_LEN and (ln % fmt_size) != 0:
                                             continue
                                         lnu = ln & 0xFFFFFFFF
-                                        if (pipeline_robustness or uses_64bit_indexing) and robustness2 and (lnu == 0 or (lnu & (lnu - 1)) != 0):
+                                        if (
+                                            (pipeline_robustness or uses_64bit_indexing)
+                                            and robustness2
+                                            and (lnu == 0 or (lnu & (lnu - 1)) != 0)
+                                        ):
                                             continue
                                         if vol and not supports_stores(desc):
                                             continue
@@ -186,12 +246,44 @@ def enumerate_cases(robustness2, pipeline_robustness, uses_64bit_indexing):
                                                             prcases += [PR_FAST_GPL, PR_OPT_GPL]
                                                     for prc in prcases:
                                                         for queue, queue_name in QUEUES:
-                                                            if stage not in (STAGE_COMPUTE, STAGE_RAYGEN) and queue == 1:
+                                                            if (
+                                                                stage not in (STAGE_COMPUTE, STAGE_RAYGEN)
+                                                                and queue == 1
+                                                            ):
                                                                 continue
-                                                            c = Case(fmt, stage, desc, view, samp, ln, bool(unroll), bool(vol), ln == NULL_LEN, bool(temp), bool(fq),
-                                                                     bool(push), robustness2, prc, tuple(image_dim), ro == 1, uses_64bit_indexing, bool(queue))
-                                                            name = stage_name + GPL_SUFFIX[prc] + ("_compute" if queue else "")
-                                                            path = [push_name, temp_name, fmt_name, unroll_name, vol_name, desc_name]
+                                                            c = Case(
+                                                                fmt,
+                                                                stage,
+                                                                desc,
+                                                                view,
+                                                                samp,
+                                                                ln,
+                                                                bool(unroll),
+                                                                bool(vol),
+                                                                ln == NULL_LEN,
+                                                                bool(temp),
+                                                                bool(fq),
+                                                                bool(push),
+                                                                robustness2,
+                                                                prc,
+                                                                tuple(image_dim),
+                                                                ro == 1,
+                                                                uses_64bit_indexing,
+                                                                bool(queue),
+                                                            )
+                                                            name = (
+                                                                stage_name
+                                                                + GPL_SUFFIX[prc]
+                                                                + ("_compute" if queue else "")
+                                                            )
+                                                            path = [
+                                                                push_name,
+                                                                temp_name,
+                                                                fmt_name,
+                                                                unroll_name,
+                                                                vol_name,
+                                                                desc_name,
+                                                            ]
                                                             if desc in (SSBO, SSBO_DYN):
                                                                 path.append(ro_name)
                                                             path += [fq_name, len_name, samp_name, view, name]
@@ -225,9 +317,31 @@ def enumerate_long_vector(pipeline_robustness):
                             element_bytes = comps * lv_scalar_size(scalar)
                             if element_bytes == 0 or ln < element_bytes:
                                 continue
-                            c = Case("R32_UINT", STAGE_COMPUTE, desc, V1D, 1, ln, unroll, False, False, False, False, False, True,
-                                     PR_MONO if pipeline_robustness else PR_DISABLED, (1, 1, 1), ro, False, False, comps, scalar)
-                            out.append(([scalar_name, comps_name, desc_name, len_name, "comp", unroll_name, ro_name], c))
+                            c = Case(
+                                "R32_UINT",
+                                STAGE_COMPUTE,
+                                desc,
+                                V1D,
+                                1,
+                                ln,
+                                unroll,
+                                False,
+                                False,
+                                False,
+                                False,
+                                False,
+                                True,
+                                PR_MONO if pipeline_robustness else PR_DISABLED,
+                                (1, 1, 1),
+                                ro,
+                                False,
+                                False,
+                                comps,
+                                scalar,
+                            )
+                            out.append(
+                                ([scalar_name, comps_name, desc_name, len_name, "comp", unroll_name, ro_name], c)
+                            )
     return out
 
 
@@ -300,9 +414,8 @@ def generate_ref_data(c):
         if is_r64(c.fmt):
             if (i + 1) * 8 <= size:
                 struct.pack_into("<Q", data, i * 8, 2 * i + 3)
-        else:
-            if (i + 1) * 4 <= size:
-                struct.pack_into("<I", data, i * 4, 2 * i + 3)
+        elif (i + 1) * 4 <= size:
+            struct.pack_into("<I", data, i * 4, 2 * i + 3)
     return data
 
 
@@ -426,8 +539,10 @@ def init_long_vector_programs(c, ref):
     vec_glsl = f"vector<{scalar_glsl}, {n}>"
     store_sentinel = 7777
 
-    s = ("#version 460 core\n#extension GL_EXT_long_vector : enable\n#extension GL_EXT_scalar_block_layout : enable\n"
-         "#extension GL_EXT_control_flow_attributes : enable\n#extension GL_EXT_nonuniform_qualifier : enable\n")
+    s = (
+        "#version 460 core\n#extension GL_EXT_long_vector : enable\n#extension GL_EXT_scalar_block_layout : enable\n"
+        "#extension GL_EXT_control_flow_attributes : enable\n#extension GL_EXT_nonuniform_qualifier : enable\n"
+    )
     if c.lv_scalar == LV_F16:
         s += "#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable\n#extension GL_EXT_shader_16bit_storage : enable\n"
     s += "layout(r32ui, set = 0, binding = 0) uniform uimage2D image0_0;\n"
@@ -456,15 +571,21 @@ def init_long_vector_programs(c, ref):
     s += f"void main()\n{{\n    uint accum = 0u;\n    {vec_glsl} v;\n    {scalar_glsl} expected;\n"
     unroll_attr = "unroll" if c.unroll else "dont_unroll"
     src_name = "ubo0_1" if is_ubo else "ssbo0_1"
-    s += (f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool inb = (c >= 0 && c < INBOUND);\n        v = {src_name}.val[c];\n"
-          "        [[unroll]] for (int i = 0; i < N; ++i) {\n            if (inb) {\n                expected = refData[c * N + i];\n            } else {\n"
-          f"                expected = {scalar_glsl}(0);\n            }}\n            if (v[i] != expected) accum += 1u;\n        }}\n    }}\n")
+    s += (
+        f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool inb = (c >= 0 && c < INBOUND);\n        v = {src_name}.val[c];\n"
+        "        [[unroll]] for (int i = 0; i < N; ++i) {\n            if (inb) {\n                expected = refData[c * N + i];\n            } else {\n"
+        f"                expected = {scalar_glsl}(0);\n            }}\n            if (v[i] != expected) accum += 1u;\n        }}\n    }}\n"
+    )
     if emit_store:
-        s += (f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool oob = (c < 0 || c >= INBOUND);\n        if (oob) {{\n"
-              f"            ssbo0_1.val[c] = {vec_glsl}(STORE_VAL);\n        }}\n    }}\n    memoryBarrierBuffer();\n")
-        s += (f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool inb = (c >= 0 && c < INBOUND);\n        v = ssbo0_1.val[c];\n"
-              "        [[unroll]] for (int i = 0; i < N; ++i) {\n            if (inb) {\n                expected = refData[c * N + i];\n            } else {\n"
-              f"                expected = {scalar_glsl}(0);\n            }}\n            if (v[i] != expected) accum += 1u;\n        }}\n    }}\n")
+        s += (
+            f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool oob = (c < 0 || c >= INBOUND);\n        if (oob) {{\n"
+            f"            ssbo0_1.val[c] = {vec_glsl}(STORE_VAL);\n        }}\n    }}\n    memoryBarrierBuffer();\n"
+        )
+        s += (
+            f"    [[{unroll_attr}]]\n    for (int c = LOOP_LOW; c <= LOOP_HIGH; ++c) {{\n        bool inb = (c >= 0 && c < INBOUND);\n        v = ssbo0_1.val[c];\n"
+            "        [[unroll]] for (int i = 0; i < N; ++i) {\n            if (inb) {\n                expected = refData[c * N + i];\n            } else {\n"
+            f"                expected = {scalar_glsl}(0);\n            }}\n            if (v[i] != expected) accum += 1u;\n        }}\n    }}\n"
+        )
     s += "    uvec4 color = (accum != 0u) ? uvec4(0, 0, 0, 1) : uvec4(1, 0, 0, 1);\n"
     s += "    imageStore(image0_0, ivec2(gl_GlobalInvocationID.xy), color);\n}\n"
     marker = "void main()\n"
@@ -474,7 +595,7 @@ def init_long_vector_programs(c, ref):
 
 
 def init_programs(c):
-    """`initPrograms`: {program name: (glsl stage, source, spirv version or None, scalar block layout)}; """
+    """`initPrograms`: {program name: (glsl stage, source, spirv version or None, scalar block layout)};"""
     ref = generate_ref_data(c)
     if c.is_long_vector:
         return init_long_vector_programs(c, ref)
@@ -488,7 +609,11 @@ def init_programs(c):
     r64 = "64" if is_r64(fmt) else ""
     i64_type = "64_t" if is_r64(fmt) else ""
     vec_type = "vec4" if is_float(fmt) else (f"i{r64}vec4" if is_signed(fmt) else f"u{r64}vec4")
-    q_level_type = "float" if vec_type == "vec4" else (("int" + i64_type) if vec_type in ("ivec4", "i64vec4") else ("uint" + i64_type))
+    q_level_type = (
+        "float"
+        if vec_type == "vec4"
+        else (("int" + i64_type) if vec_type in ("ivec4", "i64vec4") else ("uint" + i64_type))
+    )
 
     decls = "uvec4 abs(uvec4 x) { return x; }\n"
     if is_r64(fmt):
@@ -549,8 +674,17 @@ def init_programs(c):
 
     view = c.view
     num_coords, num_norm, layered = {
-        V1D: (1, 1, False), V1DA: (2, 1, True), V2D: (2, 2, False), V2DA: (3, 2, True), V3D: (3, 3, False), VCUBE: (3, 3, False), VCUBEA: (4, 3, True)}[view]
-    image_dim = {V1D: "1D", V1DA: "1DArray", V2D: "2D", V2DA: "2DArray", V3D: "3D", VCUBE: "Cube", VCUBEA: "CubeArray"}[view]
+        V1D: (1, 1, False),
+        V1DA: (2, 1, True),
+        V2D: (2, 2, False),
+        V2DA: (3, 2, True),
+        V3D: (3, 3, False),
+        VCUBE: (3, 3, False),
+        VCUBEA: (4, 3, True),
+    }[view]
+    image_dim = {V1D: "1D", V1DA: "1DArray", V2D: "2D", V2DA: "2DArray", V3D: "3D", VCUBE: "Cube", VCUBEA: "CubeArray"}[
+        view
+    ]
     if c.samples > 1:
         image_dim = "2DMS" if view == V2D else "2DMSArray"
         num_coords += 1
@@ -569,9 +703,17 @@ def init_programs(c):
     checks = "  int inboundcoords, clampedLayer;\n"
     checks += f"  {vec_type} expectedIB2;\n"
     if c.unroll:
-        checks += "  [[unroll]] for (int c = 0; c <= 10; ++c) {\n" if declared_size else "  [[unroll]] for (int c = -10; c <= 10; ++c) {\n"
+        checks += (
+            "  [[unroll]] for (int c = 0; c <= 10; ++c) {\n"
+            if declared_size
+            else "  [[unroll]] for (int c = -10; c <= 10; ++c) {\n"
+        )
     else:
-        checks += "  [[dont_unroll]] for (int c = 1023; c >= 0; --c) {\n" if declared_size else "  [[dont_unroll]] for (int c = 1050; c >= -1050; --c) {\n"
+        checks += (
+            "  [[dont_unroll]] for (int c = 1023; c >= 0; --c) {\n"
+            if declared_size
+            else "  [[dont_unroll]] for (int c = 1050; c >= -1050; --c) {\n"
+        )
 
     if c.desc == VAF:
         checks += f"    int idx = smod(gl_VertexIndex * {num_components}, {ref_n});\n"
@@ -615,9 +757,7 @@ def init_programs(c):
     if d in (UBO_DYN, UBO, SSBO_DYN, SSBO):
         expected_oob, defaultw = "zzzz", "0"
     else:
-        if num_components == 1:
-            expected_oob = "zzzo"
-        elif num_components == 2:
+        if num_components == 1 or num_components == 2:
             expected_oob = "zzzo"
         else:
             expected_oob = "zzzz"
@@ -668,8 +808,10 @@ def init_programs(c):
 
         if d == VAF:
             if is_r64(fmt):
-                checks += ("    temp.x = attr;\n    temp.y = 0l;\n    temp.z = 0l;\n    temp.w = 0l;\n"
-                           "    if (gl_VertexIndex >= 0 && gl_VertexIndex < inboundcoords) temp.x -= expectedIB.x; else temp -= zzzz;\n")
+                checks += (
+                    "    temp.x = attr;\n    temp.y = 0l;\n    temp.z = 0l;\n    temp.w = 0l;\n"
+                    "    if (gl_VertexIndex >= 0 && gl_VertexIndex < inboundcoords) temp.x -= expectedIB.x; else temp -= zzzz;\n"
+                )
             else:
                 checks += f"    temp = {gen_fetch(c, num_components, vec_type, coord, '0')};\n"
                 checks += f"    if (gl_VertexIndex >= 0 && gl_VertexIndex < inboundcoords) temp -= expectedIB; else temp -= {expected_oob};\n"
@@ -744,16 +886,31 @@ def init_programs(c):
                 else:
                     normexpected += f"        temp = {vec_type}((temp == zzzz || temp == zzzo) ? 0 : 1);\n"
             checks += f"    temp = texture(texture0_1, {coord_norm});\n" + normexpected + "    accum += abs(temp);\n"
-            checks += f"    temp = textureLod(texture0_1, {coord_norm}, 0.0f);\n" + normexpected + "    accum += abs(temp);\n"
-            checks += (f"    temp = textureGrad(texture0_1, {coord_norm}, {gen_coord('1.0', num_norm, c.samples, i)}, {gen_coord('1.0', num_norm, c.samples, i)});\n"
-                       + normexpected + "    accum += abs(temp);\n")
+            checks += (
+                f"    temp = textureLod(texture0_1, {coord_norm}, 0.0f);\n" + normexpected + "    accum += abs(temp);\n"
+            )
+            checks += (
+                f"    temp = textureGrad(texture0_1, {coord_norm}, {gen_coord('1.0', num_norm, c.samples, i)}, {gen_coord('1.0', num_norm, c.samples, i)});\n"
+                + normexpected
+                + "    accum += abs(temp);\n"
+            )
         if c.null_descriptor:
-            sizeswiz = {V1D: ".xxxx", V1DA: ".xyxx", V2D: ".xyxx", V2DA: ".xyzx", V3D: ".xyzx", VCUBE: ".xyxx", VCUBEA: ".xyzx"}[view]
+            sizeswiz = {
+                V1D: ".xxxx",
+                V1DA: ".xyxx",
+                V2D: ".xyxx",
+                V2DA: ".xyzx",
+                V3D: ".xyzx",
+                VCUBE: ".xyxx",
+                VCUBEA: ".xyzx",
+            }[view]
             if d == CIS:
                 if c.samples == 1:
                     checks += f"    temp = textureSize(texture0_1, 0){sizeswiz};\n    accum += abs(temp);\n"
                     checks += f"    temp = textureSize(texture0_1, {-i}){sizeswiz};\n    accum += abs(temp);\n"
-                    checks += f"    temp = textureSize(texture0_1, {2147483647 - i}){sizeswiz};\n    accum += abs(temp);\n"
+                    checks += (
+                        f"    temp = textureSize(texture0_1, {2147483647 - i}){sizeswiz};\n    accum += abs(temp);\n"
+                    )
                 else:
                     checks += f"    temp = textureSize(texture0_1){sizeswiz};\n    accum += abs(temp);\n"
                     checks += "    temp = textureSamples(texture0_1).xxxx;\n    accum += abs(temp);\n"
@@ -787,34 +944,63 @@ def init_programs(c):
     if c.stage == STAGE_RAYGEN:
         support += "#extension GL_EXT_ray_tracing : require\n"
 
-    code = (f"  {vec_type} accum = {vec_type}(0);\n  {vec_type} temp;\n  {q_level_type} temp_ql;\n" + checks +
-            f"  {vec_type} color = (accum != {vec_type}(0)) ? {vec_type}(0,0,0,0) : {vec_type}(1,0,0,1);\n")
+    code = (
+        f"  {vec_type} accum = {vec_type}(0);\n  {vec_type} temp;\n  {q_level_type} temp_ql;\n"
+        + checks
+        + f"  {vec_type} color = (accum != {vec_type}(0)) ? {vec_type}(0,0,0,0) : {vec_type}(1,0,0,1);\n"
+    )
 
     progs = {}
     spv_default = "spirv1.3" if is64 else None
     if c.stage == STAGE_COMPUTE:
-        css = support + decls + "layout(local_size_x = 1, local_size_y = 1) in;\nvoid main()\n{\n" + code + "  imageStore(image0_0, ivec2(gl_GlobalInvocationID.xy), color);\n}\n"
+        css = (
+            support
+            + decls
+            + "layout(local_size_x = 1, local_size_y = 1) in;\nvoid main()\n{\n"
+            + code
+            + "  imageStore(image0_0, ivec2(gl_GlobalInvocationID.xy), color);\n}\n"
+        )
         progs["test"] = ("comp", css, spv_default, needs_scalar)
     elif c.stage == STAGE_RAYGEN:
-        rss = support + decls + "void main()\n{\n" + code + "  imageStore(image0_0, ivec2(gl_LaunchIDEXT.xy), color);\n}\n"
+        rss = (
+            support
+            + decls
+            + "void main()\n{\n"
+            + code
+            + "  imageStore(image0_0, ivec2(gl_LaunchIDEXT.xy), color);\n}\n"
+        )
         progs["test"] = ("rgen", rss, "spirv1.4", needs_scalar)
     elif c.stage == STAGE_VERTEX:
-        vss = (support + decls + "void main()\n{\n" + code + f"  imageStore(image0_0, ivec2(gl_VertexIndex % {DIM}, gl_VertexIndex / {DIM}), color);\n"
-               "  gl_PointSize = 1.0f;\n  gl_Position = vec4(0.0f, 0.0f, 0.0f, 1.0f);\n}\n")
+        vss = (
+            support
+            + decls
+            + "void main()\n{\n"
+            + code
+            + f"  imageStore(image0_0, ivec2(gl_VertexIndex % {DIM}, gl_VertexIndex / {DIM}), color);\n"
+            "  gl_PointSize = 1.0f;\n  gl_Position = vec4(0.0f, 0.0f, 0.0f, 1.0f);\n}\n"
+        )
         progs["test"] = ("vert", vss, None, needs_scalar)
     elif c.stage == STAGE_FRAGMENT:
-        vss = ("#version 450 core\nvoid main()\n{\n  gl_Position = vec4( 2.0*float(gl_VertexIndex&2) - 1.0, 4.0*(gl_VertexIndex&1)-1.0, 1.0 - 2.0 * float(gl_VertexIndex&1), 1);\n}\n")
+        vss = "#version 450 core\nvoid main()\n{\n  gl_Position = vec4( 2.0*float(gl_VertexIndex&2) - 1.0, 4.0*(gl_VertexIndex&1)-1.0, 1.0 - 2.0 * float(gl_VertexIndex&1), 1);\n}\n"
         progs["vert"] = ("vert", vss, None, needs_scalar)
-        fss = support + decls + "void main()\n{\n" + code + "  imageStore(image0_0, ivec2(gl_FragCoord.x, gl_FragCoord.y), color);\n}\n"
+        fss = (
+            support
+            + decls
+            + "void main()\n{\n"
+            + code
+            + "  imageStore(image0_0, ivec2(gl_FragCoord.x, gl_FragCoord.y), color);\n}\n"
+        )
         progs["test"] = ("frag", fss, None, needs_scalar)
 
     if c.samples > 1 and is64:
         ivec_coords = "ivec2(gx, gy)" if view == V2D else "ivec3(gx, gy, gz)"
-        fill = ("#version 450\n" + support_r64 + "\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\n"
-                f"layout ({image_qualifier(c.fmt)}, binding=0) volatile uniform {'i' if is_signed(c.fmt) else 'u'}64image{image_dim} u_resultImage;\n\n"
-                "layout(std430, binding = 1) buffer inputBuffer\n{\n  int64_t data[];\n} inBuffer;\n\nvoid main(void)\n{\n"
-                "  int gx = int(gl_GlobalInvocationID.x);\n  int gy = int(gl_GlobalInvocationID.y);\n  int gz = int(gl_GlobalInvocationID.z);\n"
-                "  uint index = gx + (gy * gl_NumWorkGroups.x) + (gz *gl_NumWorkGroups.x * gl_NumWorkGroups.y);\n")
+        fill = (
+            "#version 450\n" + support_r64 + "\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\n"
+            f"layout ({image_qualifier(c.fmt)}, binding=0) volatile uniform {'i' if is_signed(c.fmt) else 'u'}64image{image_dim} u_resultImage;\n\n"
+            "layout(std430, binding = 1) buffer inputBuffer\n{\n  int64_t data[];\n} inBuffer;\n\nvoid main(void)\n{\n"
+            "  int gx = int(gl_GlobalInvocationID.x);\n  int gy = int(gl_GlobalInvocationID.y);\n  int gz = int(gl_GlobalInvocationID.z);\n"
+            "  uint index = gx + (gy * gl_NumWorkGroups.x) + (gz *gl_NumWorkGroups.x * gl_NumWorkGroups.y);\n"
+        )
         for ndx in range(c.samples):
             fill += f"  imageStore(u_resultImage, {ivec_coords}, {ndx}, i64vec4(inBuffer.data[index]));\n"
         fill += "}\n"
@@ -822,7 +1008,17 @@ def init_programs(c):
     return progs
 
 
-DESC_KEY = {UBO: "ubo", SSBO: "ssbo", UBO_DYN: "ubod", SSBO_DYN: "ssbod", UTB: "utb", STB: "stb", SIMG: "simg", CIS: "cis", VAF: "vaf"}
+DESC_KEY = {
+    UBO: "ubo",
+    SSBO: "ssbo",
+    UBO_DYN: "ubod",
+    SSBO_DYN: "ssbod",
+    UTB: "utb",
+    STB: "stb",
+    SIMG: "simg",
+    CIS: "cis",
+    VAF: "vaf",
+}
 FORMAT_KEY = {full: short for full, short in FORMATS}
 STAGE_KEY = {STAGE_COMPUTE: "comp", STAGE_VERTEX: "vert", STAGE_FRAGMENT: "frag", STAGE_RAYGEN: "rgen"}
 LV_KEY = {LV_F32: "f32", LV_I32: "i32", LV_U32: "u32", LV_F16: "f16"}
@@ -833,5 +1029,7 @@ def shader_key(c):
     if c.is_long_vector:
         return f"lv.{LV_KEY[c.lv_scalar]}.w{c.lv_components}.{DESC_KEY[c.desc]}.l{c.buffer_len}.u{int(c.unroll)}.o{int(c.read_only)}"
     ln = "null" if c.null_descriptor else str(c.buffer_len)
-    return (f"{FORMAT_KEY[c.fmt]}.{STAGE_KEY[c.stage]}.{DESC_KEY[c.desc]}.{c.view}.s{c.samples}.l{ln}.u{int(c.unroll)}v{int(c.vol)}f{int(c.format_qualifier)}"
-            f"r{int(c.test_robustness2)}o{int(c.read_only)}")
+    return (
+        f"{FORMAT_KEY[c.fmt]}.{STAGE_KEY[c.stage]}.{DESC_KEY[c.desc]}.{c.view}.s{c.samples}.l{ln}.u{int(c.unroll)}v{int(c.vol)}f{int(c.format_qualifier)}"
+        f"r{int(c.test_robustness2)}o{int(c.read_only)}"
+    )

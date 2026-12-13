@@ -51,7 +51,7 @@ fn eds3_rasterization_samples_supported(context: &Context<'_>) -> Result<(), Tes
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if eds3_features.extended_dynamic_state3_rasterization_samples == vk::FALSE {
         return Err(TestError::NotSupported(
@@ -452,7 +452,7 @@ fn dynamic_sample_shading_test(context: &Context<'_>, params: DssParams) -> Test
                 vertices.as_ptr(),
                 vb_alloc.get_host_ptr().cast::<VertexData>(),
                 vertices.len(),
-            )
+            );
         };
         flush_alloc(device, vb_alloc)?;
     }

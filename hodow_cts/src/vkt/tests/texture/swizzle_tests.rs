@@ -16,7 +16,12 @@ use vulkanalia::vk::InstanceV1_1;
 use super::test_util::{
     Program, QUAD_POSITIONS, RenderRequest, SamplerParams, ShaderParameters, TexKind, render_quad_2d,
 };
-use crate::generated::shaders::texture_swizzle::*;
+use crate::generated::shaders::texture_swizzle::{
+    TSW_2D_FLOAT_BIAS_NONE, TSW_2D_FLOAT_BIAS_XX, TSW_2D_FLOAT_BIAS_YX, TSW_2D_FLOAT_BIAS_YY, TSW_2D_FLOAT_NONE,
+    TSW_2D_FLOAT_XX, TSW_2D_FLOAT_YX, TSW_2D_FLOAT_YY, TSW_2D_INT_BIAS_NONE, TSW_2D_INT_BIAS_XX, TSW_2D_INT_BIAS_YX,
+    TSW_2D_INT_BIAS_YY, TSW_2D_INT_NONE, TSW_2D_INT_XX, TSW_2D_INT_YX, TSW_2D_INT_YY, TSW_2D_UINT_NONE, TSW_2D_UINT_XX,
+    TSW_2D_UINT_YX, TSW_2D_UINT_YY,
+};
 use crate::glu::texture_test_util::{
     LodMode, ReferenceParams, SamplerType, TextureType, compute_quad_tex_coord_2d, get_sampler_type,
 };
@@ -337,7 +342,7 @@ impl TestCase for SwizzleCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if maintenance5.depth_stencil_swizzle_one_support == vk::FALSE {
                 return Err(TestError::NotSupported(

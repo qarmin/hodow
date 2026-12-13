@@ -71,7 +71,7 @@ pub(super) enum Bound {
         reported: u32,
         limit: u32,
     },
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     MaxU32 {
         reported: u32,
         limit: u32,
@@ -184,7 +184,7 @@ pub(super) fn get_vulkan11_properties(context: &Context<'_>) -> vk::PhysicalDevi
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     properties
 }
@@ -195,7 +195,7 @@ pub(super) fn get_vulkan12_properties(context: &Context<'_>) -> vk::PhysicalDevi
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     properties
 }
@@ -206,7 +206,7 @@ pub(super) fn get_vulkan12_features(context: &Context<'_>) -> vk::PhysicalDevice
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     features
 }
@@ -218,7 +218,7 @@ fn validate_limits_khr_maintenance4(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
 
     validate_all(&[item(
@@ -239,7 +239,7 @@ fn validate_limits_max_inline_uniform_total_size(context: &Context<'_>) -> TestO
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
 
     validate_all(&[item(
@@ -264,7 +264,7 @@ fn validate_limits14(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     let limits = properties2.properties.limits;
 
@@ -499,7 +499,7 @@ fn validate_subgroup_features(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if partitioned.shader_subgroup_partitioned != vk::FALSE

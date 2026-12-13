@@ -110,7 +110,7 @@ impl TestStatus {
 /// upstream exception handler in `tcuTestSessionExecutor.cpp` assigns.
 #[derive(Debug, Clone)]
 pub enum TestError {
-    /// `tcu::NotSupportedError` - reported as NotSupported, not as a failure.
+    /// `tcu::NotSupportedError` - reported as `NotSupported`, not as a failure.
     NotSupported(String),
     /// `tcu::TestError` - a plain failure raised from inside a test.
     ///
@@ -121,7 +121,7 @@ pub enum TestError {
     Fail(String),
     /// `tcu::ResourceError` - the implementation ran out of some resource.
     ResourceError(String),
-    /// `VK_ERROR_OUT_OF_HOST_MEMORY` specifically. Reported as ResourceError like any
+    /// `VK_ERROR_OUT_OF_HOST_MEMORY` specifically. Reported as `ResourceError` like any
     /// other, but kept apart because the allocation-callback tests provoke it on
     /// purpose and have to tell it from every other out-of-memory.
     OutOfHostMemory(String),

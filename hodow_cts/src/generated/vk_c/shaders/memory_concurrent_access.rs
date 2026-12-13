@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::concurrent_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_concurrent_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_concurrent_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_concurrent_access.glsl")
+} else {
+    ""
+};
 
 static SPV_SHADER_AND_HOST_COMP_1: &[u32] = spirv_words(SPIRV_BLOB, 0, 278);
 static SPV_SHADER_AND_HOST_COMP_2: &[u32] = spirv_words(SPIRV_BLOB, 278, 271);

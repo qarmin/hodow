@@ -119,7 +119,7 @@ impl AttributeArray {
     }
 
     /// `AttributeArray::setupArray`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn setup_array(
         &mut self,
         bound: bool,
@@ -189,7 +189,19 @@ impl AttributeArray {
             Storage::Last => unreachable!("AttributeArray storage must be User or Buffer"),
         };
 
-        if !self.input_type.is_float_type() {
+        if self.input_type.is_float_type() {
+            // Input type is a float type; output type must be too.
+            debug_assert!(self.output_type.is_float_type());
+            ctx.vertex_attrib_pointer(
+                loc,
+                self.component_count,
+                self.input_type.to_gl(),
+                self.normalize,
+                self.stride,
+                pointer,
+                has_pointer,
+            );
+        } else {
             // Input is not a float type.
             if self.output_type.is_float_type() {
                 let size: i32 = if self.bgra_order {
@@ -220,18 +232,6 @@ impl AttributeArray {
                     has_pointer,
                 );
             }
-        } else {
-            // Input type is a float type; output type must be too.
-            debug_assert!(self.output_type.is_float_type());
-            ctx.vertex_attrib_pointer(
-                loc,
-                self.component_count,
-                self.input_type.to_gl(),
-                self.normalize,
-                self.stride,
-                pointer,
-                has_pointer,
-            );
         }
 
         if self.instance_divisor != 0 {

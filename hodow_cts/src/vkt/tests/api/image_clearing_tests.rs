@@ -218,10 +218,10 @@ fn extent_to_string(extent: [u32; 3], image_type: vk::ImageType) -> String {
         vk::ImageType::_3D if extent[0] == 256 && extent[1] == 256 && extent[2] == 16 => return String::new(),
         _ => {}
     }
-    if extent[2] != 1 {
-        format!("_{}x{}x{}", extent[0], extent[1], extent[2])
-    } else {
+    if extent[2] == 1 {
         format!("_{}x{}", extent[0], extent[1])
+    } else {
+        format!("_{}x{}x{}", extent[0], extent[1], extent[2])
     }
 }
 
@@ -268,7 +268,7 @@ fn get_image_usage_flags(format: vk::Format, is_attachment_format: bool) -> vk::
     common_flags
 }
 
-/// The clear-value union, carried as upstream's VkClearColorValue does.
+/// The clear-value union, carried as upstream's `VkClearColorValue` does.
 #[derive(Clone, Copy)]
 enum ClearColorValue {
     Float([f32; 4]),
@@ -307,7 +307,7 @@ impl ClearColorValue {
     }
 }
 
-/// `TestParams`, narrowed to what clear_color_image needs.
+/// `TestParams`, narrowed to what `clear_color_image` needs.
 pub struct ClearColorImageCase {
     name: String,
     image_type: vk::ImageType,
@@ -324,8 +324,8 @@ pub struct ClearColorImageCase {
     /// `TestParams::create2DArrayCompatible` - another silent, name-invisible parameter,
     /// set for a deterministic slice of the 3D cases.
     create_2d_array_compatible: bool,
-    /// `TestParams::generalLayout` - clears in VK_IMAGE_LAYOUT_GENERAL instead of
-    /// TRANSFER_DST_OPTIMAL. Upstream turns it on for a deterministic ~40% slice of the
+    /// `TestParams::generalLayout` - clears in `VK_IMAGE_LAYOUT_GENERAL` instead of
+    /// `TRANSFER_DST_OPTIMAL`. Upstream turns it on for a deterministic ~40% slice of the
     /// matrix without changing the case name, so it cannot be seen in a verdict diff;
     /// it still picks a different driver path, which is the whole point of the flag.
     general_layout: bool,
@@ -747,10 +747,10 @@ fn calc_float_diff(a: f32, b: f32) -> u32 {
     let (abits, bbits) = (a.to_bits(), b.to_bits());
     let (asign, bsign) = (abits >> 31, bbits >> 31);
     let (avalue, bvalue) = (abits & 0x7FFF_FFFF, bbits & 0x7FFF_FFFF);
-    if asign != bsign {
-        avalue.saturating_add(bvalue).saturating_add(1)
-    } else {
+    if asign == bsign {
         avalue.abs_diff(bvalue)
+    } else {
+        avalue.saturating_add(bvalue).saturating_add(1)
     }
 }
 
@@ -776,11 +776,7 @@ fn compare_layer(
     // A signed normalised channel spends one bit on the sign, so N bits give 2^(N-1)-1
     // steps, not 2^N-1. That is what upstream's `modifier` is for; reading it as a
     // mip-level term instead made every snorm format fail by a factor of two.
-    let modifier = if channel_class == TextureChannelClass::UnsignedFixedPoint {
-        0
-    } else {
-        1
-    };
+    let modifier = i32::from(channel_class != TextureChannelClass::UnsignedFixedPoint);
     let float_threshold: [f32; 4] = std::array::from_fn(|c| {
         if bit_depth[c] > 0 {
             1.0 / (((1u64 << (bit_depth[c] - modifier)) - 1) as f32)
@@ -837,7 +833,7 @@ fn compare_layer(
     None
 }
 
-/// The clear_color_image slice of `createImageClearingTestsCommon`.
+/// The `clear_color_image` slice of `createImageClearingTestsCommon`.
 /// `SeparateDepthStencilLayoutMode`
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum SeparateDepthStencilLayoutMode {
@@ -1296,8 +1292,8 @@ enum ClearValue {
 impl ClearValue {
     fn to_vk(self) -> vk::ClearValue {
         match self {
-            ClearValue::Color(c) => vk::ClearValue { color: c.to_vk() },
-            ClearValue::DepthStencil { depth, stencil } => vk::ClearValue {
+            Self::Color(c) => vk::ClearValue { color: c.to_vk() },
+            Self::DepthStencil { depth, stencil } => vk::ClearValue {
                 depth_stencil: vk::ClearDepthStencilValue { depth, stencil },
             },
         }
@@ -1442,13 +1438,13 @@ struct ClearAttachmentInstance<'a> {
 
 /// `ImageClearingTestInstance::createRenderPass`, restricted to the single-sample
 /// attachment the ported cases use.
-fn create_render_pass<'a>(
-    device: &'a Device,
+fn create_render_pass(
+    device: &Device,
     format: vk::Format,
     general_layout: bool,
     mode: SeparateDepthStencilLayoutMode,
     sample_count: vk::SampleCountFlags,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     if mode == SeparateDepthStencilLayoutMode::None {
         let image_layout = if general_layout {
             vk::ImageLayout::GENERAL
@@ -2166,10 +2162,10 @@ fn add_clear_color_image_tests(group: &mut TestCaseGroup, allocation_kind: Alloc
                                 // Decrease the number of layers to make these tests faster.
                                 const MAX_LAYERS: u32 = 8;
                                 let cap = |value: u32, max: u32| {
-                                    if value != REMAINING_ARRAY_LAYERS {
-                                        value.min(max)
-                                    } else {
+                                    if value == REMAINING_ARRAY_LAYERS {
                                         value
+                                    } else {
+                                        value.min(max)
                                     }
                                 };
 

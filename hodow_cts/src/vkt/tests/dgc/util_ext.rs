@@ -32,7 +32,7 @@ pub fn device_generated_commands_properties(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     dgc_properties
@@ -164,16 +164,16 @@ impl InternalToken {
     fn as_vk_token(&self) -> vk::IndirectCommandsLayoutTokenEXT {
         let mut data = vk::IndirectCommandsTokenDataEXT::default();
         if let Some(push_constant) = &self.push_constant {
-            data.push_constant = &**push_constant;
+            data.push_constant = &raw const **push_constant;
         }
         if let Some(execution_set) = &self.execution_set {
-            data.execution_set = &**execution_set;
+            data.execution_set = &raw const **execution_set;
         }
         if let Some(vertex_buffer) = &self.vertex_buffer {
-            data.vertex_buffer = &**vertex_buffer;
+            data.vertex_buffer = &raw const **vertex_buffer;
         }
         if let Some(index_buffer) = &self.index_buffer {
-            data.index_buffer = &**index_buffer;
+            data.index_buffer = &raw const **index_buffer;
         }
         vk::IndirectCommandsLayoutTokenEXT {
             type_: self.type_,
@@ -520,7 +520,7 @@ impl DgcMemReqsInfo {
             ..Default::default()
         };
         if let Some(info) = &pipeline_info {
-            mem_reqs.next = (&**info as *const vk::GeneratedCommandsPipelineInfoEXT).cast();
+            mem_reqs.next = (&raw const **info).cast();
         }
         Self {
             mem_reqs,
@@ -540,7 +540,7 @@ impl DgcMemReqsInfo {
         let mut result = Self::new(ies, cmds_layout, max_seq_count, max_draw_count, vk::Pipeline::null());
         if ies == vk::IndirectExecutionSetEXT::null() && !shaders.is_empty() {
             let chain = ShaderChain::new(shaders);
-            result.mem_reqs.next = (&*chain.info as *const vk::GeneratedCommandsShaderInfoEXT).cast();
+            result.mem_reqs.next = (&raw const *chain.info).cast();
             result._shader_chain = Some(chain);
         }
         result
@@ -567,7 +567,7 @@ pub struct DgcGenCmdsInfo {
 }
 
 impl DgcGenCmdsInfo {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         shader_stages: vk::ShaderStageFlags,
         ies: vk::IndirectExecutionSetEXT,
@@ -597,7 +597,7 @@ impl DgcGenCmdsInfo {
             ..Default::default()
         };
         if let Some(info) = &pipeline_info {
-            gen_cmds_info.next = (&**info as *const vk::GeneratedCommandsPipelineInfoEXT).cast();
+            gen_cmds_info.next = (&raw const **info).cast();
         }
         Self {
             gen_cmds_info,
@@ -607,7 +607,7 @@ impl DgcGenCmdsInfo {
     }
 
     /// The same with shader objects instead of a pipeline (used when there is no execution set).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_shaders(
         shader_stages: vk::ShaderStageFlags,
         ies: vk::IndirectExecutionSetEXT,
@@ -636,7 +636,7 @@ impl DgcGenCmdsInfo {
         );
         if ies == vk::IndirectExecutionSetEXT::null() && !shaders.is_empty() {
             let chain = ShaderChain::new(shaders);
-            result.gen_cmds_info.next = (&*chain.info as *const vk::GeneratedCommandsShaderInfoEXT).cast();
+            result.gen_cmds_info.next = (&raw const *chain.info).cast();
             result._shader_chain = Some(chain);
         }
         result
@@ -666,7 +666,6 @@ pub struct PreprocessBufferExt<'a> {
 }
 
 impl<'a> PreprocessBufferExt<'a> {
-    #[allow(clippy::too_many_arguments)]
     pub fn new(
         context: &'a Context<'a>,
         indirect_execution_set: vk::IndirectExecutionSetEXT,
@@ -689,7 +688,7 @@ impl<'a> PreprocessBufferExt<'a> {
     }
 
     /// The same with the shader objects of a draw without an execution set (`shadersVecPtr` of the C++ constructor).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_shaders(
         context: &'a Context<'a>,
         indirect_execution_set: vk::IndirectExecutionSetEXT,
@@ -714,7 +713,7 @@ impl<'a> PreprocessBufferExt<'a> {
     }
 
     /// `new_with_shaders` on a device other than the Context's, such as a `RobustnessDevice`'s.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_with_shaders_on(
         device: &'a Device,
         context: &Context<'_>,
@@ -768,7 +767,7 @@ impl<'a> PreprocessBufferExt<'a> {
                 ..Default::default()
             };
             let mut create_info = make_buffer_create_info(preprocess_size, vk::BufferUsageFlags::empty());
-            create_info.next = (&usage_flags2 as *const vk::BufferUsageFlags2CreateInfo).cast();
+            create_info.next = (&raw const usage_flags2).cast();
             let buffer = BufferWithMemory::new(
                 device,
                 context.get_default_allocator(),
@@ -825,7 +824,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
             ..Default::default()
         };
         let mut info = vk::IndirectExecutionSetInfoEXT::default();
-        info.pipeline_info = &pipeline_info;
+        info.pipeline_info = &raw const pipeline_info;
         let create_info = vk::IndirectExecutionSetCreateInfoEXT {
             type_: vk::IndirectExecutionSetInfoTypeEXT::PIPELINES,
             info,
@@ -867,7 +866,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
             ..Default::default()
         };
         let mut info = vk::IndirectExecutionSetInfoEXT::default();
-        info.shader_info = &shader_info;
+        info.shader_info = &raw const shader_info;
         let create_info = vk::IndirectExecutionSetCreateInfoEXT {
             type_: vk::IndirectExecutionSetInfoTypeEXT::SHADER_OBJECTS,
             info,
@@ -883,7 +882,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
         })
     }
 
-    /// `VkIndirectExecutionSetShaderInfoEXT` with a null `pSetLayoutInfos` (null_set_layouts_info): the implementation has to take the layouts from the shaders.
+    /// `VkIndirectExecutionSetShaderInfoEXT` with a null `pSetLayoutInfos` (`null_set_layouts_info)`: the implementation has to take the layouts from the shaders.
     pub fn new_shader_null_layouts(
         device: &'a Device,
         initial_shaders: &[vk::ShaderEXT],
@@ -900,7 +899,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
             ..Default::default()
         };
         let mut info = vk::IndirectExecutionSetInfoEXT::default();
-        info.shader_info = &shader_info;
+        info.shader_info = &raw const shader_info;
         let create_info = vk::IndirectExecutionSetCreateInfoEXT {
             type_: vk::IndirectExecutionSetInfoTypeEXT::SHADER_OBJECTS,
             info,
@@ -919,7 +918,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
     pub fn add_shader(&mut self, index: u32, shader: vk::ShaderEXT) {
         // Avoid duplicating indices, which is illegal as per some VUs.
         if let Some(write) = self.shader_writes.iter().find(|write| write.index == index) {
-            debug_assert!(write.shader == shader);
+            debug_assert_eq!(write.shader, shader);
             return;
         }
         self.shader_writes.push(vk::WriteIndirectExecutionSetShaderEXT {
@@ -932,7 +931,7 @@ impl<'a> ExecutionSetManagerExt<'a> {
     pub fn add_pipeline(&mut self, index: u32, pipeline: vk::Pipeline) {
         // Avoid duplicating indices, which is illegal as per some VUs.
         if let Some(write) = self.pipeline_writes.iter().find(|write| write.index == index) {
-            debug_assert!(write.pipeline == pipeline);
+            debug_assert_eq!(write.pipeline, pipeline);
             return;
         }
         self.pipeline_writes.push(vk::WriteIndirectExecutionSetPipelineEXT {
@@ -946,14 +945,14 @@ impl<'a> ExecutionSetManagerExt<'a> {
         if !self.shader_writes.is_empty() {
             unsafe {
                 self.device
-                    .update_indirect_execution_set_shader_ext(self.execution_set, &self.shader_writes)
+                    .update_indirect_execution_set_shader_ext(self.execution_set, &self.shader_writes);
             };
             self.shader_writes.clear();
         }
         if !self.pipeline_writes.is_empty() {
             unsafe {
                 self.device
-                    .update_indirect_execution_set_pipeline_ext(self.execution_set, &self.pipeline_writes)
+                    .update_indirect_execution_set_pipeline_ext(self.execution_set, &self.pipeline_writes);
             };
             self.pipeline_writes.clear();
         }
@@ -1037,7 +1036,7 @@ pub fn make_preprocess_buffer<'a>(
         ..Default::default()
     };
     let mut create_info = make_buffer_create_info(size, vk::BufferUsageFlags::empty());
-    create_info.next = (&usage_flags2 as *const vk::BufferUsageFlags2CreateInfo).cast();
+    create_info.next = (&raw const usage_flags2).cast();
     let buffer = BufferWithMemory::new(
         device,
         context.get_default_allocator(),
@@ -1075,7 +1074,7 @@ impl IndexBufferViewD3D12 {
 }
 
 /// `submitAndWaitWithPreprocess`: the optional preprocess command buffer is submitted first and signals a semaphore the execution
-/// command buffer waits on at DRAW_INDIRECT.
+/// command buffer waits on at `DRAW_INDIRECT`.
 pub fn submit_and_wait_with_preprocess(
     device: &Device,
     queue: vk::Queue,
@@ -1138,7 +1137,7 @@ pub fn submit_and_wait_with_preprocess(
     result
 }
 
-/// `DGCShaderExt`: a SPIR-V shader object with the mandatory INDIRECT_BINDABLE flag, `main` as entry point and the next stages that
+/// `DGCShaderExt`: a SPIR-V shader object with the mandatory `INDIRECT_BINDABLE` flag, `main` as entry point and the next stages that
 /// follow from the device features.
 pub fn create_dgc_shader<'a>(
     device: &'a Device,

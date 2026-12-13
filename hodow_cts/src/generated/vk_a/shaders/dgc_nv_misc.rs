@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::nv_compute_misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_nv_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_nv_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_nv_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_NV_MISC_MANY_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 201);
 static PROGRAMS_NV_MISC_MANY: [ProgramBinary; 1] = [ProgramBinary {

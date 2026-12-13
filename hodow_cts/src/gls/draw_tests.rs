@@ -180,7 +180,7 @@ fn add_test_iterations(iterations: &mut Vec<Iteration>, base_spec: &DrawTestSpec
             spec.primitive_count = 5;
             iterations.push((spec.clone(), Some("draw count = 5".to_string())));
             spec.primitive_count = 25;
-            iterations.push((spec.clone(), Some("draw count = 25".to_string())));
+            iterations.push((spec, Some("draw count = 25".to_string())));
         }
         TestIterationType::InstanceCount => {
             spec.instance_count = 1;
@@ -188,7 +188,7 @@ fn add_test_iterations(iterations: &mut Vec<Iteration>, base_spec: &DrawTestSpec
             spec.instance_count = 4;
             iterations.push((spec.clone(), Some("instance count = 4".to_string())));
             spec.instance_count = 11;
-            iterations.push((spec.clone(), Some("instance count = 11".to_string())));
+            iterations.push((spec, Some("instance count = 11".to_string())));
         }
         TestIterationType::IndexRange => {
             spec.index_min = 0;
@@ -201,13 +201,12 @@ fn add_test_iterations(iterations: &mut Vec<Iteration>, base_spec: &DrawTestSpec
             if spec.primitive == Primitive::Points {
                 spec.index_min = 5;
                 spec.index_max = 5;
-                iterations.push((spec.clone(), Some("index range = [5, 5]".to_string())));
+                iterations.push((spec, Some("index range = [5, 5]".to_string())));
             }
         }
     }
 }
 
-#[allow(clippy::too_many_arguments)]
 fn array_attrib(
     input_type: InputType,
     output_type: OutputType,
@@ -811,7 +810,7 @@ fn uniform_weights(len: usize) -> Vec<f32> {
 }
 
 /// `RandomGroup`
-#[allow(clippy::field_reassign_with_default)]
+#[expect(clippy::field_reassign_with_default)]
 fn random_group(api: DrawApi) -> TestCaseGroup {
     let mut group = TestCaseGroup::new("random");
     let es3 = api == DrawApi::Es3;

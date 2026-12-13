@@ -155,7 +155,7 @@ impl TestInstance for LoadStoreLodInstance<'_> {
                     reference.data().as_ptr(),
                     image_buffer.get_allocation().get_host_ptr().add(buffer_offset),
                     size,
-                )
+                );
             };
             buffer_offsets.push(buffer_offset);
             buffer_offset += size;

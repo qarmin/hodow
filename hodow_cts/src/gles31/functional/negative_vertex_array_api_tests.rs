@@ -84,7 +84,7 @@ fn with_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>, draw: impl FnO
     );
     // SAFETY: the framebuffer is this function's own and is deleted before returning.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -95,7 +95,7 @@ fn with_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>, draw: impl FnO
     // SAFETY: as above.
     unsafe {
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     ctx.end_section();
 }
@@ -119,13 +119,13 @@ fn with_active_transform_feedback(
     // SAFETY: the buffer and transform feedback object are this function's own; the
     // varying name is a static NUL-terminated string.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
+        ctx.gl().gen_buffers(1, &raw mut buf);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
 
         ctx.gl().use_program(program.program());
         let varying = c"gl_Position".as_ptr();
         ctx.gl()
-            .transform_feedback_varyings(program.program(), 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(program.program(), 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.gl().link_program(program.program());
         ctx.gl().bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, tf_id);
         ctx.gl().bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf);
@@ -151,8 +151,8 @@ fn with_active_transform_feedback(
     // SAFETY: as above.
     unsafe {
         ctx.gl().end_transform_feedback();
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
     }
     ctx.expect_error(glw::GL_NO_ERROR);
     ctx.end_section();
@@ -234,7 +234,7 @@ fn vertex_attrib_pointer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
 
     // SAFETY: as above; the VAO is this function's own.
     unsafe {
-        ctx.gl().gen_vertex_arrays(1, &mut vao);
+        ctx.gl().gen_vertex_arrays(1, &raw mut vao);
         ctx.gl().bind_vertex_array(0);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if type is not an accepted value.");
@@ -297,7 +297,7 @@ fn vertex_attrib_pointer(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         ctx.expect_error(glw::GL_INVALID_OPERATION);
 
         ctx.gl().bind_vertex_array(0);
-        ctx.gl().delete_vertex_arrays(1, &vao);
+        ctx.gl().delete_vertex_arrays(1, &raw const vao);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
     }
@@ -310,7 +310,7 @@ fn vertex_attrib_i_pointer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_vertex_arrays(1, &mut vao);
+        ctx.gl().gen_vertex_arrays(1, &raw mut vao);
         ctx.gl().bind_vertex_array(0);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if type is not an accepted value.");
@@ -351,7 +351,7 @@ fn vertex_attrib_i_pointer(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
         ctx.expect_error(glw::GL_INVALID_OPERATION);
 
         ctx.gl().bind_vertex_array(0);
-        ctx.gl().delete_vertex_arrays(1, &vao);
+        ctx.gl().delete_vertex_arrays(1, &raw const vao);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
     }
@@ -365,7 +365,7 @@ fn fresh_vao(ctx: &NegativeTestContext<'_>, bind: bool) -> GLuint {
     let mut vao: GLuint = 0;
     // SAFETY: one name is asked for and one GLuint of output is given.
     unsafe {
-        ctx.gl().gen_vertex_arrays(1, &mut vao);
+        ctx.gl().gen_vertex_arrays(1, &raw mut vao);
         ctx.gl().bind_vertex_array(if bind { vao } else { 0 });
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, 0);
     }
@@ -503,7 +503,7 @@ fn gen_vertex_arrays(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
     ctx.begin_section("GL_INVALID_VALUE is generated if n is negative.");
     // SAFETY: as above; a rejected count writes nothing.
     unsafe {
-        ctx.gl().gen_vertex_arrays(-1, &mut arrays);
+        ctx.gl().gen_vertex_arrays(-1, &raw mut arrays);
         ctx.expect_error(glw::GL_INVALID_VALUE);
     }
     ctx.end_section();

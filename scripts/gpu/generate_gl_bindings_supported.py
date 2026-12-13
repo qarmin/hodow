@@ -4,8 +4,8 @@ Skrypt do ekstrakcji funkcji OpenGL z wygenerowanego pliku gl_bindings.rs
 i zapisania ich do CSV w formacie podobnym do gl_functions.csv
 """
 
-import re
 import argparse
+import re
 from pathlib import Path
 
 
@@ -15,13 +15,13 @@ def find_bindings_file(search_path: Path) -> Path:
     Najpierw szuka w target/debug/build/gl-*/out/bindings.rs
     """
     # Jeśli podano bezpośrednio plik
-    if search_path.is_file() and search_path.name in ['bindings.rs', 'gl_bindings.rs']:
+    if search_path.is_file() and search_path.name in ["bindings.rs", "gl_bindings.rs"]:
         return search_path
 
     # Szukaj w standardowej lokalizacji dla projektu Rust
     if search_path.is_dir():
         # Szukaj wszystkich bindings.rs w target/debug/build/gl-*/out/
-        pattern = 'target/debug/build/gl-*/out/bindings.rs'
+        pattern = "target/debug/build/gl-*/out/bindings.rs"
         matches = list(search_path.glob(pattern))
         if matches:
             # Jeśli jest więcej niż jeden, wybierz najnowszy
@@ -29,8 +29,8 @@ def find_bindings_file(search_path: Path) -> Path:
             return newest
 
         # Fallback - szukaj rekurencyjnie
-        for candidate in search_path.rglob('bindings.rs'):
-            if 'gl' in str(candidate):
+        for candidate in search_path.rglob("bindings.rs"):
+            if "gl" in str(candidate):
                 return candidate
 
     raise FileNotFoundError(f"Nie znaleziono pliku bindings.rs w {search_path}")
@@ -41,11 +41,11 @@ def parse_rust_type(rust_type: str) -> str:
     Konwertuje typ Rust (types::GLuint) na prosty typ GL (GLuint).
     """
     # Usuń types:: prefix
-    rust_type = rust_type.replace('types::', '')
+    rust_type = rust_type.replace("types::", "")
     # Konwertuj __gl_imports::raw::c_void na GLvoid
-    rust_type = rust_type.replace('__gl_imports::raw::c_void', 'GLvoid')
+    rust_type = rust_type.replace("__gl_imports::raw::c_void", "GLvoid")
     # Usuń inne pozostałości z __gl_imports
-    rust_type = re.sub(r'__gl_imports::raw::c_\w+', lambda m: 'GL' + m.group(0).split('c_')[-1], rust_type)
+    rust_type = re.sub(r"__gl_imports::raw::c_\w+", lambda m: "GL" + m.group(0).split("c_")[-1], rust_type)
     return rust_type.strip()
 
 
@@ -66,7 +66,7 @@ def parse_function_signature(line: str) -> dict | None:
     """
     # Regex do wyłapania funkcji
     # pub unsafe fn NazwaFunkcji(parametry) -> TypZwracany
-    pattern = r'pub\s+unsafe\s+fn\s+(\w+)\s*\((.*?)\)\s*->\s*([^{]+)'
+    pattern = r"pub\s+unsafe\s+fn\s+(\w+)\s*\((.*?)\)\s*->\s*([^{]+)"
 
     match = re.search(pattern, line)
     if not match:
@@ -77,8 +77,8 @@ def parse_function_signature(line: str) -> dict | None:
     return_type = match.group(3).strip()
 
     # Dodaj prefix 'gl' jeśli nie ma
-    if not func_name.startswith('gl'):
-        func_name = 'gl' + func_name
+    if not func_name.startswith("gl"):
+        func_name = "gl" + func_name
 
     # Parsuj parametry
     params = []
@@ -88,51 +88,47 @@ def parse_function_signature(line: str) -> dict | None:
         current = []
         depth = 0
 
-        for char in params_str + ',':
-            if char == '<':
+        for char in params_str + ",":
+            if char == "<":
                 depth += 1
-            elif char == '>':
+            elif char == ">":
                 depth -= 1
-            elif char == ',' and depth == 0:
+            elif char == "," and depth == 0:
                 if current:
-                    param_parts.append(''.join(current).strip())
+                    param_parts.append("".join(current).strip())
                     current = []
                 continue
             current.append(char)
 
         for param in param_parts:
-            if ':' in param:
+            if ":" in param:
                 # Format: name: type lub name: *const type lub name: *mut type
-                name, typ = param.split(':', 1)
+                name, typ = param.split(":", 1)
                 name = name.strip()
                 typ = typ.strip()
 
                 # Sprawdź czy jest wskaźnik
-                is_const_ptr = '*const' in typ
-                is_mut_ptr = '*mut' in typ
+                is_const_ptr = "*const" in typ
+                is_mut_ptr = "*mut" in typ
                 is_pointer = is_const_ptr or is_mut_ptr
 
                 # Usuń *const i *mut
-                typ = typ.replace('*const', '').replace('*mut', '').strip()
+                typ = typ.replace("*const", "").replace("*mut", "").strip()
                 # Usuń types:: prefix
                 typ = parse_rust_type(typ)
 
                 # Zapisz informację o const/mut
-                const_qualifier = 'const' if is_const_ptr else ''
+                const_qualifier = "const" if is_const_ptr else ""
 
                 params.append((name, typ, is_pointer, const_qualifier))
 
     # Parsuj typ zwracany
     return_type = parse_rust_type(return_type)
     # () w Rust to void
-    if return_type == '()' or return_type == '':
-        return_type = 'void'
+    if return_type == "()" or return_type == "":
+        return_type = "void"
 
-    return {
-        'name': func_name,
-        'params': params,
-        'return_type': return_type
-    }
+    return {"name": func_name, "params": params, "return_type": return_type}
 
 
 def format_signature(func_info: dict) -> str:
@@ -141,9 +137,9 @@ def format_signature(func_info: dict) -> str:
 
     Format: glFunctionName(param1: Type1; *param2: const Type2) -> ReturnType
     """
-    name = func_info['name']
-    params = func_info['params']
-    return_type = func_info['return_type']
+    name = func_info["name"]
+    params = func_info["params"]
+    return_type = func_info["return_type"]
 
     # Formatuj parametry
     if params:
@@ -164,9 +160,9 @@ def format_signature(func_info: dict) -> str:
                 # Format: name: Type
                 formatted_params.append(f"{param_name}: {param_type}")
 
-        params_str = '; '.join(formatted_params)
+        params_str = "; ".join(formatted_params)
     else:
-        params_str = ''
+        params_str = ""
 
     return f"{name}({params_str}) -> {return_type}"
 
@@ -177,12 +173,12 @@ def extract_functions(bindings_file: Path) -> list[str]:
     """
     signatures = []
 
-    with open(bindings_file, 'r', encoding='utf-8') as f:
+    with open(bindings_file, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
 
             # Szukaj linii z pub unsafe fn
-            if 'pub unsafe fn' in line:
+            if "pub unsafe fn" in line:
                 func_info = parse_function_signature(line)
                 if func_info:
                     signature = format_signature(func_info)
@@ -195,31 +191,30 @@ def write_csv(signatures: list[str], output_file: Path):
     """
     Zapisuje sygnatury do pliku CSV.
     """
-    with open(output_file, 'w', encoding='utf-8') as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         # Nagłówek
-        f.write('signature,core_version,extensions\n')
+        f.write("signature,core_version,extensions\n")
 
         # Funkcje
         for sig in signatures:
             # Puste wartości dla core_version i extensions
             # (bindings.rs nie zawiera tych informacji)
-            f.write(f'{sig},,\n')
+            f.write(f"{sig},,\n")
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description='Ekstraktuje funkcje OpenGL z gl_bindings.rs do CSV'
+    parser = argparse.ArgumentParser(description="Ekstraktuje funkcje OpenGL z gl_bindings.rs do CSV")
+    parser.add_argument(
+        "path",
+        nargs="?",
+        default=".",
+        help="Ścieżka do katalogu projektu lub pliku bindings.rs (domyślnie: bieżący katalog)",
     )
     parser.add_argument(
-        'path',
-        nargs='?',
-        default='.',
-        help='Ścieżka do katalogu projektu lub pliku bindings.rs (domyślnie: bieżący katalog)'
-    )
-    parser.add_argument(
-        '-o', '--output',
-        default='data/gpu/gl_glutin_supported_functions.csv',
-        help='Plik wyjściowy CSV (domyślnie: gl_glutin_supported_functions.csv)'
+        "-o",
+        "--output",
+        default="data/gpu/gl_glutin_supported_functions.csv",
+        help="Plik wyjściowy CSV (domyślnie: gl_glutin_supported_functions.csv)",
     )
 
     args = parser.parse_args()
@@ -249,5 +244,5 @@ def main():
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     exit(main())

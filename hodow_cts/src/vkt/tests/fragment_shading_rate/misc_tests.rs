@@ -46,7 +46,7 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 const COLOR_FORMAT: vk::Format = vk::Format::R8G8B8A8_UNORM;
 const FSR_FORMAT: vk::Format = vk::Format::R8_UINT;
-/// 2x2: (gl_ShadingRateFlag2HorizontalPixelsEXT | gl_ShadingRateFlag2VerticalPixelsEXT)
+/// 2x2: (`gl_ShadingRateFlag2HorizontalPixelsEXT` | `gl_ShadingRateFlag2VerticalPixelsEXT`)
 const CLEAR_ATT_RATE: u8 = 5;
 
 #[repr(C)]
@@ -119,7 +119,7 @@ fn check_oob_support(context: &Context<'_>, param: TestParams) -> Result<(), Tes
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     if maintenance7_properties.robust_fragment_shading_rate_attachment_access == vk::FALSE {
@@ -143,7 +143,7 @@ fn check_oob_support(context: &Context<'_>, param: TestParams) -> Result<(), Tes
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -271,7 +271,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -291,7 +291,7 @@ fn memory_barrier(
             &[barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 
@@ -341,7 +341,7 @@ fn copy_color_to_buffer(
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             color_buffer,
             &[copy_region],
-        )
+        );
     };
     let pre_host_barrier = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
     memory_barrier(
@@ -490,7 +490,7 @@ fn make_fsr_render_pass(
     let fsr_att_info = vk::FragmentShadingRateAttachmentInfoKHR {
         s_type: vk::StructureType::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR,
         next: std::ptr::null(),
-        fragment_shading_rate_attachment: &fsr_att_ref,
+        fragment_shading_rate_attachment: &raw const fsr_att_ref,
         shading_rate_attachment_texel_size,
     };
 
@@ -503,7 +503,7 @@ fn make_fsr_render_pass(
         input_attachment_count: 0,
         input_attachments: std::ptr::null(),
         color_attachment_count: 1,
-        color_attachments: &color_att_ref,
+        color_attachments: &raw const color_att_ref,
         resolve_attachments: std::ptr::null(),
         depth_stencil_attachment: std::ptr::null(),
         preserve_attachment_count: 0,
@@ -517,7 +517,7 @@ fn make_fsr_render_pass(
         attachment_count: attachment_descriptions.len() as u32,
         attachments: attachment_descriptions.as_ptr(),
         subpass_count: 1,
-        subpasses: &subpass_description,
+        subpasses: &raw const subpass_description,
         dependency_count: 0,
         dependencies: std::ptr::null(),
         correlated_view_mask_count: 0,
@@ -580,7 +580,7 @@ fn initialize_fsr_attachment(
             fsr_attachment,
             vk::ImageLayout::GENERAL,
             &[copy_region],
-        )
+        );
     };
     let post_transfer_barrier = make_image_memory_barrier(
         vk::AccessFlags::TRANSFER_WRITE,
@@ -612,7 +612,7 @@ fn attachment_covered_extent(context: &Context<'_>) -> vk::Extent3D {
 }
 
 /// Test idea: draw with VRS enabled by a fragment shading rate attachment, then bind a pipeline with VRS disabled and draw again.
-/// This was being incorrectly handled in RADV. Ref: https://gitlab.freedesktop.org/mesa/mesa/-/issues/9005
+/// This was being incorrectly handled in RADV. Ref: <https://gitlab.freedesktop.org/mesa/mesa/-/issues/9005>
 fn test_enable_disable(context: &Context<'_>) -> TestOutcome {
     let device = context.get_device();
     let queue = context.get_universal_queue();
@@ -1128,7 +1128,7 @@ fn test_oob(context: &Context<'_>, params: TestParams) -> TestOutcome {
             dimensions.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
 
@@ -1185,7 +1185,7 @@ fn test_oob(context: &Context<'_>, params: TestParams) -> TestOutcome {
     };
 
     let fsr_mip_count = if params.use_base_mip_level1 { 2 } else { 1 };
-    let fsr_base_mip_level = if params.use_base_mip_level1 { 1 } else { 0 };
+    let fsr_base_mip_level = u32::from(params.use_base_mip_level1);
 
     let fsr_srr = make_image_subresource_range(vk::ImageAspectFlags::COLOR, fsr_base_mip_level, 1, 0, 1);
     // Fragment shading rate attachment.
@@ -1207,14 +1207,7 @@ fn test_oob(context: &Context<'_>, params: TestParams) -> TestOutcome {
     let vert_module = create_shader_module(device, binaries.get("vert")?)?;
     let frag_module = create_shader_module(device, binaries.get("frag")?)?;
 
-    let render_pass = make_fsr_render_pass(
-        device,
-        vk::ImageLayout::GENERAL,
-        vk::Extent2D {
-            width: fsr_attachment_texel_size.width,
-            height: fsr_attachment_texel_size.height,
-        },
-    )?;
+    let render_pass = make_fsr_render_pass(device, vk::ImageLayout::GENERAL, fsr_attachment_texel_size)?;
 
     let attachment_views = [*color_view, *fsr_att_view];
     let framebuffer = make_framebuffer(
@@ -1305,7 +1298,7 @@ fn test_oob(context: &Context<'_>, params: TestParams) -> TestOutcome {
             vk::ImageLayout::GENERAL,
             &fsr_color,
             &[img_srr],
-        )
+        );
     };
     let barrier2 = make_image_memory_barrier(
         vk::AccessFlags::TRANSFER_WRITE,
@@ -1373,7 +1366,7 @@ fn test_oob(context: &Context<'_>, params: TestParams) -> TestOutcome {
 /// first draw, it's explicit. In the second draw, the absence of an attachment means its rate should also be 1x1, and it should
 /// apply due to the combiner ops despite the pipeline having a rate of 2x2.
 ///
-/// This was being incorrectly handled in RADV. Ref: https://gitlab.freedesktop.org/mesa/mesa/-/issues/11693
+/// This was being incorrectly handled in RADV. Ref: <https://gitlab.freedesktop.org/mesa/mesa/-/issues/11693>
 fn test_explicit_implicit_enable(context: &Context<'_>) -> TestOutcome {
     let device = context.get_device();
     let queue = context.get_universal_queue();
@@ -1577,7 +1570,13 @@ fn test_explicit_implicit_enable(context: &Context<'_>) -> TestOutcome {
 
 /// `createFragmentShadingRateMiscTests`
 pub fn create_fragment_shading_rate_misc_tests(group: &mut TestCaseGroup, group_params: GroupParams) {
-    if !group_params.use_dynamic_rendering {
+    if group_params.use_dynamic_rendering {
+        // Test drawing with FSR enabled both explicitly and implicitly by attachment absence, single pipeline.
+        group.add_child(Box::new(MiscCase {
+            name: "explicit_and_implicit_enable",
+            kind: Kind::ExplicitImplicitEnable,
+        }) as Box<dyn TestCase>);
+    } else {
         // Test drawing with VRS enabled by an attachment and then disabled
         group.add_child(Box::new(MiscCase {
             name: "enable_disable_attachment",
@@ -1600,12 +1599,6 @@ pub fn create_fragment_shading_rate_misc_tests(group: &mut TestCaseGroup, group_
         group.add_child(Box::new(MiscCase {
             name: "test_oob_attachment_robustness2",
             kind: Kind::Oob(params),
-        }) as Box<dyn TestCase>);
-    } else {
-        // Test drawing with FSR enabled both explicitly and implicitly by attachment absence, single pipeline.
-        group.add_child(Box::new(MiscCase {
-            name: "explicit_and_implicit_enable",
-            kind: Kind::ExplicitImplicitEnable,
         }) as Box<dyn TestCase>);
     }
 }

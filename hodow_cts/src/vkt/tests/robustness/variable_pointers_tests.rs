@@ -44,9 +44,9 @@ enum Stage {
 impl Stage {
     fn key(self) -> &'static str {
         match self {
-            Stage::Vertex => "vertex",
-            Stage::Fragment => "fragment",
-            Stage::Compute => "compute",
+            Self::Vertex => "vertex",
+            Self::Fragment => "fragment",
+            Self::Compute => "compute",
         }
     }
 }
@@ -60,8 +60,8 @@ enum ShaderType {
 impl ShaderType {
     fn key(self) -> &'static str {
         match self {
-            ShaderType::VectorCopy => "vec4",
-            ShaderType::ScalarCopy => "scalar",
+            Self::VectorCopy => "vec4",
+            Self::ScalarCopy => "scalar",
         }
     }
 }
@@ -118,7 +118,7 @@ impl TestCase for RobustAccessWithPointersTest {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if pointer_features.variable_pointers_storage_buffer == vk::FALSE {
@@ -202,7 +202,7 @@ impl AccessInstance<'_> {
             let bytes: Vec<u8> = expected.iter().flat_map(|v| v.to_ne_bytes()).collect();
             value == &bytes[..value.len()]
         } else if is_float_format(format) {
-            debug_assert!(value.len() == 4);
+            debug_assert_eq!(value.len(), 4);
             value == (value_index as f32).to_ne_bytes()
         } else {
             debug_assert!(false, "unexpected format");
@@ -564,7 +564,7 @@ impl TestInstance for AccessInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     vertex_buffer.buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of_val(&vertices),
-                )
+                );
             };
             vertex_buffer.flush(device)?;
 

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_loop_switch_increment_array_element_return.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_loop_switch_increment_array_element_return.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_loop_switch_increment_array_element_return.glsl")
 } else {

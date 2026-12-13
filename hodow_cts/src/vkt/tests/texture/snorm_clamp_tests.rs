@@ -398,7 +398,7 @@ impl TestInstance for SnormClampInstance<'_> {
                 rect_bytes.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 rect_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

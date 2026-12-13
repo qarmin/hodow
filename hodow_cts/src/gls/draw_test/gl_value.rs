@@ -84,7 +84,7 @@ pub struct Fixed(pub i32);
 /// `GLValue::Half` - stores the raw `deFloat16` bit pattern, exactly like upstream's own
 /// member (`deFloat16 m_value`). All arithmetic goes through `f32` (`halfToFloat`/
 /// `floatToHalf`), matching every operator in the C++ class.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Half(u16);
 
 macro_rules! wrapping_int_ops {
@@ -601,24 +601,24 @@ pub enum GLValue {
 
 impl GLValue {
     /// `GLValue::toFloat`
-    #[allow(clippy::wrong_self_convention)]
+    #[expect(clippy::wrong_self_convention)]
     pub fn to_float(&self) -> f32 {
         match self {
-            GLValue::Float(v) => v.value(),
-            GLValue::Byte(v) => v.value() as f32,
-            GLValue::Ubyte(v) => v.value() as f32,
-            GLValue::Short(v) => v.value() as f32,
-            GLValue::Ushort(v) => v.value() as f32,
-            GLValue::Fixed(v) => {
+            Self::Float(v) => v.value(),
+            Self::Byte(v) => v.value() as f32,
+            Self::Ubyte(v) => v.value() as f32,
+            Self::Short(v) => v.value() as f32,
+            Self::Ushort(v) => v.value() as f32,
+            Self::Fixed(v) => {
                 // `(float)(double(2 * fi.getValue() + 1) / (maxValue - 1))`, maxValue == 65536.
                 const MAX_VALUE: f64 = 65536.0;
                 (f64::from(2 * v.value() + 1) / (MAX_VALUE - 1.0)) as f32
             }
-            GLValue::Uint(v) => v.value() as f32,
-            GLValue::Int(v) => v.value() as f32,
-            GLValue::Half(v) => v.to_f32(),
-            GLValue::Double(v) => v.value() as f32,
-            GLValue::None => {
+            Self::Uint(v) => v.value() as f32,
+            Self::Int(v) => v.value() as f32,
+            Self::Half(v) => v.to_f32(),
+            Self::Double(v) => v.value() as f32,
+            Self::None => {
                 debug_assert!(false, "GLValue::toFloat on an unset value");
                 0.0
             }
@@ -629,18 +629,18 @@ impl GLValue {
     /// carries (see this module's top doc comment); asking for one of the two packed
     /// `2_10_10_10` types or `InputType::Last` is a port-only programming error, not
     /// something any ported caller does.
-    pub fn max_value(ty: InputType) -> GLValue {
+    pub fn max_value(ty: InputType) -> Self {
         match ty {
-            InputType::Float => GLValue::Float(Float::range_max()),
-            InputType::Double => GLValue::Double(Double::range_max()),
-            InputType::Byte => GLValue::Byte(Byte::range_max()),
-            InputType::UnsignedByte => GLValue::Ubyte(Ubyte::range_max()),
-            InputType::UnsignedShort => GLValue::Ushort(Ushort::range_max()),
-            InputType::Short => GLValue::Short(Short::range_max()),
-            InputType::Fixed => GLValue::Fixed(Fixed::range_max()),
-            InputType::Int => GLValue::Int(Int::range_max()),
-            InputType::UnsignedInt => GLValue::Uint(Uint::range_max()),
-            InputType::Half => GLValue::Half(Half::range_max()),
+            InputType::Float => Self::Float(Float::range_max()),
+            InputType::Double => Self::Double(Double::range_max()),
+            InputType::Byte => Self::Byte(Byte::range_max()),
+            InputType::UnsignedByte => Self::Ubyte(Ubyte::range_max()),
+            InputType::UnsignedShort => Self::Ushort(Ushort::range_max()),
+            InputType::Short => Self::Short(Short::range_max()),
+            InputType::Fixed => Self::Fixed(Fixed::range_max()),
+            InputType::Int => Self::Int(Int::range_max()),
+            InputType::UnsignedInt => Self::Uint(Uint::range_max()),
+            InputType::Half => Self::Half(Half::range_max()),
             InputType::UnsignedInt2_10_10_10 | InputType::Int2_10_10_10 | InputType::Last => {
                 unreachable!("GLValue has no representation for {ty:?}")
             }
@@ -648,18 +648,18 @@ impl GLValue {
     }
 
     /// `GLValue::getMinValue`
-    pub fn min_value(ty: InputType) -> GLValue {
+    pub fn min_value(ty: InputType) -> Self {
         match ty {
-            InputType::Float => GLValue::Float(Float::range_min()),
-            InputType::Double => GLValue::Double(Double::range_min()),
-            InputType::Byte => GLValue::Byte(Byte::range_min()),
-            InputType::UnsignedByte => GLValue::Ubyte(Ubyte::range_min()),
-            InputType::UnsignedShort => GLValue::Ushort(Ushort::range_min()),
-            InputType::Short => GLValue::Short(Short::range_min()),
-            InputType::Fixed => GLValue::Fixed(Fixed::range_min()),
-            InputType::Int => GLValue::Int(Int::range_min()),
-            InputType::UnsignedInt => GLValue::Uint(Uint::range_min()),
-            InputType::Half => GLValue::Half(Half::range_min()),
+            InputType::Float => Self::Float(Float::range_min()),
+            InputType::Double => Self::Double(Double::range_min()),
+            InputType::Byte => Self::Byte(Byte::range_min()),
+            InputType::UnsignedByte => Self::Ubyte(Ubyte::range_min()),
+            InputType::UnsignedShort => Self::Ushort(Ushort::range_min()),
+            InputType::Short => Self::Short(Short::range_min()),
+            InputType::Fixed => Self::Fixed(Fixed::range_min()),
+            InputType::Int => Self::Int(Int::range_min()),
+            InputType::UnsignedInt => Self::Uint(Uint::range_min()),
+            InputType::Half => Self::Half(Half::range_min()),
             InputType::UnsignedInt2_10_10_10 | InputType::Int2_10_10_10 | InputType::Last => {
                 unreachable!("GLValue has no representation for {ty:?}")
             }

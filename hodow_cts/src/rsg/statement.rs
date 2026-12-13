@@ -386,12 +386,12 @@ pub fn tokenize(
             stream.push(Token::RightParen);
             stream.push(Token::Newline);
 
-            if !is_block_statement(arena, true_id) {
+            if is_block_statement(arena, true_id) {
+                tokenize(arena, true_id, var_manager, version, shader_type, stream);
+            } else {
                 stream.push(Token::IndentInc);
                 tokenize(arena, true_id, var_manager, version, shader_type, stream);
                 stream.push(Token::IndentDec);
-            } else {
-                tokenize(arena, true_id, var_manager, version, shader_type, stream);
             }
 
             if let Some(false_id) = false_id {
@@ -660,17 +660,16 @@ impl DeclarationStatement {
         var_manager: &mut VariableManager<'_>,
         variable: Option<VariableId>,
     ) -> Self {
-        let variable = match variable {
-            Some(v) => v,
-            None => {
-                let candidates: Vec<VariableId> = var_manager
-                    .get_live_variables()
-                    .iter()
-                    .copied()
-                    .filter(|&v| can_declare_variable(var_manager, v))
-                    .collect();
-                *state.get_random().choose(&candidates)
-            }
+        let variable = if let Some(v) = variable {
+            v
+        } else {
+            let candidates: Vec<VariableId> = var_manager
+                .get_live_variables()
+                .iter()
+                .copied()
+                .filter(|&v| can_declare_variable(var_manager, v))
+                .collect();
+            *state.get_random().choose(&candidates)
         };
 
         // Take a copy of the value range *before* `declare_variable` below, which

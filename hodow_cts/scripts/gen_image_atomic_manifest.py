@@ -9,13 +9,16 @@ caller does). The tilings, the transfer flag and the read type do not change a s
 
 A pure text generator: no glslang and no cargo.   Run from hodow_cts/:  python3 scripts/gen_image_atomic_manifest.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shaders" / "src" / "image_atomic_operations"
 MANIFEST = ROOT / "shaders" / "manifest" / "image_atomic_operations.toml"
-SPIRV_CPP = ROOT / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "image" / "vktImageAtomicSpirvShaders.cpp"
+SPIRV_CPP = (
+    ROOT / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "image" / "vktImageAtomicSpirvShaders.cpp"
+)
 
 OPS = ["add", "sub", "inc", "dec", "min", "max", "and", "or", "xor", "exchange", "compare_exchange"]
 IMAGES = [
@@ -107,7 +110,16 @@ def vec4_type(fmt):
 def image_type_str(fmt, img):
     _, kind, width, _ = fmt
     prefix = {"int": "i64" if width == 64 else "i", "uint": "u64" if width == 64 else "u"}.get(kind, "")
-    suffix = {"1d": "1D", "1d_array": "1DArray", "2d": "2D", "2d_array": "2DArray", "3d": "3D", "cube": "Cube", "cube_array": "CubeArray", "buffer": "Buffer"}[img]
+    suffix = {
+        "1d": "1D",
+        "1d_array": "1DArray",
+        "2d": "2D",
+        "2d_array": "2DArray",
+        "3d": "3D",
+        "cube": "Cube",
+        "cube_array": "CubeArray",
+        "buffer": "Buffer",
+    }[img]
     return f"{prefix}image{suffix}"
 
 
@@ -144,7 +156,9 @@ def fill_read_shaders(img, fmt):
     itype = image_type_str(fmt, img)
     ext = extensions_fill(fmt)
     fill = (
-        "#version 450\n" + ext + f"precision highp {itype};\n\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\n"
+        "#version 450\n"
+        + ext
+        + f"precision highp {itype};\n\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\n"
         f"layout ({qual}, binding=0) coherent uniform {itype} u_resultImage;\n\nlayout(std430, binding = 1) buffer inputBuffer\n{{\n    {ctype} data[];\n}} inBuffer;\n\n"
         + construct_vec4(fmt)
         + "\nvoid main(void)\n{\n    int gx = int(gl_GlobalInvocationID.x);\n    int gy = int(gl_GlobalInvocationID.y);\n    int gz = int(gl_GlobalInvocationID.z);\n"
@@ -164,7 +178,10 @@ def fill_read_shaders(img, fmt):
     if img not in ("1d", "1d_array", "buffer"):
         v4 = vec4_type(fmt)
         residency = (
-            "#version 450\n#extension GL_ARB_sparse_texture2 : require\n" + ext + f"precision highp {itype};\n\n" + read_body
+            "#version 450\n#extension GL_ARB_sparse_texture2 : require\n"
+            + ext
+            + f"precision highp {itype};\n\n"
+            + read_body
             + f"    {v4} sparseValue;\n    sparseImageLoadARB(u_resultImage, {coord}, sparseValue);\n"
             f"    if (outBuffer.data[index] != {ctype}(sparseValue))\n        outBuffer.data[index] = {ctype}(1234);\n}}\n"
         )
@@ -179,7 +196,11 @@ def test_shader(op, img, size, fmt, intermediate):
     arg = ctype + atomic_arg(fmt, op, "gx", "gy", "gz", (NUM_INVOCATIONS_PER_PIXEL * grid[0], grid[1], grid[2]))
     cmp_str = ""
     if op == "compare_exchange":
-        cmp_str = (", 820338753304" if width == 64 else ", 18") + ("u" if kind == "uint" else "") + ("l" if width == 64 else "")
+        cmp_str = (
+            (", 820338753304" if width == 64 else ", 18")
+            + ("u" if kind == "uint" else "")
+            + ("l" if width == 64 else "")
+        )
     invocation = f"{GLSL_FUNCS[op]}(u_resultImage, {atomic_coord}{cmp_str}, {arg})"
     qual = fmt[0]
     itype = image_type_str(fmt, img)
@@ -212,7 +233,7 @@ def test_shader(op, img, size, fmt, intermediate):
 
 def spirv_templates():
     text = SPIRV_CPP.read_text()
-    return {m.group(1): m.group(2) for m in re.finditer(r'const std::string kShader_(\w+) = R"\((.*?)\)";', text, re.S)}
+    return {m.group(1): m.group(2) for m in re.finditer(r'const std::string kShader_(\w+) = R"\((.*?)\)";', text, re.DOTALL)}
 
 
 def spirv_shader(templates, op, img, fmt, intermediate):
@@ -273,10 +294,18 @@ def main():
                         fname = f"{key}_{pname}.comp"
                         (SRC / fname).write_text(test_shader(op, img, size, fmt, intermediate))
                         programs.append((pname, fname, "comp", None))
-                out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+                out += [
+                    "[[case]]",
+                    f'name = "{key}"',
+                    f'rust_const = "{key.upper()}"',
+                    'rust_type = "SharedProgram"',
+                    "programs = [",
+                ]
                 for pname, fname, stage, spv in programs:
                     extra = f', spirv_version = "{spv}"' if spv else ""
-                    out.append(f'    {{ name = "{pname}", template = "image_atomic_operations/{fname}", stage = "{stage}"{extra} }},')
+                    out.append(
+                        f'    {{ name = "{pname}", template = "image_atomic_operations/{fname}", stage = "{stage}"{extra} }},'
+                    )
                 out += ["]", ""]
                 entries += 1
     MANIFEST.write_text("\n".join(out))

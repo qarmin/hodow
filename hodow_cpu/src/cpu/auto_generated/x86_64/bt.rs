@@ -23,7 +23,10 @@ impl ExtensionTest for BT {
             (test_x86_64_bt_bittest64, "test_x86_64_bt_bittest64"),
             (test_x86_64_bt_bittestandset64, "test_x86_64_bt_bittestandset64"),
             (test_x86_64_bt_bittestandreset64, "test_x86_64_bt_bittestandreset64"),
-            (test_x86_64_bt_bittestandcomplement64, "test_x86_64_bt_bittestandcomplement64"),
+            (
+                test_x86_64_bt_bittestandcomplement64,
+                "test_x86_64_bt_bittestandcomplement64",
+            ),
         ]
     }
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::indexed_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_indexed.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_indexed.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_indexed.glsl")
+} else {
+    ""
+};
 
 static SPV_INDEXED_COUNT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 316);
 static SPV_INDEXED_COUNT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 316, 173);

@@ -13,7 +13,7 @@ pub fn timestamp() -> String {
 fn local_time() -> (i32, i32, i32, i32, i32, i32) {
     let now = unsafe { libc::time(std::ptr::null_mut()) };
     let mut tm: libc::tm = unsafe { std::mem::zeroed() };
-    unsafe { libc::localtime_r(&now, &mut tm) };
+    unsafe { libc::localtime_r(&raw const now, &raw mut tm) };
     (
         tm.tm_year + 1900,
         tm.tm_mon + 1,
@@ -115,10 +115,14 @@ fn unused_path(dir: &Path, stem: &str) -> PathBuf {
     if !first.exists() {
         return first;
     }
-    (2..)
-        .map(|n| dir.join(format!("{stem}-{n}.log")))
-        .find(|p| !p.exists())
-        .expect("unbounded range")
+    let mut n = 2_u64;
+    loop {
+        let candidate = dir.join(format!("{stem}-{n}.log"));
+        if !candidate.exists() {
+            return candidate;
+        }
+        n += 1;
+    }
 }
 
 fn point_last_at(target: &Path, link: &Path) {

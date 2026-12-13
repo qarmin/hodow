@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 739);
 static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,11 +26,12 @@ pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH),
 };
 
-static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1045),
-}];
+static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1045),
+    }];
 
 pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPEQMASK_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_mask_var/mesh/subgroupeqmask_requiredsubgroupsize_mesh",
@@ -87,11 +92,12 @@ pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_MESH),
 };
 
-static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 2260, 1045),
-}];
+static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 2260, 1045),
+    }];
 
 pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGEMASK_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_mask_var/mesh/subgroupgemask_requiredsubgroupsize_mesh",
@@ -151,11 +157,12 @@ pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_MESH),
 };
 
-static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 4278, 1044),
-}];
+static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 4278, 1044),
+    }];
 
 pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPGTMASK_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_mask_var/mesh/subgroupgtmask_requiredsubgroupsize_mesh",
@@ -215,11 +222,12 @@ pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_MESH),
 };
 
-static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 6294, 1045),
-}];
+static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 6294, 1045),
+    }];
 
 pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLEMASK_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_mask_var/mesh/subgrouplemask_requiredsubgroupsize_mesh",
@@ -279,11 +287,12 @@ pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_MESH),
 };
 
-static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 8312, 1044),
-}];
+static PROGRAMS_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 8312, 1044),
+    }];
 
 pub static SG_BUILTIN_MASK_VAR_MESH_SUBGROUPLTMASK_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_mask_var/mesh/subgroupltmask_requiredsubgroupsize_mesh",
@@ -425,11 +434,12 @@ pub static SG_BUILTIN_VAR_MESH_SUBGROUPINVOCATIONID_TASK: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_BUILTIN_VAR_MESH_SUBGROUPINVOCATIONID_TASK),
 };
 
-static PROGRAMS_SG_BUILTIN_VAR_MESH_SUBGROUPINVOCATIONID_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BUILTIN_VAR_MESH_SUBGROUPSIZE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 10328, 704),
-}];
+static PROGRAMS_SG_BUILTIN_VAR_MESH_SUBGROUPINVOCATIONID_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BUILTIN_VAR_MESH_SUBGROUPSIZE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 10328, 704),
+    }];
 
 pub static SG_BUILTIN_VAR_MESH_SUBGROUPINVOCATIONID_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/builtin_var/mesh/subgroupinvocationid_mesh_requiredsubgroupsize",

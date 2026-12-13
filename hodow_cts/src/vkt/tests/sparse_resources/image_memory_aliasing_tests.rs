@@ -317,7 +317,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
                 ));
             }
 
-            assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+            assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
             let memory_type = find_matching_memory_type(
                 instance,
@@ -348,7 +348,10 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
 
                 let aspect_requirements = sparse_memory_requirements[aspect_index as usize];
 
-                assert!(aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment == 0);
+                assert_eq!(
+                    aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment,
+                    0
+                );
 
                 let image_granularity = aspect_requirements.format_properties.image_granularity;
 
@@ -545,7 +548,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 image_size_in_bytes as usize,
-            )
+            );
         };
 
         flush_alloc(device, input_buffer.get_allocation())?;
@@ -612,7 +615,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
                 *image_read,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &buffer_image_copy,
-            )
+            );
         };
 
         {
@@ -761,7 +764,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
                     0,
                     &[descriptor_set.get()],
                     &[] as &[u32],
-                )
+                );
             };
 
             let grid_size = get_shader_grid_size(self.image_type, self.image_size, mip_level_ndx);
@@ -829,7 +832,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &buffer_image_copy,
-            )
+            );
         };
 
         {
@@ -969,7 +972,7 @@ impl TestInstance for ImageSparseMemoryAliasingInstance<'_> {
     }
 }
 
-/// `createImageSparseMemoryAliasingTestsCommon`, less the device group variant; the YCbCr formats are registered and stop with NotPorted.
+/// `createImageSparseMemoryAliasingTestsCommon`, less the device group variant; the YCbCr formats are registered and stop with `NotPorted`.
 pub fn create_image_sparse_memory_aliasing_tests() -> TestCaseGroup {
     let mut test_group = TestCaseGroup::new("image_sparse_memory_aliasing");
 

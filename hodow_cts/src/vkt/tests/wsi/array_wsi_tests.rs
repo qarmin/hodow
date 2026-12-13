@@ -162,7 +162,12 @@ fn oversized_array_wsi_test(context: &Context<'_>, function: WsiArrayFunction) -
             };
             oversized_array_test_wsi::<vk::SurfaceFormat2KHR>(&|count, array| unsafe {
                 with_u32_count(count, |n| {
-                    (commands.get_physical_device_surface_formats2_khr)(physical_device, &surface_info, n, array)
+                    (commands.get_physical_device_surface_formats2_khr)(
+                        physical_device,
+                        &raw const surface_info,
+                        n,
+                        array,
+                    )
                 })
             })
         }

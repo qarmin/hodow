@@ -20,6 +20,7 @@ mod gpu;
 mod gpu_isolate;
 mod info;
 mod isolate;
+mod net;
 mod probe;
 mod run_log;
 mod runs;
@@ -31,8 +32,8 @@ mod vulkan;
 
 use crate::cli::{Cli, Commands};
 
-/// Parses a RUST_LOG value into a single global level. Accepts a bare level ("debug"), or
-/// the common env_logger "target=level[,target=level...]" shorthand - since this project's
+/// Parses a `RUST_LOG` value into a single global level. Accepts a bare level ("debug"), or
+/// the common `env_logger` "target=level[,target=level...]" shorthand - since this project's
 /// logger only supports one global level (not per-target filtering), the most verbose
 /// level mentioned anywhere in the value wins.
 fn parse_rust_log_level(s: &str) -> Option<log::LevelFilter> {
@@ -249,6 +250,7 @@ fn main() {
         Commands::Serve(args) => serve::process_serve(args),
         Commands::Info(args) => info::process_info(args),
         Commands::Coverage(args) => coverage::process_coverage(args),
+        Commands::Net(args) => net::process_net(args),
         Commands::Runs(args) => runs::process_runs(args),
         Commands::Probe(args) => probe::process_probe(args),
         Commands::Cts(args) => std::process::exit(cts::process_cts(args)),

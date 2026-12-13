@@ -7,7 +7,14 @@
 
 use vulkanalia::vk::DeviceV1_3;
 
-use super::*;
+use super::{
+    BufferWithMemory, DeviceV1_0, Frame, Handle, HasBuilder, ImageAttachment, InstanceV1_0, MemoryRequirement,
+    PipelineOptions, Reference, RenderPassOptions, Run, SQUARE_COUNT, TestError, TestOutcome, TestStatus, TestType,
+    VertexData, add4, allocate_command_buffer, begin_command_buffer, clear_value_color, create_host_buffer,
+    end_command_buffer, flush_alloc, invalidate_alloc, make_buffer_create_info, make_command_pool, make_framebuffer,
+    make_image_memory_barrier, make_image_subresource_range, make_pipeline_layout, stage_infos,
+    submit_commands_and_wait, to_unorm8, vk,
+};
 
 const DS_FORMATS: [vk::Format; 2] = [vk::Format::D24_UNORM_S8_UINT, vk::Format::D32_SFLOAT_S8_UINT];
 
@@ -22,7 +29,7 @@ fn ds_range(layers: u32) -> vk::ImageSubresourceRange {
     )
 }
 
-impl<'a> Run<'a> {
+impl Run<'_> {
     fn depth_test(&self) -> bool {
         matches!(
             self.kind,
@@ -404,7 +411,7 @@ impl<'a> Run<'a> {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &clear_value,
                 &[subresource_range],
-            )
+            );
         };
 
         let barrier = make_image_memory_barrier(
@@ -551,7 +558,7 @@ impl<'a> Run<'a> {
                         1,
                         first_vertex_offset + (draw_ndx + subpass_ndx % SQUARE_COUNT) * vertex_per_primitive,
                         0,
-                    )
+                    );
                 };
             }
 
@@ -622,15 +629,15 @@ impl<'a> Run<'a> {
             ));
         }
 
-        let color_attachment = if p.color_format != vk::Format::UNDEFINED {
+        let color_attachment = if p.color_format == vk::Format::UNDEFINED {
+            None
+        } else {
             Some(ImageAttachment::new(
                 context,
                 p.extent,
                 p.color_format,
                 vk::SampleCountFlags::_1,
             )?)
-        } else {
-            None
         };
         let ds_attachment = ImageAttachment::new(context, p.extent, ds_format, vk::SampleCountFlags::_1)?;
 
@@ -705,7 +712,7 @@ impl<'a> Run<'a> {
             resolve_view: vk::ImageView::null(),
             ds_image: ds_attachment.image.get(),
             ds_view: *ds_attachment.view,
-            pipelines: pipelines.iter().map(|pipeline| pipeline.get()).collect(),
+            pipelines: pipelines.iter().map(hodow_cts_base::vk::Unique::get).collect(),
             pipeline_layout: *pipeline_layout,
             vertex_buffers: [vertex_coord_buffer.get(), vertex_color_buffer.get()],
             index_buffer: None,

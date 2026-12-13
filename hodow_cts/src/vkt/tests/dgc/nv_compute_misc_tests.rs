@@ -236,7 +236,7 @@ impl MiscInstance<'_> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
         let preprocess_alignment =
@@ -283,7 +283,9 @@ impl MiscInstance<'_> {
         };
 
         // Main command buffer contents.
-        let main_cmd_buffer = sec_owner.as_ref().map_or(pri_cmd_buffer, |owner| owner.get());
+        let main_cmd_buffer = sec_owner
+            .as_ref()
+            .map_or(pri_cmd_buffer, hodow_cts_base::vk::UniqueCommandBuffer::get);
         if secondaries {
             begin_plain_secondary_command_buffer(device, main_cmd_buffer)?;
         } else {

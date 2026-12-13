@@ -66,17 +66,17 @@ enum Construction {
 impl Construction {
     fn pipeline_construction_type(self) -> PipelineConstructionType {
         match self {
-            Construction::Monolithic => PipelineConstructionType::Monolithic,
-            Construction::FastLib => PipelineConstructionType::FastLinkedLibrary,
-            Construction::ShaderObjects => PipelineConstructionType::ShaderObjectUnlinkedSpirv,
+            Self::Monolithic => PipelineConstructionType::Monolithic,
+            Self::FastLib => PipelineConstructionType::FastLinkedLibrary,
+            Self::ShaderObjects => PipelineConstructionType::ShaderObjectUnlinkedSpirv,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            Construction::Monolithic => "monolithic",
-            Construction::FastLib => "fast_lib",
-            Construction::ShaderObjects => "shader_obj",
+            Self::Monolithic => "monolithic",
+            Self::FastLib => "fast_lib",
+            Self::ShaderObjects => "shader_obj",
         }
     }
 }
@@ -257,7 +257,7 @@ impl TestInstance for StatQueryMeshInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     vert_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -371,6 +371,7 @@ impl TestInstance for StatQueryMeshInstance<'_> {
                         rasterizer_discard: false,
                         fast_linked: params.construction == Construction::FastLib,
                         link_time_optimized: false,
+                        ..Default::default()
                     },
                 )?);
             }
@@ -466,7 +467,7 @@ impl TestInstance for StatQueryMeshInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -658,7 +659,7 @@ impl TestInstance for StatQueryMeshInstance<'_> {
             cmd_buffer,
             preprocess_owner
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         let mut fail = false;

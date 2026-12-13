@@ -203,13 +203,13 @@ fn create_surface_custom_allocator_test(context: &Context<'_>) -> TestOutcome {
         return Ok(TestStatus::fail("Detected invalid system allocation callback"));
     }
 
-    if !allocation_callbacks_used {
+    if allocation_callbacks_used {
+        Ok(TestStatus::pass("Creating surface succeeded using custom allocator"))
+    } else {
         Ok(TestStatus::new(
             TestResult::QualityWarning,
             "Allocation callbacks were not used",
         ))
-    } else {
-        Ok(TestStatus::pass("Creating surface succeeded using custom allocator"))
     }
 }
 
@@ -470,7 +470,7 @@ fn query_surface_formats_test(context: &Context<'_>) -> TestOutcome {
                 (commands.get_physical_device_surface_formats_khr)(
                     physical_device,
                     surface.surface,
-                    &mut num_formats,
+                    &raw mut num_formats,
                     std::ptr::null_mut(),
                 )
             };
@@ -492,7 +492,7 @@ fn query_surface_formats_test(context: &Context<'_>) -> TestOutcome {
                     (commands.get_physical_device_surface_formats_khr)(
                         physical_device,
                         surface.surface,
-                        &mut num_formats,
+                        &raw mut num_formats,
                         formats.as_mut_ptr(),
                     )
                 };
@@ -522,7 +522,7 @@ fn query_surface_formats_test(context: &Context<'_>) -> TestOutcome {
                     (commands.get_physical_device_surface_formats_khr)(
                         physical_device,
                         surface.surface,
-                        &mut used_size,
+                        &raw mut used_size,
                         output.as_mut_ptr(),
                     )
                 };
@@ -612,7 +612,7 @@ fn query_surface_present_modes_test(context: &Context<'_>) -> TestOutcome {
                 (commands.get_physical_device_surface_present_modes_khr)(
                     physical_device,
                     surface.surface,
-                    &mut num_modes,
+                    &raw mut num_modes,
                     std::ptr::null_mut(),
                 )
             };
@@ -634,7 +634,7 @@ fn query_surface_present_modes_test(context: &Context<'_>) -> TestOutcome {
                     (commands.get_physical_device_surface_present_modes_khr)(
                         physical_device,
                         surface.surface,
-                        &mut num_modes,
+                        &raw mut num_modes,
                         modes.as_mut_ptr(),
                     )
                 };
@@ -664,7 +664,7 @@ fn query_surface_present_modes_test(context: &Context<'_>) -> TestOutcome {
                     (commands.get_physical_device_surface_present_modes_khr)(
                         physical_device,
                         surface.surface,
-                        &mut used_size,
+                        &raw mut used_size,
                         output.as_mut_ptr(),
                     )
                 };

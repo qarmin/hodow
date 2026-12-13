@@ -15,7 +15,7 @@ pub struct Cli {
     #[arg(long = "no-log-file", global = true, conflicts_with = "log_file")]
     pub no_log_file: bool,
 
-    /// Where results and logs are kept (default: $HODOW_HOME, else the platform data directory)
+    /// Where results and logs are kept (default: $`HODOW_HOME`, else the platform data directory)
     #[arg(long = "data-dir", value_name = "DIR", global = true)]
     pub data_dir: Option<std::path::PathBuf>,
 
@@ -27,7 +27,7 @@ pub struct Cli {
     #[arg(long = "events", global = true)]
     pub events: bool,
 
-    /// Do not run this here: queue it on a `hodow serve` at this URL (e.g. http://192.168.1.50:7878)
+    /// Do not run this here: queue it on a `hodow serve` at this URL (e.g. <http://192.168.1.50:7878>)
     #[cfg(feature = "serve")]
     #[arg(long = "submit-to", value_name = "URL", global = true)]
     pub submit_to: Option<String>,
@@ -67,6 +67,8 @@ pub enum Commands {
     /// Time image-processing kernels and building blocks on the CPU and every GPU API,
     /// end to end with upload/compute/download broken out, every result checked
     Bench(BenchArgs),
+    /// Check the network: data integrity and throughput over loopback or against another machine, UDP loss, NIC error counters
+    Net(NetArgs),
     /// List the runs kept in the results directory, or show one
     Runs(RunsArgs),
     /// The Khronos conformance suites (Vulkan, OpenGL ES, OpenGL): every argument goes to the runner, see `hodow cts --help`
@@ -143,6 +145,33 @@ impl Commands {
             other => other,
         }
     }
+}
+
+#[derive(Args, Debug)]
+pub struct NetArgs {
+    /// Test against a `hodow net --listen` on another machine, over the real wire (ADDR:PORT); without it only loopback is tested
+    #[arg(long = "peer", value_name = "ADDR:PORT", conflicts_with = "listen")]
+    pub peer: Option<String>,
+
+    /// Be the other end of a peer test and wait for it (default 0.0.0.0:7979); Ctrl+C stops
+    #[arg(long = "listen", value_name = "ADDR:PORT", num_args = 0..=1, default_missing_value = "0.0.0.0:7979")]
+    pub listen: Option<String>,
+
+    /// Seconds each test streams data
+    #[arg(long = "secs", default_value_t = 5)]
+    pub secs: u64,
+
+    /// Parallel TCP connections per test
+    #[arg(long = "connections", default_value_t = 4)]
+    pub connections: usize,
+
+    /// UDP send rate in Mbit/s
+    #[arg(long = "udp-mbit", default_value_t = 100)]
+    pub udp_mbit: u32,
+
+    /// UDP datagram size in bytes (1400 fits a standard Ethernet MTU)
+    #[arg(long = "packet-size", default_value_t = 1400, value_parser = clap::value_parser!(u32).range(64..=65000))]
+    pub packet_size: u32,
 }
 
 #[derive(Args, Debug)]
@@ -308,7 +337,7 @@ fn parse_duration(s: &str) -> Result<std::time::Duration, String> {
 
 #[derive(Args, Debug)]
 pub struct CoverageArgs {
-    /// Only this architecture (stdarch's own bucket name: x86, x86_64, arm_shared, aarch64, ...)
+    /// Only this architecture (stdarch's own bucket name: x86, `x86_64`, `arm_shared`, aarch64, ...)
     #[arg(short = 'a', long = "arch", value_name = "ARCH")]
     pub arch: Option<String>,
 
@@ -500,7 +529,7 @@ pub struct GpuArgs {
     #[arg(short = 'g', long = "gl-api", value_name = "API[:MAJOR.MINOR]")]
     pub gl_api: Option<String>,
 
-    /// Force Mesa software rendering (sets LIBGL_ALWAYS_SOFTWARE=1).
+    /// Force Mesa software rendering (sets `LIBGL_ALWAYS_SOFTWARE=1`).
     /// Use this when the hardware GL driver crashes (e.g. Mesa gallium SEGV in headless mode).
     #[arg(short = 's', long = "force-software")]
     pub force_software: bool,

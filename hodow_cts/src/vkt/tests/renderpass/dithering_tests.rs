@@ -76,7 +76,7 @@ impl TestParams {
 
 /// `Vertex4RGBA`
 #[derive(Clone, Copy)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 struct Vertex4Rgba {
     position: [f32; 4],
     color: [f32; 4],
@@ -392,7 +392,7 @@ fn clear_color_image(
 }
 
 /// `clearDepthStencilImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn clear_depth_stencil_image(
     context: &Context<'_>,
     image: vk::Image,
@@ -620,7 +620,7 @@ fn create_render_pass<'a>(
             color_attachments: attachment_references.as_ptr(),
             resolve_attachments: std::ptr::null(),
             depth_stencil_attachment: if use_depth_stencil {
-                &depth_stencil_reference
+                &raw const depth_stencil_reference
             } else {
                 std::ptr::null()
             },
@@ -634,7 +634,7 @@ fn create_render_pass<'a>(
             attachment_count: attachment_descriptions.len() as u32,
             attachments: attachment_descriptions.as_ptr(),
             subpass_count: 1,
-            subpasses: &subpass_description,
+            subpasses: &raw const subpass_description,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,
@@ -1265,7 +1265,7 @@ impl TestInstance for DitheringTestInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

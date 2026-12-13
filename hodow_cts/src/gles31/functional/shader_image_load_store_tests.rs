@@ -1125,7 +1125,7 @@ fn read_texture_and_verify(
 /// clippy refuses upstream's shared `*Only` suffix (`enum_variant_names`); the variants
 /// are `IMAGEACCESS_READ_ONLY` / `_WRITE_ONLY` / `_READ_ONLY_WRITE_ONLY` upstream.
 #[derive(Clone, Copy)]
-#[allow(clippy::enum_variant_names)]
+#[expect(clippy::enum_variant_names)]
 enum ImageAccess {
     ReadOnly,
     WriteOnly,

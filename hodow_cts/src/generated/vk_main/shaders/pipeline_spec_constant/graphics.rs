@@ -1415,7 +1415,8 @@ pub static SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_EXPRESSION: SpecConstantPr
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_EXPRESSION),
 };
 
-static SPV_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9538, 482);
+static SPV_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9538, 482);
 static PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1429,16 +1430,17 @@ static PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION
     },
 ];
 
-pub static SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__vertex__expression__array_size_spec_const_expression",
-    stage: "vertex",
-    spec_constants: "1,0,0,;2,4,0,07000000",
-    ssbo_size: 8u32,
-    expected: "4,0,feffffff;4,4,fcffffff",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
-};
+pub static SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__vertex__expression__array_size_spec_const_expression",
+        stage: "vertex",
+        spec_constants: "1,0,0,;2,4,0,07000000",
+        ssbo_size: 8u32,
+        expected: "4,0,feffffff;4,4,fcffffff",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
+    };
 
 static SPV_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_LENGTH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10020, 232);
 static PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_LENGTH: [ProgramBinary; 2] = [
@@ -1465,7 +1467,8 @@ pub static SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_LENGTH: SpecConstantProgra
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_LENGTH),
 };
 
-static SPV_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10252, 611);
+static SPV_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10252, 611);
 static PROGRAMS_SPEC_GRAPHICS_VERTEX_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4546,7 +4549,8 @@ pub static SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_EXPRESSION: SpecConstant
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_EXPRESSION),
 };
 
-static SPV_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 72135, 452);
+static SPV_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 72135, 452);
 static PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4560,16 +4564,17 @@ static PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSI
     },
 ];
 
-pub static SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__fragment__expression__array_size_spec_const_expression",
-    stage: "fragment",
-    spec_constants: "1,0,0,;2,4,0,07000000",
-    ssbo_size: 8u32,
-    expected: "4,0,feffffff;4,4,fcffffff",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
-};
+pub static SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__fragment__expression__array_size_spec_const_expression",
+        stage: "fragment",
+        spec_constants: "1,0,0,;2,4,0,07000000",
+        ssbo_size: 8u32,
+        expected: "4,0,feffffff;4,4,fcffffff",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
+    };
 
 static SPV_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_LENGTH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 72587, 202);
 static PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_LENGTH: [ProgramBinary; 2] = [
@@ -4596,7 +4601,8 @@ pub static SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_LENGTH: SpecConstantProg
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_LENGTH),
 };
 
-static SPV_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 72789, 581);
+static SPV_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 72789, 581);
 static PROGRAMS_SPEC_GRAPHICS_FRAGMENT_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -8142,7 +8148,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_BUILTIN_SPECIALIZED: SpecConstantPrograms 
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_BUILTIN_SPECIALIZED),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_SPEC_CONST_EXPRESSION_TESC: &[u32] = spirv_words(SPIRV_BLOB, 139924, 452);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_SPEC_CONST_EXPRESSION_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 139924, 452);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_SPEC_CONST_EXPRESSION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -8212,7 +8219,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE: SpecConstantProgram
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_EXPRESSION_TESC: &[u32] = spirv_words(SPIRV_BLOB, 141105, 707);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_EXPRESSION_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 141105, 707);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_EXPRESSION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -8247,7 +8255,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_EXPRESSION: SpecCons
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_EXPRESSION),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_TESC: &[u32] = spirv_words(SPIRV_BLOB, 141812, 695);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 141812, 695);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -8271,16 +8280,19 @@ static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPR
     },
 ];
 
-pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__tess_control__expression__array_size_spec_const_expression",
-    stage: "tess_control",
-    spec_constants: "1,0,0,;2,4,0,07000000",
-    ssbo_size: 8u32,
-    expected: "4,0,feffffff;4,4,fcffffff",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
-};
+pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__tess_control__expression__array_size_spec_const_expression",
+        stage: "tess_control",
+        spec_constants: "1,0,0,;2,4,0,07000000",
+        ssbo_size: 8u32,
+        expected: "4,0,feffffff;4,4,fcffffff",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(
+            &PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION,
+        ),
+    };
 
 static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_LENGTH_TESC: &[u32] = spirv_words(SPIRV_BLOB, 142507, 447);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_LENGTH: [ProgramBinary; 4] = [
@@ -8317,7 +8329,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_LENGTH: SpecConstant
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_LENGTH),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_TESC: &[u32] = spirv_words(SPIRV_BLOB, 142954, 820);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 142954, 820);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -8341,16 +8354,17 @@ static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTIO
     },
 ];
 
-pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__tess_control__expression__array_size_pass_to_function",
-    stage: "tess_control",
-    spec_constants: "1,0,0,;2,4,0,03000000",
-    ssbo_size: 4u32,
-    expected: "4,0,0f000000",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION),
-};
+pub static SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__tess_control__expression__array_size_pass_to_function",
+        stage: "tess_control",
+        spec_constants: "1,0,0,;2,4,0,03000000",
+        ssbo_size: 4u32,
+        expected: "4,0,0f000000",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION),
+    };
 
 static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_MATRIX_MAT2X3_TESC: &[u32] = spirv_words(SPIRV_BLOB, 143774, 1075);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_MATRIX_MAT2X3: [ProgramBinary; 4] = [
@@ -9647,7 +9661,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DOUBLE: SpecConstant
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DOUBLE),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X3_TESC: &[u32] = spirv_words(SPIRV_BLOB, 184474, 1303);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X3_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 184474, 1303);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X3: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -9682,7 +9697,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X3: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X3),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X4_TESC: &[u32] = spirv_words(SPIRV_BLOB, 185777, 1327);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X4_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 185777, 1327);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X4: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -9717,7 +9733,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X4: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT2X4),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X2_TESC: &[u32] = spirv_words(SPIRV_BLOB, 187104, 1326);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X2_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 187104, 1326);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X2: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -9752,7 +9769,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X2: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X2),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X4_TESC: &[u32] = spirv_words(SPIRV_BLOB, 188430, 1423);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X4_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 188430, 1423);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X4: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -9787,7 +9805,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X4: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT3X4),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X2_TESC: &[u32] = spirv_words(SPIRV_BLOB, 189853, 1368);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X2_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 189853, 1368);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X2: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -9822,7 +9841,8 @@ pub static SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X2: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X2),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X3_TESC: &[u32] = spirv_words(SPIRV_BLOB, 191221, 1441);
+static SPV_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X3_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 191221, 1441);
 static PROGRAMS_SPEC_GRAPHICS_TESS_CONTROL_COMPOSITE_ARRAY_ARRAY_DMAT4X3: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -12638,7 +12658,8 @@ pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_EXPRESSION: SpecConstan
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_EXPRESSION),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_TESE: &[u32] = spirv_words(SPIRV_BLOB, 228646, 742);
+static SPV_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 228646, 742);
 static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -12662,16 +12683,17 @@ static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESS
     },
 ];
 
-pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__tess_eval__expression__array_size_spec_const_expression",
-    stage: "tess_eval",
-    spec_constants: "1,0,0,;2,4,0,07000000",
-    ssbo_size: 8u32,
-    expected: "4,0,feffffff;4,4,fcffffff",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
-};
+pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__tess_eval__expression__array_size_spec_const_expression",
+        stage: "tess_eval",
+        spec_constants: "1,0,0,;2,4,0,07000000",
+        ssbo_size: 8u32,
+        expected: "4,0,feffffff;4,4,fcffffff",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
+    };
 
 static SPV_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_LENGTH_TESE: &[u32] = spirv_words(SPIRV_BLOB, 229388, 492);
 static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_LENGTH: [ProgramBinary; 4] = [
@@ -12708,7 +12730,8 @@ pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_LENGTH: SpecConstantPro
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_LENGTH),
 };
 
-static SPV_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_TESE: &[u32] = spirv_words(SPIRV_BLOB, 229880, 867);
+static SPV_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 229880, 867);
 static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -12732,16 +12755,17 @@ static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: 
     },
 ];
 
-pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__tess_eval__expression__array_size_pass_to_function",
-    stage: "tess_eval",
-    spec_constants: "1,0,0,;2,4,0,03000000",
-    ssbo_size: 4u32,
-    expected: "4,0,0f000000",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION),
-};
+pub static SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__tess_eval__expression__array_size_pass_to_function",
+        stage: "tess_eval",
+        spec_constants: "1,0,0,;2,4,0,03000000",
+        ssbo_size: 4u32,
+        expected: "4,0,0f000000",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION),
+    };
 
 static SPV_SPEC_GRAPHICS_TESS_EVAL_COMPOSITE_MATRIX_MAT2X3_TESE: &[u32] = spirv_words(SPIRV_BLOB, 230747, 1122);
 static PROGRAMS_SPEC_GRAPHICS_TESS_EVAL_COMPOSITE_MATRIX_MAT2X3: [ProgramBinary; 4] = [
@@ -16738,7 +16762,8 @@ pub static SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_EXPRESSION: SpecConstant
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_EXPRESSION),
 };
 
-static SPV_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 311460, 580);
+static SPV_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 311460, 580);
 static PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -16757,16 +16782,17 @@ static PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSI
     },
 ];
 
-pub static SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms = SpecConstantPrograms {
-    name: "graphics__geometry__expression__array_size_spec_const_expression",
-    stage: "geometry",
-    spec_constants: "1,0,0,;2,4,0,07000000",
-    ssbo_size: 8u32,
-    expected: "4,0,feffffff;4,4,fcffffff",
-    requirements: "",
-    pack_data: false,
-    programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
-};
+pub static SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION: SpecConstantPrograms =
+    SpecConstantPrograms {
+        name: "graphics__geometry__expression__array_size_spec_const_expression",
+        stage: "geometry",
+        spec_constants: "1,0,0,;2,4,0,07000000",
+        ssbo_size: 8u32,
+        expected: "4,0,feffffff;4,4,fcffffff",
+        requirements: "",
+        pack_data: false,
+        programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_SPEC_CONST_EXPRESSION),
+    };
 
 static SPV_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_LENGTH_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 312040, 330);
 static PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_LENGTH: [ProgramBinary; 3] = [
@@ -16798,7 +16824,8 @@ pub static SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_LENGTH: SpecConstantProg
     programs: BinaryCollection::new(&PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_LENGTH),
 };
 
-static SPV_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 312370, 705);
+static SPV_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 312370, 705);
 static PROGRAMS_SPEC_GRAPHICS_GEOMETRY_EXPRESSION_ARRAY_SIZE_PASS_TO_FUNCTION: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

@@ -28,7 +28,7 @@ use crate::vkt::{Context, TestCaseGroup};
 /// The `sType` and `pNext` every Vulkan structure starts with.
 const HEADER_SIZE: usize = 16;
 
-/// A core features structure: its `VkStructureType`, its size and how many VkBool32 members follow the header.
+/// A core features structure: its `VkStructureType`, its size and how many `VkBool32` members follow the header.
 struct CoreFeatures {
     name: &'static str,
     s_type: i32,
@@ -85,7 +85,7 @@ fn query_chain(context: &Context<'_>, structs: &[&CoreFeatures], fill: u8) -> Ve
         ..Default::default()
     };
     let get_features2 = context.get_instance().commands().get_physical_device_features2;
-    unsafe { get_features2(context.get_physical_device(), &mut features2) };
+    unsafe { get_features2(context.get_physical_device(), &raw mut features2) };
 
     buffers
 }

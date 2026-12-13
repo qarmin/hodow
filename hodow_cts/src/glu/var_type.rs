@@ -30,7 +30,7 @@ pub const UNSIZED_ARRAY: i32 = -1;
 pub enum VarType {
     /// Upstream's `PRECISION_LAST` for a type that takes no precision qualifier.
     Basic(DataType, Option<Precision>),
-    Array(Box<VarType>, i32),
+    Array(Box<Self>, i32),
     Struct(Arc<StructType>),
 }
 
@@ -39,7 +39,7 @@ impl VarType {
         Self::Basic(basic_type, precision)
     }
 
-    pub fn array(element_type: VarType, size: i32) -> Self {
+    pub fn array(element_type: Self, size: i32) -> Self {
         Self::Array(Box::new(element_type), size)
     }
 
@@ -76,7 +76,7 @@ impl VarType {
     }
 
     /// `VarType::getElementType`
-    pub fn element_type(&self) -> &VarType {
+    pub fn element_type(&self) -> &Self {
         match self {
             Self::Array(elem, _) => elem,
             _ => panic!("not an array type"),

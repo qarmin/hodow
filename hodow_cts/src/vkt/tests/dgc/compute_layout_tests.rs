@@ -55,7 +55,7 @@ enum TestType {
     ComplementaryPushDispatch,
     ComplementaryPushIndexDispatch,
     MultiPushDispatch,
-    /// Same as ExecutionSetDispatch but the execution set token uses a nonzero offset.
+    /// Same as `ExecutionSetDispatch` but the execution set token uses a nonzero offset.
     OffsetExecutionSetDispatch,
     ExecutionSetDispatch,
     ExecutionSetPushDispatch,
@@ -67,18 +67,18 @@ impl TestType {
     fn has_execution_set(self) -> bool {
         matches!(
             self,
-            TestType::OffsetExecutionSetDispatch
-                | TestType::ExecutionSetDispatch
-                | TestType::ExecutionSetPushDispatch
-                | TestType::ExecutionSetIndexPushDispatch
-                | TestType::ExecutionSetComplementaryPushDispatch
+            Self::OffsetExecutionSetDispatch
+                | Self::ExecutionSetDispatch
+                | Self::ExecutionSetPushDispatch
+                | Self::ExecutionSetIndexPushDispatch
+                | Self::ExecutionSetComplementaryPushDispatch
         )
     }
 
     fn has_sequence_index(self) -> bool {
         matches!(
             self,
-            TestType::ComplementaryPushIndexDispatch | TestType::ExecutionSetIndexPushDispatch
+            Self::ComplementaryPushIndexDispatch | Self::ExecutionSetIndexPushDispatch
         )
     }
 
@@ -86,23 +86,23 @@ impl TestType {
     fn has_complementary_push(self) -> bool {
         matches!(
             self,
-            TestType::ComplementaryPushDispatch
-                | TestType::ComplementaryPushIndexDispatch
-                | TestType::ExecutionSetComplementaryPushDispatch
+            Self::ComplementaryPushDispatch
+                | Self::ComplementaryPushIndexDispatch
+                | Self::ExecutionSetComplementaryPushDispatch
         )
     }
 
     fn name(self) -> &'static str {
         match self {
-            TestType::PushDispatch => "push_dispatch",
-            TestType::ComplementaryPushDispatch => "complementary_push_dispatch",
-            TestType::ComplementaryPushIndexDispatch => "complementary_push_index_dispatch",
-            TestType::MultiPushDispatch => "multi_push_dispatch",
-            TestType::OffsetExecutionSetDispatch => "offset_execution_set_dispatch",
-            TestType::ExecutionSetDispatch => "execution_set_dispatch",
-            TestType::ExecutionSetPushDispatch => "execution_set_push_dispatch",
-            TestType::ExecutionSetIndexPushDispatch => "execution_set_index_push_dispatch",
-            TestType::ExecutionSetComplementaryPushDispatch => "execution_set_complementary_push_dispatch",
+            Self::PushDispatch => "push_dispatch",
+            Self::ComplementaryPushDispatch => "complementary_push_dispatch",
+            Self::ComplementaryPushIndexDispatch => "complementary_push_index_dispatch",
+            Self::MultiPushDispatch => "multi_push_dispatch",
+            Self::OffsetExecutionSetDispatch => "offset_execution_set_dispatch",
+            Self::ExecutionSetDispatch => "execution_set_dispatch",
+            Self::ExecutionSetPushDispatch => "execution_set_push_dispatch",
+            Self::ExecutionSetIndexPushDispatch => "execution_set_index_push_dispatch",
+            Self::ExecutionSetComplementaryPushDispatch => "execution_set_complementary_push_dispatch",
         }
     }
 }
@@ -115,9 +115,9 @@ struct TestParams {
     dynamic_pipeline_layout: bool,
     /// Shader objects instead of pipelines.
     shader_objects: bool,
-    /// Destroy the set layout after using it in VkIndirectExecutionSetShaderLayoutInfoEXT.
+    /// Destroy the set layout after using it in `VkIndirectExecutionSetShaderLayoutInfoEXT`.
     destroy_set_layout: bool,
-    /// Use VK_EXT_descriptor_heap: a resource heap instead of a descriptor set, push data instead of push constants.
+    /// Use `VK_EXT_descriptor_heap`: a resource heap instead of a descriptor set, push data instead of push constants.
     descriptor_heap: bool,
 }
 
@@ -177,7 +177,7 @@ impl TestCase for LayoutTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if dgc_features.dynamic_generated_pipeline_layout == vk::FALSE {
@@ -279,7 +279,7 @@ pub(super) fn make_compute_shader_with_mapping<'a>(
         create_info.specialization_info = spec_info;
     }
     if let Some(mapping_info) = mapping_info {
-        create_info.next = (mapping_info as *const vk::ShaderDescriptorSetAndBindingMappingInfoEXT).cast();
+        create_info.next = std::ptr::from_ref::<vk::ShaderDescriptorSetAndBindingMappingInfoEXT>(mapping_info).cast();
     }
     create_shader(device, &create_info)
 }
@@ -304,7 +304,7 @@ fn make_heap_compute_pipeline<'a>(
         .module(module)
         .name(b"main\0")
         .build();
-    stage.next = (mapping_info as *const vk::ShaderDescriptorSetAndBindingMappingInfoEXT).cast();
+    stage.next = std::ptr::from_ref::<vk::ShaderDescriptorSetAndBindingMappingInfoEXT>(mapping_info).cast();
     if let Some(spec_info) = &spec_info {
         stage.specialization_info = spec_info;
     }
@@ -321,7 +321,7 @@ fn make_heap_compute_pipeline<'a>(
         .layout(vk::PipelineLayout::null())
         .base_pipeline_index(-1)
         .build();
-    info.next = (&flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast();
+    info.next = (&raw const flags2).cast();
     let pipelines = unsafe { device.create_compute_pipelines(vk::PipelineCache::null(), &[info], None) }
         .vk_check("vkCreateComputePipelines")?;
     Ok(Unique::new(device, pipelines.0[0]))
@@ -355,7 +355,7 @@ fn add_seq_token(
     }
 }
 
-impl<'a> LayoutTestInstance<'a> {
+impl LayoutTestInstance<'_> {
     /// `makeIndirectCommands`
     fn make_indirect_commands(&self, wg_counts: &[u32], specialization_data: &[SpecializationData]) -> Vec<u32> {
         let test_type = self.params.test_type;
@@ -510,7 +510,7 @@ impl TestInstance for LayoutTestInstance<'_> {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
 
@@ -542,7 +542,7 @@ impl TestInstance for LayoutTestInstance<'_> {
             let resource_descriptor_info = vk::ResourceDescriptorInfoEXT {
                 type_: vk::DescriptorType::STORAGE_BUFFER,
                 data: vk::ResourceDescriptorDataEXT {
-                    address_range: &address_range,
+                    address_range: &raw const address_range,
                 },
                 ..Default::default()
             };
@@ -596,7 +596,7 @@ impl TestInstance for LayoutTestInstance<'_> {
         };
         let heap_mapping_info = vk::ShaderDescriptorSetAndBindingMappingInfoEXT {
             mapping_count: 1,
-            mappings: &heap_mapping,
+            mappings: &raw const heap_mapping,
             ..Default::default()
         };
         let mapping_info = descriptor_heap.then_some(&heap_mapping_info);
@@ -805,10 +805,10 @@ impl TestInstance for LayoutTestInstance<'_> {
         } else {
             dgc_pipelines.iter().map(ComputePipelineWrapper::get_pipeline).collect()
         };
-        let first_pipeline_handle = if single_pipeline_handle != vk::Pipeline::null() {
-            single_pipeline_handle
-        } else {
+        let first_pipeline_handle = if single_pipeline_handle == vk::Pipeline::null() {
             dgc_pipeline_handles.first().copied().unwrap_or_else(vk::Pipeline::null)
+        } else {
+            single_pipeline_handle
         };
 
         // Create the indirect execution set. To make things a bit more interesting, we're going to defer updating the execution set until
@@ -860,7 +860,7 @@ impl TestInstance for LayoutTestInstance<'_> {
         // Make the commands layout (`makeCommandsLayout`).
         let pipeline_layout_create_info = vk::PipelineLayoutCreateInfo {
             set_layout_count: 1,
-            set_layouts: &set_layout_handle,
+            set_layouts: &raw const set_layout_handle,
             push_constant_range_count: pc_ranges.len() as u32,
             push_constant_ranges: pc_ranges.as_ptr(),
             ..Default::default()
@@ -1003,7 +1003,7 @@ impl TestInstance for LayoutTestInstance<'_> {
                     indirect_commands.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     indirect_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1085,7 +1085,7 @@ impl TestInstance for LayoutTestInstance<'_> {
                         shader_stage,
                         pc_offset,
                         &value_offset2_bytes,
-                    )
+                    );
                 };
             }
         }
@@ -1149,7 +1149,7 @@ impl TestInstance for LayoutTestInstance<'_> {
                 output_buffer_alloc.get_host_ptr().cast::<u32>(),
                 output_buffer_values.as_mut_ptr(),
                 output_buffer_values.len(),
-            )
+            );
         };
 
         // Verify results.

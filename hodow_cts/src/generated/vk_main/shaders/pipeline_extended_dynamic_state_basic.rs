@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::extended_dynamic_state_basic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_extended_dynamic_state_basic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_extended_dynamic_state_basic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_extended_dynamic_state_basic.glsl")
+} else {
+    ""
+};
 
 static SPV_EXTENDED_DYNAMIC_STATE_BASIC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 624);
 static SPV_EXTENDED_DYNAMIC_STATE_BASIC_VERTEXTRA: &[u32] = spirv_words(SPIRV_BLOB, 624, 653);

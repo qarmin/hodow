@@ -27,7 +27,7 @@ fn check_nested_command_buffer_support(context: &Context<'_>) -> Result<(), Test
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if features.nested_command_buffer == vk::FALSE {
         return Err(TestError::NotSupported(
@@ -44,7 +44,7 @@ fn check_nested_command_buffer_depth_support(context: &Context<'_>) -> Result<()
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     if properties.max_command_buffer_nesting_level <= 1 {
         return Err(TestError::NotSupported(

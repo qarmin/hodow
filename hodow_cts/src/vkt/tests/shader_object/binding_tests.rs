@@ -154,9 +154,10 @@ fn run_binding_draw(context: &Context<'_>, params: &BindingDrawParams) -> TestOu
     let device = second_device
         .as_ref()
         .map_or_else(|| context.get_device(), |second| second.device());
-    let queue = second_device
-        .as_ref()
-        .map_or_else(|| context.get_universal_queue(), |second| second.queue());
+    let queue = second_device.as_ref().map_or_else(
+        || context.get_universal_queue(),
+        super::second_device::SecondDevice::queue,
+    );
     let allocator = second_device
         .as_ref()
         .map_or_else(|| context.get_default_allocator(), |second| second.allocator());
@@ -517,7 +518,7 @@ fn run_binding_draw(context: &Context<'_>, params: &BindingDrawParams) -> TestOu
                     bind_shaders_null_pointer(device, cmd, &stages);
                 } else {
                     unsafe {
-                        device.cmd_bind_shaders_ext(cmd, &stages, &[vk::ShaderEXT::null(), vk::ShaderEXT::null()])
+                        device.cmd_bind_shaders_ext(cmd, &stages, &[vk::ShaderEXT::null(), vk::ShaderEXT::null()]);
                     };
                 }
             }
@@ -590,7 +591,7 @@ fn run_binding_draw(context: &Context<'_>, params: &BindingDrawParams) -> TestOu
                 &[] as &[vk::MemoryBarrier],
                 &barriers,
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     }
 
@@ -1054,7 +1055,7 @@ fn run_mesh_swap(context: &Context<'_>, stage: vk::ShaderStageFlags) -> TestOutc
             0,
             &[descriptor_set.get()],
             &[] as &[u32],
-        )
+        );
     };
 
     let mut null_stages = vec![vk::ShaderStageFlags::VERTEX];
@@ -1100,7 +1101,7 @@ fn run_mesh_swap(context: &Context<'_>, stage: vk::ShaderStageFlags) -> TestOutc
             &[] as &[vk::MemoryBarrier],
             &[shader_buffer_barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     begin_rendering(
@@ -1291,7 +1292,7 @@ fn run_unbind(context: &Context<'_>, test_type: UnbindTestType) -> TestOutcome {
                 indices.as_ptr().cast::<u8>(),
                 allocation.get_host_ptr(),
                 index_data_size as usize,
-            )
+            );
         };
         flush_alloc(device, allocation)?;
         index_buffer = Some(buffer);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::input_assembly_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_input_assembly.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_input_assembly.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_input_assembly.glsl")
+} else {
+    ""
+};
 
 static SPV_INPUT_ASSEMBLY_DEFAULT_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_INPUT_ASSEMBLY_DEFAULT_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 95);
@@ -80,4 +84,8 @@ pub static INPUT_ASSEMBLY_PATCH_LIST: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_INPUT_ASSEMBLY_PATCH_LIST),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&INPUT_ASSEMBLY_DEFAULT, &INPUT_ASSEMBLY_POINT_LIST, &INPUT_ASSEMBLY_PATCH_LIST];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &INPUT_ASSEMBLY_DEFAULT,
+    &INPUT_ASSEMBLY_POINT_LIST,
+    &INPUT_ASSEMBLY_PATCH_LIST,
+];

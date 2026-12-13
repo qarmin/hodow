@@ -54,17 +54,17 @@ enum Kind {
 impl Kind {
     /// Whether `MSCase<...>::checkSupport` asks for sample rate shading.
     fn requires_sample_rate_shading(self) -> bool {
-        !matches!(self, Kind::SampleMaskPattern | Kind::SampleMaskWrite)
+        !matches!(self, Self::SampleMaskPattern | Self::SampleMaskWrite)
     }
 
     /// `getMSStateCreateInfo`'s `sampleShadingEnable`.
     fn sample_shading_enable(self) -> bool {
-        !matches!(self, Kind::SampleMaskPattern | Kind::SampleMaskWrite)
+        !matches!(self, Self::SampleMaskPattern | Self::SampleMaskWrite)
     }
 
     /// Whether the vertex data is `VertexDataNdcScreen` rather than `VertexDataNdc`.
     fn has_screen_position(self) -> bool {
-        self == Kind::SamplePosCorrectness
+        self == Self::SamplePosCorrectness
     }
 }
 
@@ -83,7 +83,7 @@ struct MultisampleBuiltinCase {
 }
 
 impl MultisampleBuiltinCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(
         name: &str,
         program_set: &str,
@@ -535,7 +535,7 @@ impl TestInstance for MultisampleBuiltinInstance<'_> {
             })
             .collect();
 
-        let preserve_attachments: Vec<u32> = (0..1 + num_samples).map(|attach_ndx| 1 + attach_ndx).collect();
+        let preserve_attachments: Vec<u32> = (0..=num_samples).map(|attach_ndx| 1 + attach_ndx).collect();
 
         let mut subpasses = vec![
             vk::SubpassDescription::builder()
@@ -552,7 +552,7 @@ impl TestInstance for MultisampleBuiltinInstance<'_> {
                     .pipeline_bind_point(vk::PipelineBindPoint::GRAPHICS)
                     .input_attachments(&attachment_ms_input_ref)
                     .color_attachments(&per_sample_attachment_ref[sample_ndx as usize])
-                    .preserve_attachments(&preserve_attachments[..1 + sample_ndx as usize])
+                    .preserve_attachments(&preserve_attachments[..=(sample_ndx as usize)])
                     .build(),
             );
 
@@ -739,7 +739,10 @@ impl TestInstance for MultisampleBuiltinInstance<'_> {
         let vertices_per_sample_fetch_pass: [f32; 16] = [
             -1.0, -1.0, 0.0, 1.0, 1.0, -1.0, 0.0, 1.0, -1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0,
         ];
-        debug_assert!(std::mem::size_of_val(&vertices_per_sample_fetch_pass) == BUFFER_PER_SAMPLE_FETCH_PASS_SIZE);
+        debug_assert_eq!(
+            std::mem::size_of_val(&vertices_per_sample_fetch_pass),
+            BUFFER_PER_SAMPLE_FETCH_PASS_SIZE
+        );
         let vertex_buffer_per_sample_fetch_pass = create_host_buffer(
             context,
             &vertices_per_sample_fetch_pass,
@@ -863,7 +866,7 @@ impl TestInstance for MultisampleBuiltinInstance<'_> {
                     sample_mask.to_ne_bytes().as_ptr(),
                     buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of::<u32>(),
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
 
@@ -2023,7 +2026,7 @@ impl TestInstance for WriteSampleMaskInstance<'_> {
                         )));
                     }
 
-                    let expected = if (sample_mask & (1u32 << s)) != 0 { 1 } else { 0 };
+                    let expected = i32::from((sample_mask & (1u32 << s)) != 0);
                     if value != expected {
                         return Ok(TestStatus::fail(format!(
                             "Read {value} while expecting {expected} in buffer position {sample_index} (x={x}, y={y}, sample={s})"

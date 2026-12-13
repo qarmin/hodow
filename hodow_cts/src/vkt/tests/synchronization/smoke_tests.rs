@@ -131,7 +131,7 @@ fn get_queue_family_type_geom_color() -> [f32; 4] {
 }
 
 /// `vkCmdPipelineBarrier2` with `dependencyFlags` 0 and a single barrier of one kind; the
-/// shared recorder in operation.rs always adds BY_REGION, which these cases do not pass.
+/// shared recorder in operation.rs always adds `BY_REGION`, which these cases do not pass.
 fn cmd_pipeline_barrier2_one(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -145,9 +145,9 @@ fn cmd_pipeline_barrier2_one(
         memory_barrier_count: 0,
         memory_barriers: std::ptr::null(),
         buffer_memory_barrier_count: u32::from(buffer_barrier.is_some()),
-        buffer_memory_barriers: buffer_barrier.map_or(std::ptr::null(), |b| b as *const _),
+        buffer_memory_barriers: buffer_barrier.map_or(std::ptr::null(), std::ptr::from_ref),
         image_memory_barrier_count: u32::from(image_barrier.is_some()),
-        image_memory_barriers: image_barrier.map_or(std::ptr::null(), |b| b as *const _),
+        image_memory_barriers: image_barrier.map_or(std::ptr::null(), std::ptr::from_ref),
     };
     unsafe { device.cmd_pipeline_barrier2_khr(cmd_buffer, &dependency_info) };
 }
@@ -228,7 +228,7 @@ fn ignore_queue_family_type_buffer(context: &Context<'_>, params: IgnoreQueueFam
                 alloc.get_host_ptr().cast_const(),
                 buffer_data.as_mut_ptr().cast::<u8>(),
                 std::mem::size_of_val(buffer_data.as_slice()),
-            )
+            );
         };
     }
 
@@ -358,7 +358,7 @@ fn make_queue_type_pipeline(
 }
 
 /// One of `ignoreQueueFamilyTypeImage`'s three image barriers, in either flavour.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_image_barrier(
     vk: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -523,7 +523,7 @@ fn ignore_queue_family_type_image(context: &Context<'_>, params: IgnoreQueueFami
             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
             &clear_color,
             &[image_srr],
-        )
+        );
     };
 
     record_image_barrier(
@@ -592,7 +592,7 @@ fn ignore_queue_family_type_image(context: &Context<'_>, params: IgnoreQueueFami
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             image_buffer.get(),
             &[copy_region],
-        )
+        );
     };
 
     end_command_buffer(vk, *cmd_buffer)?;
@@ -724,7 +724,7 @@ const DEFAULT_TIMEOUT: u64 = 2 * 1000 * 1000 * 1000;
 ///
 /// Field order is drop order: the command buffer goes back to its pool before the pool is
 /// destroyed, and views/framebuffer go before the image and render pass they name.
-#[allow(dead_code)] // most fields are only held for their drop order
+#[expect(dead_code)] // most fields are only held for their drop order
 struct Work<'a> {
     framebuffer: Unique<'a, vk::Framebuffer>,
     pipeline: Unique<'a, vk::Pipeline>,
@@ -804,7 +804,7 @@ fn generate_work<'a>(
                 vertices.as_ptr().cast::<u8>(),
                 alloc.get_host_ptr(),
                 vertex_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, alloc)?;
     }
@@ -837,7 +837,7 @@ fn generate_work<'a>(
         usage: vk::ImageUsageFlags::COLOR_ATTACHMENT | vk::ImageUsageFlags::TRANSFER_SRC,
         sharing_mode: vk::SharingMode::EXCLUSIVE,
         queue_family_index_count: 1,
-        queue_family_indices: &queue_family_index,
+        queue_family_indices: &raw const queue_family_index,
         initial_layout: vk::ImageLayout::UNDEFINED,
     };
     let image = ImageWithMemory::new(device, allocator, image_create_info, MemoryRequirement::ANY)?;
@@ -1089,7 +1089,7 @@ fn generate_work<'a>(
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             render_read_buffer.get(),
             &[copy_state],
-        )
+        );
     };
 
     let buffer_barrier = make_buffer_memory_barrier(
@@ -1241,7 +1241,7 @@ fn timeline_semaphore_feature(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     timeline_features.timeline_semaphore != vk::FALSE
 }
@@ -1260,7 +1260,7 @@ fn check_semaphore_support(context: &Context<'_>, config: SemaphoreTestConfig) -
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 /// One `SynchronizationWrapper::addSubmitInfo` + `queueSubmit` for a single command buffer,
 /// with at most one wait and at most one signal on `semaphore` (value 1 either way).
 fn submit_with_semaphore(

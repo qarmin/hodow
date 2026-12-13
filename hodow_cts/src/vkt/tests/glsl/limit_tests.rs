@@ -173,7 +173,7 @@ impl TestInstance for FragmentInputComponentCaseInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
         let index_buffer = BufferWithMemory::new(
@@ -190,7 +190,7 @@ impl TestInstance for FragmentInputComponentCaseInstance<'_> {
                 indices.as_ptr().cast::<u8>(),
                 index_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&indices),
-            )
+            );
         };
         flush_alloc(device, index_buffer.get_allocation())?;
 

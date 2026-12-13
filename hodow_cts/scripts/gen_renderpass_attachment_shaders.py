@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import DeRandom, MASK, to_f32  # noqa: E402
+from de_random import MASK, DeRandom, to_f32
 
 CRATE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = CRATE_DIR.parent
@@ -214,7 +214,7 @@ DS_FORMATS = [
 
 def color_components(name: str) -> int:
     """`getShaderNumChannels` of a core colour format, from the channel letters of its name."""
-    head = name.split("_")[0]
+    head = name.split("_", maxsplit=1)[0]
     return len(re.findall(r"[rgba](?=\d)", head))
 
 
@@ -310,7 +310,9 @@ def allocation_cases(formats: list[str]) -> list[dict]:
                     for input_ndx in subpass_inputs:
                         if last_use[input_ndx] is not None:
                             if last_use[input_ndx] != subpass_ndx:
-                                get_bool(rng)  # dependencyFlags, unless the attachment is written by this subpass already
+                                get_bool(
+                                    rng
+                                )  # dependencyFlags, unless the attachment is written by this subpass already
                             last_use[input_ndx] = subpass_ndx
                             input_refs.append(input_ndx)
 
@@ -382,7 +384,9 @@ def allocation_cases(formats: list[str]) -> list[dict]:
     return cases
 
 
-def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tuple], formats: list[str], depth: tuple[int, int]) -> str:
+def alloc_fragment_shader(
+    subpass_ndx: int, subpass: tuple, attachments: list[tuple], formats: list[str], depth: tuple[int, int]
+) -> str:
     """`RenderPassTestCase::initPrograms`, the general form of one subpass of an `attachment_allocation` case."""
     inputs, colors, ds = subpass
 
@@ -406,10 +410,14 @@ def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tu
         if kind == "d":
             if DS_FORMATS[fmt][0]:
                 has_depth_input = True
-                out.append(f"layout(input_attachment_index = {input_ndx}, set=0, binding={binding}) uniform highp subpassInput i_depth{input_ndx};")
+                out.append(
+                    f"layout(input_attachment_index = {input_ndx}, set=0, binding={binding}) uniform highp subpassInput i_depth{input_ndx};"
+                )
                 binding += 1
             if DS_FORMATS[fmt][1]:
-                out.append(f"layout(input_attachment_index = {input_ndx}, set=0, binding={binding}) uniform highp usubpassInput i_stencil{input_ndx};")
+                out.append(
+                    f"layout(input_attachment_index = {input_ndx}, set=0, binding={binding}) uniform highp usubpassInput i_stencil{input_ndx};"
+                )
                 binding += 1
         else:
             out.append(
@@ -418,7 +426,9 @@ def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tu
             binding += 1
 
     for color_ndx, attachment_ndx in enumerate(colors):
-        out.append(f"layout(location = {color_ndx}) out highp {GLSL_TYPE[color_class(attachment_ndx)]} o_color{color_ndx};")
+        out.append(
+            f"layout(location = {color_ndx}) out highp {GLSL_TYPE[color_class(attachment_ndx)]} o_color{color_ndx};"
+        )
 
     if has_depth_input:
         out.append("\nbool depthsEqual(float a, float b, float epsilon) {\n\treturn abs(a - b) <= epsilon;\n}\n")
@@ -429,7 +439,11 @@ def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tu
     output_components = sum(components(a) for a in colors) + (1 if ds is not None else 0)
 
     if output_components > 0:
-        inputs_per_output = (input_components // output_components) + (1 if input_components % output_components else 0) if input_components >= output_components else 1
+        inputs_per_output = (
+            (input_components // output_components) + (1 if input_components % output_components else 0)
+            if input_components >= output_components
+            else 1
+        )
         out.append(f"\tbool inputs[{input_components}];")
         out.append(f"\tbool outputs[{output_components}];")
 
@@ -447,7 +461,9 @@ def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tu
                     input_value_ndx += 1
             else:
                 for comp in range(components(attachment_ndx)):
-                    out.append(f"\tinputs[{input_value_ndx}] = 1.0 == float(subpassLoad(i_color{input_ndx}).{'xyzw'[comp]});")
+                    out.append(
+                        f"\tinputs[{input_value_ndx}] = 1.0 == float(subpassLoad(i_color{input_ndx}).{'xyzw'[comp]});"
+                    )
                     input_value_ndx += 1
 
         output_value_ndx = 0
@@ -456,18 +472,26 @@ def alloc_fragment_shader(subpass_ndx: int, subpass: tuple, attachments: list[tu
             index = subpass_ndx + attachment_ndx + output_value_ndx
             for comp in range(comp_count):
                 o = output_value_ndx + comp
-                out.append(f"\toutputs[{o}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});")
+                out.append(
+                    f"\toutputs[{o}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});"
+                )
                 for i in range(inputs_per_output):
-                    out.append(f"\toutputs[{o}] = outputs[{o}] == inputs[{(o * inputs_per_output + i) % input_components}];")
+                    out.append(
+                        f"\toutputs[{o}] = outputs[{o}] == inputs[{(o * inputs_per_output + i) % input_components}];"
+                    )
             values = [f"outputs[{output_value_ndx + comp}]" if comp < comp_count else "0" for comp in range(4)]
             out.append(f"\to_color{color_ndx} = {GLSL_TYPE[color_class(attachment_ndx)]}({', '.join(values)});")
             output_value_ndx += comp_count
 
         if ds is not None:
             index = subpass_ndx + ds
-            out.append(f"\toutputs[{output_value_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});")
+            out.append(
+                f"\toutputs[{output_value_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});"
+            )
             for i in range(inputs_per_output):
-                out.append(f"\toutputs[{output_value_ndx}] = outputs[{output_value_ndx}] == inputs[{(output_value_ndx * inputs_per_output + i) % input_components}];")
+                out.append(
+                    f"\toutputs[{output_value_ndx}] = outputs[{output_value_ndx}] == inputs[{(output_value_ndx * inputs_per_output + i) % input_components}];"
+                )
             out.append(f"\tgl_FragDepth = outputs[{output_value_ndx}] ? {depth[1]}.0f/255.0f : {depth[0]}.0f/255.0f;")
 
     out.append("}")
@@ -504,7 +528,9 @@ def main() -> int:
     # `addAttachmentWriteMaskTests`: formats cycle through four, every start index of every count.
     write_mask_formats = [("u", 4), ("f", 4), ("f", 3), ("f", 2)]
     for attachment_count in (1, 2, 3, 4, 8):
-        colors = [(write_mask_formats[ndx % 4][0], ndx, write_mask_formats[ndx % 4][1]) for ndx in range(attachment_count)]
+        colors = [
+            (write_mask_formats[ndx % 4][0], ndx, write_mask_formats[ndx % 4][1]) for ndx in range(attachment_count)
+        ]
         for draw_start in range(attachment_count):
             add([(colors, None)], draw_start)
 
@@ -537,8 +563,12 @@ def main() -> int:
             digest = hashlib.sha1(text.encode()).hexdigest()[:12]
             frag_name = f"att_{digest}"
             (SRC_DIR / f"{frag_name}.frag").write_text(text)
-            programs.append(f'    {{ name = "{subpass_ndx}-vert", template = "renderpass/render_pass.vert", stage = "vert" }},')
-            programs.append(f'    {{ name = "{subpass_ndx}-frag", template = "renderpass/generated/{frag_name}.frag", stage = "frag" }},')
+            programs.append(
+                f'    {{ name = "{subpass_ndx}-vert", template = "renderpass/render_pass.vert", stage = "vert" }},'
+            )
+            programs.append(
+                f'    {{ name = "{subpass_ndx}-frag", template = "renderpass/generated/{frag_name}.frag", stage = "frag" }},'
+            )
         const = f"RENDER_PASS_{name.upper()}"
         lines += [
             "[[case]]",
@@ -566,8 +596,12 @@ def main() -> int:
             digest = hashlib.sha1(text.encode()).hexdigest()[:12]
             frag_name = f"att_{digest}"
             (SRC_DIR / f"{frag_name}.frag").write_text(text)
-            programs.append(f'    {{ name = "{subpass_ndx}-vert", template = "renderpass/render_pass.vert", stage = "vert" }},')
-            programs.append(f'    {{ name = "{subpass_ndx}-frag", template = "renderpass/generated/{frag_name}.frag", stage = "frag" }},')
+            programs.append(
+                f'    {{ name = "{subpass_ndx}-vert", template = "renderpass/render_pass.vert", stage = "vert" }},'
+            )
+            programs.append(
+                f'    {{ name = "{subpass_ndx}-frag", template = "renderpass/generated/{frag_name}.frag", stage = "frag" }},'
+            )
         const = f"RENDER_PASS_{name.upper()}"
         lines += [
             "[[case]]",
@@ -600,8 +634,12 @@ def main() -> int:
     RUST_TABLE.write_text("\n".join(rust))
 
     print(f"{len(alloc_cases)} attachment_allocation cases")
-    print(f"{n_attachment_cases} attachment cases -> {len(variants)} distinct shader sets (attachment depth values {pair_attachment}, simple {pair_simple})")
-    print(f"wrote {MANIFEST.relative_to(REPO_DIR)}, {RUST_TABLE.relative_to(REPO_DIR)} and {len(list(SRC_DIR.glob('att_*.frag')))} shaders")
+    print(
+        f"{n_attachment_cases} attachment cases -> {len(variants)} distinct shader sets (attachment depth values {pair_attachment}, simple {pair_simple})"
+    )
+    print(
+        f"wrote {MANIFEST.relative_to(REPO_DIR)}, {RUST_TABLE.relative_to(REPO_DIR)} and {len(list(SRC_DIR.glob('att_*.frag')))} shaders"
+    )
     return 0
 
 

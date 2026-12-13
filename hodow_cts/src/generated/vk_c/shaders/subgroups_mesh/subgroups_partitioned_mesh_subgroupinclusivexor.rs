@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_mesh_subgroupinclusivexor.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_partitioned_mesh_subgroupinclusivexor.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_mesh_subgroupinclusivexor.glsl")
 } else {
@@ -26,17 +27,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 3087),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 3087),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int8_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i8;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int8_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i8;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 1985, 1974);
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 3959, 100);
@@ -72,11 +77,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int8_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i8;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int8_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i8;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 4059, 2041);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -91,17 +99,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 6344, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 6344, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i8;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i8;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 6100, 2030);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_TASK: [ProgramBinary; 2] = [
@@ -136,11 +148,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i8;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i8;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 8130, 2045);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -155,17 +170,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 12558, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 12558, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i8;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i8;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 10175, 2034);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_TASK: [ProgramBinary; 2] = [
@@ -200,11 +219,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i8;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i8;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 12209, 2049);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -219,17 +241,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 18772, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 18772, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i8;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i8;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 14258, 2038);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_TASK: [ProgramBinary; 2] = [
@@ -264,13 +290,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i8;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i8vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i8;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I8VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 16296, 2079);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 16296, 2079);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH_MESH,
@@ -283,19 +313,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH: SubgroupMe
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 24986, 3380),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 24986, 3380),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int8_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i8;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int8_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i8;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 18375, 2068);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 18375, 2068);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -328,11 +363,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUB
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int8_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i8;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int8_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i8;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 20443, 1965);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -347,17 +385,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 31674, 3105),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 31674, 3105),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint8_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u8;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint8_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u8;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 22408, 1954);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_TASK: [ProgramBinary; 2] = [
@@ -392,11 +434,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint8_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u8;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint8_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u8;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 24362, 2021);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -411,17 +456,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 37812, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 37812, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u8;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u8;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 26383, 2010);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_TASK: [ProgramBinary; 2] = [
@@ -456,11 +505,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u8;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u8;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 28393, 2025);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -475,17 +527,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 44026, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 44026, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u8;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u8;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 30418, 2014);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_TASK: [ProgramBinary; 2] = [
@@ -520,11 +576,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u8;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u8;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 32432, 2029);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -539,17 +598,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 50240, 3143),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 50240, 3143),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u8;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u8;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 34461, 2018);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_TASK: [ProgramBinary; 2] = [
@@ -584,13 +647,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u8;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u8vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u8;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U8VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 36479, 2059);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 36479, 2059);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH_MESH,
@@ -603,19 +670,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH: SubgroupM
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 56454, 3398),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 56454, 3398),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint8_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u8;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint8_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u8;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 38538, 2048);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 38538, 2048);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -648,11 +720,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint8_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u8;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint8_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u8;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 40586, 1978);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -667,17 +742,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 63178, 3106),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 63178, 3106),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int16_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i16;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int16_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i16;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 42564, 1967);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_TASK: [ProgramBinary; 2] = [
@@ -712,11 +791,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int16_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i16;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int16_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i16;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 44531, 2034);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -731,17 +813,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 69318, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 69318, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i16;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i16;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 46565, 2023);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_TASK: [ProgramBinary; 2] = [
@@ -776,11 +862,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i16;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i16;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 48588, 2038);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -795,17 +884,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 75570, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 75570, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i16;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i16;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 50626, 2027);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_TASK: [ProgramBinary; 2] = [
@@ -840,11 +933,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i16;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i16;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 52653, 2042);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -859,17 +955,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 81822, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 81822, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i16;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i16;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 54695, 2031);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_TASK: [ProgramBinary; 2] = [
@@ -904,13 +1004,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i16;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i16vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i16;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I16VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 56726, 2072);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 56726, 2072);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH_MESH,
@@ -923,19 +1027,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH: SubgroupM
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 88074, 3399),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 88074, 3399),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int16_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i16;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int16_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i16;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 58798, 2061);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 58798, 2061);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -968,11 +1077,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int16_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i16;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int16_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i16;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 60859, 1958);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -987,17 +1099,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH: SubgroupMeshC
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 94800, 3124),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 94800, 3124),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint16_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u16;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint16_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u16;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 62817, 1947);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_TASK: [ProgramBinary; 2] = [
@@ -1032,11 +1148,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint16_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u16;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint16_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u16;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 64764, 2014);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1051,17 +1170,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 100976, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 100976, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u16;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u16;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 66778, 2003);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_TASK: [ProgramBinary; 2] = [
@@ -1096,11 +1219,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u16;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u16;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 68781, 2018);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1115,17 +1241,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 107228, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 107228, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u16;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u16;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 70799, 2007);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_TASK: [ProgramBinary; 2] = [
@@ -1160,11 +1290,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u16;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u16;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 72806, 2022);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1179,17 +1312,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 113480, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 113480, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u16;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u16;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 74828, 2011);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_TASK: [ProgramBinary; 2] = [
@@ -1224,13 +1361,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u16;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u16vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u16;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U16VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 76839, 2052);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 76839, 2052);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH_MESH,
@@ -1243,19 +1384,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 119732, 3417),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 119732, 3417),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint16_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint16_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 78891, 2041);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 78891, 2041);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -1288,11 +1434,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint16_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint16_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u16;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 80932, 1921);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1307,17 +1456,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 126494, 2970),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 126494, 2970),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 82853, 1910);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_TASK: [ProgramBinary; 2] = [
@@ -1352,11 +1505,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 84763, 1981);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1371,17 +1527,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 132362, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 132362, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 86744, 1970);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_TASK: [ProgramBinary; 2] = [
@@ -1416,11 +1576,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 88714, 1985);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1435,17 +1598,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 138414, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 138414, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 90699, 1974);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_TASK: [ProgramBinary; 2] = [
@@ -1480,11 +1647,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 92673, 1989);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1499,17 +1669,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 144466, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 144466, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 94662, 1978);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_TASK: [ProgramBinary; 2] = [
@@ -1544,11 +1718,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_ivec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_IVEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 96640, 2019);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1563,17 +1740,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH: SubgroupMeshC
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 150518, 3263),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 150518, 3263),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 98659, 2008);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_TASK: [ProgramBinary; 2] = [
@@ -1608,11 +1789,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 100667, 1901);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1627,17 +1811,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 156972, 2988),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 156972, 2988),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 102568, 1890);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_TASK: [ProgramBinary; 2] = [
@@ -1672,11 +1860,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 104458, 1965);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1691,17 +1882,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 162876, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 162876, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 106423, 1954);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_TASK: [ProgramBinary; 2] = [
@@ -1736,11 +1931,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 108377, 1961);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1755,17 +1953,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 168928, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 168928, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 110338, 1950);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_TASK: [ProgramBinary; 2] = [
@@ -1800,11 +2002,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 112288, 1965);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1819,17 +2024,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 174980, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 174980, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 114253, 1954);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_TASK: [ProgramBinary; 2] = [
@@ -1864,11 +2073,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uvec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UVEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 116207, 2003);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1883,17 +2095,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 181032, 3281),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 181032, 3281),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 118210, 1992);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_TASK: [ProgramBinary; 2] = [
@@ -1928,11 +2144,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGR
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 120202, 1976);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1947,17 +2166,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 187522, 3106),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 187522, 3106),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int64_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i64;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int64_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i64;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 122178, 1965);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_TASK: [ProgramBinary; 2] = [
@@ -1992,11 +2215,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_int64_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i64;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_int64_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i64;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_INT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 124143, 2032);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2011,17 +2237,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 193662, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 193662, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i64;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i64;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 126175, 2021);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_TASK: [ProgramBinary; 2] = [
@@ -2056,11 +2286,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i64;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i64;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 128196, 2036);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2075,17 +2308,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 199914, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 199914, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i64;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i64;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 130232, 2025);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_TASK: [ProgramBinary; 2] = [
@@ -2120,11 +2357,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i64;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i64;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 132257, 2040);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2139,17 +2379,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 206166, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 206166, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i64;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i64;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 134297, 2029);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_TASK: [ProgramBinary; 2] = [
@@ -2184,13 +2428,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i64;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_i64vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i64;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_I64VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 136326, 2070);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 136326, 2070);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH_MESH,
@@ -2203,19 +2451,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH: SubgroupM
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 212418, 3399),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 212418, 3399),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int64_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=i64;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int64_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=i64;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:i64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 138396, 2059);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 138396, 2059);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -2248,11 +2501,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int64_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=i64;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_int64_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=i64;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:i64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 140455, 1956);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2267,17 +2523,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH: SubgroupMeshC
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 219144, 3124),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 219144, 3124),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint64_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u64;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint64_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u64;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 142411, 1945);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_TASK: [ProgramBinary; 2] = [
@@ -2312,11 +2572,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint64_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u64;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_uint64_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u64;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_UINT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 144356, 2012);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2331,17 +2594,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 225320, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 225320, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u64;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u64;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 146368, 2001);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_TASK: [ProgramBinary; 2] = [
@@ -2376,11 +2643,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u64;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u64;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 148369, 2016);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2395,17 +2665,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 231572, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 231572, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u64;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u64;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 150385, 2005);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_TASK: [ProgramBinary; 2] = [
@@ -2440,11 +2714,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u64;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u64;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 152390, 2020);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2459,17 +2736,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 237824, 3162),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 237824, 3162),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u64;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u64;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 154410, 2009);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_TASK: [ProgramBinary; 2] = [
@@ -2504,13 +2785,17 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u64;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_u64vec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u64;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_U64VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 156419, 2050);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 156419, 2050);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH_MESH,
@@ -2523,19 +2808,24 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 244076, 3417),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 244076, 3417),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint64_t_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint64_t_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
-static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 158469, 2039);
+static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_TASK_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 158469, 2039);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -2568,11 +2858,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint64_t_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_uint64_t_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=u64;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 160508, 1975);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2587,17 +2880,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 250838, 2988),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 250838, 2988),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bool_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=b32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bool_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=b32;comps=1;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 162483, 1964);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_TASK: [ProgramBinary; 2] = [
@@ -2632,11 +2929,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bool_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=b32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bool_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=b32;comps=1;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BOOL_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 164447, 2040);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2651,17 +2951,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 256742, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 256742, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec2_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=b32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec2_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=b32;comps=2;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 166487, 2029);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_TASK: [ProgramBinary; 2] = [
@@ -2696,11 +3000,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec2_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=b32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec2_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=b32;comps=2;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 168516, 2041);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2715,17 +3022,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 262794, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 262794, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec3_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=b32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec3_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=b32;comps=3;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 170557, 2030);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_TASK: [ProgramBinary; 2] = [
@@ -2760,11 +3071,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec3_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=b32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec3_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=b32;comps=3;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 172587, 2046);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2779,17 +3093,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 268846, 3062),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 268846, 3062),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec4_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=b32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec4_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=b32;comps=4;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 174633, 2035);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_TASK: [ProgramBinary; 2] = [
@@ -2824,11 +3142,14 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec4_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=b32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_bvec4_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=b32;comps=4;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_BVEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 176668, 2084);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2843,17 +3164,21 @@ pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH),
 };
 
-static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 274898, 3281),
-}];
+static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 274898, 3281),
+    }];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_bool_requiredsubgroupsize_mesh",
-    spec: "feature=partitioned;type=b32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_bool_requiredsubgroupsize_mesh",
+        spec: "feature=partitioned;type=b32;comps=8;rss=1;check=0xffffff;req=;stage=mesh;inputs=nonzero:std430:b32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 178752, 2073);
 static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_TASK: [ProgramBinary; 2] = [
@@ -2888,8 +3213,11 @@ static PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGR
     },
 ];
 
-pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_bool_requiredsubgroupsize_task",
-    spec: "feature=partitioned;type=b32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/partitioned/mesh/subgroupinclusivexor_vec8_bool_requiredsubgroupsize_task",
+        spec: "feature=partitioned;type=b32;comps=8;rss=1;check=0xffffff;req=;stage=task;inputs=nonzero:std430:b32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_PARTITIONED_MESH_SUBGROUPINCLUSIVEXOR_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };

@@ -49,11 +49,11 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 const GROUP_COUNT: u32 = 16;
 const OUTPUT_OFFSET: vk::DeviceSize = 16;
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -72,7 +72,7 @@ fn create_compute_pipeline<'a>(
 struct MemoryRangeBarrierCase;
 
 impl TestCase for MemoryRangeBarrierCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "memory_range_barrier"
     }
 
@@ -293,7 +293,7 @@ impl VertexIndexBindingInstance<'_> {
         unsafe {
             self.context
                 .get_device()
-                .cmd_set_vertex_input_ext(cmd_buffer, &[binding], &[attribute])
+                .cmd_set_vertex_input_ext(cmd_buffer, &[binding], &[attribute]);
         };
     }
 
@@ -335,7 +335,7 @@ impl VertexIndexBindingInstance<'_> {
                     stride: 24,
                 },
             );
-            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &vertex_buffer3_info);
+            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &raw const vertex_buffer3_info);
             device.cmd_draw(cmd_buffer, 4, 1, 0, 0);
 
             let address = device_address_commands::buffer_device_address(device, *buffers.vertex_buffers[1]);
@@ -347,7 +347,7 @@ impl VertexIndexBindingInstance<'_> {
                     stride: 0,
                 },
             );
-            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &vertex_buffer3_info);
+            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &raw const vertex_buffer3_info);
             device.cmd_draw(cmd_buffer, 4, 1, 0, 0);
         }
     }
@@ -383,7 +383,7 @@ impl VertexIndexBindingInstance<'_> {
                     stride: stride_c,
                 },
             );
-            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &vertex_buffer3_info);
+            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &raw const vertex_buffer3_info);
             device.cmd_draw(cmd_buffer, 4, 1, 0, 0);
 
             self.bind_vertex_buffers2(cmd_buffer, vertex_buffer(3), buffers.vertex_buffer_sizes[3], stride_b);
@@ -402,7 +402,7 @@ impl VertexIndexBindingInstance<'_> {
                     stride: 0,
                 },
             );
-            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &vertex_buffer3_info);
+            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &raw const vertex_buffer3_info);
             device.cmd_draw(cmd_buffer, 4, 1, 0, 0);
         }
     }
@@ -459,8 +459,8 @@ impl VertexIndexBindingInstance<'_> {
                 },
                 vk::IndexType::UINT32,
             );
-            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &vertex_buffer3_info);
-            (commands.bind_index_buffer3)(cmd_buffer, &bind_index_buffer3_info);
+            (commands.bind_vertex_buffers3)(cmd_buffer, 0, 1, &raw const vertex_buffer3_info);
+            (commands.bind_index_buffer3)(cmd_buffer, &raw const bind_index_buffer3_info);
             device.cmd_draw_indexed(cmd_buffer, 4, 1, 0, 0, 0);
         }
     }
@@ -633,10 +633,10 @@ impl TestInstance for VertexIndexBindingInstance<'_> {
         );
         match self.mode {
             VertexIndexMode::BasicSetStride => {
-                self.draw_using_basic_set_stride(&commands, *cmd_buffer, *graphics_pipeline_ds, &buffers)
+                self.draw_using_basic_set_stride(&commands, *cmd_buffer, *graphics_pipeline_ds, &buffers);
             }
             VertexIndexMode::ComplexSetStride => {
-                self.draw_using_complex_set_stride(&commands, *cmd_buffer, *graphics_pipeline_ds, &buffers)
+                self.draw_using_complex_set_stride(&commands, *cmd_buffer, *graphics_pipeline_ds, &buffers);
             }
             VertexIndexMode::UseAllVertexIndexBinds => {
                 let pipeline = graphics_pipeline
@@ -648,7 +648,7 @@ impl TestInstance for VertexIndexBindingInstance<'_> {
                     pipeline,
                     *graphics_pipeline_ds,
                     &buffers,
-                )
+                );
             }
         }
         end_render_pass(device, *cmd_buffer);
@@ -685,7 +685,7 @@ impl TestInstance for VertexIndexBindingInstance<'_> {
 }
 
 /// `BufferAddressCommandFlagsTestInstance` with `COPY_TO_MEMORY_WITH_UNBOUND_RANGES` and `COPY_FROM_MEMORY_WITH_UNBOUND_RANGES`: copies to and from a sparse
-/// buffer with unbound ranges. Registered with upstream's `checkSupport` and then NotPorted.
+/// buffer with unbound ranges. Registered with upstream's `checkSupport` and then `NotPorted`.
 struct SparseUnboundRangesCase {
     name: &'static str,
     copy_to_memory: bool,

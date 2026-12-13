@@ -4,6 +4,7 @@
 `Maint10ResolveCase::initPrograms` builds a vertex and a fragment shader from four booleans/enums: multiLayer, the fragment output type
 (none for depth/stencil, uvec4, ivec4, vec4), resolveDepth and resolveStencil. Each distinct combination is one manifest case.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent

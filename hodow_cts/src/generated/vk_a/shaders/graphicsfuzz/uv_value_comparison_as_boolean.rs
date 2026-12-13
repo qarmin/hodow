@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("uv_value_comparison_as_boolean.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("uv_value_comparison_as_boolean.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("uv_value_comparison_as_boolean.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_UV_VALUE_COMPARISON_AS_BOOLEAN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_UV_VALUE_COMPARISON_AS_BOOLEAN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 261);

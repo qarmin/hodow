@@ -107,7 +107,7 @@ fn draw_arrays_body(case: &mut ApiCase<'_>, mode: glw::GLenum) {
     );
     let mut fbo = 0;
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
         gl.draw_arrays(mode, 0, 1);
@@ -115,7 +115,7 @@ fn draw_arrays_body(case: &mut ApiCase<'_>, mode: glw::GLenum) {
     case.expect_error(glw::GL_INVALID_FRAMEBUFFER_OPERATION);
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -174,7 +174,7 @@ fn draw_elements_body(case: &mut ApiCase<'_>, mode: glw::GLenum) {
     );
     let mut fbo = 0;
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
         gl.draw_elements(mode, 1, glw::GL_UNSIGNED_BYTE, indices);
@@ -182,7 +182,7 @@ fn draw_elements_body(case: &mut ApiCase<'_>, mode: glw::GLenum) {
     case.expect_error(glw::GL_INVALID_FRAMEBUFFER_OPERATION);
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 

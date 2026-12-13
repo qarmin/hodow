@@ -106,7 +106,7 @@ fn with_framebuffer(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCase<'_>))
     let mut framebuffer = 0;
     // SAFETY: the name is this case's own and is deleted below.
     unsafe {
-        gl.gen_framebuffers(1, &mut framebuffer);
+        gl.gen_framebuffers(1, &raw mut framebuffer);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, framebuffer);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -114,7 +114,7 @@ fn with_framebuffer(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCase<'_>))
     body(case);
 
     // SAFETY: as above.
-    unsafe { gl.delete_framebuffers(1, &framebuffer) };
+    unsafe { gl.delete_framebuffers(1, &raw const framebuffer) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -186,7 +186,7 @@ fn framebuffer_attachment_object(case: &mut ApiCase<'_>) {
         let mut texture = 0;
         // SAFETY: the image has no data pointer.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_2D, texture);
             gl.tex_image_2d(
                 glw::GL_TEXTURE_2D,
@@ -210,7 +210,7 @@ fn framebuffer_attachment_object(case: &mut ApiCase<'_>) {
                 glw::GL_TEXTURE_2D,
                 texture,
                 0,
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -230,13 +230,13 @@ fn framebuffer_attachment_object(case: &mut ApiCase<'_>) {
         // SAFETY: detaching before deleting, as upstream does.
         unsafe {
             gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-            gl.delete_textures(1, &texture);
+            gl.delete_textures(1, &raw const texture);
         }
 
         let mut renderbuffer = 0;
         // SAFETY: as above.
         unsafe {
-            gl.gen_renderbuffers(1, &mut renderbuffer);
+            gl.gen_renderbuffers(1, &raw mut renderbuffer);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGB8, 128, 128);
         }
@@ -249,7 +249,7 @@ fn framebuffer_attachment_object(case: &mut ApiCase<'_>) {
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_RENDERBUFFER,
                 renderbuffer,
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -269,7 +269,7 @@ fn framebuffer_attachment_object(case: &mut ApiCase<'_>) {
         // SAFETY: as above.
         unsafe {
             gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_RENDERBUFFER, 0);
-            gl.delete_renderbuffers(1, &renderbuffer);
+            gl.delete_renderbuffers(1, &raw const renderbuffer);
         }
     });
 }
@@ -283,7 +283,7 @@ fn framebuffer_attachment_texture_level(case: &mut ApiCase<'_>) {
             let mut texture = 0;
             // SAFETY: seven levels of a 128x128 immutable texture.
             unsafe {
-                gl.gen_textures(1, &mut texture);
+                gl.gen_textures(1, &raw mut texture);
                 gl.bind_texture(glw::GL_TEXTURE_2D, texture);
                 gl.tex_storage_2d(glw::GL_TEXTURE_2D, 7, glw::GL_RGB8, 128, 128);
             }
@@ -311,7 +311,7 @@ fn framebuffer_attachment_texture_level(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-                gl.delete_textures(1, &texture);
+                gl.delete_textures(1, &raw const texture);
             }
         }
     });
@@ -334,7 +334,7 @@ fn framebuffer_attachment_texture_cube_map_face(case: &mut ApiCase<'_>) {
         let mut texture = 0;
         // SAFETY: a fresh cube-map name.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, texture);
         }
         case.expect_error(glw::GL_NO_ERROR);
@@ -357,7 +357,7 @@ fn framebuffer_attachment_texture_cube_map_face(case: &mut ApiCase<'_>) {
         // SAFETY: as above.
         unsafe {
             gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-            gl.delete_textures(1, &texture);
+            gl.delete_textures(1, &raw const texture);
         }
     });
 }
@@ -371,7 +371,7 @@ fn framebuffer_attachment_texture_layer(case: &mut ApiCase<'_>) {
             let mut texture = 0;
             // SAFETY: one immutable 16x16x16 level.
             unsafe {
-                gl.gen_textures(1, &mut texture);
+                gl.gen_textures(1, &raw mut texture);
                 gl.bind_texture(target, texture);
                 gl.tex_storage_3d(target, 1, glw::GL_RGBA8, 16, 16, 16);
             }
@@ -379,7 +379,7 @@ fn framebuffer_attachment_texture_layer(case: &mut ApiCase<'_>) {
             for layer in 0..16 {
                 // SAFETY: the layer exists.
                 unsafe {
-                    gl.framebuffer_texture_layer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, texture, 0, layer)
+                    gl.framebuffer_texture_layer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, texture, 0, layer);
                 };
                 check_color_attachment_param(
                     case,
@@ -394,7 +394,7 @@ fn framebuffer_attachment_texture_layer(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-                gl.delete_textures(1, &texture);
+                gl.delete_textures(1, &raw const texture);
             }
         }
     });
@@ -409,7 +409,7 @@ fn framebuffer_attachment_color_encoding(case: &mut ApiCase<'_>) {
             let mut renderbuffer = 0;
             // SAFETY: a fresh renderbuffer with a legal colour format.
             unsafe {
-                gl.gen_renderbuffers(1, &mut renderbuffer);
+                gl.gen_renderbuffers(1, &raw mut renderbuffer);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
                 gl.renderbuffer_storage(glw::GL_RENDERBUFFER, format, 128, 128);
             }
@@ -422,7 +422,7 @@ fn framebuffer_attachment_color_encoding(case: &mut ApiCase<'_>) {
                     glw::GL_COLOR_ATTACHMENT0,
                     glw::GL_RENDERBUFFER,
                     renderbuffer,
-                )
+                );
             };
             case.expect_error(glw::GL_NO_ERROR);
 
@@ -436,14 +436,14 @@ fn framebuffer_attachment_color_encoding(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_RENDERBUFFER, 0);
-                gl.delete_renderbuffers(1, &renderbuffer);
+                gl.delete_renderbuffers(1, &raw const renderbuffer);
             }
         }
 
         let mut renderbuffer = 0;
         // SAFETY: as above, with a depth format.
         unsafe {
-            gl.gen_renderbuffers(1, &mut renderbuffer);
+            gl.gen_renderbuffers(1, &raw mut renderbuffer);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_DEPTH_COMPONENT16, 128, 128);
         }
@@ -456,7 +456,7 @@ fn framebuffer_attachment_color_encoding(case: &mut ApiCase<'_>) {
                 glw::GL_DEPTH_ATTACHMENT,
                 glw::GL_RENDERBUFFER,
                 renderbuffer,
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -473,7 +473,7 @@ fn framebuffer_attachment_color_encoding(case: &mut ApiCase<'_>) {
         // SAFETY: as above.
         unsafe {
             gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_RENDERBUFFER, 0);
-            gl.delete_renderbuffers(1, &renderbuffer);
+            gl.delete_renderbuffers(1, &raw const renderbuffer);
         }
     });
 }
@@ -518,7 +518,7 @@ fn framebuffer_attachment_component_type(case: &mut ApiCase<'_>) {
             let mut texture = 0;
             // SAFETY: one immutable level of a required colour-renderable format.
             unsafe {
-                gl.gen_textures(1, &mut texture);
+                gl.gen_textures(1, &raw mut texture);
                 gl.bind_texture(glw::GL_TEXTURE_2D, texture);
                 gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, color_format, 128, 128);
             }
@@ -532,7 +532,7 @@ fn framebuffer_attachment_component_type(case: &mut ApiCase<'_>) {
                     glw::GL_TEXTURE_2D,
                     texture,
                     0,
-                )
+                );
             };
             case.expect_error(glw::GL_NO_ERROR);
 
@@ -546,7 +546,7 @@ fn framebuffer_attachment_component_type(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-                gl.delete_textures(1, &texture);
+                gl.delete_textures(1, &raw const texture);
             }
         }
     });
@@ -638,7 +638,7 @@ fn framebuffer_attachment_x_size_rbo(case: &mut ApiCase<'_>) {
         let mut renderbuffer = 0;
         // SAFETY: a fresh renderbuffer with a legal format.
         unsafe {
-            gl.gen_renderbuffers(1, &mut renderbuffer);
+            gl.gen_renderbuffers(1, &raw mut renderbuffer);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             gl.renderbuffer_storage(glw::GL_RENDERBUFFER, internal_format, 128, 128);
         }
@@ -656,7 +656,7 @@ fn framebuffer_attachment_x_size_rbo(case: &mut ApiCase<'_>) {
         // SAFETY: the renderbuffer is this case's own.
         unsafe {
             gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, attachment, glw::GL_RENDERBUFFER, 0);
-            gl.delete_renderbuffers(1, &renderbuffer);
+            gl.delete_renderbuffers(1, &raw const renderbuffer);
         }
     }
 
@@ -695,7 +695,7 @@ fn framebuffer_attachment_x_size_texture(case: &mut ApiCase<'_>) {
         let mut texture = 0;
         // SAFETY: one immutable level of a legal format.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_2D, texture);
             gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, internal_format, 128, 128);
         }
@@ -713,7 +713,7 @@ fn framebuffer_attachment_x_size_texture(case: &mut ApiCase<'_>) {
         // SAFETY: the texture is this case's own.
         unsafe {
             gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, attachment, glw::GL_TEXTURE_2D, 0, 0);
-            gl.delete_textures(1, &texture);
+            gl.delete_textures(1, &raw const texture);
         }
     }
 
@@ -761,7 +761,7 @@ fn framebuffer_unspecified_attachment_color_encoding(case: &mut ApiCase<'_>) {
             let mut renderbuffer = 0;
             // SAFETY: a fresh renderbuffer, deliberately without storage.
             unsafe {
-                gl.gen_renderbuffers(1, &mut renderbuffer);
+                gl.gen_renderbuffers(1, &raw mut renderbuffer);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             }
             case.expect_error(glw::GL_NO_ERROR);
@@ -784,7 +784,7 @@ fn framebuffer_unspecified_attachment_color_encoding(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_RENDERBUFFER, 0);
-                gl.delete_renderbuffers(1, &renderbuffer);
+                gl.delete_renderbuffers(1, &raw const renderbuffer);
             }
         }
     });
@@ -798,7 +798,7 @@ fn framebuffer_unspecified_attachment_component_type(case: &mut ApiCase<'_>) {
         let mut texture = 0;
         // SAFETY: a fresh texture name, deliberately without an image.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         }
         case.expect_error(glw::GL_NO_ERROR);
@@ -811,7 +811,7 @@ fn framebuffer_unspecified_attachment_component_type(case: &mut ApiCase<'_>) {
                 glw::GL_TEXTURE_2D,
                 texture,
                 0,
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -826,7 +826,7 @@ fn framebuffer_unspecified_attachment_component_type(case: &mut ApiCase<'_>) {
         // SAFETY: as above.
         unsafe {
             gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, glw::GL_COLOR_ATTACHMENT0, glw::GL_TEXTURE_2D, 0, 0);
-            gl.delete_textures(1, &texture);
+            gl.delete_textures(1, &raw const texture);
         }
     });
 }
@@ -840,7 +840,7 @@ fn framebuffer_unspecified_attachment_x_size_rbo(case: &mut ApiCase<'_>) {
             let mut renderbuffer = 0;
             // SAFETY: a fresh renderbuffer, deliberately without storage.
             unsafe {
-                gl.gen_renderbuffers(1, &mut renderbuffer);
+                gl.gen_renderbuffers(1, &raw mut renderbuffer);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
             }
             case.expect_error(glw::GL_NO_ERROR);
@@ -855,7 +855,7 @@ fn framebuffer_unspecified_attachment_x_size_rbo(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, attachment, glw::GL_RENDERBUFFER, 0);
-                gl.delete_renderbuffers(1, &renderbuffer);
+                gl.delete_renderbuffers(1, &raw const renderbuffer);
             }
         }
     });
@@ -870,7 +870,7 @@ fn framebuffer_unspecified_attachment_x_size_texture(case: &mut ApiCase<'_>) {
             let mut texture = 0;
             // SAFETY: a fresh texture name, deliberately without an image.
             unsafe {
-                gl.gen_textures(1, &mut texture);
+                gl.gen_textures(1, &raw mut texture);
                 gl.bind_texture(glw::GL_TEXTURE_2D, texture);
             }
             case.expect_error(glw::GL_NO_ERROR);
@@ -885,7 +885,7 @@ fn framebuffer_unspecified_attachment_x_size_texture(case: &mut ApiCase<'_>) {
             // SAFETY: as above.
             unsafe {
                 gl.framebuffer_texture_2d(glw::GL_FRAMEBUFFER, attachment, glw::GL_TEXTURE_2D, 0, 0);
-                gl.delete_textures(1, &texture);
+                gl.delete_textures(1, &raw const texture);
             }
         }
     });
@@ -900,7 +900,7 @@ pub fn create_tests() -> TestCaseGroup {
         ("read_framebuffer_", glw::GL_READ_FRAMEBUFFER),
     ] {
         add_api_case(&mut group, format!("{name}default_framebuffer"), move |case| {
-            default_framebuffer(case, target)
+            default_framebuffer(case, target);
         });
     }
 

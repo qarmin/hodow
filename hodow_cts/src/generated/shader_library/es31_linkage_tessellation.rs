@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -2583,11 +2586,32 @@ static C1: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S1), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S1),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2599,11 +2623,32 @@ static C2: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S5)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S5),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2615,11 +2660,32 @@ static C3: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S6), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S6),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2631,11 +2697,32 @@ static C4: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7), (ShaderType::TessControl, S8), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S7),
+                (ShaderType::TessControl, S8),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2647,11 +2734,32 @@ static C5: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S9), (ShaderType::Fragment, S10)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S9),
+                (ShaderType::Fragment, S10),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2663,11 +2771,32 @@ static C6: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S11), (ShaderType::TessEvaluation, S12), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S11),
+                (ShaderType::TessEvaluation, S12),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2679,11 +2808,32 @@ static C7: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2696,10 +2846,27 @@ static C8: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S15), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S15),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2712,10 +2879,27 @@ static C9: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2727,11 +2911,32 @@ static C10: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S16), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S16),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2743,11 +2948,32 @@ static C11: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S17), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S17),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2759,11 +2985,32 @@ static C12: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S18), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S18),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2775,11 +3022,32 @@ static C13: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[2.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[2.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S19), (ShaderType::TessControl, S20), (ShaderType::TessEvaluation, S21), (ShaderType::Fragment, S22)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S19),
+                (ShaderType::TessControl, S20),
+                (ShaderType::TessEvaluation, S21),
+                (ShaderType::Fragment, S22),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2791,11 +3059,32 @@ static C14: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[1.0, 3.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[4.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0, 3.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[4.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S23), (ShaderType::TessControl, S24), (ShaderType::TessEvaluation, S25), (ShaderType::Fragment, S22)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S23),
+                (ShaderType::TessControl, S24),
+                (ShaderType::TessEvaluation, S25),
+                (ShaderType::Fragment, S22),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2811,7 +3100,20 @@ static C15: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S26), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S26),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2823,11 +3125,32 @@ static C16: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S28), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S28),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2839,11 +3162,32 @@ static C17: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S29), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S29),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2855,11 +3199,32 @@ static C18: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S30), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S30),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2871,11 +3236,32 @@ static C19: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S31), (ShaderType::TessEvaluation, S32), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S31),
+                (ShaderType::TessEvaluation, S32),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2887,11 +3273,27 @@ static C20: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S33), (ShaderType::Fragment, S34)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S33), (ShaderType::Fragment, S34)],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2903,11 +3305,27 @@ static C21: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S35), (ShaderType::Fragment, S36)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S35), (ShaderType::Fragment, S36)],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2919,11 +3337,32 @@ static C22: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S37), (ShaderType::TessEvaluation, S38), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S37),
+                (ShaderType::TessEvaluation, S38),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2935,11 +3374,32 @@ static C23: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S39), (ShaderType::TessEvaluation, S40), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S39),
+                (ShaderType::TessEvaluation, S40),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2951,11 +3411,32 @@ static C24: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S41), (ShaderType::TessEvaluation, S42), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S41),
+                (ShaderType::TessEvaluation, S42),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2968,10 +3449,33 @@ static C25: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43), (ShaderType::TessControl, S44), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S43),
+                (ShaderType::TessControl, S44),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2984,10 +3488,33 @@ static C26: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43), (ShaderType::TessControl, S45), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S46)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S43),
+                (ShaderType::TessControl, S45),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S46),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3000,10 +3527,33 @@ static C27: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47), (ShaderType::TessControl, S48), (ShaderType::TessEvaluation, S49), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S47),
+                (ShaderType::TessControl, S48),
+                (ShaderType::TessEvaluation, S49),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3016,10 +3566,33 @@ static C28: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43), (ShaderType::TessControl, S50), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S46)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S43),
+                (ShaderType::TessControl, S50),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S46),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3032,10 +3605,33 @@ static C29: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S51), (ShaderType::Fragment, S52)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x2 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S51),
+                (ShaderType::Fragment, S52),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x2,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3048,10 +3644,33 @@ static C30: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S53), (ShaderType::Fragment, S54)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x2 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S53),
+                (ShaderType::Fragment, S54),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x2,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3067,7 +3686,20 @@ static C31: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S55), (ShaderType::TessEvaluation, S15), (ShaderType::Fragment, S56)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S55),
+                (ShaderType::TessEvaluation, S15),
+                (ShaderType::Fragment, S56),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3083,7 +3715,20 @@ static C32: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S57), (ShaderType::Fragment, S56)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S57),
+                (ShaderType::Fragment, S56),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3122,7 +3767,10 @@ static G33_CHILDREN: [Node; 32] = [
     Node::Case(&C32),
 ];
 
-static G33: Group = Group { name: r#"rules"#, children: &G33_CHILDREN };
+static G33: Group = Group {
+    name: r#"rules"#,
+    children: &G33_CHILDREN,
+};
 
 static C34: Case = Case {
     name: r#"smooth"#,
@@ -3132,11 +3780,32 @@ static C34: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58), (ShaderType::TessControl, S59), (ShaderType::TessEvaluation, S60), (ShaderType::Fragment, S61)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S58),
+                (ShaderType::TessControl, S59),
+                (ShaderType::TessEvaluation, S60),
+                (ShaderType::Fragment, S61),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3148,11 +3817,32 @@ static C35: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S62), (ShaderType::TessControl, S63), (ShaderType::TessEvaluation, S64), (ShaderType::Fragment, S65)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S62),
+                (ShaderType::TessControl, S63),
+                (ShaderType::TessEvaluation, S64),
+                (ShaderType::Fragment, S65),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3164,11 +3854,32 @@ static C36: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S66), (ShaderType::TessControl, S67), (ShaderType::TessEvaluation, S68), (ShaderType::Fragment, S69)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S66),
+                (ShaderType::TessControl, S67),
+                (ShaderType::TessEvaluation, S68),
+                (ShaderType::Fragment, S69),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3180,11 +3891,38 @@ static C37: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S70), (ShaderType::TessControl, S71), (ShaderType::TessEvaluation, S72), (ShaderType::Fragment, S73)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_multisample_interpolation"#], effective_stages: 0xffffffff }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S70),
+                (ShaderType::TessControl, S71),
+                (ShaderType::TessEvaluation, S72),
+                (ShaderType::Fragment, S73),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_multisample_interpolation"#],
+                    effective_stages: 0xffffffff,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3196,11 +3934,32 @@ static C38: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S74), (ShaderType::TessEvaluation, S38), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S74),
+                (ShaderType::TessEvaluation, S38),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3212,7 +3971,10 @@ static G39_CHILDREN: [Node; 5] = [
     Node::Case(&C38),
 ];
 
-static G39: Group = Group { name: r#"qualifiers"#, children: &G39_CHILDREN };
+static G39: Group = Group {
+    name: r#"qualifiers"#,
+    children: &G39_CHILDREN,
+};
 
 static C40: Case = Case {
     name: r#"float"#,
@@ -3222,11 +3984,32 @@ static C40: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S75), (ShaderType::TessControl, S76), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S75),
+                (ShaderType::TessControl, S76),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3238,11 +4021,32 @@ static C41: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S77), (ShaderType::TessControl, S78), (ShaderType::TessEvaluation, S79), (ShaderType::Fragment, S80)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S77),
+                (ShaderType::TessControl, S78),
+                (ShaderType::TessEvaluation, S79),
+                (ShaderType::Fragment, S80),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3254,11 +4058,38 @@ static C42: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0, 32.0, -64.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0, 32.0, -64.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0,
+                    32.0, -64.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0,
+                    32.0, -64.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S81), (ShaderType::TessControl, S82), (ShaderType::TessEvaluation, S83), (ShaderType::Fragment, S84)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S81),
+                (ShaderType::TessControl, S82),
+                (ShaderType::TessEvaluation, S83),
+                (ShaderType::Fragment, S84),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3270,11 +4101,38 @@ static C43: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S85), (ShaderType::TessControl, S86), (ShaderType::TessEvaluation, S87), (ShaderType::Fragment, S88)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S85),
+                (ShaderType::TessControl, S86),
+                (ShaderType::TessEvaluation, S87),
+                (ShaderType::Fragment, S88),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3286,11 +4144,38 @@ static C44: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S89), (ShaderType::TessControl, S90), (ShaderType::TessEvaluation, S91), (ShaderType::Fragment, S92)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S89),
+                (ShaderType::TessControl, S90),
+                (ShaderType::TessEvaluation, S91),
+                (ShaderType::Fragment, S92),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3302,11 +4187,32 @@ static C45: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S93), (ShaderType::TessControl, S94), (ShaderType::TessEvaluation, S95), (ShaderType::Fragment, S96)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S93),
+                (ShaderType::TessControl, S94),
+                (ShaderType::TessEvaluation, S95),
+                (ShaderType::Fragment, S96),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3318,11 +4224,32 @@ static C46: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S97), (ShaderType::TessControl, S98), (ShaderType::TessEvaluation, S99), (ShaderType::Fragment, S100)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S97),
+                (ShaderType::TessControl, S98),
+                (ShaderType::TessEvaluation, S99),
+                (ShaderType::Fragment, S100),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3334,11 +4261,32 @@ static C47: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S101), (ShaderType::TessControl, S102), (ShaderType::TessEvaluation, S103), (ShaderType::Fragment, S104)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S101),
+                (ShaderType::TessControl, S102),
+                (ShaderType::TessEvaluation, S103),
+                (ShaderType::Fragment, S104),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3350,11 +4298,38 @@ static C48: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S105), (ShaderType::TessControl, S106), (ShaderType::TessEvaluation, S107), (ShaderType::Fragment, S108)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S105),
+                (ShaderType::TessControl, S106),
+                (ShaderType::TessEvaluation, S107),
+                (ShaderType::Fragment, S108),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3366,11 +4341,36 @@ static C49: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S109), (ShaderType::TessControl, S110), (ShaderType::TessEvaluation, S111), (ShaderType::Fragment, S112)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S109),
+                (ShaderType::TessControl, S110),
+                (ShaderType::TessEvaluation, S111),
+                (ShaderType::Fragment, S112),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3382,11 +4382,32 @@ static C50: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S113), (ShaderType::TessControl, S114), (ShaderType::TessEvaluation, S115), (ShaderType::Fragment, S116)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S113),
+                (ShaderType::TessControl, S114),
+                (ShaderType::TessEvaluation, S115),
+                (ShaderType::Fragment, S116),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3398,11 +4419,36 @@ static C51: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S117), (ShaderType::TessControl, S118), (ShaderType::TessEvaluation, S119), (ShaderType::Fragment, S120)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S117),
+                (ShaderType::TessControl, S118),
+                (ShaderType::TessEvaluation, S119),
+                (ShaderType::Fragment, S120),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3414,11 +4460,36 @@ static C52: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S121), (ShaderType::TessControl, S122), (ShaderType::TessEvaluation, S123), (ShaderType::Fragment, S124)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S121),
+                (ShaderType::TessControl, S122),
+                (ShaderType::TessEvaluation, S123),
+                (ShaderType::Fragment, S124),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3430,11 +4501,32 @@ static C53: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S125), (ShaderType::TessControl, S126), (ShaderType::TessEvaluation, S127), (ShaderType::Fragment, S128)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S125),
+                (ShaderType::TessControl, S126),
+                (ShaderType::TessEvaluation, S127),
+                (ShaderType::Fragment, S128),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3446,11 +4538,32 @@ static C54: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S129), (ShaderType::TessControl, S130), (ShaderType::TessEvaluation, S131), (ShaderType::Fragment, S132)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S129),
+                (ShaderType::TessControl, S130),
+                (ShaderType::TessEvaluation, S131),
+                (ShaderType::Fragment, S132),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3462,11 +4575,32 @@ static C55: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S133), (ShaderType::TessControl, S134), (ShaderType::TessEvaluation, S135), (ShaderType::Fragment, S136)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S133),
+                (ShaderType::TessControl, S134),
+                (ShaderType::TessEvaluation, S135),
+                (ShaderType::Fragment, S136),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3478,11 +4612,32 @@ static C56: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S137), (ShaderType::TessControl, S138), (ShaderType::TessEvaluation, S139), (ShaderType::Fragment, S140)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S137),
+                (ShaderType::TessControl, S138),
+                (ShaderType::TessEvaluation, S139),
+                (ShaderType::Fragment, S140),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3494,11 +4649,32 @@ static C57: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Uint, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3, 16]) }],
-            outputs: &[Value { data_type: DataType::Uint, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3, 16]) }],
+            inputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3, 16]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3, 16]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S141), (ShaderType::TessControl, S142), (ShaderType::TessEvaluation, S143), (ShaderType::Fragment, S144)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S141),
+                (ShaderType::TessControl, S142),
+                (ShaderType::TessEvaluation, S143),
+                (ShaderType::Fragment, S144),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3510,11 +4686,32 @@ static C58: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec2, name: r#"in0"#, elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]) }],
-            outputs: &[Value { data_type: DataType::UintVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S145), (ShaderType::TessControl, S146), (ShaderType::TessEvaluation, S147), (ShaderType::Fragment, S148)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S145),
+                (ShaderType::TessControl, S146),
+                (ShaderType::TessEvaluation, S147),
+                (ShaderType::Fragment, S148),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3526,11 +4723,32 @@ static C59: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec3, name: r#"in0"#, elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
-            outputs: &[Value { data_type: DataType::UintVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S149), (ShaderType::TessControl, S150), (ShaderType::TessEvaluation, S151), (ShaderType::Fragment, S152)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S149),
+                (ShaderType::TessControl, S150),
+                (ShaderType::TessEvaluation, S151),
+                (ShaderType::Fragment, S152),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3542,11 +4760,32 @@ static C60: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec4, name: r#"in0"#, elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
-            outputs: &[Value { data_type: DataType::UintVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S153), (ShaderType::TessControl, S154), (ShaderType::TessEvaluation, S155), (ShaderType::Fragment, S156)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S153),
+                (ShaderType::TessControl, S154),
+                (ShaderType::TessEvaluation, S155),
+                (ShaderType::Fragment, S156),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3558,11 +4797,32 @@ static C61: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S157), (ShaderType::TessControl, S158), (ShaderType::TessEvaluation, S159), (ShaderType::Fragment, S160)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S157),
+                (ShaderType::TessControl, S158),
+                (ShaderType::TessEvaluation, S159),
+                (ShaderType::Fragment, S160),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3574,11 +4834,38 @@ static C62: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S161), (ShaderType::TessControl, S162), (ShaderType::TessEvaluation, S163), (ShaderType::Fragment, S164)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x3 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S161),
+                (ShaderType::TessControl, S162),
+                (ShaderType::TessEvaluation, S163),
+                (ShaderType::Fragment, S164),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                    effective_stages: 0x18,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x3,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3608,15 +4895,17 @@ static G63_CHILDREN: [Node; 23] = [
     Node::Case(&C62),
 ];
 
-static G63: Group = Group { name: r#"types"#, children: &G63_CHILDREN };
+static G63: Group = Group {
+    name: r#"types"#,
+    children: &G63_CHILDREN,
+};
 
-static G64_CHILDREN: [Node; 3] = [
-    Node::Group(&G33),
-    Node::Group(&G39),
-    Node::Group(&G63),
-];
+static G64_CHILDREN: [Node; 3] = [Node::Group(&G33), Node::Group(&G39), Node::Group(&G63)];
 
-static G64: Group = Group { name: r#"varying"#, children: &G64_CHILDREN };
+static G64: Group = Group {
+    name: r#"varying"#,
+    children: &G64_CHILDREN,
+};
 
 static C65: Case = Case {
     name: r#"type_mismatch_1"#,
@@ -3630,7 +4919,20 @@ static C65: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S165), (ShaderType::TessControl, S166), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S165),
+                (ShaderType::TessControl, S166),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3646,7 +4948,20 @@ static C66: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S167), (ShaderType::TessControl, S14), (ShaderType::TessEvaluation, S168), (ShaderType::Fragment, S169)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S167),
+                (ShaderType::TessControl, S14),
+                (ShaderType::TessEvaluation, S168),
+                (ShaderType::Fragment, S169),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3662,7 +4977,20 @@ static C67: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S167), (ShaderType::TessControl, S170), (ShaderType::TessEvaluation, S171), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S167),
+                (ShaderType::TessControl, S170),
+                (ShaderType::TessEvaluation, S171),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3672,13 +5000,30 @@ static C68: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es310,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_ATOMIC_COUNTERS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_ATOMIC_COUNTERS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_ATOMIC_COUNTERS,
+            reference_value: 0,
+            pname_str: r#"GL_MAX_VERTEX_ATOMIC_COUNTERS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S172), (ShaderType::TessControl, S173), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S172),
+                (ShaderType::TessControl, S173),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3688,13 +5033,30 @@ static C69: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es310,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_IMAGE_UNIFORMS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_IMAGE_UNIFORMS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_IMAGE_UNIFORMS,
+            reference_value: 0,
+            pname_str: r#"GL_MAX_VERTEX_IMAGE_UNIFORMS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S174), (ShaderType::TessControl, S173), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S174),
+                (ShaderType::TessControl, S173),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3710,7 +5072,20 @@ static C70: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S167), (ShaderType::TessControl, S170), (ShaderType::TessEvaluation, S175), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S167),
+                (ShaderType::TessControl, S170),
+                (ShaderType::TessEvaluation, S175),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3726,7 +5101,20 @@ static C71: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S176), (ShaderType::TessControl, S177), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S27)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S176),
+                (ShaderType::TessControl, S177),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S27),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3739,10 +5127,48 @@ static C72: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[68.5]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.vtxVal"#, elements: Elements::Float(&[1.5]) }, Value { data_type: DataType::Float, name: r#"val.tcVal"#, elements: Elements::Float(&[2.5]) }, Value { data_type: DataType::Float, name: r#"val.teVal"#, elements: Elements::Float(&[6.0]) }, Value { data_type: DataType::Float, name: r#"val.fragVal"#, elements: Elements::Float(&[11.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[68.5]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.vtxVal"#,
+                    elements: Elements::Float(&[1.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.tcVal"#,
+                    elements: Elements::Float(&[2.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.teVal"#,
+                    elements: Elements::Float(&[6.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.fragVal"#,
+                    elements: Elements::Float(&[11.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S178), (ShaderType::TessControl, S179), (ShaderType::TessEvaluation, S180), (ShaderType::Fragment, S181)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S178),
+                (ShaderType::TessControl, S179),
+                (ShaderType::TessEvaluation, S180),
+                (ShaderType::Fragment, S181),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3757,7 +5183,10 @@ static G73_CHILDREN: [Node; 8] = [
     Node::Case(&C72),
 ];
 
-static G73: Group = Group { name: r#"rules"#, children: &G73_CHILDREN };
+static G73: Group = Group {
+    name: r#"rules"#,
+    children: &G73_CHILDREN,
+};
 
 static C74: Case = Case {
     name: r#"float"#,
@@ -3768,10 +5197,38 @@ static C74: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.75]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val0"#, elements: Elements::Float(&[-1.25]) }, Value { data_type: DataType::Float, name: r#"val1"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S182), (ShaderType::TessEvaluation, S183), (ShaderType::Fragment, S184)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S182),
+                (ShaderType::TessEvaluation, S183),
+                (ShaderType::Fragment, S184),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3784,10 +5241,38 @@ static C75: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec2, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25]) }, Value { data_type: DataType::FloatVec2, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S185), (ShaderType::TessEvaluation, S186), (ShaderType::Fragment, S187)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S185),
+                (ShaderType::TessEvaluation, S186),
+                (ShaderType::Fragment, S187),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3800,10 +5285,38 @@ static C76: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec3, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5]) }, Value { data_type: DataType::FloatVec3, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S188), (ShaderType::TessEvaluation, S189), (ShaderType::Fragment, S190)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S188),
+                (ShaderType::TessEvaluation, S189),
+                (ShaderType::Fragment, S190),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3816,10 +5329,38 @@ static C77: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }, Value { data_type: DataType::FloatVec4, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S191), (ShaderType::TessEvaluation, S192), (ShaderType::Fragment, S193)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S191),
+                (ShaderType::TessEvaluation, S192),
+                (ShaderType::Fragment, S193),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3832,10 +5373,38 @@ static C78: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }, Value { data_type: DataType::FloatMat2, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat2,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+                },
+                Value {
+                    data_type: DataType::FloatMat2,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S194), (ShaderType::TessEvaluation, S195), (ShaderType::Fragment, S196)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S194),
+                (ShaderType::TessEvaluation, S195),
+                (ShaderType::Fragment, S196),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3848,10 +5417,38 @@ static C79: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2x3, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }, Value { data_type: DataType::FloatMat2x3, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat2x3,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+                },
+                Value {
+                    data_type: DataType::FloatMat2x3,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S197), (ShaderType::TessEvaluation, S198), (ShaderType::Fragment, S199)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S197),
+                (ShaderType::TessEvaluation, S198),
+                (ShaderType::Fragment, S199),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3864,10 +5461,38 @@ static C80: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2x4, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }, Value { data_type: DataType::FloatMat2x4, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat2x4,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+                },
+                Value {
+                    data_type: DataType::FloatMat2x4,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S200), (ShaderType::TessEvaluation, S201), (ShaderType::Fragment, S202)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S200),
+                (ShaderType::TessEvaluation, S201),
+                (ShaderType::Fragment, S202),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3880,10 +5505,38 @@ static C81: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3x2, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }, Value { data_type: DataType::FloatMat3x2, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat3x2,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+                },
+                Value {
+                    data_type: DataType::FloatMat3x2,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S203), (ShaderType::TessEvaluation, S204), (ShaderType::Fragment, S205)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S203),
+                (ShaderType::TessEvaluation, S204),
+                (ShaderType::Fragment, S205),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3896,10 +5549,38 @@ static C82: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, 7.9]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]) }, Value { data_type: DataType::FloatMat3, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, 7.9]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat3,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]),
+                },
+                Value {
+                    data_type: DataType::FloatMat3,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S206), (ShaderType::TessEvaluation, S207), (ShaderType::Fragment, S208)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S206),
+                (ShaderType::TessEvaluation, S207),
+                (ShaderType::Fragment, S208),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3912,10 +5593,42 @@ static C83: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3x4, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }, Value { data_type: DataType::FloatMat3x4, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0,
+                ]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat3x4,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[
+                        -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatMat3x4,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S209), (ShaderType::TessEvaluation, S210), (ShaderType::Fragment, S211)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S209),
+                (ShaderType::TessEvaluation, S210),
+                (ShaderType::Fragment, S211),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3928,10 +5641,38 @@ static C84: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4x2, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }, Value { data_type: DataType::FloatMat4x2, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat4x2,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+                },
+                Value {
+                    data_type: DataType::FloatMat4x2,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S212), (ShaderType::TessEvaluation, S213), (ShaderType::Fragment, S214)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S212),
+                (ShaderType::TessEvaluation, S213),
+                (ShaderType::Fragment, S214),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3944,10 +5685,42 @@ static C85: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4x3, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }, Value { data_type: DataType::FloatMat4x3, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0,
+                ]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat4x3,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[
+                        -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatMat4x3,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S215), (ShaderType::TessEvaluation, S216), (ShaderType::Fragment, S217)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S215),
+                (ShaderType::TessEvaluation, S216),
+                (ShaderType::Fragment, S217),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3960,10 +5733,45 @@ static C86: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0, 9.25, 6.25, 32.5, 226.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4, name: r#"val0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }, Value { data_type: DataType::FloatMat4, name: r#"val1"#, elements: Elements::Float(&[1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5, 3.5, 2.0, 5.0, 0.5]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.75, 4.25, -4.5, -14.2, -21.65, -5.25, 20.21, -69.7, -2.0, 7.0, 8.0, -1.0, 9.25, 6.25, 32.5, 226.0,
+                ]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatMat4,
+                    name: r#"val0"#,
+                    elements: Elements::Float(&[
+                        -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                        225.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatMat4,
+                    name: r#"val1"#,
+                    elements: Elements::Float(&[
+                        1.0, 1.5, 2.5, -1.0, 2.0, 1.0, 3.0, 4.0, -1.0, 3.0, 4.5, -1.5, 3.5, 2.0, 5.0, 0.5,
+                    ]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::TessControl, S218), (ShaderType::TessEvaluation, S219), (ShaderType::Fragment, S220)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S13),
+                (ShaderType::TessControl, S218),
+                (ShaderType::TessEvaluation, S219),
+                (ShaderType::Fragment, S220),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3976,10 +5784,38 @@ static C87: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[3]) }],
-            uniforms: &[Value { data_type: DataType::Int, name: r#"val0"#, elements: Elements::Int(&[-1]) }, Value { data_type: DataType::Int, name: r#"val1"#, elements: Elements::Int(&[2]) }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[-1]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S222), (ShaderType::TessEvaluation, S223), (ShaderType::Fragment, S224)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S222),
+                (ShaderType::TessEvaluation, S223),
+                (ShaderType::Fragment, S224),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3992,10 +5828,38 @@ static C88: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[3, 7]) }],
-            uniforms: &[Value { data_type: DataType::IntVec2, name: r#"val0"#, elements: Elements::Int(&[-1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"val1"#, elements: Elements::Int(&[2, 3]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3, 7]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[-1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S225), (ShaderType::TessEvaluation, S226), (ShaderType::Fragment, S227)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S225),
+                (ShaderType::TessEvaluation, S226),
+                (ShaderType::Fragment, S227),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4008,10 +5872,38 @@ static C89: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[3, 7, -6]) }],
-            uniforms: &[Value { data_type: DataType::IntVec3, name: r#"val0"#, elements: Elements::Int(&[-1, 1, -2]) }, Value { data_type: DataType::IntVec3, name: r#"val1"#, elements: Elements::Int(&[2, 3, -2]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3, 7, -6]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[-1, 1, -2]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3, -2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S228), (ShaderType::TessEvaluation, S229), (ShaderType::Fragment, S230)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S228),
+                (ShaderType::TessEvaluation, S229),
+                (ShaderType::Fragment, S230),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4024,10 +5916,38 @@ static C90: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[3, 7, -6, 4]) }],
-            uniforms: &[Value { data_type: DataType::IntVec4, name: r#"val0"#, elements: Elements::Int(&[-1, 1, -2, 2]) }, Value { data_type: DataType::IntVec4, name: r#"val1"#, elements: Elements::Int(&[2, 3, -2, 1]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3, 7, -6, 4]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[-1, 1, -2, 2]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3, -2, 1]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S231), (ShaderType::TessEvaluation, S232), (ShaderType::Fragment, S233)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S231),
+                (ShaderType::TessEvaluation, S232),
+                (ShaderType::Fragment, S233),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4040,10 +5960,38 @@ static C91: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Uint, name: r#"out0"#, elements: Elements::Int(&[5]) }],
-            uniforms: &[Value { data_type: DataType::Uint, name: r#"val0"#, elements: Elements::Int(&[1]) }, Value { data_type: DataType::Uint, name: r#"val1"#, elements: Elements::Int(&[2]) }],
+            outputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"out0"#,
+                elements: Elements::Int(&[5]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Uint,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[1]),
+                },
+                Value {
+                    data_type: DataType::Uint,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S234), (ShaderType::TessEvaluation, S235), (ShaderType::Fragment, S236)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S234),
+                (ShaderType::TessEvaluation, S235),
+                (ShaderType::Fragment, S236),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4056,10 +6004,38 @@ static C92: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec2, name: r#"out0"#, elements: Elements::Int(&[5, 7]) }],
-            uniforms: &[Value { data_type: DataType::UintVec2, name: r#"val0"#, elements: Elements::Int(&[1, 1]) }, Value { data_type: DataType::UintVec2, name: r#"val1"#, elements: Elements::Int(&[2, 3]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[5, 7]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::UintVec2,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[1, 1]),
+                },
+                Value {
+                    data_type: DataType::UintVec2,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S237), (ShaderType::TessEvaluation, S238), (ShaderType::Fragment, S239)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S237),
+                (ShaderType::TessEvaluation, S238),
+                (ShaderType::Fragment, S239),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4072,10 +6048,38 @@ static C93: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec3, name: r#"out0"#, elements: Elements::Int(&[5, 7, 10]) }],
-            uniforms: &[Value { data_type: DataType::UintVec3, name: r#"val0"#, elements: Elements::Int(&[1, 1, 2]) }, Value { data_type: DataType::UintVec3, name: r#"val1"#, elements: Elements::Int(&[2, 3, 4]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[5, 7, 10]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::UintVec3,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[1, 1, 2]),
+                },
+                Value {
+                    data_type: DataType::UintVec3,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3, 4]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S240), (ShaderType::TessEvaluation, S241), (ShaderType::Fragment, S242)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S240),
+                (ShaderType::TessEvaluation, S241),
+                (ShaderType::Fragment, S242),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4088,10 +6092,38 @@ static C94: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec4, name: r#"out0"#, elements: Elements::Int(&[5, 7, 10, 4]) }],
-            uniforms: &[Value { data_type: DataType::UintVec4, name: r#"val0"#, elements: Elements::Int(&[1, 1, 2, 2]) }, Value { data_type: DataType::UintVec4, name: r#"val1"#, elements: Elements::Int(&[2, 3, 4, 1]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[5, 7, 10, 4]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::UintVec4,
+                    name: r#"val0"#,
+                    elements: Elements::Int(&[1, 1, 2, 2]),
+                },
+                Value {
+                    data_type: DataType::UintVec4,
+                    name: r#"val1"#,
+                    elements: Elements::Int(&[2, 3, 4, 1]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S243), (ShaderType::TessEvaluation, S244), (ShaderType::Fragment, S245)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S243),
+                (ShaderType::TessEvaluation, S244),
+                (ShaderType::Fragment, S245),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4104,10 +6136,31 @@ static C95: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[6.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"u_struct.val"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[6.0]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::Float,
+                name: r#"u_struct.val"#,
+                elements: Elements::Float(&[3.0]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S221), (ShaderType::TessControl, S246), (ShaderType::TessEvaluation, S247), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S221),
+                (ShaderType::TessControl, S246),
+                (ShaderType::TessEvaluation, S247),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4136,14 +6189,17 @@ static G96_CHILDREN: [Node; 22] = [
     Node::Case(&C95),
 ];
 
-static G96: Group = Group { name: r#"types"#, children: &G96_CHILDREN };
+static G96: Group = Group {
+    name: r#"types"#,
+    children: &G96_CHILDREN,
+};
 
-static G97_CHILDREN: [Node; 2] = [
-    Node::Group(&G73),
-    Node::Group(&G96),
-];
+static G97_CHILDREN: [Node; 2] = [Node::Group(&G73), Node::Group(&G96)];
 
-static G97: Group = Group { name: r#"uniform"#, children: &G97_CHILDREN };
+static G97: Group = Group {
+    name: r#"uniform"#,
+    children: &G97_CHILDREN,
+};
 
 static C98: Case = Case {
     name: r#"primitive_mode_mismatch"#,
@@ -4153,11 +6209,32 @@ static C98: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S248), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S248),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4169,11 +6246,32 @@ static C99: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S249), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S249),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4185,11 +6283,32 @@ static C100: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S4), (ShaderType::TessEvaluation, S250), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S4),
+                (ShaderType::TessEvaluation, S250),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4201,28 +6320,48 @@ static C101: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S251), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S251),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
-static G102_CHILDREN: [Node; 4] = [
-    Node::Case(&C98),
-    Node::Case(&C99),
-    Node::Case(&C100),
-    Node::Case(&C101),
-];
+static G102_CHILDREN: [Node; 4] = [Node::Case(&C98), Node::Case(&C99), Node::Case(&C100), Node::Case(&C101)];
 
-static G102: Group = Group { name: r#"rules"#, children: &G102_CHILDREN };
+static G102: Group = Group {
+    name: r#"rules"#,
+    children: &G102_CHILDREN,
+};
 
-static G103_CHILDREN: [Node; 1] = [
-    Node::Group(&G102),
-];
+static G103_CHILDREN: [Node; 1] = [Node::Group(&G102)];
 
-static G103: Group = Group { name: r#"layout_declarations"#, children: &G103_CHILDREN };
+static G103: Group = Group {
+    name: r#"layout_declarations"#,
+    children: &G103_CHILDREN,
+};
 
 static C104: Case = Case {
     name: r#"invalid_barrier_usage_within_control_flow"#,
@@ -4232,11 +6371,32 @@ static C104: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S252), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S252),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4248,26 +6408,48 @@ static C105: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::TessControl, S253), (ShaderType::TessEvaluation, S2), (ShaderType::Fragment, S3)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#], effective_stages: 0x18 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::TessControl, S253),
+                (ShaderType::TessEvaluation, S2),
+                (ShaderType::Fragment, S3),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_tessellation_shader"#, r#"GL_EXT_tessellation_shader"#],
+                effective_stages: 0x18,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
-static G106_CHILDREN: [Node; 2] = [
-    Node::Case(&C104),
-    Node::Case(&C105),
-];
+static G106_CHILDREN: [Node; 2] = [Node::Case(&C104), Node::Case(&C105)];
 
-static G106: Group = Group { name: r#"rules"#, children: &G106_CHILDREN };
+static G106: Group = Group {
+    name: r#"rules"#,
+    children: &G106_CHILDREN,
+};
 
-static G107_CHILDREN: [Node; 1] = [
-    Node::Group(&G106),
-];
+static G107_CHILDREN: [Node; 1] = [Node::Group(&G106)];
 
-static G107: Group = Group { name: r#"barriers"#, children: &G107_CHILDREN };
+static G107: Group = Group {
+    name: r#"barriers"#,
+    children: &G107_CHILDREN,
+};
 
 static ROOT_CHILDREN: [Node; 4] = [
     Node::Group(&G64),
@@ -4276,4 +6458,7 @@ static ROOT_CHILDREN: [Node; 4] = [
     Node::Group(&G107),
 ];
 
-pub static ROOT: Group = Group { name: r#"es31"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"es31"#,
+    children: &ROOT_CHILDREN,
+};

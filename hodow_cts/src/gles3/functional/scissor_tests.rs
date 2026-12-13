@@ -113,7 +113,7 @@ mod tests {
             "framebuffer_blit_none",
         ]
         .iter()
-        .map(|s| s.to_string())
+        .map(std::string::ToString::to_string)
         .collect();
         expected.sort();
 

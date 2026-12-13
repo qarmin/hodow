@@ -231,12 +231,7 @@ struct EffectiveTexture<'a> {
 }
 
 impl EffectiveTexture<'_> {
-    fn new<'a>(
-        buffer_data: &'a [u8],
-        offset: usize,
-        size: usize,
-        max_texture_buffer_size: i32,
-    ) -> EffectiveTexture<'a> {
+    fn new(buffer_data: &[u8], offset: usize, size: usize, max_texture_buffer_size: i32) -> EffectiveTexture<'_> {
         let full_len_bytes = if size != 0 { size } else { buffer_data.len() };
         let full_width = (full_len_bytes / 4) as i32;
         EffectiveTexture {
@@ -765,7 +760,7 @@ pub fn run_case(
 
     let mut max_texture_buffer_size = 0i32;
     // SAFETY: a single-integer query on a current context.
-    unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_BUFFER_SIZE, &mut max_texture_buffer_size) };
+    unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_BUFFER_SIZE, &raw mut max_texture_buffer_size) };
     if max_texture_buffer_size <= 0 {
         case.not_supported("GL_MAX_TEXTURE_BUFFER_SIZE > 0 required");
         return;
@@ -774,7 +769,7 @@ pub fn run_case(
     let offset = if offset_units != 0 {
         let mut alignment = 0i32;
         // SAFETY: as above.
-        unsafe { gl.get_integerv(glw::GL_TEXTURE_BUFFER_OFFSET_ALIGNMENT, &mut alignment) };
+        unsafe { gl.get_integerv(glw::GL_TEXTURE_BUFFER_OFFSET_ALIGNMENT, &raw mut alignment) };
         offset_units * alignment.max(0) as usize
     } else {
         0

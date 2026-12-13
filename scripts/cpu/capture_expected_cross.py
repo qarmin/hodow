@@ -36,7 +36,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import capture_expected as base  # noqa: E402
+import capture_expected as base
+
 
 def pinned_nightly(default: str = "nightly") -> str:
     """The toolchain from the justfile's `NIGHTLY :=` line, so bumping it in one place moves
@@ -63,7 +64,9 @@ def find_sysroot(cross_gcc: str) -> str:
     """The cross-compiler's own sysroot, derived by asking for crt1.o's real path and stripping the
     trailing /lib/crt1.o. Works for the Debian/Ubuntu gcc-<arch>-linux-gnu* packages, which each ship their own self-contained
     sysroot at /usr/<triple> - no `dpkg --add-architecture`/foreign-arch apt repo needed."""
-    crt1 = subprocess.run([cross_gcc, "-print-file-name=crt1.o"], capture_output=True, text=True, check=True).stdout.strip()
+    crt1 = subprocess.run(
+        [cross_gcc, "-print-file-name=crt1.o"], capture_output=True, text=True, check=True
+    ).stdout.strip()
     real = os.path.realpath(crt1)
     return os.path.dirname(os.path.dirname(real))
 
@@ -81,12 +84,14 @@ def main() -> None:
     env_var = f"CARGO_TARGET_{target.upper().replace('-', '_')}_LINKER"
     using_zig = cross_gcc == "zig"
     if using_zig:
-        env = {**os.environ,
-               env_var: str(Path(__file__).parent / "zig_cross_linker.sh"),
-               "ZIG_CC_TARGET": zig_target(target),
-               # zig brings its own crt objects; letting rustc add musl's self-contained ones
-               # too makes `_start` multiply defined.
-               "RUSTFLAGS": "-C link-self-contained=no"}
+        env = {
+            **os.environ,
+            env_var: str(Path(__file__).parent / "zig_cross_linker.sh"),
+            "ZIG_CC_TARGET": zig_target(target),
+            # zig brings its own crt objects; letting rustc add musl's self-contained ones
+            # too makes `_start` multiply defined.
+            "RUSTFLAGS": "-C link-self-contained=no",
+        }
     else:
         env = {**os.environ, env_var: cross_gcc}
 
@@ -94,8 +99,19 @@ def main() -> None:
     build = subprocess.run(
         # `cpu_suite` is the point of the build; `gpu` as in `just arm`, `serve` off. Nothing here
         # touches a GPU - the binary is only ever run as `hodow cpu` under qemu.
-        ["cargo", f"+{pinned_nightly()}", "build", "--release", "-p", "hodow",
-         "--no-default-features", "--features", "cpu_suite,gpu", "--target", target],
+        [
+            "cargo",
+            f"+{pinned_nightly()}",
+            "build",
+            "--release",
+            "-p",
+            "hodow",
+            "--no-default-features",
+            "--features",
+            "cpu_suite,gpu",
+            "--target",
+            target,
+        ],
         cwd=base_dir,
         env=env,
         capture_output=True,
@@ -126,7 +142,7 @@ def main() -> None:
     captured = base.parse_output(output)
 
     if not captured:
-        print("Nothing to capture — no expected-value file modified.")
+        print("Nothing to capture - no expected-value file modified.")
         return
 
     written = base.merge_and_write(captured)

@@ -7,6 +7,7 @@ substituted into one fragment template. Shaders:
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_helper_invocation.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,7 +81,9 @@ def fragment(variant):
     if variant == "base":
         body = "    vec4 loaded;\n" + plain
     elif variant == "derivative":
-        body = "    vec4 loaded;\n" + gen_loaded_block("loaded", "textureGrad(u_tex, uv, dFdx(uv), dFdy(uv))", ARRAY_SIZE)
+        body = "    vec4 loaded;\n" + gen_loaded_block(
+            "loaded", "textureGrad(u_tex, uv, dFdx(uv), dFdy(uv))", ARRAY_SIZE
+        )
     elif variant == "divergent":
         body = (
             "    ivec2 quadId = ivec2(gl_FragCoord.xy) / ivec2(2);\n    vec4 loaded = vec4(0.0);\n    if (((quadId.x + quadId.y) & 1) == 0)\n"

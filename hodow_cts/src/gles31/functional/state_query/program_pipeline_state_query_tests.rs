@@ -271,7 +271,7 @@ fn info_log_case(case: &mut ApiCase<'_>) {
         // is the guard upstream checks was left alone.
         unsafe {
             case.gl()
-                .get_program_pipeline_info_log(pipeline.get(), 2, &raw mut written, buf.as_mut_ptr())
+                .get_program_pipeline_info_log(pipeline.get(), 2, &raw mut written, buf.as_mut_ptr());
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -317,7 +317,7 @@ fn info_log_case(case: &mut ApiCase<'_>) {
         // SAFETY: one GLint out, guarded on both sides.
         unsafe {
             case.gl()
-                .get_program_pipelineiv(pipeline.get(), glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr())
+                .get_program_pipelineiv(pipeline.get(), glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr());
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -331,7 +331,7 @@ fn info_log_case(case: &mut ApiCase<'_>) {
                     LOG_BUF_SIZE as GLsizei,
                     &raw mut written,
                     buffer.as_mut_ptr(),
-                )
+                );
             };
             case.expect_error(glw::GL_NO_ERROR);
 

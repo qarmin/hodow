@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_variable_copy_in_function_tex_sample.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_variable_copy_in_function_tex_sample.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_variable_copy_in_function_tex_sample.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_VARIABLE_COPY_IN_FUNCTION_TEX_SAMPLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_VARIABLE_COPY_IN_FUNCTION_TEX_SAMPLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 620);

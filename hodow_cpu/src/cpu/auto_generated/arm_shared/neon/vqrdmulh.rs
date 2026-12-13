@@ -1,19 +1,27 @@
-#[cfg(target_arch = "arm")]
-use std::arch::arm::*;
 #[cfg(target_arch = "aarch64")]
 use std::arch::aarch64::*;
+#[cfg(target_arch = "arm")]
+use std::arch::arm::*;
 
+#[allow(unused_imports)]
+use crate::cpu::Verdict;
 #[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x4_t_from([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s16::<0>(create_random_int16x4_t(), create_random_int16x4_t());
@@ -24,8 +32,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16() -> Result<Verdict, String
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([0, -1, 2, -3]),
+            create_int16x4_t_from([10, 9, 12, 7]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s16::<0>(create_random_int16x4_t(), create_random_int16x4_t());
@@ -36,7 +52,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_normal2() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([100, 200, 300, 400]), create_int16x4_t_from([110, 210, 310, 410])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([100, 200, 300, 400]),
+            create_int16x4_t_from([110, 210, 310, 410]),
+        ));
         check_array_equality(&result, &[0, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([100, 200, 300, 400]), create_int16x4_t_from([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -48,7 +67,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_normal3() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+        ));
         check_array_equality(&result, &[32767, 32767, 32767, 32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -60,7 +82,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_min() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+        ));
         check_array_equality(&result, &[32766, 32766, 32766, 32766]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -72,8 +97,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_max() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([0, 0, 0, 0]),
+            create_int16x4_t_from([0, 0, 0, 0]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s16::<0>(create_random_int16x4_t(), create_random_int16x4_t());
@@ -84,7 +117,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_zero() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x4_t_from([-1, -1, -1, -1])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([-1, -1, -1, -1]),
+            create_int16x4_t_from([-1, -1, -1, -1]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x4_t_from([-1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -96,7 +132,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_allones() -> Resul
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]),
+            create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]),
+        ));
         check_array_equality(&result, &[32767, -32767, 0, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -108,7 +147,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_boundary_mixed() -> Result<
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -120,7 +162,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_asym_min_max() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<0>(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,8 +177,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_asym_max_min() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_imm_1() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<1>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<1>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<1>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x4_t_from([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s16::<1>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s16::<1>(create_random_int16x4_t(), create_random_int16x4_t());
@@ -144,8 +197,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_imm_1() -> Result<Verdict, 
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_imm_3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<3>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s16::<3>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_lane_s16::<3>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x4_t_from([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s16::<3>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s16::<3>(create_random_int16x4_t(), create_random_int16x4_t());
@@ -156,8 +217,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s16_imm_3() -> Result<Verdict, 
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([1, 2]),
+            create_int32x2_t_from([3, 4]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<0>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -168,8 +237,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32() -> Result<Verdict, String
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([0, -1]),
+            create_int32x2_t_from([10, 9]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<0>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -180,8 +257,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_normal2() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([100, 200]),
+            create_int32x2_t_from([110, 210]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<0>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -192,7 +277,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_normal3() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -204,7 +292,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_min() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[2147483646, 2147483646]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -216,8 +307,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_max() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([0, 0]),
+            create_int32x2_t_from([0, 0]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<0>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -228,8 +327,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_zero() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([-1, -1]),
+            create_int32x2_t_from([-1, -1]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<0>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -240,7 +347,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_allones() -> Resul
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MAX]),
+            create_int32x2_t_from([i32::MIN, i32::MAX]),
+        ));
         check_array_equality(&result, &[2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -252,7 +362,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_boundary_mixed() -> Result<
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -264,7 +377,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_asym_min_max() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<0>(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -276,8 +392,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_asym_max_min() -> Result<Ve
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_imm_1() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_lane_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_lane_s32::<1>(
+            create_int32x2_t_from([1, 2]),
+            create_int32x2_t_from([3, 4]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_lane_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_lane_s32::<1>(create_random_int32x2_t(), create_random_int32x2_t());
@@ -288,7 +412,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_lane_s32_imm_1() -> Result<Verdict, 
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -300,7 +427,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16() -> Result<Verdict, Strin
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([0, -1, 2, -3]), create_int16x8_t_from([10, 9, 12, 7, 14, 5, 16, 3])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([0, -1, 2, -3]),
+            create_int16x8_t_from([10, 9, 12, 7, 14, 5, 16, 3]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([0, -1, 2, -3]), create_int16x8_t_from([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -312,7 +442,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_normal2() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([100, 200, 300, 400]), create_int16x8_t_from([110, 210, 310, 410, 510, 610, 710, 810])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([100, 200, 300, 400]),
+            create_int16x8_t_from([110, 210, 310, 410, 510, 610, 710, 810]),
+        ));
         check_array_equality(&result, &[0, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([100, 200, 300, 400]), create_int16x8_t_from([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -324,7 +457,19 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_normal3() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x8_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x8_t_from([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+        ));
         check_array_equality(&result, &[32767, 32767, 32767, 32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x8_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -336,7 +481,19 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_min() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x8_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x8_t_from([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+        ));
         check_array_equality(&result, &[32766, 32766, 32766, 32766]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x8_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -348,7 +505,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_max() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([0, 0, 0, 0]), create_int16x8_t_from([0, 0, 0, 0, 0, 0, 0, 0])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([0, 0, 0, 0]),
+            create_int16x8_t_from([0, 0, 0, 0, 0, 0, 0, 0]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([0, 0, 0, 0]), create_int16x8_t_from([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -360,7 +520,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_zero() -> Result<
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x8_t_from([-1, -1, -1, -1, -1, -1, -1, -1])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([-1, -1, -1, -1]),
+            create_int16x8_t_from([-1, -1, -1, -1, -1, -1, -1, -1]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x8_t_from([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -372,7 +535,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_allones() -> Resu
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x8_t_from([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]),
+            create_int16x8_t_from([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]),
+        ));
         check_array_equality(&result, &[32767, -32767, 0, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x8_t_from([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -384,7 +550,19 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_boundary_mixed() -> Result
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x8_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x8_t_from([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x8_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -396,7 +574,19 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_asym_min_max() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x8_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<0>(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x8_t_from([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<0>(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x8_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -408,7 +598,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_asym_max_min() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_1() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<1>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<1>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<1>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -420,7 +613,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_1() -> Result<Verdict,
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_7() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<7>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<7>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<7>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -432,7 +628,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_7() -> Result<Verdict,
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<3>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_laneq_s16::<3>(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s16::<3>(create_int16x4_t_from([1, 2, 3, 4]), create_int16x8_t_from([5, 6, 7, 8, 9, 10, 11, 12]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -444,8 +643,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s16_imm_3() -> Result<Verdict,
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([1, 2]),
+            create_int32x4_t_from([3, 4, 5, 6]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<0>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -456,8 +663,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32() -> Result<Verdict, Strin
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x4_t_from([10, 9, 12, 7])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x4_t_from([10, 9, 12, 7]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([0, -1]),
+            create_int32x4_t_from([10, 9, 12, 7]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, -1]), create_int32x4_t_from([10, 9, 12, 7]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<0>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -468,7 +683,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_normal2() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([100, 200]), create_int32x4_t_from([110, 210, 310, 410])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([100, 200]),
+            create_int32x4_t_from([110, 210, 310, 410]),
+        ));
         check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([100, 200]), create_int32x4_t_from([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -480,7 +698,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_normal3() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -492,7 +713,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_min() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[2147483646, 2147483646]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -504,8 +728,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_max() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x4_t_from([0, 0, 0, 0])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x4_t_from([0, 0, 0, 0]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([0, 0]),
+            create_int32x4_t_from([0, 0, 0, 0]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([0, 0]), create_int32x4_t_from([0, 0, 0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<0>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -516,8 +748,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_zero() -> Result<
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x4_t_from([-1, -1, -1, -1])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x4_t_from([-1, -1, -1, -1]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([-1, -1]),
+            create_int32x4_t_from([-1, -1, -1, -1]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([-1, -1]), create_int32x4_t_from([-1, -1, -1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<0>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -528,7 +768,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_allones() -> Resu
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MAX]),
+            create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1]),
+        ));
         check_array_equality(&result, &[2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -540,7 +783,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_boundary_mixed() -> Result
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -552,7 +798,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_asym_min_max() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<0>(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<0>(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -564,8 +813,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_asym_max_min() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_imm_1() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<1>(
+            create_int32x2_t_from([1, 2]),
+            create_int32x4_t_from([3, 4, 5, 6]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<1>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<1>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -576,8 +833,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_imm_1() -> Result<Verdict,
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_imm_3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<3>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_laneq_s32::<3>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_laneq_s32::<3>(
+            create_int32x2_t_from([1, 2]),
+            create_int32x4_t_from([3, 4, 5, 6]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_laneq_s32::<3>(create_int32x2_t_from([1, 2]), create_int32x4_t_from([3, 4, 5, 6]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_laneq_s32::<3>(create_random_int32x2_t(), create_random_int32x4_t());
@@ -589,7 +854,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_laneq_s32_imm_3() -> Result<Verdict,
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([1, 2, 3, 4]), 5i16));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([1, 2, 3, 4]), 5i16)"))?;
+        check_array_equality(&result, &[0, 0, 0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([1, 2, 3, 4]), 5i16)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -601,7 +867,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16() -> Result<Verdict, String> {
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_normal2() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([0, -1, 2, -3]), 1i16));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([0, -1, 2, -3]), 1i16)"))?;
+        check_array_equality(&result, &[0, 0, 0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([0, -1, 2, -3]), 1i16)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -613,7 +880,9 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_normal2() -> Result<Verdict, S
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_normal3() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([100, 200, 300, 400]), 1i16));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([100, 200, 300, 400]), 1i16)"))?;
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([100, 200, 300, 400]), 1i16)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -624,8 +893,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_normal3() -> Result<Verdict, S
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), 1i16));
-        check_array_equality(&result, &[-1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), 1i16)"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            1i16,
+        ));
+        check_array_equality(&result, &[-1, -1, -1, -1]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), 1i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -636,8 +913,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_min() -> Result<Verdi
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), 1i16));
-        check_array_equality(&result, &[1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), 1i16)"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            1i16,
+        ));
+        check_array_equality(&result, &[1, 1, 1, 1]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_n_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), 1i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -649,7 +934,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_max() -> Result<Verdi
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_zero() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([0, 0, 0, 0]), 1i16));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([0, 0, 0, 0]), 1i16)"))?;
+        check_array_equality(&result, &[0, 0, 0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([0, 0, 0, 0]), 1i16)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -661,7 +947,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_zero() -> Result<Verd
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_allones() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([-1, -1, -1, -1]), 1i16));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([-1, -1, -1, -1]), 1i16)"))?;
+        check_array_equality(&result, &[0, 0, 0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([-1, -1, -1, -1]), 1i16)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -672,8 +959,14 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_allones() -> Result<V
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), 1i16));
-        check_array_equality(&result, &[-1, 1, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), 1i16)"))?;
+        let result =
+            unpack_int16x4_t_to_i16_array(vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), 1i16));
+        check_array_equality(&result, &[-1, 1, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_n_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), 1i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s16(create_random_int16x4_t(), rand::random::<i16>());
@@ -685,7 +978,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s16_boundary_mixed() -> Result<Ver
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([1, 2]), 3i32));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([1, 2]), 3i32)"))?;
+        check_array_equality(&result, &[0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([1, 2]), 3i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -697,7 +991,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32() -> Result<Verdict, String> {
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_normal2() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([0, -1]), 1i32));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([0, -1]), 1i32)"))?;
+        check_array_equality(&result, &[0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([0, -1]), 1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -709,7 +1004,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_normal2() -> Result<Verdict, S
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_normal3() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([100, 200]), 1i32));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([100, 200]), 1i32)"))?;
+        check_array_equality(&result, &[0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([100, 200]), 1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -721,7 +1017,9 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_normal3() -> Result<Verdict, S
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), 1i32));
-        check_array_equality(&result, &[-1, -1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), 1i32)"))?;
+        check_array_equality(&result, &[-1, -1]).map_err(|e| {
+            crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), 1i32)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -733,7 +1031,9 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_min() -> Result<Verdi
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), 1i32));
-        check_array_equality(&result, &[1, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), 1i32)"))?;
+        check_array_equality(&result, &[1, 1]).map_err(|e| {
+            crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), 1i32)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -745,7 +1045,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_max() -> Result<Verdi
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([0, 0]), 1i32));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([0, 0]), 1i32)"))?;
+        check_array_equality(&result, &[0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([0, 0]), 1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -757,7 +1058,8 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_zero() -> Result<Verd
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([-1, -1]), 1i32));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([-1, -1]), 1i32)"))?;
+        check_array_equality(&result, &[0, 0])
+            .map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([-1, -1]), 1i32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -769,7 +1071,9 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_allones() -> Result<V
 pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int32x2_t_to_i32_array(vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MAX]), 1i32));
-        check_array_equality(&result, &[-1, 1]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MAX]), 1i32)"))?;
+        check_array_equality(&result, &[-1, 1]).map_err(|e| {
+            crate::cpu::with_call(e, "vqrdmulh_n_s32(create_int32x2_t_from([i32::MIN, i32::MAX]), 1i32)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_n_s32(create_random_int32x2_t(), rand::random::<i32>());
@@ -780,8 +1084,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_n_s32_boundary_mixed() -> Result<Ver
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([1, 2, 3, 4]),
+            create_int16x4_t_from([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s16(create_int16x4_t_from([1, 2, 3, 4]), create_int16x4_t_from([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s16(create_random_int16x4_t(), create_random_int16x4_t());
@@ -792,8 +1104,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16() -> Result<Verdict, String> {
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([0, -1, 2, -3]),
+            create_int16x4_t_from([10, 9, 12, 7]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s16(create_int16x4_t_from([0, -1, 2, -3]), create_int16x4_t_from([10, 9, 12, 7]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s16(create_random_int16x4_t(), create_random_int16x4_t());
@@ -804,7 +1124,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_normal2() -> Result<Verdict, Str
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([100, 200, 300, 400]), create_int16x4_t_from([110, 210, 310, 410])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([100, 200, 300, 400]),
+            create_int16x4_t_from([110, 210, 310, 410]),
+        ));
         check_array_equality(&result, &[0, 1, 3, 5]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([100, 200, 300, 400]), create_int16x4_t_from([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -816,7 +1139,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_normal3() -> Result<Verdict, Str
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+        ));
         check_array_equality(&result, &[32767, 32767, 32767, 32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -828,7 +1154,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_min() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+        ));
         check_array_equality(&result, &[32766, 32766, 32766, 32766]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -840,8 +1169,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_max() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([0, 0, 0, 0]),
+            create_int16x4_t_from([0, 0, 0, 0]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s16(create_int16x4_t_from([0, 0, 0, 0]), create_int16x4_t_from([0, 0, 0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s16(create_random_int16x4_t(), create_random_int16x4_t());
@@ -852,8 +1189,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_zero() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x4_t_from([-1, -1, -1, -1])));
-        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x4_t_from([-1, -1, -1, -1]))"))?;
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([-1, -1, -1, -1]),
+            create_int16x4_t_from([-1, -1, -1, -1]),
+        ));
+        check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s16(create_int16x4_t_from([-1, -1, -1, -1]), create_int16x4_t_from([-1, -1, -1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s16(create_random_int16x4_t(), create_random_int16x4_t());
@@ -864,7 +1209,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_allones() -> Result<Ver
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]),
+            create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]),
+        ));
         check_array_equality(&result, &[32767, 32766, 0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]), create_int16x4_t_from([i16::MIN, i16::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -876,7 +1224,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_boundary_mixed() -> Result<Verdi
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -888,7 +1239,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_asym_min_max() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s16_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack_int16x4_t_to_i16_array(vqrdmulh_s16(
+            create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]),
+            create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]),
+        ));
         check_array_equality(&result, &[-32767, -32767, -32767, -32767]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s16(create_int16x4_t_from([i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create_int16x4_t_from([i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -900,8 +1254,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s16_asym_max_min() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([1, 2]),
+            create_int32x2_t_from([3, 4]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s32(create_int32x2_t_from([1, 2]), create_int32x2_t_from([3, 4]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s32(create_random_int32x2_t(), create_random_int32x2_t());
@@ -912,8 +1274,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32() -> Result<Verdict, String> {
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_normal2() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([0, -1]),
+            create_int32x2_t_from([10, 9]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s32(create_int32x2_t_from([0, -1]), create_int32x2_t_from([10, 9]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s32(create_random_int32x2_t(), create_random_int32x2_t());
@@ -924,8 +1294,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_normal2() -> Result<Verdict, Str
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_normal3() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([100, 200]),
+            create_int32x2_t_from([110, 210]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s32(create_int32x2_t_from([100, 200]), create_int32x2_t_from([110, 210]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s32(create_random_int32x2_t(), create_random_int32x2_t());
@@ -936,7 +1314,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_normal3() -> Result<Verdict, Str
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -948,7 +1329,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_min() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[2147483646, 2147483646]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -960,8 +1344,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_max() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([0, 0]),
+            create_int32x2_t_from([0, 0]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s32(create_int32x2_t_from([0, 0]), create_int32x2_t_from([0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s32(create_random_int32x2_t(), create_random_int32x2_t());
@@ -972,8 +1364,16 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_zero() -> Result<Verdic
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1])));
-        check_array_equality(&result, &[0, 0]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1]))"))?;
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([-1, -1]),
+            create_int32x2_t_from([-1, -1]),
+        ));
+        check_array_equality(&result, &[0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqrdmulh_s32(create_int32x2_t_from([-1, -1]), create_int32x2_t_from([-1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqrdmulh_s32(create_random_int32x2_t(), create_random_int32x2_t());
@@ -984,7 +1384,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_allones() -> Result<Ver
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([i32::MIN, i32::MAX]),
+            create_int32x2_t_from([i32::MIN, i32::MAX]),
+        ));
         check_array_equality(&result, &[2147483647, 2147483646]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -996,7 +1399,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_boundary_mixed() -> Result<Verdi
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_asym_min_max() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MAX, i32::MAX])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([i32::MIN, i32::MIN]), create_int32x2_t_from([i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1008,7 +1414,10 @@ pub(super) fn test_arm_shared_neon_vqrdmulh_s32_asym_min_max() -> Result<Verdict
 
 pub(super) fn test_arm_shared_neon_vqrdmulh_s32_asym_max_min() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MIN])));
+        let result = unpack_int32x2_t_to_i32_array(vqrdmulh_s32(
+            create_int32x2_t_from([i32::MAX, i32::MAX]),
+            create_int32x2_t_from([i32::MIN, i32::MIN]),
+        ));
         check_array_equality(&result, &[-2147483647, -2147483647]).map_err(|e| crate::cpu::with_call(e, "vqrdmulh_s32(create_int32x2_t_from([i32::MAX, i32::MAX]), create_int32x2_t_from([i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {

@@ -1923,7 +1923,7 @@ fn poly_vertex_clip_test_group(glsl: ClippingGlslVersion) -> TestCaseGroup {
     let far_vec = |r: I3, far: f32| -> [f32; 3] { [r[0] as f32 * far, r[1] as f32 * far, r[2] as f32 * far] };
 
     // Test 1 point clipped
-    for o in outside.iter() {
+    for o in &outside {
         let w0 = rnd.get_float_range(0.2, 16.0);
         let w1 = rnd.get_float_range(0.2, 16.0);
         let w2 = rnd.get_float_range(0.2, 16.0);

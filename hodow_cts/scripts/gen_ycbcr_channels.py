@@ -73,7 +73,9 @@ def main() -> int:
     ]
     for name, channels in sorted(entries.items()):
         cells = ", ".join(
-            "None" if c is None else f"Some(ChannelDesc {{ plane: {c[0]}, offset_bits: {c[1]}, size_bits: {c[2]}, stride_bytes: {c[3]} }})"
+            "None"
+            if c is None
+            else f"Some(ChannelDesc {{ plane: {c[0]}, offset_bits: {c[1]}, size_bits: {c[2]}, stride_bytes: {c[3]} }})"
             for c in channels
         )
         lines.append(f"    (vk::Format::{rust_name(name)}, [{cells}]),")

@@ -128,7 +128,7 @@ fn make_host_buffer<'a>(
             data.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             std::mem::size_of_val(data),
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -336,7 +336,7 @@ impl TestInstance for DepthBiasInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &info,
+                buffer_info: &raw const info,
                 texel_buffer_view: std::ptr::null(),
             };
             unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -498,13 +498,13 @@ impl TestInstance for DepthBiasInstance<'_> {
     }
 }
 
-/// `<format>.amber` (d16_unorm, d24_unorm, d32_sfloat): two rectangles of constant depth 0.3 and 0.5 (0..200 and 56..256 pixels) are drawn with a depth bias
+/// `<format>.amber` (`d16_unorm`, `d24_unorm`, `d32_sfloat)`: two rectangles of constant depth 0.3 and 0.5 (0..200 and 56..256 pixels) are drawn with a depth bias
 /// of a large constant and a slope of 2, the depth is read back and compared at the corners the rectangles do and do not cover
 struct DepthBiasRectCase {
     name: &'static str,
     format: vk::Format,
     bias_constant: f32,
-    /// The script dumps the depth buffer as RGBA8 and compares with a tolerance of 5% (d32_sfloat) instead of loading the depth as float
+    /// The script dumps the depth buffer as RGBA8 and compares with a tolerance of 5% (`d32_sfloat`) instead of loading the depth as float
     quantized: bool,
 }
 
@@ -726,7 +726,7 @@ impl TestInstance for DepthBiasRectInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &info,
+                buffer_info: &raw const info,
                 texel_buffer_view: std::ptr::null(),
             };
             unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -1216,7 +1216,7 @@ impl TestInstance for DepthBiasDumpInstance<'_> {
                 &[host_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;
@@ -1392,7 +1392,7 @@ struct LineContinuityCase {
     topology: vk::PrimitiveTopology,
     polygon_mode: vk::PolygonMode,
     search_row: u32,
-    /// The vertices as the R8G8B8A8_SNORM bytes x, y, 0, 127
+    /// The vertices as the `R8G8B8A8_SNORM` bytes x, y, 0, 127
     vertices: &'static [[i8; 2]],
 }
 
@@ -1487,7 +1487,7 @@ impl TestInstance for LineContinuityInstance<'_> {
                 vertex_bytes.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

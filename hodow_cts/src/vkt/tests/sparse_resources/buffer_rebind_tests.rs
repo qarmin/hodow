@@ -128,7 +128,7 @@ impl TestInstance for BufferSparseRebindInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirements.size % buffer_mem_requirements.alignment == 0);
+        assert_eq!(buffer_mem_requirements.size % buffer_mem_requirements.alignment, 0);
 
         // Mark as not supported if the buffer is too small and cannot be backed by two memories
         if buffer_mem_requirements.size / buffer_mem_requirements.alignment < 2 {
@@ -183,7 +183,7 @@ impl TestInstance for BufferSparseRebindInstance<'_> {
             // First bind the memory
             let sparse_buffer_memory_bind_info = [vk::SparseBufferMemoryBindInfo::builder()
                 .buffer(*sparse_buffer)
-                .binds(&sparse_memory_bind_full[memory_idx..memory_idx + 1])
+                .binds(&sparse_memory_bind_full[memory_idx..=memory_idx])
                 .build()];
             let bind_sparse_info = vk::BindSparseInfo::builder()
                 .buffer_binds(&sparse_buffer_memory_bind_info)
@@ -204,7 +204,7 @@ impl TestInstance for BufferSparseRebindInstance<'_> {
                     0,
                     vk::WHOLE_SIZE,
                     MEMORY_PATTERNS[memory_idx],
-                )
+                );
             };
             end_command_buffer(device, *command_buffer_fill)?;
 

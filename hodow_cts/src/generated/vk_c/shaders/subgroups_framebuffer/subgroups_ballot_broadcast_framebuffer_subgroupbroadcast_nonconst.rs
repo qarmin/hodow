@@ -6,28 +6,37 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_nonconst.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_nonconst.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_broadcast_framebuffer_subgroupbroadcast_nonconst.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 815);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 815);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_tvertex",
-    spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_tvertex",
+        spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 815, 949);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1764, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 815, 949);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1764, 969);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +50,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_ttess_eval",
-    spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_ttess_eval",
+        spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2733, 1006);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 3739, 1039);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2733, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3739, 1039);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +76,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_ttess_control",
-    spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_ttess_control",
+        spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4778, 891);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 5669, 915);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4778, 891);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 5669, 915);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,27 +102,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_tgeometry",
-    spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int8_tgeometry",
+        spec: "feature=ballot;type=i8;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT8_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6584, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 7642, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6584, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 7642, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2vertex",
-    spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2vertex",
+        spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 7415, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 8380, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7415, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8380, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +146,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2tess_eval",
-    spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2tess_eval",
+        spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 9365, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 10387, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 9365, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 10387, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +172,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2tess_control",
-    spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2tess_control",
+        spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 11442, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 12349, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 11442, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12349, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +198,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2geometry",
-    spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec2geometry",
+        spec: "feature=ballot;type=i8;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 13280, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 15284, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 13280, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 15284, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3vertex",
-    spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3vertex",
+        spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 14111, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 15076, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14111, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 15076, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +242,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3tess_eval",
-    spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3tess_eval",
+        spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 16061, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 17083, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 16061, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 17083, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +268,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3tess_control",
-    spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3tess_control",
+        spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 18138, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 19045, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 18138, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 19045, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,27 +294,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3geometry",
-    spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec3geometry",
+        spec: "feature=ballot;type=i8;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 19976, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 22926, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 19976, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 22926, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4vertex",
-    spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4vertex",
+        spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 20807, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 21772, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20807, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 21772, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -269,14 +338,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4tess_eval",
-    spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4tess_eval",
+        spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 22757, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 23779, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 22757, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 23779, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +364,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4tess_control",
-    spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4tess_control",
+        spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 24834, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 25741, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 24834, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 25741, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -311,27 +390,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4geometry",
-    spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i8vec4geometry",
+        spec: "feature=ballot;type=i8;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I8VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 26672, 845);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 30568, 1086),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 26672, 845);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 30568, 1086),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_tvertex",
-    spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_tvertex",
+        spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 27517, 979);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 28496, 999);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27517, 979);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 28496, 999);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +434,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_ttess_eval",
-    spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_ttess_eval",
+        spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 29495, 1036);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 30531, 1069);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 29495, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 30531, 1069);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +460,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_ttess_control",
-    spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_ttess_control",
+        spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 31600, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 32521, 945);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 31600, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 32521, 945);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,27 +486,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_tgeometry",
-    spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int8_tgeometry",
+        spec: "feature=ballot;type=i8;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT8_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 33466, 815);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 38714, 1017),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 33466, 815);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 38714, 1017),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_tvertex",
-    spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_tvertex",
+        spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 34281, 949);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 35230, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34281, 949);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 35230, 969);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -421,14 +530,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_ttess_eval",
-    spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_ttess_eval",
+        spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 36199, 1006);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 37205, 1039);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 36199, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 37205, 1039);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +556,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_ttess_control",
-    spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_ttess_control",
+        spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 38244, 891);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 39135, 915);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 38244, 891);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 39135, 915);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -463,27 +582,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_tgeometry",
-    spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint8_tgeometry",
+        spec: "feature=ballot;type=u8;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT8_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 40050, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 46377, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 40050, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 46377, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2vertex",
-    spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2vertex",
+        spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 40881, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 41846, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40881, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 41846, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -497,14 +626,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2tess_eval",
-    spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2tess_eval",
+        spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 42831, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 43853, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 42831, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 43853, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +652,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2tess_control",
-    spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2tess_control",
+        spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 44908, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 45815, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 44908, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 45815, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -539,27 +678,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2geometry",
-    spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec2geometry",
+        spec: "feature=ballot;type=u8;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 46746, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 54019, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 46746, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 54019, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3vertex",
-    spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3vertex",
+        spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 47577, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 48542, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47577, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 48542, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -573,14 +722,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3tess_eval",
-    spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3tess_eval",
+        spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 49527, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 50549, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 49527, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 50549, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +748,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3tess_control",
-    spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3tess_control",
+        spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 51604, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 52511, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 51604, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 52511, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -615,27 +774,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3geometry",
-    spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec3geometry",
+        spec: "feature=ballot;type=u8;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 53442, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 61661, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 53442, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 61661, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4vertex",
-    spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4vertex",
+        spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 54273, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 55238, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54273, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 55238, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -649,14 +818,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4tess_eval",
-    spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4tess_eval",
+        spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 56223, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 57245, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 56223, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 57245, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +844,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4tess_control",
-    spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4tess_control",
+        spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 58300, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 59207, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 58300, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 59207, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -691,27 +870,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4geometry",
-    spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u8vec4geometry",
+        spec: "feature=ballot;type=u8;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U8VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60138, 845);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 69303, 1089),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 60138, 845);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 69303, 1089),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_tvertex",
-    spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_tvertex",
+        spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 60983, 979);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 61962, 999);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60983, 979);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 61962, 999);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,15 +914,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_ttess_eval",
-    spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_ttess_eval",
+        spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 62961, 1036);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 63997, 1069);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 62961, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 63997, 1069);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL_TEST_TESC,
@@ -746,14 +941,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_ttess_control",
     spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 65066, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 65987, 945);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 65066, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 65987, 945);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,27 +967,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_tgeometry",
-    spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint8_tgeometry",
+        spec: "feature=ballot;type=u8;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT8_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 66932, 815);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 77470, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 66932, 815);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 77470, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_tvertex",
-    spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_tvertex",
+        spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 67747, 949);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 68696, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 67747, 949);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 68696, 969);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -801,14 +1011,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_ttess_eval",
-    spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_ttess_eval",
+        spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 69665, 1006);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 70671, 1039);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 69665, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 70671, 1039);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +1037,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_ttess_control",
-    spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_ttess_control",
+        spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 71710, 891);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 72601, 915);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 71710, 891);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 72601, 915);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -843,27 +1063,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_tgeometry",
-    spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int16_tgeometry",
+        spec: "feature=ballot;type=i16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 73516, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 85140, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 73516, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 85140, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2vertex",
-    spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2vertex",
+        spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 74347, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 75312, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74347, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 75312, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -877,14 +1107,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2tess_eval",
-    spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2tess_eval",
+        spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 76297, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 77319, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 76297, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 77319, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -898,14 +1133,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2tess_control",
-    spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2tess_control",
+        spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 78374, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 79281, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 78374, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 79281, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -919,27 +1159,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2geometry",
-    spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec2geometry",
+        spec: "feature=ballot;type=i16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 80212, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 92810, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 80212, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 92810, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3vertex",
-    spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3vertex",
+        spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 81043, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 82008, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 81043, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 82008, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -953,14 +1203,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3tess_eval",
-    spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3tess_eval",
+        spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 82993, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 84015, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 82993, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 84015, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -974,14 +1229,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3tess_control",
-    spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3tess_control",
+        spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 85070, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 85977, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 85070, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 85977, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -995,27 +1255,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3geometry",
-    spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec3geometry",
+        spec: "feature=ballot;type=i16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 86908, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 100480, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 86908, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 100480, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4vertex",
-    spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4vertex",
+        spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 87739, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 88704, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87739, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 88704, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1029,14 +1299,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4tess_eval",
-    spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4tess_eval",
+        spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 89689, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 90711, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 89689, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 90711, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1050,14 +1325,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4tess_control",
-    spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4tess_control",
+        spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 91766, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 92673, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 91766, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 92673, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1071,27 +1351,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4geometry",
-    spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i16vec4geometry",
+        spec: "feature=ballot;type=i16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I16VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 93604, 845);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 108150, 1090),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 93604, 845);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 108150, 1090),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_tvertex",
-    spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_tvertex",
+        spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 94449, 979);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 95428, 999);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94449, 979);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 95428, 999);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1105,15 +1395,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_ttess_eval",
-    spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_ttess_eval",
+        spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 96427, 1036);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 97463, 1069);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 96427, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 97463, 1069);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL_TEST_TESC,
@@ -1126,14 +1422,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_ttess_control",
     spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 98532, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 99453, 945);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 98532, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 99453, 945);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1147,27 +1448,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_tgeometry",
-    spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int16_tgeometry",
+        spec: "feature=ballot;type=i16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100398, 815);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 116324, 1021),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 100398, 815);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 116324, 1021),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_tvertex",
-    spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_tvertex",
+        spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 101213, 949);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 102162, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101213, 949);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 102162, 969);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1181,14 +1492,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT1
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_ttess_eval",
-    spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_ttess_eval",
+        spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 103131, 1006);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 104137, 1039);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 103131, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 104137, 1039);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1202,14 +1518,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT1
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_ttess_control",
-    spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_ttess_control",
+        spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 105176, 891);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 106067, 915);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 105176, 891);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 106067, 915);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1223,27 +1544,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT1
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_tgeometry",
-    spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint16_tgeometry",
+        spec: "feature=ballot;type=u16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 106982, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 124015, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 106982, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 124015, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2vertex",
-    spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2vertex",
+        spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 107813, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 108778, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107813, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 108778, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1257,14 +1588,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2tess_eval",
-    spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2tess_eval",
+        spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 109763, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 110785, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 109763, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 110785, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1278,14 +1614,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2tess_control",
-    spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2tess_control",
+        spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 111840, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 112747, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 111840, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 112747, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1299,27 +1640,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2geometry",
-    spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec2geometry",
+        spec: "feature=ballot;type=u16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 113678, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 131685, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 113678, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 131685, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3vertex",
-    spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3vertex",
+        spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 114509, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 115474, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 114509, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 115474, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1333,14 +1684,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3tess_eval",
-    spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3tess_eval",
+        spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 116459, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 117481, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 116459, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 117481, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1354,14 +1710,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3tess_control",
-    spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3tess_control",
+        spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 118536, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 119443, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 118536, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 119443, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1375,27 +1736,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3geometry",
-    spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec3geometry",
+        spec: "feature=ballot;type=u16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 120374, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 139355, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 120374, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 139355, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4vertex",
-    spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4vertex",
+        spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 121205, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 122170, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 121205, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 122170, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1409,14 +1780,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4tess_eval",
-    spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4tess_eval",
+        spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 123155, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 124177, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 123155, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 124177, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1430,14 +1806,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4tess_control",
-    spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4tess_control",
+        spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 125232, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 126139, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 125232, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 126139, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1451,27 +1832,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4geometry",
-    spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u16vec4geometry",
+        spec: "feature=ballot;type=u16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U16VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 127070, 845);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 147025, 1093),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 127070, 845);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 147025, 1093),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_tvertex",
-    spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_tvertex",
+        spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 127915, 979);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 128894, 999);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127915, 979);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 128894, 999);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1485,15 +1876,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_ttess_eval",
-    spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_ttess_eval",
+        spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 129893, 1036);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 130929, 1069);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 129893, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 130929, 1069);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL_TEST_TESC,
@@ -1506,14 +1903,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_ttess_control",
     spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 131998, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 132919, 945);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 131998, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 132919, 945);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1527,27 +1929,35 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_tgeometry",
-    spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint16_tgeometry",
+        spec: "feature=ballot;type=u16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 133864, 782);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 155220, 942),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 133864, 782);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 155220, 942),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_intvertex",
-    spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_intvertex",
+        spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTVERTEX),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 134646, 916);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 135562, 936);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134646, 916);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 135562, 936);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1561,14 +1971,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_inttess_eval",
-    spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_inttess_eval",
+        spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 136498, 973);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 137471, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 136498, 973);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 137471, 1006);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1582,14 +1997,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_inttess_control",
-    spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_inttess_control",
+        spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 138477, 858);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 139335, 882);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 138477, 858);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 139335, 882);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1603,27 +2023,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_intgeometry",
-    spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_intgeometry",
+        spec: "feature=ballot;type=i32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INTGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 140217, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 162358, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 140217, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 162358, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2vertex",
-    spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2vertex",
+        spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 141015, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 141947, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 141015, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 141947, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1637,14 +2067,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2tess_eval",
-    spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2tess_eval",
+        spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 142899, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 143888, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 142899, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 143888, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1658,14 +2093,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2tess_control",
-    spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2tess_control",
+        spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 144910, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 145784, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 144910, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 145784, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1679,27 +2119,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2geometry",
-    spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec2geometry",
+        spec: "feature=ballot;type=i32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 146682, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 169538, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 146682, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 169538, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3vertex",
-    spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3vertex",
+        spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 147480, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 148412, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 147480, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 148412, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1713,14 +2163,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3tess_eval",
-    spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3tess_eval",
+        spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 149364, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 150353, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 149364, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 150353, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1734,14 +2189,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3tess_control",
-    spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3tess_control",
+        spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 151375, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 152249, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 151375, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 152249, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1755,27 +2215,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3geometry",
-    spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec3geometry",
+        spec: "feature=ballot;type=i32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 153147, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 176718, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 153147, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 176718, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4vertex",
-    spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4vertex",
+        spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 153945, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 154877, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 153945, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 154877, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1789,14 +2259,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4tess_eval",
-    spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4tess_eval",
+        spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 155829, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 156818, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 155829, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 156818, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1810,14 +2285,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4tess_control",
-    spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4tess_control",
+        spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 157840, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 158714, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 157840, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 158714, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1831,27 +2311,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4geometry",
-    spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_ivec4geometry",
+        spec: "feature=ballot;type=i32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_IVEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 159612, 812);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 183898, 1014),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 159612, 812);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 183898, 1014),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_intvertex",
-    spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_intvertex",
+        spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 160424, 946);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 161370, 966);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 160424, 946);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 161370, 966);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1865,14 +2355,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_inttess_eval",
-    spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_inttess_eval",
+        spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 162336, 1003);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 163339, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 162336, 1003);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 163339, 1036);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1886,14 +2381,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_inttess_control",
-    spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_inttess_control",
+        spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 164375, 888);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 165263, 912);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 164375, 888);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 165263, 912);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1907,27 +2407,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_intgeometry",
-    spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_intgeometry",
+        spec: "feature=ballot;type=i32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INTGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 166175, 778);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 191540, 945),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 166175, 778);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 191540, 945),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uintvertex",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uintvertex",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 166953, 912);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 167865, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 166953, 912);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 167865, 932);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1941,14 +2451,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uinttess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uinttess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 168797, 969);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 169766, 1002);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 168797, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 169766, 1002);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1962,14 +2477,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uinttess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uinttess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 170768, 854);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 171622, 878);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 170768, 854);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 171622, 878);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1983,27 +2503,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTG
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uintgeometry",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uintgeometry",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINTGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 172500, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 198699, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 172500, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 198699, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2vertex",
-    spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2vertex",
+        spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 173298, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 174230, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 173298, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 174230, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2017,14 +2547,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2tess_eval",
-    spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2tess_eval",
+        spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 175182, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 176171, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 175182, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 176171, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2038,14 +2573,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2tess_control",
-    spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2tess_control",
+        spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 177193, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 178067, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 177193, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 178067, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2059,27 +2599,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2geometry",
-    spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec2geometry",
+        spec: "feature=ballot;type=u32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 178965, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 205879, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 178965, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 205879, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3vertex",
-    spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3vertex",
+        spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 179763, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 180695, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 179763, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 180695, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2093,14 +2643,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3tess_eval",
-    spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3tess_eval",
+        spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 181647, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 182636, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 181647, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 182636, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2114,14 +2669,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3tess_control",
-    spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3tess_control",
+        spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 183658, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 184532, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 183658, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 184532, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2135,27 +2695,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3geometry",
-    spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec3geometry",
+        spec: "feature=ballot;type=u32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 185430, 790);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 213059, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 185430, 790);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 213059, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4vertex",
-    spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4vertex",
+        spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 186220, 924);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 187144, 944);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 186220, 924);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 187144, 944);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2169,14 +2739,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4tess_eval",
-    spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4tess_eval",
+        spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 188088, 981);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 189069, 1014);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 188088, 981);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 189069, 1014);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2190,14 +2765,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4tess_control",
-    spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4tess_control",
+        spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 190083, 866);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 190949, 890);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 190083, 866);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 190949, 890);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2211,27 +2791,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4geometry",
-    spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uvec4geometry",
+        spec: "feature=ballot;type=u32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UVEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 191839, 812);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 220239, 1017),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 191839, 812);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 220239, 1017),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uintvertex",
-    spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uintvertex",
+        spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 192651, 946);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 193597, 966);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 192651, 946);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 193597, 966);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2245,14 +2835,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uinttess_eval",
-    spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uinttess_eval",
+        spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 194563, 1003);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 195566, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 194563, 1003);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 195566, 1036);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2266,14 +2861,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uinttess_control",
-    spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uinttess_control",
+        spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 196602, 888);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 197490, 912);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 196602, 888);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 197490, 912);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2287,27 +2887,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uintgeometry",
-    spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uintgeometry",
+        spec: "feature=ballot;type=u32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINTGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 198402, 813);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 227902, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 198402, 813);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 227902, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_tvertex",
-    spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_tvertex",
+        spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 199215, 947);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 200162, 967);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 199215, 947);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 200162, 967);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2321,14 +2931,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_ttess_eval",
-    spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_ttess_eval",
+        spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 201129, 1004);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 202133, 1037);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 201129, 1004);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 202133, 1037);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2342,14 +2957,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_ttess_control",
-    spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_ttess_control",
+        spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 203170, 889);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 204059, 913);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 203170, 889);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 204059, 913);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2363,27 +2983,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_tgeometry",
-    spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_int64_tgeometry",
+        spec: "feature=ballot;type=i64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_INT64_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 204972, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 235572, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 204972, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 235572, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2vertex",
-    spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2vertex",
+        spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 205801, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 206764, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 205801, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 206764, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2397,14 +3027,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2tess_eval",
-    spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2tess_eval",
+        spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 207747, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 208767, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 207747, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 208767, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2418,14 +3053,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2tess_control",
-    spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2tess_control",
+        spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 209820, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 210725, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 209820, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 210725, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2439,27 +3079,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2geometry",
-    spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec2geometry",
+        spec: "feature=ballot;type=i64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 211654, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 243242, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 211654, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 243242, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3vertex",
-    spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3vertex",
+        spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 212483, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 213446, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 212483, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 213446, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2473,14 +3123,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3tess_eval",
-    spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3tess_eval",
+        spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 214429, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 215449, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 214429, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 215449, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2494,14 +3149,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3tess_control",
-    spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3tess_control",
+        spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 216502, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 217407, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 216502, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 217407, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2515,27 +3175,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3geometry",
-    spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec3geometry",
+        spec: "feature=ballot;type=i64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 218336, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 250912, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 218336, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 250912, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4vertex",
-    spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4vertex",
+        spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 219165, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 220128, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 219165, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 220128, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2549,14 +3219,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4tess_eval",
-    spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4tess_eval",
+        spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 221111, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 222131, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 221111, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 222131, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2570,14 +3245,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4tess_control",
-    spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4tess_control",
+        spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 223184, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 224089, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 223184, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 224089, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2591,27 +3271,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4geometry",
-    spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_i64vec4geometry",
+        spec: "feature=ballot;type=i64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_I64VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 225018, 843);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 258582, 1090),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 225018, 843);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 258582, 1090),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_tvertex",
-    spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_tvertex",
+        spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 225861, 977);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 226838, 997);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 225861, 977);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 226838, 997);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2625,15 +3315,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_ttess_eval",
-    spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_ttess_eval",
+        spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 227835, 1034);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 228869, 1067);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 227835, 1034);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 228869, 1067);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL_TEST_TESC,
@@ -2646,14 +3342,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_ttess_control",
     spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 229936, 919);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 230855, 943);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 229936, 919);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 230855, 943);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2667,27 +3368,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_tgeometry",
-    spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_int64_tgeometry",
+        spec: "feature=ballot;type=i64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_INT64_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 231798, 813);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 266756, 1021),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 231798, 813);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 266756, 1021),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_tvertex",
-    spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_tvertex",
+        spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 232611, 947);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 233558, 967);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 232611, 947);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 233558, 967);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2701,14 +3412,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT6
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_ttess_eval",
-    spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_ttess_eval",
+        spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 234525, 1004);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 235529, 1037);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 234525, 1004);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 235529, 1037);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2722,14 +3438,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT6
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_ttess_control",
-    spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_ttess_control",
+        spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 236566, 889);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 237455, 913);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 236566, 889);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 237455, 913);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2743,27 +3464,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT6
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_tgeometry",
-    spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_uint64_tgeometry",
+        spec: "feature=ballot;type=u64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_UINT64_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 238368, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 274447, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 238368, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 274447, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2vertex",
-    spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2vertex",
+        spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 239197, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 240160, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 239197, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 240160, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2777,14 +3508,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2tess_eval",
-    spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2tess_eval",
+        spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 241143, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 242163, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 241143, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 242163, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2798,14 +3534,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2tess_control",
-    spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2tess_control",
+        spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 243216, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 244121, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 243216, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 244121, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2819,27 +3560,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2geometry",
-    spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec2geometry",
+        spec: "feature=ballot;type=u64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 245050, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 282117, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 245050, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 282117, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3vertex",
-    spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3vertex",
+        spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 245879, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 246842, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 245879, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 246842, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2853,14 +3604,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3tess_eval",
-    spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3tess_eval",
+        spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 247825, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 248845, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 247825, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 248845, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2874,14 +3630,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3tess_control",
-    spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3tess_control",
+        spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 249898, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 250803, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 249898, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 250803, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2895,27 +3656,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3geometry",
-    spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec3geometry",
+        spec: "feature=ballot;type=u64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 251732, 829);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 289787, 1018),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 251732, 829);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 289787, 1018),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4vertex",
-    spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4vertex",
+        spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 252561, 963);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 253524, 983);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 252561, 963);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 253524, 983);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2929,14 +3700,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4tess_eval",
-    spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4tess_eval",
+        spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 254507, 1020);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 255527, 1053);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 254507, 1020);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 255527, 1053);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2950,14 +3726,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4tess_control",
-    spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4tess_control",
+        spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 256580, 905);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 257485, 929);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 256580, 905);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 257485, 929);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2971,27 +3752,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4geometry",
-    spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_u64vec4geometry",
+        spec: "feature=ballot;type=u64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_U64VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 258414, 843);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 297457, 1093),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 258414, 843);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 297457, 1093),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_tvertex",
-    spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_tvertex",
+        spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 259257, 977);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 260234, 997);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 259257, 977);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 260234, 997);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3005,15 +3796,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_ttess_eval",
-    spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_ttess_eval",
+        spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 261231, 1034);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 262265, 1067);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 261231, 1034);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 262265, 1067);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL_TEST_TESC,
@@ -3026,14 +3823,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_ttess_control",
     spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 263332, 919);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 264251, 943);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 263332, 919);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 264251, 943);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3047,27 +3849,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_tgeometry",
-    spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_uint64_tgeometry",
+        spec: "feature=ballot;type=u64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_UINT64_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 265194, 815);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 305652, 1026),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 265194, 815);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 305652, 1026),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_tvertex",
-    spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_tvertex",
+        spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 266009, 949);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 266958, 969);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 266009, 949);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 266958, 969);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3081,14 +3893,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_ttess_eval",
-    spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_ttess_eval",
+        spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 267927, 1006);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 268933, 1039);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 267927, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 268933, 1039);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3102,14 +3919,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_ttess_control",
-    spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_ttess_control",
+        spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 269972, 891);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 270863, 915);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 269972, 891);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 270863, 915);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3123,27 +3945,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_tgeometry",
-    spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_float16_tgeometry",
+        spec: "feature=ballot;type=f16;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 271778, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 313378, 1020),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 271778, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 313378, 1020),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2vertex",
-    spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2vertex",
+        spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 272609, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 273574, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 272609, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 273574, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3157,14 +3989,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2tess_eval",
-    spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2tess_eval",
+        spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 274559, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 275581, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 274559, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 275581, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3178,14 +4015,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2tess_control",
-    spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2tess_control",
+        spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 276636, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 277543, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 276636, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 277543, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3199,27 +4041,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2geometry",
-    spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec2geometry",
+        spec: "feature=ballot;type=f16;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 278474, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 321062, 1020),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 278474, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 321062, 1020),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3vertex",
-    spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3vertex",
+        spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 279305, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 280270, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 279305, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 280270, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3233,14 +4085,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3tess_eval",
-    spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3tess_eval",
+        spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 281255, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 282277, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 281255, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 282277, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3254,14 +4111,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3tess_control",
-    spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3tess_control",
+        spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 283332, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 284239, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 283332, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 284239, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3275,27 +4137,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3geometry",
-    spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec3geometry",
+        spec: "feature=ballot;type=f16;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 285170, 831);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 328746, 1020),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 285170, 831);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 328746, 1020),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4vertex",
-    spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4vertex",
+        spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 286001, 965);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 286966, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 286001, 965);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 286966, 985);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3309,14 +4181,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4tess_eval",
-    spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4tess_eval",
+        spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 287951, 1022);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 288973, 1055);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 287951, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 288973, 1055);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3330,14 +4207,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4tess_control",
-    spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4tess_control",
+        spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 290028, 907);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 290935, 931);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 290028, 907);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 290935, 931);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3351,27 +4233,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VE
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4geometry",
-    spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_f16vec4geometry",
+        spec: "feature=ballot;type=f16;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_F16VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 291866, 845);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 336430, 1098),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 291866, 845);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 336430, 1098),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_tvertex",
-    spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_tvertex",
+        spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 292711, 979);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 293690, 999);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 292711, 979);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 293690, 999);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3385,15 +4277,21 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_ttess_eval",
-    spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_ttess_eval",
+        spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 294689, 1036);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 295725, 1069);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL: [ProgramBinary; 2] = [
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 294689, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL_TEST_TESC_PS:
+    &[u32] = spirv_words(SPIRV_BLOB, 295725, 1069);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "test_tesc",
         spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL_TEST_TESC,
@@ -3406,14 +4304,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL:
+    SubgroupFramebufferCase = SubgroupFramebufferCase {
     name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_ttess_control",
     spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TTESS_CONTROL,
+    ),
 };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 296794, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 297715, 945);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 296794, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 297715, 945);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3427,27 +4330,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_tgeometry",
-    spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_float16_tgeometry",
+        spec: "feature=ballot;type=f16;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOAT16_TGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 298660, 782);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 344660, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 298660, 782);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 344660, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floatvertex",
-    spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floatvertex",
+        spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 299442, 916);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 300358, 936);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 299442, 916);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 300358, 936);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3461,14 +4374,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floattess_eval",
-    spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floattess_eval",
+        spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 301294, 973);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 302267, 1006);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 301294, 973);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 302267, 1006);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3482,14 +4400,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floattess_control",
-    spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floattess_control",
+        spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 303273, 858);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 304131, 882);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 303273, 858);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 304131, 882);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3503,27 +4426,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOAT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floatgeometry",
-    spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_floatgeometry",
+        spec: "feature=ballot;type=f32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_FLOATGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 305013, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 351840, 945),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 305013, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 351840, 945),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2vertex",
-    spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2vertex",
+        spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 305811, 932);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 306743, 952);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 305811, 932);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 306743, 952);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3537,14 +4470,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2tess_eval",
-    spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2tess_eval",
+        spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 307695, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 308684, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 307695, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 308684, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3558,14 +4496,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2tess_control",
-    spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2tess_control",
+        spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 309706, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 310580, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 309706, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 310580, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3579,27 +4522,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2G
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2geometry",
-    spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec2geometry",
+        spec: "feature=ballot;type=f32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 311478, 798);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 358999, 945),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 311478, 798);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 358999, 945),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3vertex",
-    spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3vertex",
+        spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 312276, 928);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 313204, 948);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 312276, 928);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 313204, 948);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3613,14 +4566,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3tess_eval",
-    spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3tess_eval",
+        spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 314152, 989);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 315141, 1022);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 314152, 989);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 315141, 1022);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3634,14 +4592,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3tess_control",
-    spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3tess_control",
+        spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 316163, 874);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 317037, 898);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 316163, 874);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 317037, 898);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3655,27 +4618,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3G
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3geometry",
-    spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec3geometry",
+        spec: "feature=ballot;type=f32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 317935, 794);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 366158, 945),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 317935, 794);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 366158, 945),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4vertex",
-    spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4vertex",
+        spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 318729, 928);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 319657, 948);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 318729, 928);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 319657, 948);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3689,14 +4662,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4tess_eval",
-    spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4tess_eval",
+        spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 320605, 985);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 321590, 1018);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 320605, 985);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 321590, 1018);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3710,14 +4688,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4T
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4tess_control",
-    spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4tess_control",
+        spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 322608, 870);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 323478, 894);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 322608, 870);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 323478, 894);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3731,27 +4714,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4G
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4geometry",
-    spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec4geometry",
+        spec: "feature=ballot;type=f32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 324372, 812);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 373317, 1020),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 324372, 812);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 373317, 1020),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floatvertex",
-    spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floatvertex",
+        spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 325184, 946);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 326130, 966);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 325184, 946);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 326130, 966);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3765,14 +4758,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floattess_eval",
-    spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floattess_eval",
+        spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 327096, 1003);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 328099, 1036);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 327096, 1003);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 328099, 1036);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3786,14 +4784,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floattess_control",
-    spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floattess_control",
+        spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 329135, 888);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 330023, 912);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 329135, 888);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 330023, 912);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3807,27 +4810,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floatgeometry",
-    spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_floatgeometry",
+        spec: "feature=ballot;type=f32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_FLOATGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 330935, 787);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 381001, 951),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 330935, 787);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 381001, 951),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doublevertex",
-    spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doublevertex",
+        spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 331722, 921);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 332643, 941);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 331722, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 332643, 941);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3841,14 +4854,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBL
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doubletess_eval",
-    spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doubletess_eval",
+        spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 333584, 978);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 334562, 1011);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 333584, 978);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 334562, 1011);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3862,14 +4880,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBL
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doubletess_control",
-    spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doubletess_control",
+        spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLETESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 335573, 863);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 336436, 887);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 335573, 863);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 336436, 887);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3883,27 +4906,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBL
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doublegeometry",
-    spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_doublegeometry",
+        spec: "feature=ballot;type=f64;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DOUBLEGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 337323, 803);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 388202, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 337323, 803);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 388202, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2vertex",
-    spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2vertex",
+        spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 338126, 937);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 339063, 957);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 338126, 937);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 339063, 957);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3917,14 +4950,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2tess_eval",
-    spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2tess_eval",
+        spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 340020, 994);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 341014, 1027);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 340020, 994);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 341014, 1027);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3938,14 +4976,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2tess_control",
-    spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2tess_control",
+        spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 342041, 879);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 342920, 903);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 342041, 879);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 342920, 903);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3959,27 +5002,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2geometry",
-    spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec2geometry",
+        spec: "feature=ballot;type=f64;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 343823, 803);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 395382, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 343823, 803);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 395382, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3vertex",
-    spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3vertex",
+        spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 344626, 937);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 345563, 957);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 344626, 937);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 345563, 957);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3993,14 +5046,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3tess_eval",
-    spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3tess_eval",
+        spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 346520, 994);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 347514, 1027);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 346520, 994);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 347514, 1027);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4014,14 +5072,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3tess_control",
-    spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3tess_control",
+        spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 348541, 879);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 349420, 903);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 348541, 879);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 349420, 903);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4035,27 +5098,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3geometry",
-    spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec3geometry",
+        spec: "feature=ballot;type=f64;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 350323, 803);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 402562, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 350323, 803);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 402562, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4vertex",
-    spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4vertex",
+        spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 351126, 937);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 352063, 957);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 351126, 937);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 352063, 957);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4069,14 +5142,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4tess_eval",
-    spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4tess_eval",
+        spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 353020, 994);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 354014, 1027);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 353020, 994);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 354014, 1027);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4090,14 +5168,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4tess_control",
-    spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4tess_control",
+        spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 355041, 879);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 355920, 903);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 355041, 879);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 355920, 903);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4111,27 +5194,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4geometry",
-    spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_dvec4geometry",
+        spec: "feature=ballot;type=f64;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_DVEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 356823, 817);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 409742, 1023),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 356823, 817);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 409742, 1023),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doublevertex",
-    spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doublevertex",
+        spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 357640, 951);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 358591, 971);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 357640, 951);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 358591, 971);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4145,14 +5238,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doubletess_eval",
-    spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doubletess_eval",
+        spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 359562, 1008);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 360570, 1041);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 359562, 1008);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 360570, 1041);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4166,14 +5264,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doubletess_control",
-    spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doubletess_control",
+        spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLETESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 361611, 893);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 362504, 917);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 361611, 893);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 362504, 917);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4187,27 +5290,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doublegeometry",
-    spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_doublegeometry",
+        spec: "feature=ballot;type=f64;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_DOUBLEGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 363421, 802);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 417447, 945),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 363421, 802);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 417447, 945),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_boolvertex",
-    spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_boolvertex",
+        spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 364223, 936);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 365159, 956);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 364223, 936);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 365159, 956);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4221,14 +5334,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_booltess_eval",
-    spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_booltess_eval",
+        spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 366115, 993);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 367108, 1026);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 366115, 993);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 367108, 1026);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4242,14 +5360,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLT
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_booltess_control",
-    spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_booltess_control",
+        spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 368134, 878);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 369012, 902);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 368134, 878);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 369012, 902);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4263,27 +5386,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLG
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_boolgeometry",
-    spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_boolgeometry",
+        spec: "feature=ballot;type=b32;comps=1;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BOOLGEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 369914, 823);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 424606, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 369914, 823);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 424606, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2vertex",
-    spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2vertex",
+        spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 370737, 957);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 371694, 977);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 370737, 957);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 371694, 977);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4297,14 +5430,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2tess_eval",
-    spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2tess_eval",
+        spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 372671, 1014);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 373685, 1047);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 372671, 1014);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 373685, 1047);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4318,14 +5456,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2tess_control",
-    spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2tess_control",
+        spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 374732, 899);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 375631, 923);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 374732, 899);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 375631, 923);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4339,27 +5482,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2geometry",
-    spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec2geometry",
+        spec: "feature=ballot;type=b32;comps=2;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC2GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 376554, 824);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 431786, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 376554, 824);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 431786, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3vertex",
-    spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3vertex",
+        spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 377378, 958);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 378336, 978);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 377378, 958);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 378336, 978);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4373,14 +5526,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3tess_eval",
-    spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3tess_eval",
+        spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 379314, 1015);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 380329, 1048);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 379314, 1015);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 380329, 1048);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4394,14 +5552,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3tess_control",
-    spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3tess_control",
+        spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 381377, 900);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 382277, 924);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 381377, 900);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 382277, 924);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4415,27 +5578,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3geometry",
-    spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec3geometry",
+        spec: "feature=ballot;type=b32;comps=3;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC3GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 383201, 821);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 438966, 948),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 383201, 821);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 438966, 948),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4vertex",
-    spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4vertex",
+        spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4VERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 384022, 955);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 384977, 975);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 384022, 955);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 384977, 975);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4449,14 +5622,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4tess_eval",
-    spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4tess_eval",
+        spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 385952, 1012);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 386964, 1045);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 385952, 1012);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 386964, 1045);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4470,14 +5648,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4tess_control",
-    spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4tess_control",
+        spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 388009, 897);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 388906, 921);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 388009, 897);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 388906, 921);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4491,27 +5674,37 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4geometry",
-    spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_bvec4geometry",
+        spec: "feature=ballot;type=b32;comps=4;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_BVEC4GEOMETRY,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 389827, 843);
-static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 446146, 1017),
-}];
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 389827, 843);
+static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 446146, 1017),
+    }];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_boolvertex",
-    spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_boolvertex",
+        spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLVERTEX,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 390670, 977);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 391647, 997);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 390670, 977);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 391647, 997);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4525,14 +5718,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_booltess_eval",
-    spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_booltess_eval",
+        spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 392644, 1034);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 393678, 1067);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 392644, 1034);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 393678, 1067);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4546,14 +5744,19 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_booltess_control",
-    spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_booltess_control",
+        spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLTESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 394745, 919);
-static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 395664, 943);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 394745, 919);
+static SPV_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 395664, 943);
 static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4567,8 +5770,11 @@ static PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_boolgeometry",
-    spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY),
-};
+pub static SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_broadcast/framebuffer/subgroupbroadcast_nonconst_vec8_boolgeometry",
+        spec: "feature=ballot;type=b32;comps=8;rss=0;check=0x3;req=dynid;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_FRAMEBUFFER_SUBGROUPBROADCAST_NONCONST_VEC8_BOOLGEOMETRY,
+        ),
+    };

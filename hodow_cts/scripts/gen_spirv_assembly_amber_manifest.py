@@ -51,41 +51,114 @@ SPIRV1P4_DIR = "spirv_assembly/instruction/spirv1p4/"
 # createSpirvVersion1p4Group of vktSpvAsmSpirvVersion1p4Tests.cpp: the cases of each group in upstream's order, with the requirements it adds.
 # Every one of them also requires VK_KHR_spirv_1_4 and is assembled as SPIR-V 1.4.
 SPIRV1P4_GROUPS = {
-    "opcopylogical": [(name, []) for name in (
-        "different_matrix_layout", "different_matrix_strides", "nested_arrays_different_inner_stride", "nested_arrays_different_outer_stride",
-        "nested_arrays_different_strides", "same_array_two_ids", "same_struct_two_ids", "ssbo_to_ubo", "two_arrays_different_stride_1",
-        "two_arrays_different_stride_2", "ubo_to_ssbo")],
+    "opcopylogical": [
+        (name, [])
+        for name in (
+            "different_matrix_layout",
+            "different_matrix_strides",
+            "nested_arrays_different_inner_stride",
+            "nested_arrays_different_outer_stride",
+            "nested_arrays_different_strides",
+            "same_array_two_ids",
+            "same_struct_two_ids",
+            "ssbo_to_ubo",
+            "two_arrays_different_stride_1",
+            "two_arrays_different_stride_2",
+            "ubo_to_ssbo",
+        )
+    ],
     "opptrdiff": [
-        ("ssbo_comparisons_diff", VP_SSBO), ("variable_pointers_vars_ssbo_2_diff", VP_SSBO), ("variable_pointers_vars_ssbo_diff", VP_SSBO),
-        ("variable_pointers_vars_wg_diff", VP_FULL), ("wg_comparisons_diff", VP_FULL)],
+        ("ssbo_comparisons_diff", VP_SSBO),
+        ("variable_pointers_vars_ssbo_2_diff", VP_SSBO),
+        ("variable_pointers_vars_ssbo_diff", VP_SSBO),
+        ("variable_pointers_vars_wg_diff", VP_FULL),
+        ("wg_comparisons_diff", VP_FULL),
+    ],
     "opptrequal": [
-        ("different_ssbos_equal", VP_FULL), ("different_wgs_equal", VP_FULL), ("null_comparisons_ssbo_equal", VP_SSBO),
-        ("null_comparisons_wg_equal", VP_FULL), ("ssbo_comparisons_equal", VP_SSBO), ("variable_pointers_ssbo_2_equal", VP_FULL),
-        ("variable_pointers_ssbo_equal", VP_SSBO), ("variable_pointers_vars_ssbo_equal", VP_SSBO), ("simple_variable_pointers_ptr_equal", VP_SSBO),
-        ("variable_pointers_vars_wg_equal", VP_FULL), ("variable_pointers_wg_equal", VP_FULL), ("wg_comparisons_equal", VP_FULL)],
+        ("different_ssbos_equal", VP_FULL),
+        ("different_wgs_equal", VP_FULL),
+        ("null_comparisons_ssbo_equal", VP_SSBO),
+        ("null_comparisons_wg_equal", VP_FULL),
+        ("ssbo_comparisons_equal", VP_SSBO),
+        ("variable_pointers_ssbo_2_equal", VP_FULL),
+        ("variable_pointers_ssbo_equal", VP_SSBO),
+        ("variable_pointers_vars_ssbo_equal", VP_SSBO),
+        ("simple_variable_pointers_ptr_equal", VP_SSBO),
+        ("variable_pointers_vars_wg_equal", VP_FULL),
+        ("variable_pointers_wg_equal", VP_FULL),
+        ("wg_comparisons_equal", VP_FULL),
+    ],
     "opptrnotequal": [
-        ("different_ssbos_not_equal", VP_FULL), ("different_wgs_not_equal", VP_FULL), ("null_comparisons_ssbo_not_equal", VP_SSBO),
-        ("null_comparisons_wg_not_equal", VP_FULL), ("ssbo_comparisons_not_equal", VP_SSBO), ("variable_pointers_ssbo_2_not_equal", VP_FULL),
-        ("variable_pointers_ssbo_not_equal", VP_SSBO), ("simple_variable_pointers_ptr_not_equal", VP_SSBO),
-        ("variable_pointers_vars_ssbo_not_equal", VP_SSBO), ("variable_pointers_vars_wg_not_equal", VP_FULL),
-        ("variable_pointers_wg_not_equal", VP_FULL), ("wg_comparisons_not_equal", VP_FULL)],
-    "opcopymemory": [(name, []) for name in ("different_alignments", "no_source_access_operands", "no_target_access_operands")],
-    "uniformid": [(name, []) for name in (
-        "partially_active_uniform_id", "subgroup_cfg_uniform_id", "subgroup_uniform", "workgroup_cfg_uniform_id", "workgroup_uniform")],
-    "nonwritable": [(name, []) for name in (
-        "function_2_nonwritable", "function_nonwritable", "non_main_function_nonwritable", "private_2_nonwritable", "private_nonwritable")],
+        ("different_ssbos_not_equal", VP_FULL),
+        ("different_wgs_not_equal", VP_FULL),
+        ("null_comparisons_ssbo_not_equal", VP_SSBO),
+        ("null_comparisons_wg_not_equal", VP_FULL),
+        ("ssbo_comparisons_not_equal", VP_SSBO),
+        ("variable_pointers_ssbo_2_not_equal", VP_FULL),
+        ("variable_pointers_ssbo_not_equal", VP_SSBO),
+        ("simple_variable_pointers_ptr_not_equal", VP_SSBO),
+        ("variable_pointers_vars_ssbo_not_equal", VP_SSBO),
+        ("variable_pointers_vars_wg_not_equal", VP_FULL),
+        ("variable_pointers_wg_not_equal", VP_FULL),
+        ("wg_comparisons_not_equal", VP_FULL),
+    ],
+    "opcopymemory": [
+        (name, []) for name in ("different_alignments", "no_source_access_operands", "no_target_access_operands")
+    ],
+    "uniformid": [
+        (name, [])
+        for name in (
+            "partially_active_uniform_id",
+            "subgroup_cfg_uniform_id",
+            "subgroup_uniform",
+            "workgroup_cfg_uniform_id",
+            "workgroup_uniform",
+        )
+    ],
+    "nonwritable": [
+        (name, [])
+        for name in (
+            "function_2_nonwritable",
+            "function_nonwritable",
+            "non_main_function_nonwritable",
+            "private_2_nonwritable",
+            "private_nonwritable",
+        )
+    ],
     "entrypoint": [
-        ("comp_pc_entry_point", []), ("comp_ssbo_entry_point", []), ("comp_ubo_entry_point", []), ("comp_workgroup_entry_point", [])],
+        ("comp_pc_entry_point", []),
+        ("comp_ssbo_entry_point", []),
+        ("comp_ubo_entry_point", []),
+        ("comp_workgroup_entry_point", []),
+    ],
     "hlsl_functionality1": [("counter_buffer", []), ("decorate_string", []), ("member_decorate_string", [])],
-    "loop_control": [(name, []) for name in ("iteration_multiple", "max_iterations", "min_iterations", "partial_count", "peel_count")],
+    "loop_control": [
+        (name, []) for name in ("iteration_multiple", "max_iterations", "min_iterations", "partial_count", "peel_count")
+    ],
     "opselect": [
-        ("array_select", []), ("array_stride_select", []), ("nested_array_select", []), ("nested_struct_select", []), ("scalar_select", []),
-        ("ssbo_pointers_2_select", VP_FULL), ("ssbo_pointers_select", VP_SSBO), ("struct_select", []), ("vector_element_select", []),
-        ("vector_select", []), ("wg_pointers_2_select", VP_FULL_LAYOUT), ("wg_pointers_select", VP_FULL_LAYOUT)],
+        ("array_select", []),
+        ("array_stride_select", []),
+        ("nested_array_select", []),
+        ("nested_struct_select", []),
+        ("scalar_select", []),
+        ("ssbo_pointers_2_select", VP_FULL),
+        ("ssbo_pointers_select", VP_SSBO),
+        ("struct_select", []),
+        ("vector_element_select", []),
+        ("vector_select", []),
+        ("wg_pointers_2_select", VP_FULL_LAYOUT),
+        ("wg_pointers_select", VP_FULL_LAYOUT),
+    ],
     "uconvert": [
-        ("spec_const_opt_extend_16_64_bit", INT64), ("spec_const_opt_extend_16", INT16), ("spec_const_opt_extend_251658240_64_bits", INT64),
-        ("spec_const_opt_extend_61440", INT16), ("spec_const_opt_truncate_16_64_bit", INT64), ("spec_const_opt_truncate_16", INT16_STORAGE),
-        ("spec_const_opt_truncate_983040", INT16_STORAGE), ("spec_const_opt_zero_extend_n4096", INT16)],
+        ("spec_const_opt_extend_16_64_bit", INT64),
+        ("spec_const_opt_extend_16", INT16),
+        ("spec_const_opt_extend_251658240_64_bits", INT64),
+        ("spec_const_opt_extend_61440", INT16),
+        ("spec_const_opt_truncate_16_64_bit", INT64),
+        ("spec_const_opt_truncate_16", INT16_STORAGE),
+        ("spec_const_opt_truncate_983040", INT16_STORAGE),
+        ("spec_const_opt_zero_extend_n4096", INT16),
+    ],
     "wrap": [("no_signed_wrap", []), ("no_unsigned_wrap", [])],
 }
 # The groups whose upstream case names are the script names as they are (`switch-case-to-merge-block`); the others spell them with underscores.
@@ -97,24 +170,64 @@ WMEL_DIR = "compute/workgroup_memory_explicit_layout"
 WMEL_REQUIREMENTS = ["VK_KHR_workgroup_memory_explicit_layout", "VK_KHR_spirv_1_4"]
 EXPLICIT_SCRIPTS = [
     (WMEL_DIR, "copy_memory_basic", "workgroup_memory_explicit_layout/copy_memory/basic", WMEL_REQUIREMENTS, "spv1.4"),
-    (WMEL_DIR, "copy_memory_two_invocations", "workgroup_memory_explicit_layout/copy_memory/two_invocations", WMEL_REQUIREMENTS, "spv1.4"),
-    (WMEL_DIR, "copy_memory_variable_pointers", "workgroup_memory_explicit_layout/copy_memory/variable_pointers",
-     WMEL_REQUIREMENTS + ["VariablePointerFeatures.variablePointers", "VK_EXT_descriptor_indexing"], "spv1.4"),
-    (WMEL_DIR, "zero_ext_block", "workgroup_memory_explicit_layout/zero_ext/block", WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"], "spv1.4"),
-    (WMEL_DIR, "zero_ext_other_block", "workgroup_memory_explicit_layout/zero_ext/other_block", WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"], "spv1.4"),
-    (WMEL_DIR, "zero_ext_block_with_offset", "workgroup_memory_explicit_layout/zero_ext/block_with_offset", WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"], "spv1.4"),
+    (
+        WMEL_DIR,
+        "copy_memory_two_invocations",
+        "workgroup_memory_explicit_layout/copy_memory/two_invocations",
+        WMEL_REQUIREMENTS,
+        "spv1.4",
+    ),
+    (
+        WMEL_DIR,
+        "copy_memory_variable_pointers",
+        "workgroup_memory_explicit_layout/copy_memory/variable_pointers",
+        WMEL_REQUIREMENTS + ["VariablePointerFeatures.variablePointers", "VK_EXT_descriptor_indexing"],
+        "spv1.4",
+    ),
+    (
+        WMEL_DIR,
+        "zero_ext_block",
+        "workgroup_memory_explicit_layout/zero_ext/block",
+        WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"],
+        "spv1.4",
+    ),
+    (
+        WMEL_DIR,
+        "zero_ext_other_block",
+        "workgroup_memory_explicit_layout/zero_ext/other_block",
+        WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"],
+        "spv1.4",
+    ),
+    (
+        WMEL_DIR,
+        "zero_ext_block_with_offset",
+        "workgroup_memory_explicit_layout/zero_ext/block_with_offset",
+        WMEL_REQUIREMENTS + ["VK_KHR_zero_initialize_workgroup_memory"],
+        "spv1.4",
+    ),
     ("graphicsfuzz", "barrier-in-loop-with-break", "graphicsfuzz/barrier-in-loop-with-break", [], None),
     ("graphicsfuzz", "dead-barriers-in-loops", "graphicsfuzz/dead-barriers-in-loops", [], None),
     ("graphicsfuzz", "early-return-and-barrier", "graphicsfuzz/early-return-and-barrier", [], None),
     ("graphicsfuzz", "unreachable-barrier-in-loops", "graphicsfuzz/unreachable-barrier-in-loops", [], None),
     ("graphicsfuzz", "loops-breaks-returns", "graphicsfuzz/loops-breaks-returns", [], None),
-    ("graphicsfuzz", "two-for-loops-with-barrier-function", "graphicsfuzz/two-for-loops-with-barrier-function", [], None),
+    (
+        "graphicsfuzz",
+        "two-for-loops-with-barrier-function",
+        "graphicsfuzz/two-for-loops-with-barrier-function",
+        [],
+        None,
+    ),
     ("graphicsfuzz", "two-nested-for-loops-with-returns", "graphicsfuzz/two-nested-for-loops-with-returns", [], None),
     ("crash_test", "divbyzero_comp", "crash_test/divbyzero_comp", [], None),
     ("misc", "fma_test_hang", "robustness/misc/fma_test_hang", ["robustBufferAccess"], None),
 ] + [
-    ("compute/zero_initialize_workgroup_memory", f"workgroup_size_{size}", f"zero_initialize_workgroup_memory/shared_memory_blocks/workgroup_size_{size}",
-     ["VK_KHR_zero_initialize_workgroup_memory"], None)
+    (
+        "compute/zero_initialize_workgroup_memory",
+        f"workgroup_size_{size}",
+        f"zero_initialize_workgroup_memory/shared_memory_blocks/workgroup_size_{size}",
+        ["VK_KHR_zero_initialize_workgroup_memory"],
+        None,
+    )
     for size in ("128", "8x8x2", "8x2x8", "2x8x8", "8x4x4", "4x8x4", "4x4x8")
 ]
 GROUP_TARGET_ENV = {"ptr_access_chain": "spv1.4"}
@@ -151,6 +264,7 @@ def vkscript_scalar(name):
     if name not in VKSCRIPT_TYPES:
         raise Skip("data type " + name)
     return VKSCRIPT_TYPES[name]
+
 
 SCALARS = {
     "int8": ("b", 1, int),
@@ -349,7 +463,9 @@ def convert_vkscript(path):
         features=features,
         dispatch=dispatch,
         buffers=";".join(f"{binding}:{buffers[binding].hex()}" for binding in bound),
-        checks=";".join(f"{binding}:{expected[binding].hex()}:{masks[binding].hex()}" for binding in bound if binding in expected),
+        checks=";".join(
+            f"{binding}:{expected[binding].hex()}:{masks[binding].hex()}" for binding in bound if binding in expected
+        ),
         tolerance_width=0,
         push_constants=bytes(push.get(0, b"")).hex(),
         spec_constants="",
@@ -415,10 +531,23 @@ def convert(path):
                     continue
                 if step[0] == "ATTACH" and len(step) == 2:
                     continue
-                if step[0] == "ATTACH" and len(step) == 7 and step[2] == "SPECIALIZE" and step[4] == "AS" and step[5] in SCALARS:
+                if (
+                    step[0] == "ATTACH"
+                    and len(step) == 7
+                    and step[2] == "SPECIALIZE"
+                    and step[4] == "AS"
+                    and step[5] in SCALARS
+                ):
                     spec_constants[int(step[3])] = pack([step[6]], step[5]).hex()
                     continue
-                if step[0] == "BIND" and step[1] == "BUFFER" and step[3:5] == ["AS", "storage"] and step[5] == "DESCRIPTOR_SET" and step[6] == "0" and step[7] == "BINDING":
+                if (
+                    step[0] == "BIND"
+                    and step[1] == "BUFFER"
+                    and step[3:5] == ["AS", "storage"]
+                    and step[5] == "DESCRIPTOR_SET"
+                    and step[6] == "0"
+                    and step[7] == "BINDING"
+                ):
                     bindings.append((int(step[8]), step[2]))
                     continue
                 if step[0] == "BIND" and step[1] == "BUFFER" and step[3:] == ["AS", "push_constant"]:
@@ -519,10 +648,14 @@ def convert(path):
         features=features,
         dispatch=dispatch,
         buffers=";".join(f"{binding}:{buffers[name][2].hex()}" for binding, name in bound),
-        checks=";".join(f"{binding}:{checks[name][0].hex()}:{checks[name][1].hex()}" for binding, name in bound if name in checks),
+        checks=";".join(
+            f"{binding}:{checks[name][0].hex()}:{checks[name][1].hex()}" for binding, name in bound if name in checks
+        ),
         tolerance_width=tolerance_width,
         push_constants=push_constants.hex(),
-        spec_constants=";".join(spec_constants[index] for index in range(len(spec_constants))) if sorted(spec_constants) == list(range(len(spec_constants))) else None,
+        spec_constants=";".join(spec_constants[index] for index in range(len(spec_constants)))
+        if sorted(spec_constants) == list(range(len(spec_constants)))
+        else None,
     )
 
 
@@ -554,10 +687,20 @@ def main():
             elif path.stem != "template":
                 scripts.append((group, path, [], None, None))
     for directory, stem, name, requirements, env in EXPLICIT_SCRIPTS:
-        scripts.append(("explicit", Path(args.cts_dir) / AMBER_DIR / directory / f"{stem}.amber", requirements, name, env))
+        scripts.append(
+            ("explicit", Path(args.cts_dir) / AMBER_DIR / directory / f"{stem}.amber", requirements, name, env)
+        )
     for sub_group, cases in SPIRV1P4_GROUPS.items():
         for basename, requirements in cases:
-            scripts.append((f"spirv1p4/{sub_group}", Path(args.cts_dir) / AMBER_DIR / SPIRV1P4_DIR / sub_group / f"{basename}.amber", requirements, None, None))
+            scripts.append(
+                (
+                    f"spirv1p4/{sub_group}",
+                    Path(args.cts_dir) / AMBER_DIR / SPIRV1P4_DIR / sub_group / f"{basename}.amber",
+                    requirements,
+                    None,
+                    None,
+                )
+            )
     if True:
         for group, path, requirements, explicit_name, explicit_env in scripts:
             name = explicit_name or f"{group}/{path.stem if group in KEEP_DASHES else path.stem.replace('-', '_')}"
@@ -572,8 +715,12 @@ def main():
             const = "AMBER_" + "".join(c if c.isalnum() else "_" for c in name).upper()
             spirv1p4 = group.startswith("spirv1p4/")
             extra = GROUP_EXTENSIONS.get(group, []) + (["VK_KHR_spirv_1_4"] if spirv1p4 else []) + requirements
-            case["features"] = case["features"] + [feature for feature in dict.fromkeys(extra) if feature not in case["features"]]
-            case["target_env"] = case["target_env"] or explicit_env or GROUP_TARGET_ENV.get(group) or ("spv1.4" if spirv1p4 else None)
+            case["features"] = case["features"] + [
+                feature for feature in dict.fromkeys(extra) if feature not in case["features"]
+            ]
+            case["target_env"] = (
+                case["target_env"] or explicit_env or GROUP_TARGET_ENV.get(group) or ("spv1.4" if spirv1p4 else None)
+            )
             version = f', spirv_version = "spirv{case["target_env"].removeprefix("spv")}"' if case["target_env"] else ""
             if case["language"] == "GLSL":
                 program = f'{{ name = "compute", template = "glsl/source.comp", stage = "comp"{version} }}'

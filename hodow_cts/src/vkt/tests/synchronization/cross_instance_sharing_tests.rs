@@ -951,17 +951,17 @@ impl SharingTestInstance<'_> {
         let expected = write_op.data(device_a)?;
         let actual = read_op.data(device_b)?;
 
-        if !p.resource.kind.is_indirect_buffer() {
-            if let Some(at) = first_difference(&expected, &actual) {
-                log::info!("First different byte at offset: {at}");
-                return Ok(Some("Memory contents don't match".to_string()));
-            }
-        } else {
+        if p.resource.kind.is_indirect_buffer() {
             let expected_value = u32::from_ne_bytes(expected[0..4].try_into().expect("at least 4 bytes"));
             let actual_value = u32::from_ne_bytes(actual[0..4].try_into().expect("at least 4 bytes"));
             if actual_value < expected_value {
                 log::info!("Expected counter value: ({expected_value}), actual counter value: ({actual_value})");
                 return Ok(Some("Counter value is smaller than expected".to_string()));
+            }
+        } else {
+            if let Some(at) = first_difference(&expected, &actual) {
+                log::info!("First different byte at offset: {at}");
+                return Ok(Some("Memory contents don't match".to_string()));
             }
         }
 

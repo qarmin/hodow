@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_arithmetic_compute_subgroupand.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_arithmetic_compute_subgroupand.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_arithmetic_compute_subgroupand.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_INT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 1025);
 static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_INT8_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -122,11 +126,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 5904, 1563),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 5904, 1563),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_int8_t_requiredsubgroupsize",
@@ -247,11 +252,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 13375, 1567),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 13375, 1567),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_uint8_t_requiredsubgroupsize",
@@ -372,11 +378,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 20866, 1568),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 20866, 1568),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_int16_t_requiredsubgroupsize",
@@ -497,11 +504,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 28362, 1572),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 28362, 1572),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_uint16_t_requiredsubgroupsize",
@@ -747,11 +755,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 42682, 1492),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 42682, 1492),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_uint_requiredsubgroupsize",
@@ -872,11 +881,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 50098, 1568),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 50098, 1568),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_int64_t_requiredsubgroupsize",
@@ -997,11 +1007,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 57594, 1572),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 57594, 1572),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_uint64_t_requiredsubgroupsize",
@@ -1122,11 +1133,12 @@ pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL),
 };
 
-static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 65160, 1904),
-}];
+static PROGRAMS_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 65160, 1904),
+    }];
 
 pub static SG_ARITHMETIC_COMPUTE_SUBGROUPAND_VEC8_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/arithmetic/compute/subgroupand_vec8_bool_requiredsubgroupsize",

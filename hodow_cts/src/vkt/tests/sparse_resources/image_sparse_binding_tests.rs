@@ -48,9 +48,9 @@ impl BindType {
     /// `toString`
     fn name(self) -> &'static str {
         match self {
-            BindType::MultipleSparseMemoryBind => "multiple_sparse_memory_bind",
-            BindType::MultipleSparseImageOpaqueMemoryBindInfo => "multiple_sparse_image_opaque_memory_bind_info",
-            BindType::MultipleBindSparseInfo => "multiple_bind_sparse_info",
+            Self::MultipleSparseMemoryBind => "multiple_sparse_memory_bind",
+            Self::MultipleSparseImageOpaqueMemoryBindInfo => "multiple_sparse_image_opaque_memory_bind_info",
+            Self::MultipleBindSparseInfo => "multiple_bind_sparse_info",
         }
     }
 }
@@ -102,7 +102,7 @@ impl TestCase for ImageSparseBindingCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if atomic_int64_features.sparse_image_int64_atomics == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -226,7 +226,7 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
             ));
         }
 
-        assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+        assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
         let num_sparse_binds = (image_memory_requirements.size / image_memory_requirements.alignment) as u32;
 
@@ -272,7 +272,7 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
                     .map(|index| {
                         vk::SparseImageOpaqueMemoryBindInfo::builder()
                             .image(*image_sparse)
-                            .binds(&sparse_memory_binds[index..index + 1])
+                            .binds(&sparse_memory_binds[index..=index])
                             .build()
                     })
                     .collect();
@@ -287,12 +287,12 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
                     .map(|index| {
                         vk::SparseImageOpaqueMemoryBindInfo::builder()
                             .image(*image_sparse)
-                            .binds(&sparse_memory_binds[index..index + 1])
+                            .binds(&sparse_memory_binds[index..=index])
                             .build()
                     })
                     .collect();
                 let bind_sparse_infos: Vec<vk::BindSparseInfoBuilder<'_>> = (0..num_sparse_binds as usize)
-                    .map(|index| vk::BindSparseInfo::builder().image_opaque_binds(&opaque_bind_infos[index..index + 1]))
+                    .map(|index| vk::BindSparseInfo::builder().image_opaque_binds(&opaque_bind_infos[index..=index]))
                     .collect();
 
                 // Submit sparse bind commands for execution
@@ -390,7 +390,7 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
                     reference_data.as_ptr(),
                     input_buffer.get_allocation().get_host_ptr(),
                     image_size_in_bytes as usize,
-                )
+                );
             };
             flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -415,10 +415,10 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
         }
 
         {
-            let (src_family, dst_family) = if sparse_queue.family_index != compute_queue.family_index {
-                (sparse_queue.family_index, compute_queue.family_index)
-            } else {
+            let (src_family, dst_family) = if sparse_queue.family_index == compute_queue.family_index {
                 (vk::QUEUE_FAMILY_IGNORED, vk::QUEUE_FAMILY_IGNORED)
+            } else {
+                (sparse_queue.family_index, compute_queue.family_index)
             };
             let image_sparse_transfer_dst_barriers: Vec<vk::ImageMemoryBarrier> = (0..num_planes as usize)
                 .map(|plane_ndx| {
@@ -460,7 +460,7 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
                 *image_sparse,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &buffer_image_copy,
-            )
+            );
         };
 
         {
@@ -513,7 +513,7 @@ impl TestInstance for ImageSparseBindingInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &buffer_image_copy,
-            )
+            );
         };
 
         {

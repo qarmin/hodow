@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::bind_vertex_buffers2_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_bind_vertex_buffers2.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_bind_vertex_buffers2.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_bind_vertex_buffers2.glsl")
+} else {
+    ""
+};
 
 static SPV_BIND_BUFFERS2_COUNT_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 364);
 static SPV_BIND_BUFFERS2_COUNT_1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 364, 94);
@@ -129,6 +133,12 @@ pub static BIND_VERTEX_BUFFERS2_BUFFERS_9: BindVertexBuffers2Programs = BindVert
     programs: BinaryCollection::new(&PROGRAMS_BIND_VERTEX_BUFFERS2_BUFFERS_9),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&BIND_BUFFERS2_COUNT_1, &BIND_BUFFERS2_COUNT_2, &BIND_BUFFERS2_COUNT_3, &BIND_BUFFERS2_COUNT_4];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &BIND_BUFFERS2_COUNT_1,
+    &BIND_BUFFERS2_COUNT_2,
+    &BIND_BUFFERS2_COUNT_3,
+    &BIND_BUFFERS2_COUNT_4,
+];
 
-pub static ALL_BIND_VERTEX_BUFFERS2_PROGRAMS: [&BindVertexBuffers2Programs; 2] = [&BIND_VERTEX_BUFFERS2_BUFFERS_5, &BIND_VERTEX_BUFFERS2_BUFFERS_9];
+pub static ALL_BIND_VERTEX_BUFFERS2_PROGRAMS: [&BindVertexBuffers2Programs; 2] =
+    [&BIND_VERTEX_BUFFERS2_BUFFERS_5, &BIND_VERTEX_BUFFERS2_BUFFERS_9];

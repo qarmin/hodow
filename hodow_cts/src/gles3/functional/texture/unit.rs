@@ -241,10 +241,10 @@ enum Kind {
 impl Kind {
     fn gl_target(self) -> GLenum {
         match self {
-            Kind::Tex2D => glw::GL_TEXTURE_2D,
-            Kind::Cube => glw::GL_TEXTURE_CUBE_MAP,
-            Kind::Array => glw::GL_TEXTURE_2D_ARRAY,
-            Kind::ThreeD => glw::GL_TEXTURE_3D,
+            Self::Tex2D => glw::GL_TEXTURE_2D,
+            Self::Cube => glw::GL_TEXTURE_CUBE_MAP,
+            Self::Array => glw::GL_TEXTURE_2D_ARRAY,
+            Self::ThreeD => glw::GL_TEXTURE_3D,
         }
     }
 }
@@ -519,7 +519,7 @@ impl MultiTexSpec {
                 }
                 Kind::Array | Kind::ThreeD => {
                     let mut trans_data = [0.0f32; 16];
-                    for cell in trans_data.iter_mut() {
+                    for cell in &mut trans_data {
                         let sign = if rnd.get_bool() { 1.0 } else { -1.0 };
                         *cell = rnd.get_float_range(0.7, 1.4) * sign;
                     }
@@ -822,7 +822,7 @@ impl FragmentShader for MultiTexShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(c[0], c[1], c[2], c[3])),
-                    )
+                    );
                 };
             }
         }

@@ -260,7 +260,7 @@ pub(super) fn record_pre_barrier(device: &Device, cmd: vk::CommandBuffer, image:
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[barrier],
-        )
+        );
     };
 }
 
@@ -289,7 +289,7 @@ pub(super) fn record_readback(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[post_barrier],
-        )
+        );
     };
 
     if let Some((buffer, size)) = storage_buffer {
@@ -309,7 +309,7 @@ pub(super) fn record_readback(
                 &[] as &[vk::MemoryBarrier],
                 &[barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     }
 
@@ -344,7 +344,7 @@ pub(super) fn record_readback(
             &[] as &[vk::MemoryBarrier],
             &[copy_barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 
@@ -389,7 +389,7 @@ fn create_linked_shaders(
     }
     if separate {
         for k in 0..shaders.len() {
-            create_shaders_raw(device, &create_infos[k..k + 1], &mut shaders[k..k + 1]);
+            create_shaders_raw(device, &create_infos[k..=k], &mut shaders[k..=k]);
         }
     } else {
         create_shaders_raw(device, create_infos, &mut shaders);
@@ -416,7 +416,7 @@ struct BindLists {
 }
 
 impl BindLists {
-    /// One of the five identical blocks of the ONE_LINKED_UNLINKED branch.
+    /// One of the five identical blocks of the `ONE_LINKED_UNLINKED` branch.
     fn add(&mut self, shader_type: ShaderType, stage: vk::ShaderStageFlags, shader: vk::ShaderEXT) {
         if (!self.linked_added && shader_type == Linked) || shader_type == Unlinked {
             self.together_stages.push(stage);
@@ -569,7 +569,7 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
         create_info.next_stage = get_next_stage(params, stage);
         if use_storage_buffer && stage != vk::ShaderStageFlags::FRAGMENT {
             create_info.set_layout_count = 1;
-            create_info.set_layouts = &set_layout_handles[layout_index];
+            create_info.set_layouts = &raw const set_layout_handles[layout_index];
         }
 
         if shader_type == Linked {
@@ -600,10 +600,10 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
         create_infos.push(comp_create_info);
     }
 
-    let primitive_topology = if shaders.tessellation_control != Unused {
-        vk::PrimitiveTopology::PATCH_LIST
-    } else {
+    let primitive_topology = if shaders.tessellation_control == Unused {
         vk::PrimitiveTopology::TRIANGLE_STRIP
+    } else {
+        vk::PrimitiveTopology::PATCH_LIST
     };
 
     if !create_infos.is_empty() {
@@ -658,10 +658,10 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
      -> (vk::ShaderStageFlags, vk::ShaderEXT) {
         (
             stage,
-            if shader_type != Unused {
-                handle
-            } else {
+            if shader_type == Unused {
                 vk::ShaderEXT::null()
+            } else {
+                handle
             },
         )
     };
@@ -725,10 +725,10 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
         }
         BindType::All => {
             let used = |shader_type: ShaderType, handle: vk::ShaderEXT| {
-                if shader_type != Unused {
-                    handle
-                } else {
+                if shader_type == Unused {
                     vk::ShaderEXT::null()
+                } else {
+                    handle
                 }
             };
             bind_graphics_shaders(
@@ -778,7 +778,7 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 0,
                 &[set.get()],
                 &[] as &[u32],
-            )
+            );
         };
     }
     unsafe { device.cmd_draw(cmd, DRAW_COUNT, 1, 0, 0) };
@@ -798,8 +798,8 @@ fn run_link(context: &Context<'_>, params: &TestParams) -> TestOutcome {
 
     drop(owned_shaders);
 
-    let x_offset = if shaders.tessellation_control != Unused { 4 } else { 8 };
-    let y_offset = if shaders.geometry != Unused { 4 } else { 8 };
+    let x_offset = if shaders.tessellation_control == Unused { 8 } else { 4 };
+    let y_offset = if shaders.geometry == Unused { 8 } else { 4 };
 
     if shaders.fragment != Unused {
         let pixels = read_pixels(&target);
@@ -1090,15 +1090,15 @@ fn run_mesh_link(context: &Context<'_>, params: &MeshParams) -> TestOutcome {
             0,
             &[descriptor_set.get()],
             &[] as &[u32],
-        )
+        );
     };
 
     bind_null_rasterization_shaders(device, cmd, context.get_device_features());
     let used = |shader_type: ShaderType, handle: vk::ShaderEXT| {
-        if shader_type != Unused {
-            handle
-        } else {
+        if shader_type == Unused {
             vk::ShaderEXT::null()
+        } else {
+            handle
         }
     };
     let stages = [
@@ -1134,7 +1134,7 @@ fn run_mesh_link(context: &Context<'_>, params: &MeshParams) -> TestOutcome {
             &[] as &[vk::MemoryBarrier],
             &[output_barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     end_command_buffer(device, cmd)?;
@@ -1577,15 +1577,15 @@ pub fn create_shader_object_link_tests() -> TestCaseGroup {
         let mut mesh_group = TestCaseGroup::new(name);
 
         for random_order in random_order_tests {
-            let task_next_stage = if mesh_shaders.mesh != Unused {
+            let task_next_stage = if mesh_shaders.mesh == Unused {
+                none
+            } else {
                 vk::ShaderStageFlags::MESH_EXT
-            } else {
-                none
             };
-            let mesh_next_stage = if mesh_shaders.fragment != Unused {
-                vk::ShaderStageFlags::FRAGMENT
-            } else {
+            let mesh_next_stage = if mesh_shaders.fragment == Unused {
                 none
+            } else {
+                vk::ShaderStageFlags::FRAGMENT
             };
             let params = MeshParams {
                 shaders: mesh_shaders,

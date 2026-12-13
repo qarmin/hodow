@@ -10,14 +10,14 @@
 //
 // Modifications: rewritten in Rust for hodow_cts. The programs are in `shaders/manifest/dgc_graphics_misc.toml` (cases `reuse_es` and
 // `reuse_noes`, `scripts/gen_dgc_graphics_misc_manifest.py`). The pipelines are made by `build_draw_pipeline` of the draw tests, so only the
-// monolithic, fast linked and link time optimized constructions exist (`reuse_dgc_for_normal_unlinked_spirv_*` need shader objects and stay
-// gated stubs).
+// monolithic, fast linked and link time optimized constructions exist; the `unlinked_spirv` ones (shader objects) bind the shaders and the
+// states by hand inside dynamic rendering.
 //
 // Here: `reuse_dgc_for_normal_*` of `dgc.ext.graphics.misc` (NormalDGCDrawReuseInstance): normal draws and DGC draws sharing a pipeline
 // (or the pipelines of an execution set) in both orders.
 
 use vulkanalia::prelude::v1_0::*;
-use vulkanalia::vk::ExtDeviceGeneratedCommandsExtensionDeviceCommands;
+use vulkanalia::vk::{DeviceV1_3, ExtDeviceGeneratedCommandsExtensionDeviceCommands};
 
 use crate::generated::shaders::dgc_graphics_misc::ALL_SHARED_PROGRAM;
 use crate::tcu::{TestError, TestOutcome, TestStatus};
@@ -25,6 +25,7 @@ use crate::vk::cmd_util::{
     begin_command_buffer, begin_render_pass, end_command_buffer, end_render_pass, make_rect_2d,
     submit_commands_and_wait,
 };
+use crate::vk::image_util::{make_image_memory_barrier, make_image_subresource_range};
 use crate::vk::mem_util::{MemoryRequirement, flush_alloc};
 use crate::vk::obj_util::{
     allocate_command_buffer, make_command_pool, make_framebuffer, make_pipeline_layout_with_push_constants,
@@ -34,14 +35,15 @@ use crate::vk::pipeline_construction::{PipelineConstructionType, check_pipeline_
 pub use crate::vk::programs::SharedProgram;
 use crate::vk::programs::{BinaryCollection, create_shader_module};
 use crate::vkt::tests::dgc::graphics_draw_tests::{
-    Construction, PipelineOptions, StageModules, build_draw_pipeline, copy_image_to_buffer, float_threshold_compare,
-    make_address_buffer, push_back_element,
+    Construction, PipelineOptions, StageModules, bind_shader_object_state, bind_shaders_with_nulls,
+    build_draw_pipeline, copy_image_to_buffer, float_threshold_compare, make_address_buffer, push_back_element,
 };
 use crate::vkt::tests::dgc::util_ext::{
     DgcBuffer, DgcGenCmdsInfo, ExecutionSetManagerExt, IndirectCommandsLayoutBuilderExt, PreprocessBufferExt,
     check_dgc_ext_support,
 };
 use crate::vkt::tests::draw::util::ImageWithBuffer;
+use crate::vkt::tests::shader_object::util::{ShaderObject, create_shader, shader_create_info};
 use crate::vkt::{Context, TestCase, TestInstance};
 
 type Vec4 = [f32; 4];
@@ -55,6 +57,8 @@ enum Order {
 #[derive(Clone, Copy)]
 struct Params {
     construction: Construction,
+    /// The `unlinked_spirv` construction type: `construction` is then not used.
+    shader_objects: bool,
     order: Order,
     use_execution_set: bool,
 }
@@ -96,15 +100,22 @@ impl TestCase for ReuseCase {
         } else {
             vk::ShaderStageFlags::empty()
         };
+        let (bind_stages_pipeline, bind_stages_shader_object) = if self.params.shader_objects {
+            (vk::ShaderStageFlags::empty(), bind_stages)
+        } else {
+            (bind_stages, vk::ShaderStageFlags::empty())
+        };
         check_dgc_ext_support(
             context,
             stage_flags,
-            bind_stages,
-            vk::ShaderStageFlags::empty(),
+            bind_stages_pipeline,
+            bind_stages_shader_object,
             vk::IndirectCommandsInputModeFlagsEXT::empty(),
             false,
         )?;
-        if self.params.construction != Construction::Monolithic {
+        if self.params.shader_objects {
+            context.require_device_functionality("VK_EXT_shader_object")?;
+        } else if self.params.construction != Construction::Monolithic {
             context.require_device_functionality("VK_EXT_graphics_pipeline_library")?;
             check_pipeline_construction_requirements(context, self.params.construction_type())?;
         }
@@ -174,9 +185,40 @@ impl TestInstance for ReuseInstance<'_> {
         };
         let pipeline_layout = make_pipeline_layout_with_push_constants(device, &[], &[pc_range])?;
 
-        // Pipelines.
+        // Pipelines or shader objects.
+        let shader_flags = if params.use_execution_set {
+            vk::ShaderCreateFlagsEXT::INDIRECT_BINDABLE
+        } else {
+            vk::ShaderCreateFlagsEXT::empty()
+        };
+        let make_shader_object = |stage: vk::ShaderStageFlags, name: &str| {
+            let binary = binaries.get(name)?;
+            let create_info = shader_create_info(
+                shader_flags,
+                stage,
+                if stage == vk::ShaderStageFlags::VERTEX {
+                    vk::ShaderStageFlags::FRAGMENT
+                } else {
+                    vk::ShaderStageFlags::empty()
+                },
+                vk::ShaderCodeTypeEXT::SPIRV,
+                std::mem::size_of_val(binary.spirv),
+                binary.spirv.as_ptr().cast(),
+                &[],
+                &[pc_range],
+            );
+            create_shader(device, &create_info)
+        };
+        let mut vert_shader_object: Option<ShaderObject<'_>> = None;
+        let mut frag_shader_objects: Vec<ShaderObject<'_>> = Vec::new();
+        if params.shader_objects {
+            vert_shader_object = Some(make_shader_object(vk::ShaderStageFlags::VERTEX, "vert")?);
+            for i in 0..pipeline_count {
+                frag_shader_objects.push(make_shader_object(vk::ShaderStageFlags::FRAGMENT, &format!("frag{i}"))?);
+            }
+        }
         let mut pipelines = Vec::new();
-        for frag_module in &frag_modules {
+        for frag_module in frag_modules.iter().filter(|_| !params.shader_objects) {
             pipelines.push(build_draw_pipeline(
                 device,
                 *pipeline_layout,
@@ -207,11 +249,27 @@ impl TestInstance for ReuseInstance<'_> {
         // Indirect execution set.
         let mut ies_manager: Option<ExecutionSetManagerExt<'_>> = None;
         if params.use_execution_set {
-            let mut manager = ExecutionSetManagerExt::new_pipeline(device, *pipelines[0], pipeline_count)?;
-            // Overwrite all pipelines in the set.
-            for (i, pipeline) in pipelines.iter().enumerate() {
-                manager.add_pipeline(i as u32, **pipeline);
-            }
+            let mut manager = if params.shader_objects {
+                // The vertex shader goes first in the set, followed by the fragment shaders (the only ones overwritten).
+                let vert_shader = vert_shader_object.as_ref().ok_or_else(missing_shader)?;
+                let stage_infos = [
+                    (vert_shader.get(), Vec::new()),
+                    (frag_shader_objects[0].get(), Vec::new()),
+                ];
+                let mut manager =
+                    ExecutionSetManagerExt::new_shader(device, &stage_infos, &[pc_range], pipeline_count + 1)?;
+                for (i, frag_shader) in frag_shader_objects.iter().enumerate() {
+                    manager.add_shader(i as u32 + 1, frag_shader.get());
+                }
+                manager
+            } else {
+                let mut manager = ExecutionSetManagerExt::new_pipeline(device, *pipelines[0], pipeline_count)?;
+                // Overwrite all pipelines in the set.
+                for (i, pipeline) in pipelines.iter().enumerate() {
+                    manager.add_pipeline(i as u32, **pipeline);
+                }
+                manager
+            };
             manager.update();
             ies_manager = Some(manager);
         }
@@ -247,7 +305,11 @@ impl TestInstance for ReuseInstance<'_> {
             let offset = cmds_layout_builder.get_stream_range();
             cmds_layout_builder.add_execution_set_token(
                 offset,
-                vk::IndirectExecutionSetInfoTypeEXT::PIPELINES,
+                if params.shader_objects {
+                    vk::IndirectExecutionSetInfoTypeEXT::SHADER_OBJECTS
+                } else {
+                    vk::IndirectExecutionSetInfoTypeEXT::PIPELINES
+                },
                 stage_flags,
             );
         }
@@ -292,7 +354,12 @@ impl TestInstance for ReuseInstance<'_> {
         let mut dgc_data: Vec<u32> = Vec::new();
         for i in 0..sequence_count {
             if params.use_execution_set {
-                dgc_data.push(i); // Pipeline index.
+                if params.shader_objects {
+                    dgc_data.push(0); // Vertex shader index is constant.
+                    dgc_data.push(i + 1); // Fragment shader index for sequence i.
+                } else {
+                    dgc_data.push(i); // Pipeline index.
+                }
             }
             let pc_index = (first_dgc_pc_index + i) as usize;
             push_back_element(&mut dgc_data, &offsets[pc_index]); // Push constants.
@@ -314,24 +381,31 @@ impl TestInstance for ReuseInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
 
         // Preprocess buffer.
-        let preprocess_pipeline = if params.use_execution_set {
+        let preprocess_pipeline = if params.use_execution_set || params.shader_objects {
             vk::Pipeline::null()
         } else {
             *pipelines[0]
         };
-        let preprocess_buffer = PreprocessBufferExt::new(
+        let mut preprocess_shaders: Vec<vk::ShaderEXT> = Vec::new();
+        if !params.use_execution_set && params.shader_objects {
+            let vert_shader = vert_shader_object.as_ref().ok_or_else(missing_shader)?;
+            preprocess_shaders.push(vert_shader.get());
+            preprocess_shaders.push(frag_shader_objects[0].get());
+        }
+        let preprocess_buffer = PreprocessBufferExt::new_with_shaders(
             context,
             ies_handle,
             cmds_layout.get(),
             sequence_count,
             0,
             preprocess_pipeline,
+            &preprocess_shaders,
             0,
         )?;
 
@@ -342,16 +416,87 @@ impl TestInstance for ReuseInstance<'_> {
         begin_command_buffer(device, cmd_buffer)?;
 
         let clear_color: Vec4 = [0.0, 0.0, 0.0, 1.0]; // Different from other colors due to the red value.
-        begin_render_pass(
-            device,
-            cmd_buffer,
-            *render_pass,
-            *framebuffer,
-            make_rect_2d(0, 0, fb_extent, fb_extent),
-            vk::ClearValue {
-                color: vk::ClearColorValue { float32: clear_color },
-            },
-        );
+        let render_area = make_rect_2d(0, 0, fb_extent, fb_extent);
+        let clear_value = vk::ClearValue {
+            color: vk::ClearColorValue { float32: clear_color },
+        };
+        if params.shader_objects {
+            let to_attachment = make_image_memory_barrier(
+                vk::AccessFlags::empty(),
+                vk::AccessFlags::COLOR_ATTACHMENT_READ | vk::AccessFlags::COLOR_ATTACHMENT_WRITE,
+                vk::ImageLayout::UNDEFINED,
+                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+                color_buffer.image.get(),
+                make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1),
+            );
+            let color_attachment = [vk::RenderingAttachmentInfo::builder()
+                .image_view(*color_buffer.view)
+                .image_layout(vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL)
+                .resolve_mode(vk::ResolveModeFlags::NONE)
+                .load_op(vk::AttachmentLoadOp::CLEAR)
+                .store_op(vk::AttachmentStoreOp::STORE)
+                .clear_value(clear_value)
+                .build()];
+            let rendering_info = vk::RenderingInfo::builder()
+                .render_area(render_area)
+                .layer_count(1)
+                .view_mask(0)
+                .color_attachments(&color_attachment);
+            unsafe {
+                device.cmd_pipeline_barrier(
+                    cmd_buffer,
+                    vk::PipelineStageFlags::TOP_OF_PIPE,
+                    vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+                    vk::DependencyFlags::empty(),
+                    &[] as &[vk::MemoryBarrier],
+                    &[] as &[vk::BufferMemoryBarrier],
+                    &[to_attachment],
+                );
+                device.cmd_begin_rendering(cmd_buffer, &rendering_info);
+            }
+        } else {
+            begin_render_pass(device, cmd_buffer, *render_pass, *framebuffer, render_area, clear_value);
+        }
+
+        // `GraphicsPipelineWrapper::bind` of a pipeline, or of a vertex and fragment shader pair with the states set one by one.
+        let bind_pipeline = |index: usize| -> Result<(), TestError> {
+            if params.shader_objects {
+                let vertex_bindings = [vk::VertexInputBindingDescription2EXT {
+                    binding: 0,
+                    stride: std::mem::size_of::<Vec4>() as u32,
+                    input_rate: vk::VertexInputRate::VERTEX,
+                    divisor: 1,
+                    ..Default::default()
+                }];
+                let vertex_attributes = [vk::VertexInputAttributeDescription2EXT {
+                    location: 0,
+                    binding: 0,
+                    format: vk::Format::R32G32B32A32_SFLOAT,
+                    offset: 0,
+                    ..Default::default()
+                }];
+                let vert_shader = vert_shader_object.as_ref().ok_or_else(missing_shader)?;
+                bind_shaders_with_nulls(
+                    context,
+                    cmd_buffer,
+                    &[
+                        (vk::ShaderStageFlags::VERTEX, vert_shader.get()),
+                        (vk::ShaderStageFlags::FRAGMENT, frag_shader_objects[index].get()),
+                    ],
+                );
+                bind_shader_object_state(
+                    context,
+                    cmd_buffer,
+                    vk::PrimitiveTopology::TRIANGLE_STRIP,
+                    0,
+                    (fb_extent, fb_extent),
+                    Some((&vertex_bindings[..], &vertex_attributes[..])),
+                );
+            } else {
+                unsafe { device.cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::GRAPHICS, *pipelines[index]) };
+            }
+            Ok(())
+        };
 
         let normal_draws = |device: &Device| {
             for i in 0..normal_draw_count {
@@ -366,44 +511,60 @@ impl TestInstance for ReuseInstance<'_> {
 
         unsafe {
             device.cmd_bind_vertex_buffers(cmd_buffer, 0, &[vtx_buffer.get()], &[0]);
-            // Initial shader state. Note we bind the last pipeline to make things more interesting.
-            device.cmd_bind_pipeline(
-                cmd_buffer,
-                vk::PipelineBindPoint::GRAPHICS,
-                **pipelines.last().expect("at least one pipeline"),
-            );
         }
+        // Initial shader state. Note we bind the last pipeline to make things more interesting.
+        bind_pipeline(pipeline_count as usize - 1)?;
 
         if !dgc_first {
             normal_draws(device);
         }
 
         {
-            let cmds_info = DgcGenCmdsInfo::new(
-                stage_flags,
-                ies_handle,
-                cmds_layout.get(),
-                dgc_buffer.get_device_address(),
-                dgc_buffer.get_size(),
-                preprocess_buffer.get_device_address(),
-                preprocess_buffer.get_size(),
-                sequence_count,
-                0,
-                0,
-                preprocess_pipeline,
-            );
+            let cmds_info = if params.shader_objects {
+                DgcGenCmdsInfo::new_with_shaders(
+                    stage_flags,
+                    ies_handle,
+                    cmds_layout.get(),
+                    dgc_buffer.get_device_address(),
+                    dgc_buffer.get_size(),
+                    preprocess_buffer.get_device_address(),
+                    preprocess_buffer.get_size(),
+                    sequence_count,
+                    0,
+                    0,
+                    &preprocess_shaders,
+                )
+            } else {
+                DgcGenCmdsInfo::new(
+                    stage_flags,
+                    ies_handle,
+                    cmds_layout.get(),
+                    dgc_buffer.get_device_address(),
+                    dgc_buffer.get_size(),
+                    preprocess_buffer.get_device_address(),
+                    preprocess_buffer.get_size(),
+                    sequence_count,
+                    0,
+                    0,
+                    preprocess_pipeline,
+                )
+            };
             unsafe { device.cmd_execute_generated_commands_ext(cmd_buffer, false, cmds_info.get()) };
         }
 
         if dgc_first {
             if params.use_execution_set {
                 // We bind the first pipeline to make things more interesting.
-                unsafe { device.cmd_bind_pipeline(cmd_buffer, vk::PipelineBindPoint::GRAPHICS, *pipelines[0]) };
+                bind_pipeline(0)?;
             }
             normal_draws(device);
         }
 
-        end_render_pass(device, cmd_buffer);
+        if params.shader_objects {
+            unsafe { device.cmd_end_rendering(cmd_buffer) };
+        } else {
+            end_render_pass(device, cmd_buffer);
+        }
         copy_image_to_buffer(
             device,
             cmd_buffer,
@@ -447,13 +608,19 @@ impl TestInstance for ReuseInstance<'_> {
     }
 }
 
-/// The `reuse_dgc_for_normal_*` cases that do not need shader objects, by their full dotted path in `dgc`.
+/// A shader object the case did not create was asked for.
+fn missing_shader() -> TestError {
+    TestError::InternalError("a shader object of a case without shader objects was requested".to_string())
+}
+
+/// The `reuse_dgc_for_normal_*` cases, by their full dotted path in `dgc`.
 pub fn create_dgc_graphics_misc_reuse_tests_ext() -> Vec<(String, Box<dyn TestCase>)> {
     let mut cases: Vec<(String, Box<dyn TestCase>)> = Vec::new();
-    for (construction, suffix) in [
-        (Construction::Monolithic, "monolithic"),
-        (Construction::FastLinked, "fast_lib"),
-        (Construction::LinkTimeOptimized, "optimized_lib"),
+    for (construction, shader_objects, suffix) in [
+        (Construction::Monolithic, false, "monolithic"),
+        (Construction::FastLinked, false, "fast_lib"),
+        (Construction::LinkTimeOptimized, false, "optimized_lib"),
+        (Construction::Monolithic, true, "unlinked_spirv"),
     ] {
         for (order, order_suffix) in [
             (Order::NormalDgc, "_order_normal_dgc"),
@@ -470,6 +637,7 @@ pub fn create_dgc_graphics_misc_reuse_tests_ext() -> Vec<(String, Box<dyn TestCa
                         name,
                         params: Params {
                             construction,
+                            shader_objects,
                             order,
                             use_execution_set,
                         },

@@ -39,7 +39,7 @@ pub fn max_value(type_: InputType) -> GLValue {
 
 /// An `ArraySpec` whose min/max are the input type's own range, which is what every group
 /// in both files passes.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn array_spec(
     input_type: InputType,
     output_type: OutputType,

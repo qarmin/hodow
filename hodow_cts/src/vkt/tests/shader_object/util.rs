@@ -210,7 +210,7 @@ pub fn create_shaders_raw(
     create_infos: &[vk::ShaderCreateInfoEXT],
     shaders: &mut [vk::ShaderEXT],
 ) -> vk::Result {
-    debug_assert!(create_infos.len() == shaders.len());
+    debug_assert_eq!(create_infos.len(), shaders.len());
     unsafe {
         (device.commands().create_shaders_ext)(
             device.handle(),
@@ -230,7 +230,7 @@ pub fn get_mesh_shader_features(context: &Context<'_>) -> vk::PhysicalDeviceMesh
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     mesh_features
@@ -241,7 +241,7 @@ fn extension_enabled(extensions: &[String], name: &str) -> bool {
 }
 
 /// `vk::setDefaultShaderObjectDynamicStates`; `extensions` is what the device was created with.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn set_default_shader_object_dynamic_states(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -370,7 +370,7 @@ pub fn set_default_shader_object_dynamic_states(
                 sample_locations_per_pixel: vk::SampleCountFlags::_1,
                 sample_location_grid_size: vk::Extent2D { width: 1, height: 1 },
                 sample_locations_count: 1,
-                sample_locations: &sample_location,
+                sample_locations: &raw const sample_location,
             };
             device.cmd_set_sample_locations_ext(cmd_buffer, &sample_locations);
         }
@@ -461,7 +461,7 @@ pub fn set_default_shader_object_dynamic_states(
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 /// `vk::bindGraphicsShaders` - the five graphics stages in one call, then a null task and mesh shader when supported.
 pub fn bind_graphics_shaders(
     device: &Device,
@@ -563,7 +563,7 @@ pub fn remove_unsupported_shader_object_extensions(context: &Context<'_>) -> Res
 /// `vkCmdBindShadersEXT` with a null `pShaders`, which unbinds every stage in `stages`; the wrapper cannot pass one.
 pub fn bind_shaders_null_pointer(device: &Device, cmd_buffer: vk::CommandBuffer, stages: &[vk::ShaderStageFlags]) {
     unsafe {
-        (device.commands().cmd_bind_shaders_ext)(cmd_buffer, stages.len() as u32, stages.as_ptr(), std::ptr::null())
+        (device.commands().cmd_bind_shaders_ext)(cmd_buffer, stages.len() as u32, stages.as_ptr(), std::ptr::null());
     };
 }
 

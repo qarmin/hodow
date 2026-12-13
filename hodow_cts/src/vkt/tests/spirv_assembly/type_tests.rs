@@ -71,7 +71,7 @@ impl IntType {
     }
 
     fn as_signed(self, value: i128) -> i128 {
-        IntType {
+        Self {
             bits: self.bits,
             signed: true,
         }
@@ -437,7 +437,7 @@ fn combine(params: &CaseParams, data: &[i128], rnd: &mut Random) -> Combined {
     }
 
     while !outputs.len().is_multiple_of(size_with_padding) {
-        for input in inputs.iter_mut() {
+        for input in &mut inputs {
             input.pop();
         }
         outputs.pop();
@@ -567,8 +567,8 @@ fn make_requirements(spec: &str) -> ComputeShaderSpec {
     }
 
     ComputeShaderSpec {
-        features,
         extensions,
+        features,
         ..Default::default()
     }
 }

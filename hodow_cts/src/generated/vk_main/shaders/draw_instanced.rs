@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::instanced_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_instanced.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_instanced.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_instanced.glsl")
+} else {
+    ""
+};
 
 static SPV_INSTANCED_INSTANCEDDRAWVERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 384);
 static SPV_INSTANCED_INSTANCEDDRAWFRAG: &[u32] = spirv_words(SPIRV_BLOB, 384, 95);

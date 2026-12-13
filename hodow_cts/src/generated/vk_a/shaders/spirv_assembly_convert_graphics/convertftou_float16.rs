@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::convert_graphics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("convertftou_float16.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("convertftou_float16.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("convertftou_float16.glsl")
+} else {
+    ""
+};
 
 static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT8_33_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 587);
 static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT8_33_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 587, 408);
@@ -913,7 +917,8 @@ pub static CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT32_1234_TESSC: ConvertGra
     programs: BinaryCollection::new(&PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT32_1234_TESSC),
 };
 
-static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT32_1234_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 10212, 806);
+static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT32_1234_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10212, 806);
 static PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT32_1234_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1008,7 +1013,8 @@ pub static CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_VERT: ConvertGrap
     programs: BinaryCollection::new(&PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_VERT),
 };
 
-static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 12803, 728);
+static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 12803, 728);
 static PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1038,7 +1044,8 @@ pub static CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSC: ConvertGra
     programs: BinaryCollection::new(&PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSC),
 };
 
-static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 13531, 824);
+static SPV_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 13531, 824);
 static PROGRAMS_CONVERT_GRAPHICS_CONVERTFTOU_FLOAT16_TO_UINT64_1234_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

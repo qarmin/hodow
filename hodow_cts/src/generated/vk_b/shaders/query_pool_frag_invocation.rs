@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::query_pool::frag_invocation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("query_pool_frag_invocation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("query_pool_frag_invocation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("query_pool_frag_invocation.glsl")
+} else {
+    ""
+};
 
 static SPV_FRAG_INVOCATION_FLAT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 176);
 static SPV_FRAG_INVOCATION_FLAT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 176, 88);
@@ -76,4 +80,8 @@ pub static FRAG_INVOCATION_ATOMIC_COUNTER: FragInvocationProgram = FragInvocatio
     programs: BinaryCollection::new(&PROGRAMS_FRAG_INVOCATION_ATOMIC_COUNTER),
 };
 
-pub static ALL_FRAG_INVOCATION_PROGRAM: [&FragInvocationProgram; 3] = [&FRAG_INVOCATION_FLAT, &FRAG_INVOCATION_VERTEX_COLOR, &FRAG_INVOCATION_ATOMIC_COUNTER];
+pub static ALL_FRAG_INVOCATION_PROGRAM: [&FragInvocationProgram; 3] = [
+    &FRAG_INVOCATION_FLAT,
+    &FRAG_INVOCATION_VERTEX_COLOR,
+    &FRAG_INVOCATION_ATOMIC_COUNTER,
+];

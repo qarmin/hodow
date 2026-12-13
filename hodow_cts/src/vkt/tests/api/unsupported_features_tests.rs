@@ -132,7 +132,7 @@ impl TestInstance for UnsupportedFeaturesInstance<'_> {
         unsafe {
             custom
                 .instance
-                .get_physical_device_features2(physical_device, &mut features2)
+                .get_physical_device_features2(physical_device, &mut features2);
         };
         let device_features = features2.features;
 

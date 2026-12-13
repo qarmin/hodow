@@ -1,4 +1,4 @@
-//! The worker: rows read from stdin one at a time, run in this process. An OpenCL session
+//! The worker: rows read from stdin one at a time, run in this process. An `OpenCL` session
 //! stays open between rows; whatever a driver does to this process costs only this worker.
 
 use std::io::BufRead;
@@ -14,7 +14,7 @@ pub fn run() -> ! {
         rlim_cur: 0,
         rlim_max: 0,
     };
-    unsafe { libc::setrlimit(libc::RLIMIT_CORE, &no_core) };
+    unsafe { libc::setrlimit(libc::RLIMIT_CORE, &raw const no_core) };
     let mut cache = Cache::default();
     for line in std::io::stdin().lock().lines().map_while(Result::ok) {
         let request: Request = match serde_json::from_str(&line) {

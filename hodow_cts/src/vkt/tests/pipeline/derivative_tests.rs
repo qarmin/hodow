@@ -71,14 +71,14 @@ struct DerivativeInstance<'a> {
 
 /// One `vkCreateComputePipelines` call. `flags2` is the `VkPipelineCreateFlags2CreateInfoKHR` upstream chains in
 /// place of `flags` when it tests the maintenance5 way of spelling them.
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     stage: vk::PipelineShaderStageCreateInfo,
     layout: vk::PipelineLayout,
     flags: vk::PipelineCreateFlags,
     flags2: Option<vk::PipelineCreateFlags2>,
     base_pipeline_handle: vk::Pipeline,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let mut flags2_info =
         vk::PipelineCreateFlags2CreateInfo::builder().flags(flags2.unwrap_or_else(vk::PipelineCreateFlags2::empty));
     let mut info = vk::ComputePipelineCreateInfo::builder()

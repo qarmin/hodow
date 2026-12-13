@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_graphics_subgroupquadbroadcast_float.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_quad_graphics_subgroupquadbroadcast_float.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_graphics_subgroupquadbroadcast_float.glsl")
 } else {
@@ -21,7 +23,8 @@ static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_GEOMETRY_POINTS: &[u32] 
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 5653, 1222);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 6875, 1234);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 8109, 1120);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 9229, 1120);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9229, 1120);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 10349, 828);
 static PROGRAMS_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_FLOAT: [ProgramBinary; 10] = [
     ProgramBinary {

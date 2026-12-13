@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::depth_stencil_descriptor_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_depth_stencil_descriptor.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_depth_stencil_descriptor.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_depth_stencil_descriptor.glsl")
+} else {
+    ""
+};
 
 static SPV_DSD_G_N_N_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 365);
 static SPV_DSD_G_N_N_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 365, 260);

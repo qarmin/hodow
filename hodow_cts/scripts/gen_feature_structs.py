@@ -51,7 +51,7 @@ def parse_structure_types(text: str) -> dict[str, int]:
 def parse_structs(text: str) -> dict[str, list[tuple[str, str]]]:
     """Struct name -> [(type, member)], in declaration order."""
     out: dict[str, list[tuple[str, str]]] = {}
-    for name, body in re.findall(r"\nstruct (Vk\w+)\n\{\n(.*?)\n\};", text, re.S):
+    for name, body in re.findall(r"\nstruct (Vk\w+)\n\{\n(.*?)\n\};", text, re.DOTALL):
         members = []
         for line in body.splitlines():
             m = re.match(r"\s*([\w:*]+(?:\s*\*)?)\s+(\w+)(\[[^\]]*\])?;", line.strip())
@@ -93,7 +93,9 @@ def main() -> int:
 
     # Split the file into one block per test function.
     bodies: dict[str, str] = {}
-    for m in re.finditer(r"\ntcu::TestStatus (testPhysicalDeviceFeature\w+) \(Context& context\)\n\{\n(.*?)\n\}\n", features2, re.S):
+    for m in re.finditer(
+        r"\ntcu::TestStatus (testPhysicalDeviceFeature\w+) \(Context& context\)\n\{\n(.*?)\n\}\n", features2, re.DOTALL
+    ):
         bodies[m.group(1)] = m.group(2)
 
     entries = []
@@ -116,7 +118,7 @@ def main() -> int:
             continue
         s_type = structure_types[m.group(1)]
 
-        cond = re.search(r"const bool\s+\w+\s*=\s*(.*?);", body, re.S)
+        cond = re.search(r"const bool\s+\w+\s*=\s*(.*?);", body, re.DOTALL)
         if not cond:
             skipped.append((case_name, "no support condition"))
             continue
@@ -198,7 +200,7 @@ def main() -> int:
     ]
     for e in entries:
         exts = ", ".join(f'"{x}"' for x in e["extensions"])
-        ver = f'Some(({e["api_version"][0]}, {e["api_version"][1]}))' if e["api_version"] else "None"
+        ver = f"Some(({e['api_version'][0]}, {e['api_version'][1]}))" if e["api_version"] else "None"
         fields = ", ".join(f'"{f}"' for f in e["fields"])
         lines.append("    FeatureStruct {")
         lines.append(f'        name: "{e["name"]}",')

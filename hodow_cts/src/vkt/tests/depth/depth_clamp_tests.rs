@@ -18,7 +18,11 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::InstanceV1_1;
 
-use crate::generated::shaders::depth_amber::*;
+use crate::generated::shaders::depth_amber::{
+    DEPTH_BIAS_FS_CLAMP, DEPTH_BIAS_OUTSIDE_RANGE, DEPTH_BIAS_OUTSIDE_RANGE_FS_CLAMP,
+    DEPTH_BIAS_OUTSIDE_RANGE_FS_CLAMP_UNRESTRICTED, DEPTH_EZ_FS_CLAMP, DEPTH_FS_CLAMP, DEPTH_OUT_OF_RANGE,
+    DEPTH_OUT_OF_RANGE_UNRESTRICTED,
+};
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{
@@ -53,7 +57,7 @@ struct Params {
     needs_depth_clamp: bool,
     /// `DEVICE_EXTENSION VK_EXT_depth_range_unrestricted`
     needs_unrestricted: bool,
-    /// The fragment shader stores gl_FragCoord.z in a storage buffer, which `fragmentStoresAndAtomics` allows.
+    /// The fragment shader stores `gl_FragCoord.z` in a storage buffer, which `fragmentStoresAndAtomics` allows.
     stores_depth: bool,
     depth_clamp: bool,
     /// `BIAS constant <factor> clamp 0.0 slope 0.0`
@@ -95,7 +99,7 @@ impl TestCase for DepthCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if zero_one.depth_clamp_zero_one == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -245,7 +249,7 @@ impl TestInstance for DepthInstance<'_> {
                 0.0f32.to_ne_bytes().as_ptr(),
                 stored_buffer.get_allocation().get_host_ptr(),
                 4,
-            )
+            );
         };
         flush_alloc(device, stored_buffer.get_allocation())?;
 
@@ -384,7 +388,7 @@ impl TestInstance for DepthInstance<'_> {
                 positions.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&positions),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

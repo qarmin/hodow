@@ -77,6 +77,57 @@ void main (void) {
     outColor = vec4(0.0, 0.0, 1.0, 1.0);
 }
 #version 460
+#extension GL_EXT_mesh_shader : enable
+layout (local_size_x=1) in;
+layout (points) out;
+layout (max_vertices=1, max_primitives=1) out;
+layout (set=0, binding=0, std430) readonly buffer VertBuffer0 {
+    vec4 position[];
+} vb0;
+layout (set=0, binding=1, std430) readonly buffer VertBuffer1 {
+    vec4 position[];
+} vb1;
+layout (push_constant, std430) uniform PushConstantBlock {
+    uint firstVertex;
+} pc;
+uint getWorkGroupIndex (void) {
+    const uint workGroupIndex = gl_NumWorkGroups.x * gl_NumWorkGroups.y * gl_WorkGroupID.z +
+                                gl_NumWorkGroups.x * gl_WorkGroupID.y +
+                                gl_WorkGroupID.x;
+    return workGroupIndex;
+}
+void main(void) {
+    const uint wgIndex = getWorkGroupIndex();
+    const uint vertIdx = wgIndex + pc.firstVertex;
+    SetMeshOutputsEXT(1, 1);
+    gl_MeshVerticesEXT[0].gl_Position = vb0.position[vertIdx];
+    gl_MeshVerticesEXT[0].gl_PointSize = 1.0;
+    gl_PrimitivePointIndicesEXT[0] = 0;
+}
+#version 460
+#extension GL_EXT_mesh_shader : enable
+layout (local_size_x=4) in;
+layout (triangles) out;
+layout (max_vertices=4, max_primitives=2) out;
+layout (set=0, binding=0, std430) readonly buffer VertBuffer0 {
+    vec4 position[];
+} vb0;
+layout (set=0, binding=1, std430) readonly buffer VertBuffer1 {
+    vec4 position[];
+} vb1;
+layout (push_constant, std430) uniform PushConstantBlock {
+    uint firstVertex;
+} pc;
+void main(void) {
+    SetMeshOutputsEXT(4, 2);
+    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_Position = vb1.position[pc.firstVertex + gl_LocalInvocationIndex];
+    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_PointSize = 1.0;
+    if (gl_LocalInvocationIndex == 0u) {
+        gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0, 1, 2);
+        gl_PrimitiveTriangleIndicesEXT[1] = uvec3(2, 1, 3);
+    }
+}
+#version 460
 layout (location=0) in vec4 inPos;
 layout (location=1) in vec4 inColor;
 layout (location=0) out vec4 outColor;

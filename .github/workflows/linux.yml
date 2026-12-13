@@ -2,7 +2,7 @@
 # aarch64, armv7 and riscv64) and add them to the release tagged `Nightly`, replacing the files of the same name.
 # The full build with Vulkan is a separate job (linux_hodow_<arch>, ~1.6 GB of SPIR-V, under the 2 GiB limit of a release asset) except on armv7, where it cannot be linked; the builds without it are linux_hodow_no_vulkan_<arch>.
 #
-# Secret: PAT_REPOSITORY, a personal access token that may write contents of this repository. Without it the binaries are only kept as workflow artifacts.
+# Secret PAT_REPOSITORY (a personal access token that may write contents) and variable HAVE_PAT_REPOSITORY_TOKEN=1. Without them the binaries are only kept as workflow artifacts.
 
 name: 🐧 Linux
 
@@ -18,7 +18,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   ZIG_VERSION: "0.16.0"
-  HAVE_PAT: ${{ secrets.PAT_REPOSITORY != '' }}
+  HAVE_PAT: ${{ vars.HAVE_PAT_REPOSITORY_TOKEN == '1' }}
   # The runner has 16 GB; with two rustc at a time the Vulkan crates need about 18 GB, with one about 11 GB.
   HODOW_VULKAN_JOBS: "1"
 
@@ -71,10 +71,6 @@ jobs:
           tool: just,cargo-zigbuild
 
       # Only the registry: a cached target directory of these builds is far over the size GitHub keeps.
-      - uses: Swatinem/rust-cache@v2
-        with:
-          cache-targets: false
-          key: ${{ matrix.arch }}-${{ matrix.vulkan }}
 
       - name: Build
         run: just binaries-linux ${{ matrix.arch }} ${{ matrix.vulkan }} no

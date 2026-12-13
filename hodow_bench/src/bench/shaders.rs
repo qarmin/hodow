@@ -1055,8 +1055,20 @@ pub fn glsl_es(source: &str) -> Result<String, String> {
 mod tests {
     use super::*;
 
+    const COMPILE_STACK_BYTES: usize = 64 * 1024 * 1024;
+
     #[test]
     fn every_kernel_compiles() {
+        // naga recurses deeply in unoptimised builds and overflows the 2 MiB default test stack
+        std::thread::Builder::new()
+            .stack_size(COMPILE_STACK_BYTES)
+            .spawn(compile_every_kernel)
+            .unwrap()
+            .join()
+            .unwrap();
+    }
+
+    fn compile_every_kernel() {
         for task in [
             Task::Debayer { width: 64, height: 8 },
             Task::Blur {

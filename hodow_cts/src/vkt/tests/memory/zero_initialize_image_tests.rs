@@ -315,11 +315,11 @@ fn first_usable_memory_type(
 }
 
 /// A render pass over `attachments` that renders with one subpass and keeps everything it loads.
-fn make_load_render_pass<'a>(
-    device: &'a Device,
+fn make_load_render_pass(
+    device: &Device,
     color_format: Option<vk::Format>,
     ds_format: Option<vk::Format>,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let mut attachments = Vec::new();
     let mut color_references = Vec::new();
     if let Some(format) = color_format {
@@ -692,7 +692,7 @@ fn iterate_image_transition(context: &Context<'_>, params: &ImageTransitionParam
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     buffer.get(),
                     &[region],
-                )
+                );
             };
 
             let barrier = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
@@ -1162,7 +1162,7 @@ fn iterate_depth_format(context: &Context<'_>, params: &DepthFormatParams) -> Te
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color,
                     &[color_srr],
-                )
+                );
             };
 
             let post_clear_barrier = make_image_memory_barrier(
@@ -1219,7 +1219,7 @@ fn iterate_depth_format(context: &Context<'_>, params: &DepthFormatParams) -> Te
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 color_buffer.get(),
                 &[region],
-            )
+            );
         };
         let to_host = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
         pipeline_memory_barrier(

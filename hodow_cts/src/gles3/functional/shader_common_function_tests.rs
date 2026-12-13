@@ -135,7 +135,7 @@ fn u32s_from_bytes(bytes: &[u8]) -> Vec<u32> {
 
 /// `getUlpDiffIgnoreZeroSign` - treats +0/-0 as equal first, by re-signing whichever side
 /// is zero to match the other's sign before taking the ordinary bit-pattern difference.
-/// `Trunc`'s own comment: "trunc() function definition is a bit broad on negative zeros.
+/// `Trunc`'s own comment: "`trunc()` function definition is a bit broad on negative zeros.
 /// Ignore result sign if zero" - `Ceil`/`Round`/`RoundEven`/`Fract`/`Modf` all need it too,
 /// in both their exact-result and lowp-fuzzy branches (`Floor` alone never does - see each
 /// function's own `compare` below for exactly where upstream does and does not call this
@@ -608,7 +608,7 @@ fn compare_floor(precision: Precision, in0: f32, out0: f32) -> bool {
 }
 
 /// `TruncCase::compare` - unconditionally ignores the result's zero sign in both branches
-/// ("trunc() function definition is a bit broad on negative zeros"), regardless of whether
+/// ("`trunc()` function definition is a bit broad on negative zeros"), regardless of whether
 /// this precision otherwise requires signed-zero support.
 fn compare_trunc(precision: Precision, in0: f32, out0: f32) -> bool {
     if precision == Precision::HighP || precision == Precision::MediumP {
@@ -876,10 +876,10 @@ impl TestCase for FractCase {
             ^ self.vec_size as u32;
         // `FractCase` has the same special-case-placement bug `Round`/`RoundEven` do -
         // see `generate_buggy_special_float_inputs`'s own doc comment.
-        let specials: Vec<f32> = if self.precision != Precision::LowP {
-            special_half_integers(10, 5.5, self.precision)
-        } else {
+        let specials: Vec<f32> = if self.precision == Precision::LowP {
             Vec::new()
+        } else {
+            special_half_integers(10, 5.5, self.precision)
         };
         let in0 = generate_buggy_special_float_inputs(&specials, self.precision, vec_size, seed);
         let mut out0 = vec![0u8; in0.len()];
@@ -952,10 +952,10 @@ fn compare_modf(precision: Precision, in0: f32, out0: f32, out1: f32) -> bool {
     let ref_out1 = (in0 as i32) as f32;
     let ref_out0 = in0 - ref_out1;
 
-    let bits_lost = if precision != Precision::HighP {
-        num_bits_lost_in_op(in0, ref_out0)
-    } else {
+    let bits_lost = if precision == Precision::HighP {
         0
+    } else {
+        num_bits_lost_in_op(in0, ref_out0)
     };
     let max_ulp = max_ulp_diff_from_bits((mantissa_bits - bits_lost).max(0));
 
@@ -1098,10 +1098,10 @@ fn generate_nan_inf_inputs(func: NanInfFunc, precision: Precision, vec_size: usi
                 (is_nan, is_inf)
             }
         };
-        let mantissa: u32 = if !is_inf {
-            (1u32 << 22) | (rnd.get_uint32() & mantissa_mask)
-        } else {
+        let mantissa: u32 = if is_inf {
             0
+        } else {
+            (1u32 << 22) | (rnd.get_uint32() & mantissa_mask)
         };
         let exp: u32 = if !is_nan && !is_inf {
             rnd.get_uint32() & 0x7f
@@ -1514,7 +1514,7 @@ mod tests {
     fn ulp_diff_is_a_raw_unsigned_bit_pattern_difference() {
         assert_eq!(ulp_diff(1.0, 1.0), 0);
         assert_eq!(ulp_diff(0.0, -0.0), 0.0f32.to_bits().abs_diff((-0.0f32).to_bits()));
-        assert!(ulp_diff(1.0, f32::from_bits(1.0f32.to_bits() + 1)) == 1);
+        assert_eq!(ulp_diff(1.0, f32::from_bits(1.0f32.to_bits() + 1)), 1);
     }
 
     #[test]

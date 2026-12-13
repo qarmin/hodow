@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::multisample_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_multisample.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_multisample.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_multisample.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTISAMPLE_ATOMIC_STORAGE_IMAGE_R32I_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 1225);
 static PROGRAMS_MULTISAMPLE_ATOMIC_STORAGE_IMAGE_R32I: [ProgramBinary; 1] = [ProgramBinary {

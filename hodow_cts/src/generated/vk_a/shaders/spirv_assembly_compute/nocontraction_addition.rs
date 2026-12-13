@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("nocontraction_addition.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("nocontraction_addition.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("nocontraction_addition.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_NOCONTRACTION_ADDITION_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 209);
 static PROGRAMS_SPVASM_NOCONTRACTION_ADDITION: [ProgramBinary; 1] = [ProgramBinary {

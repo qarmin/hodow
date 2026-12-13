@@ -72,7 +72,7 @@ impl TestCase for FilteringCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if features.sampler_ycbcr_conversion == vk::FALSE {
@@ -171,7 +171,7 @@ fn create_sampler<'a>(
 ) -> Result<Unique<'a, vk::Sampler>, TestError> {
     let sampler_info = vk::SamplerCreateInfo {
         s_type: vk::StructureType::SAMPLER_CREATE_INFO,
-        next: (conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+        next: std::ptr::from_ref::<vk::SamplerYcbcrConversionInfo>(conversion_info).cast(),
         flags: vk::SamplerCreateFlags::empty(),
         mag_filter: vk::Filter::LINEAR,
         min_filter: vk::Filter::LINEAR,

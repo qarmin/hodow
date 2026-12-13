@@ -98,7 +98,7 @@ fn image_sampler_spec(spec_text: &str) -> ComputeShaderSpec {
         .collect();
     let invert = |data: &mut Vec<[f32; 4]>| {
         data.iter_mut()
-            .for_each(|vec4| vec4.iter_mut().for_each(|value| *value = 1.0 - *value))
+            .for_each(|vec4| vec4.iter_mut().for_each(|value| *value = 1.0 - *value));
     };
     for _ in 0..flips {
         invert(&mut input_data);

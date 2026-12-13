@@ -60,19 +60,19 @@ impl SubCase {
     /// `TermInvParams::getDivisor`
     fn divisor(self) -> u32 {
         match self {
-            SubCase::BitCount | SubCase::OobRead | SubCase::QuadAny => 2,
-            SubCase::TerminateHelpers => 0,
+            Self::BitCount | Self::OobRead | Self::QuadAny => 2,
+            Self::TerminateHelpers => 0,
         }
     }
 
     /// `TermInvParams::usesHelperInvBuiltIn`
     fn uses_helper_inv_built_in(self) -> bool {
-        matches!(self, SubCase::QuadAny | SubCase::TerminateHelpers)
+        matches!(self, Self::QuadAny | Self::TerminateHelpers)
     }
 
     /// `TermInvCase::needsMaximalReconvergence`
     fn needs_maximal_reconvergence(self) -> bool {
-        matches!(self, SubCase::BitCount | SubCase::TerminateHelpers)
+        matches!(self, Self::BitCount | Self::TerminateHelpers)
     }
 }
 
@@ -109,7 +109,7 @@ impl TestCase for TermInvCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties);
         };
 
         if !subgroup_properties
@@ -293,7 +293,7 @@ fn term_inv_iterate<'a>(context: &'a Context<'a>, sub_case: SubCase) -> TestOutc
                 bytes.as_ptr(),
                 values_buffer.get_allocation().get_host_ptr(),
                 bytes.len(),
-            )
+            );
         };
         flush_alloc(device, values_buffer.get_allocation())?;
     }

@@ -222,7 +222,7 @@ impl TestParams {
     }
 
     fn get_query_sizes_and_offsets(&self) -> QuerySizesAndOffsets {
-        let extra_query_items: vk::DeviceSize = if self.availability_bit { 1 } else { 0 };
+        let extra_query_items: vk::DeviceSize = u64::from(self.availability_bit);
         let view_multiplier = vk::DeviceSize::from(self.get_view_count());
 
         let query_item_size = if self.use_64_bits { K64_SZ } else { K32_SZ };
@@ -430,7 +430,7 @@ fn read_from_ptr_and_advance(bytes: &[u8], pos: &mut usize, item_size: vk::Devic
     let result = if item_size == K64_SZ {
         u64::from_ne_bytes(item.try_into().expect("eight bytes"))
     } else {
-        debug_assert!(item_size == K32_SZ);
+        debug_assert_eq!(item_size, K32_SZ);
         u64::from(u32::from_ne_bytes(item.try_into().expect("four bytes")))
     };
     *pos += size;
@@ -786,7 +786,7 @@ impl TestInstance for MeshQueryInstance<'_> {
                             indirect_commands.as_ptr().cast::<u8>(),
                             buffer.get_allocation().get_host_ptr(),
                             indirect_buffer_size,
-                        )
+                        );
                     };
                     flush_alloc(device, buffer.get_allocation())?;
                     let indirect_handle = buffer.get();
@@ -832,7 +832,7 @@ impl TestInstance for MeshQueryInstance<'_> {
                                 params.draw_blocks.as_ptr().cast::<u8>(),
                                 count_buffer.get_allocation().get_host_ptr(),
                                 indirect_count_buffer_size,
-                            )
+                            );
                         };
                         flush_alloc(device, count_buffer.get_allocation())?;
                         let count_handle = count_buffer.get();
@@ -1009,7 +1009,7 @@ impl TestInstance for MeshQueryInstance<'_> {
                         0,
                         query_sizes_and_offsets.primitives_query_size,
                         query_result_flags,
-                    )
+                    );
                 };
             }
 
@@ -1024,7 +1024,7 @@ impl TestInstance for MeshQueryInstance<'_> {
                         query_sizes_and_offsets.stats_query_offset,
                         query_sizes_and_offsets.stats_query_size,
                         query_result_flags,
-                    )
+                    );
                 };
             }
         }
@@ -1043,7 +1043,7 @@ impl TestInstance for MeshQueryInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     verif_buffer.get(),
                     &[copy_region],
-                )
+                );
             };
         }
 

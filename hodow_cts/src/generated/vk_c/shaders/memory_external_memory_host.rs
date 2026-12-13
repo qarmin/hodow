@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::external_memory_host_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_external_memory_host.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_external_memory_host.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_external_memory_host.glsl")
+} else {
+    ""
+};
 
 static SPV_EXTERNAL_MEMORY_HOST_PROGRAMS_POSITION_ONLY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_EXTERNAL_MEMORY_HOST_PROGRAMS_ONLY_COLOR_OUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 196, 89);

@@ -4,6 +4,7 @@
 `NullAddressCase::initPrograms` (vktSparseResourcesBufferTests.cpp) builds one compute shader from (descriptor type, access type, use of the local
 invocation index, write). The descriptor heap access type is not ported, so only the device address and descriptor set ones are generated.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -77,9 +78,7 @@ def shader(desc_type: str, device_address: bool, local_index: bool, write: bool)
         "#extension GL_EXT_buffer_reference_uvec2 : require\n"
         "#extension GL_EXT_scalar_block_layout : require\n"
         f"layout (local_size_x={wg_size}, local_size_y=1, local_size_z=1) in;\n"
-        "\n"
-        + decls
-        + "void main()\n"
+        "\n" + decls + "void main()\n"
         "{\n"
         f"    const uint idx = {array_index};\n"
         f"    {dst_store};\n"

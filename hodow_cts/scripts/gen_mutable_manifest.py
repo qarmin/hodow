@@ -45,7 +45,13 @@ def template_name(program: str) -> str:
 
 def main() -> None:
     TEMPLATE_DIR.mkdir(parents=True, exist_ok=True)
-    names = [f"it{i}" for i in range(MAX_ITERATIONS)] + ["pass_vert", "pass_tese", "pass_tesc", "pass_rgen", "pass_miss"]
+    names = [f"it{i}" for i in range(MAX_ITERATIONS)] + [
+        "pass_vert",
+        "pass_tese",
+        "pass_tesc",
+        "pass_rgen",
+        "pass_miss",
+    ]
     for name in names:
         (TEMPLATE_DIR / f"{name}.glsl").write_text("${" + name + "}")
 
@@ -68,8 +74,12 @@ def main() -> None:
             derived = []
             for name, stage, src in sig:
                 tname = template_name(name)
-                spirv = ', spirv_version = "spirv1.4"' if "GL_EXT_ray_query" in src or "GL_EXT_ray_tracing" in src else ""
-                programs.append(f'{{ name = "{name}", template = "binding_model/mutable/{tname}.glsl", stage = "{stage}"{spirv} }}')
+                spirv = (
+                    ', spirv_version = "spirv1.4"' if "GL_EXT_ray_query" in src or "GL_EXT_ray_tracing" in src else ""
+                )
+                programs.append(
+                    f'{{ name = "{name}", template = "binding_model/mutable/{tname}.glsl", stage = "{stage}"{spirv} }}'
+                )
                 derived.append(f"{tname} = {py(src)}")
             entries.append(
                 f'\n[[case]]\nname = "mt_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\n'

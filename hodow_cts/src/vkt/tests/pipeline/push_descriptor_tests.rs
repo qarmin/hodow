@@ -21,7 +21,26 @@ use vulkanalia::vk::{
     KhrPushDescriptorExtensionDeviceCommands,
 };
 
-use crate::generated::shaders::pipeline_push_descriptor::*;
+use crate::generated::shaders::pipeline_push_descriptor::{
+    PD_BUFFER_COMPUTE_STORAGE_BINDING0, PD_BUFFER_COMPUTE_STORAGE_BINDING1, PD_BUFFER_COMPUTE_STORAGE_BINDING3,
+    PD_BUFFER_COMPUTE_UNIFORM_BINDING0, PD_BUFFER_COMPUTE_UNIFORM_BINDING1, PD_BUFFER_COMPUTE_UNIFORM_BINDING3,
+    PD_BUFFER_GRAPHICS_STORAGE_BINDING0, PD_BUFFER_GRAPHICS_STORAGE_BINDING1, PD_BUFFER_GRAPHICS_STORAGE_BINDING3,
+    PD_BUFFER_GRAPHICS_UNIFORM_BINDING0, PD_BUFFER_GRAPHICS_UNIFORM_BINDING1, PD_BUFFER_GRAPHICS_UNIFORM_BINDING3,
+    PD_IMAGE_COMPUTE_COMBINED_BINDING0, PD_IMAGE_COMPUTE_COMBINED_BINDING1, PD_IMAGE_COMPUTE_COMBINED_BINDING3,
+    PD_IMAGE_COMPUTE_SAMPLED_IMAGE_BINDING0, PD_IMAGE_COMPUTE_SAMPLED_IMAGE_BINDING1,
+    PD_IMAGE_COMPUTE_SAMPLED_IMAGE_BINDING3, PD_IMAGE_COMPUTE_SAMPLER_BINDING0, PD_IMAGE_COMPUTE_SAMPLER_BINDING1,
+    PD_IMAGE_COMPUTE_SAMPLER_BINDING3, PD_IMAGE_COMPUTE_STORAGE_BINDING0, PD_IMAGE_COMPUTE_STORAGE_BINDING1,
+    PD_IMAGE_COMPUTE_STORAGE_BINDING3, PD_IMAGE_GRAPHICS_COMBINED_BINDING0, PD_IMAGE_GRAPHICS_COMBINED_BINDING1,
+    PD_IMAGE_GRAPHICS_COMBINED_BINDING3, PD_IMAGE_GRAPHICS_SAMPLED_IMAGE_BINDING0,
+    PD_IMAGE_GRAPHICS_SAMPLED_IMAGE_BINDING1, PD_IMAGE_GRAPHICS_SAMPLED_IMAGE_BINDING3,
+    PD_IMAGE_GRAPHICS_SAMPLER_BINDING0, PD_IMAGE_GRAPHICS_SAMPLER_BINDING1, PD_IMAGE_GRAPHICS_SAMPLER_BINDING3,
+    PD_IMAGE_GRAPHICS_STORAGE_BINDING0, PD_IMAGE_GRAPHICS_STORAGE_BINDING1, PD_IMAGE_GRAPHICS_STORAGE_BINDING3,
+    PD_INCREMENTAL_UPDATES, PD_INPUT_ATTACHMENT_BINDING0, PD_INPUT_ATTACHMENT_BINDING1, PD_INPUT_ATTACHMENT_BINDING3,
+    PD_TEXEL_COMPUTE_STORAGE_BINDING0, PD_TEXEL_COMPUTE_STORAGE_BINDING1, PD_TEXEL_COMPUTE_STORAGE_BINDING3,
+    PD_TEXEL_COMPUTE_UNIFORM_BINDING0, PD_TEXEL_COMPUTE_UNIFORM_BINDING1, PD_TEXEL_COMPUTE_UNIFORM_BINDING3,
+    PD_TEXEL_GRAPHICS_STORAGE_BINDING0, PD_TEXEL_GRAPHICS_STORAGE_BINDING1, PD_TEXEL_GRAPHICS_STORAGE_BINDING3,
+    PD_TEXEL_GRAPHICS_UNIFORM_BINDING0, PD_TEXEL_GRAPHICS_UNIFORM_BINDING1, PD_TEXEL_GRAPHICS_UNIFORM_BINDING3,
+};
 use crate::rr::primitive_types::PrimitiveType;
 use crate::rr::render_state::RenderState;
 use crate::rr::renderer::Program;
@@ -687,7 +706,7 @@ impl TestInstance for PushDescriptorBufferComputeInstance<'_> {
                     buffer_ptr.add(i * item_size as usize),
                     actual.as_mut_ptr(),
                     actual.len(),
-                )
+                );
             };
             if actual != color_bytes(*test_color) {
                 return Err(TestError::Fail(format!("Output mismatch at output item {i}")));
@@ -1818,7 +1837,7 @@ impl TestInstance for PushDescriptorImageComputeInstance<'_> {
             }
             let mut actual = [0u8; 4 * FLOATS_PER_DISPATCH];
             unsafe {
-                std::ptr::copy_nonoverlapping(buffer_data_ptr.add(buffer_offset), actual.as_mut_ptr(), actual.len())
+                std::ptr::copy_nonoverlapping(buffer_data_ptr.add(buffer_offset), actual.as_mut_ptr(), actual.len());
             };
 
             if actual != expected {
@@ -2200,7 +2219,7 @@ impl TestInstance for PushDescriptorTexelBufferComputeInstance<'_> {
                     buffer_ptr.add(i * item_size as usize),
                     buffer_color.as_mut_ptr(),
                     buffer_color.len(),
-                )
+                );
             };
 
             if buffer_color != color_bytes(DEFAULT_TEST_COLORS[i]) {

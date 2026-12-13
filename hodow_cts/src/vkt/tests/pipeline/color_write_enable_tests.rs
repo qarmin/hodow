@@ -234,7 +234,7 @@ fn create_readback_buffer<'a>(
     )
 }
 
-/// The depth aspect of a combined depth/stencil image left in DEPTH_STENCIL_ATTACHMENT_OPTIMAL, copied to `buffer`.
+/// The depth aspect of a combined depth/stencil image left in `DEPTH_STENCIL_ATTACHMENT_OPTIMAL`, copied to `buffer`.
 fn copy_depth_to_buffer(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -766,7 +766,7 @@ impl TestInstance for ColorWriteEnableInstance<'_> {
             ];
             let push_bytes: Vec<u8> = push_constants.iter().flat_map(|f| f.to_ne_bytes()).collect();
             unsafe {
-                device.cmd_push_constants(cmd_buffer, *pipeline_layout, push_constant_stage_flags, 0, &push_bytes)
+                device.cmd_push_constants(cmd_buffer, *pipeline_layout, push_constant_stage_flags, 0, &push_bytes);
             };
 
             // Maybe set dynamic state here.
@@ -1237,7 +1237,7 @@ impl ColorWriteEnable2Instance<'_> {
             unsafe { device.create_render_pass(&render_pass_info, None) }.vk_check("vkCreateRenderPass")?,
         );
 
-        let view_handles: Vec<vk::ImageView> = views.iter().map(|v| v.get()).collect();
+        let view_handles: Vec<vk::ImageView> = views.iter().map(hodow_cts_base::vk::Unique::get).collect();
         let framebuffer = make_framebuffer(
             device,
             *render_pass,
@@ -1479,12 +1479,12 @@ impl ColorWriteEnable2Instance<'_> {
         blend_comp: f32,
     ) -> TestStatus {
         let source = 0.5f32.powf((attachment_count - attachment_index) as f32);
-        let expected: [f32; 4] = if color_write_enables[attachment_index as usize] != vk::FALSE {
+        let expected: [f32; 4] = if color_write_enables[attachment_index as usize] == vk::FALSE {
+            background
+        } else {
             let mut color = [source * blend_comp; 4];
             color[(attachment_index % 4) as usize] = background[(attachment_index % 4) as usize];
             color
-        } else {
-            background
         };
 
         for y in 0..self.params.height {

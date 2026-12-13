@@ -52,15 +52,15 @@ enum VecType {
 impl VecType {
     fn glsl_type(self) -> &'static str {
         match self {
-            VecType::Vec2 => "vec2",
-            VecType::Vec3 => "vec3",
-            VecType::Vec4 => "vec4",
-            VecType::Ivec2 => "ivec2",
-            VecType::Ivec3 => "ivec3",
-            VecType::Ivec4 => "ivec4",
-            VecType::Uvec2 => "uvec2",
-            VecType::Uvec3 => "uvec3",
-            VecType::Uvec4 => "uvec4",
+            Self::Vec2 => "vec2",
+            Self::Vec3 => "vec3",
+            Self::Vec4 => "vec4",
+            Self::Ivec2 => "ivec2",
+            Self::Ivec3 => "ivec3",
+            Self::Ivec4 => "ivec4",
+            Self::Uvec2 => "uvec2",
+            Self::Uvec3 => "uvec3",
+            Self::Uvec4 => "uvec4",
         }
     }
 }
@@ -77,10 +77,10 @@ enum DecorationType {
 impl DecorationType {
     fn name_part(self) -> &'static str {
         match self {
-            DecorationType::None => "none",
-            DecorationType::Flat => "flat",
-            DecorationType::NoPerspective => "noperspective",
-            DecorationType::Component0 => "component0",
+            Self::None => "none",
+            Self::Flat => "flat",
+            Self::NoPerspective => "noperspective",
+            Self::Component0 => "component0",
         }
     }
 }
@@ -102,38 +102,38 @@ enum PipelineType {
 impl PipelineType {
     fn name(self) -> &'static str {
         match self {
-            PipelineType::VertOutFragIn => "vert_out_frag_in",
-            PipelineType::VertOutTescInTeseFrag => "vert_out_tesc_in_tese_frag",
-            PipelineType::VertTescTeseOutFragIn => "vert_tesc_tese_out_frag_in",
-            PipelineType::VertTescOutTeseInFrag => "vert_tesc_out_tese_in_frag",
-            PipelineType::VertOutGeomInFrag => "vert_out_geom_in_frag",
-            PipelineType::VertGeomOutFragIn => "vert_geom_out_frag_in",
-            PipelineType::VertOutTescInTeseGeomFrag => "vert_out_tesc_in_tese_geom_frag",
-            PipelineType::VertTescTeseOutGeomInFrag => "vert_tesc_tese_out_geom_in_frag",
-            PipelineType::VertTescTeseGeomOutFragIn => "vert_tesc_tese_geom_out_frag_in",
+            Self::VertOutFragIn => "vert_out_frag_in",
+            Self::VertOutTescInTeseFrag => "vert_out_tesc_in_tese_frag",
+            Self::VertTescTeseOutFragIn => "vert_tesc_tese_out_frag_in",
+            Self::VertTescOutTeseInFrag => "vert_tesc_out_tese_in_frag",
+            Self::VertOutGeomInFrag => "vert_out_geom_in_frag",
+            Self::VertGeomOutFragIn => "vert_geom_out_frag_in",
+            Self::VertOutTescInTeseGeomFrag => "vert_out_tesc_in_tese_geom_frag",
+            Self::VertTescTeseOutGeomInFrag => "vert_tesc_tese_out_geom_in_frag",
+            Self::VertTescTeseGeomOutFragIn => "vert_tesc_tese_geom_out_frag_in",
         }
     }
 
     fn uses_tessellation(self) -> bool {
         matches!(
             self,
-            PipelineType::VertOutTescInTeseFrag
-                | PipelineType::VertTescTeseOutFragIn
-                | PipelineType::VertTescOutTeseInFrag
-                | PipelineType::VertOutTescInTeseGeomFrag
-                | PipelineType::VertTescTeseOutGeomInFrag
-                | PipelineType::VertTescTeseGeomOutFragIn
+            Self::VertOutTescInTeseFrag
+                | Self::VertTescTeseOutFragIn
+                | Self::VertTescOutTeseInFrag
+                | Self::VertOutTescInTeseGeomFrag
+                | Self::VertTescTeseOutGeomInFrag
+                | Self::VertTescTeseGeomOutFragIn
         )
     }
 
     fn uses_geometry(self) -> bool {
         matches!(
             self,
-            PipelineType::VertOutGeomInFrag
-                | PipelineType::VertGeomOutFragIn
-                | PipelineType::VertOutTescInTeseGeomFrag
-                | PipelineType::VertTescTeseOutGeomInFrag
-                | PipelineType::VertTescTeseGeomOutFragIn
+            Self::VertOutGeomInFrag
+                | Self::VertGeomOutFragIn
+                | Self::VertOutTescInTeseGeomFrag
+                | Self::VertTescTeseOutGeomInFrag
+                | Self::VertTescTeseGeomOutFragIn
         )
     }
 }
@@ -164,12 +164,12 @@ enum DefinitionType {
 impl DefinitionType {
     fn name(self) -> &'static str {
         match self {
-            DefinitionType::LooseVariable => "loose_variable",
-            DefinitionType::MemberOfBlock => "member_of_block",
-            DefinitionType::MemberOfStructure => "member_of_structure",
-            DefinitionType::MemberOfArrayOfStructures => "member_of_array_of_structures",
-            DefinitionType::MemberOfStructureInBlock => "member_of_structure_in_block",
-            DefinitionType::MemberOfArrayOfStructuresInBlock => "member_of_array_of_structures_in_block",
+            Self::LooseVariable => "loose_variable",
+            Self::MemberOfBlock => "member_of_block",
+            Self::MemberOfStructure => "member_of_structure",
+            Self::MemberOfArrayOfStructures => "member_of_array_of_structures",
+            Self::MemberOfStructureInBlock => "member_of_structure_in_block",
+            Self::MemberOfArrayOfStructuresInBlock => "member_of_array_of_structures_in_block",
         }
     }
 }
@@ -188,7 +188,7 @@ enum Kind {
     /// `TestType::VECTOR_LENGTH`
     VectorLength { out_vec: VecType, in_vec: VecType },
     /// `TestType::DECORATION_MISMATCH`
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     DecorationMismatch {
         out_decoration: DecorationType,
         in_decoration: DecorationType,
@@ -201,7 +201,7 @@ struct InterfaceMatchingCase {
     name: String,
     kind: Kind,
     pipeline_type: PipelineType,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     definition_type: DefinitionType,
 }
 
@@ -211,7 +211,7 @@ impl TestCase for InterfaceMatchingCase {
     }
 
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
-        if let Kind::SkipOutputVariable = self.kind {
+        if matches!(self.kind, Kind::SkipOutputVariable) {
             return Ok(());
         }
 

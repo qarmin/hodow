@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_graphics_subgroupquadbroadcast_vec.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_quad_graphics_subgroupquadbroadcast_vec.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_graphics_subgroupquadbroadcast_vec.glsl")
 } else {
@@ -90,7 +91,8 @@ static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_GEOMETRY_POINTS: &[u32] =
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 17206, 1246);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 18452, 1258);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 19710, 1144);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 20854, 1144);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 20854, 1144);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 21998, 852);
 static PROGRAMS_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC3: [ProgramBinary; 10] = [
     ProgramBinary {
@@ -159,7 +161,8 @@ static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_GEOMETRY_POINTS: &[u32] =
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 28611, 1242);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 29853, 1258);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 31111, 1140);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 32251, 1140);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 32251, 1140);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 33391, 852);
 static PROGRAMS_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_VEC4: [ProgramBinary; 10] = [
     ProgramBinary {

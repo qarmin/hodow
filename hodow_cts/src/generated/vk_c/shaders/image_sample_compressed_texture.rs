@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::sample_compressed_texture_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_sample_compressed_texture.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_sample_compressed_texture.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_sample_compressed_texture.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_TEXTURE_BC1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 279);
 static SPV_SAMPLE_TEXTURE_BC1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 279, 225);
@@ -110,4 +114,9 @@ pub static SAMPLE_TEXTURE_BC3_TWO_SAMPLERS: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SAMPLE_TEXTURE_BC3_TWO_SAMPLERS),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&SAMPLE_TEXTURE_BC1, &SAMPLE_TEXTURE_BC1_TWO_SAMPLERS, &SAMPLE_TEXTURE_BC3, &SAMPLE_TEXTURE_BC3_TWO_SAMPLERS];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &SAMPLE_TEXTURE_BC1,
+    &SAMPLE_TEXTURE_BC1_TWO_SAMPLERS,
+    &SAMPLE_TEXTURE_BC3,
+    &SAMPLE_TEXTURE_BC3_TWO_SAMPLERS,
+];

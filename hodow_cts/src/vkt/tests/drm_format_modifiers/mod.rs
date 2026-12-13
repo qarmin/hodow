@@ -108,7 +108,7 @@ fn check_modifiers_list2_supported(context: &Context<'_>, format: vk::Format) ->
 }
 
 /// `getDrmFormatModifiers`, over either structure
-#[allow(unused_assignments)]
+#[expect(unused_assignments)]
 fn get_drm_format_modifiers(context: &Context<'_>, format: vk::Format, list2: bool) -> Vec<ModifierProps> {
     let instance = context.get_instance();
     let physical_device = context.get_physical_device();
@@ -653,11 +653,11 @@ fn get_export_import_compatible_modifiers(
 }
 
 /// `createImageNoModifiers`
-fn create_image_no_modifiers<'a>(
-    device: &'a Device,
+fn create_image_no_modifiers(
+    device: &Device,
     usage: vk::ImageUsageFlags,
     format: vk::Format,
-) -> Result<Unique<'a, vk::Image>, TestError> {
+) -> Result<Unique<'_, vk::Image>, TestError> {
     let mut create_info = make_create_info(format, usage, std::ptr::null());
     create_info.tiling = vk::ImageTiling::OPTIMAL;
     create_info.initial_layout = vk::ImageLayout::PREINITIALIZED;
@@ -666,10 +666,10 @@ fn create_image_no_modifiers<'a>(
 }
 
 /// The plain `vkAllocateMemory` of the test: the lowest memory type the image allows, bound at offset 0
-fn allocate_and_bind_image_memory<'a>(
-    device: &'a Device,
+fn allocate_and_bind_image_memory(
+    device: &Device,
     image: vk::Image,
-) -> Result<Unique<'a, vk::DeviceMemory>, TestError> {
+) -> Result<Unique<'_, vk::DeviceMemory>, TestError> {
     let requirements = unsafe { device.get_image_memory_requirements(image) };
     let info = vk::MemoryAllocateInfo::builder()
         .allocation_size(requirements.size)

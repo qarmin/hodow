@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::compute_subgroup_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_compute_subgroups.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_compute_subgroups.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_compute_subgroups.glsl")
+} else {
+    ""
+};
 
 static SPV_SUBGROUPS_W16_S16_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 2748);
 static PROGRAMS_SUBGROUPS_W16_S16: [ProgramBinary; 1] = [ProgramBinary {

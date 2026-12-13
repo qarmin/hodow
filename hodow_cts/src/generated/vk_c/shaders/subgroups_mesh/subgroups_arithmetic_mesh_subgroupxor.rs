@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_arithmetic_mesh_subgroupxor.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_arithmetic_mesh_subgroupxor.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_arithmetic_mesh_subgroupxor.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 1053);
 static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -279,11 +283,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 12866, 1701),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 12866, 1701),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT8_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_int8_t_mesh_requiredsubgroupsize",
@@ -343,11 +348,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 16196, 1606),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 16196, 1606),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_uint8_t_mesh_requiredsubgroupsize",
@@ -599,11 +605,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 28828, 1705),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 28828, 1705),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT8_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint8_t_mesh_requiredsubgroupsize",
@@ -663,11 +670,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 32166, 1607),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 32166, 1607),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_INT16_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_int16_t_mesh_requiredsubgroupsize",
@@ -727,11 +735,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 35308, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 35308, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC2_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i16vec2_mesh_requiredsubgroupsize",
@@ -791,11 +800,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 38482, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 38482, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC3_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i16vec3_mesh_requiredsubgroupsize",
@@ -855,11 +865,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 41656, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 41656, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I16VEC4_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i16vec4_mesh_requiredsubgroupsize",
@@ -919,11 +930,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 44830, 1706),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 44830, 1706),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT16_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_int16_t_mesh_requiredsubgroupsize",
@@ -983,11 +995,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 48170, 1611),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 48170, 1611),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_uint16_t_mesh_requiredsubgroupsize",
@@ -1047,11 +1060,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 51320, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 51320, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC2_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u16vec2_mesh_requiredsubgroupsize",
@@ -1111,11 +1125,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 54494, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 54494, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC3_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u16vec3_mesh_requiredsubgroupsize",
@@ -1175,11 +1190,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 57668, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 57668, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U16VEC4_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u16vec4_mesh_requiredsubgroupsize",
@@ -1239,17 +1255,21 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 60842, 1710),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 60842, 1710),
+    }];
 
-pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint16_t_mesh_requiredsubgroupsize",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint16_t_mesh_requiredsubgroupsize",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_MESH_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 41640, 1076);
 static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK: [ProgramBinary; 2] = [
@@ -1284,11 +1304,14 @@ static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint16_t_task_requiredsubgroupsize",
-    spec: "feature=arithmetic;type=u16;comps=8;rss=1;check=0x3;req=;stage=task;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_REQUIREDSUBGROUPSIZE: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint16_t_task_requiredsubgroupsize",
+        spec: "feature=arithmetic;type=u16;comps=8;rss=1;check=0x3;req=;stage=task;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT16_T_TASK_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 42716, 1009);
 static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1559,11 +1582,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 76262, 1626),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 76262, 1626),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_int_mesh_requiredsubgroupsize",
@@ -1879,11 +1903,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 91522, 1630),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 91522, 1630),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint_mesh_requiredsubgroupsize",
@@ -1943,11 +1968,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 94710, 1607),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 94710, 1607),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_INT64_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_int64_t_mesh_requiredsubgroupsize",
@@ -2007,11 +2033,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 97852, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 97852, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC2_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i64vec2_mesh_requiredsubgroupsize",
@@ -2071,11 +2098,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 101026, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 101026, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC3_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i64vec3_mesh_requiredsubgroupsize",
@@ -2135,11 +2163,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 104200, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 104200, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_I64VEC4_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_i64vec4_mesh_requiredsubgroupsize",
@@ -2199,11 +2228,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 107374, 1706),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 107374, 1706),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_INT64_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_int64_t_mesh_requiredsubgroupsize",
@@ -2263,11 +2293,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 110714, 1611),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 110714, 1611),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_uint64_t_mesh_requiredsubgroupsize",
@@ -2327,11 +2358,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 113864, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 113864, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC2_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u64vec2_mesh_requiredsubgroupsize",
@@ -2391,11 +2423,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 117038, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 117038, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC3_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u64vec3_mesh_requiredsubgroupsize",
@@ -2455,11 +2488,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 120212, 1623),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 120212, 1623),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_U64VEC4_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_u64vec4_mesh_requiredsubgroupsize",
@@ -2519,17 +2553,21 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 123386, 1710),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 123386, 1710),
+    }];
 
-pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint64_t_mesh_requiredsubgroupsize",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint64_t_mesh_requiredsubgroupsize",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_MESH_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 83309, 1075);
 static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK: [ProgramBinary; 2] = [
@@ -2564,11 +2602,14 @@ static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint64_t_task_requiredsubgroupsize",
-    spec: "feature=arithmetic;type=u64;comps=8;rss=1;check=0x3;req=;stage=task;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_REQUIREDSUBGROUPSIZE: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/arithmetic/mesh/subgroupxor_vec8_uint64_t_task_requiredsubgroupsize",
+        spec: "feature=arithmetic;type=u64;comps=8;rss=1;check=0x3;req=;stage=task;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_UINT64_T_TASK_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_BOOL_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 84384, 1028);
 static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_BOOL_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2839,11 +2880,12 @@ pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH),
 };
 
-static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 139538, 2042),
-}];
+static PROGRAMS_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 139538, 2042),
+    }];
 
 pub static SG_ARITHMETIC_MESH_SUBGROUPXOR_VEC8_BOOL_MESH_REQUIREDSUBGROUPSIZE: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/arithmetic/mesh/subgroupxor_vec8_bool_mesh_requiredsubgroupsize",

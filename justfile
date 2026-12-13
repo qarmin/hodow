@@ -1,3 +1,5 @@
+
+BIN_NAME := "hodow"
 NIGHTLY := "nightly-2026-11-21"
 
 # Developer-only tools for hodow_cts, built once under tmp/ (git-ignored). Neither is
@@ -7,7 +9,7 @@ DEQP_VK := "tmp/VK-GL-CTS/build-vk-headless/external/vulkancts/modules/vulkan/de
 DEQP_GLES2 := "tmp/glcts-build/modules/gles2/deqp-gles2"
 DEQP_GLES3 := "tmp/glcts-build/modules/gles3/deqp-gles3"
 DEQP_GLES31 := "tmp/glcts-build/modules/gles31/deqp-gles31"
-GLSLANG := "tmp/VK-GL-CTS/tmpbuild-glslang/StandAlone/glslang"
+GLSLANG := "tmp/glslang-16.6/bin/glslang"
 CTS_DIR := "tmp/VK-GL-CTS"
 GLCTS := "tmp/glcts-build/external/openglcts/modules/glcts"
 
@@ -30,6 +32,9 @@ ARM_ZIG_TARGET := "armv7-unknown-linux-gnueabihf.2.28"
 # The same for the 64-bit `arm64*` recipes.
 ARM64_TARGET := "aarch64-unknown-linux-gnu"
 ARM64_ZIG_TARGET := "aarch64-unknown-linux-gnu.2.28"
+
+default:
+    @just --list
 
 # Groups come in two families, and `--unsorted` keeps them in this file's order so the first one stays on top:
 #   run-*  what this tool is *for*: each recipe answers a question about a machine and needs no argument you have to think about
@@ -169,3 +174,34 @@ import 'just/dev-cpu.just'
 import 'just/dev-cts.just'
 import 'just/dev-gpu.just'
 import 'just/dev-variants.just'
+
+
+# clippy autofix without formatting, for the edit loop
+[group('fix')]
+fix-noformat:
+    scripts/timed.sh fix-noformat cargo clippy --fix --allow-dirty --allow-staged --all-features --all-targets
+
+# checks only: formatting and clippy as errors
+[group('fix')]
+lint:
+    scripts/timed.sh lint cargo +{{NIGHTLY}} fmt --all --check
+    scripts/timed.sh lint cargo clippy --workspace --all-features --all-targets -- -D warnings
+    just lint-python
+
+# non-Rust dependency sync (npm/python/...), mostly empty for a pure-Rust project
+[group('setup')]
+sync:
+    # cd frontend && npm ci && npm run build
+    uv sync --locked
+
+[group('fix')]
+fix-python:
+    uv run ruff format
+    uv run ruff check --fix
+    uv run pyrefly check
+
+[group('fix')]
+lint-python:
+    uv run ruff format --check
+    uv run ruff check
+    uv run pyrefly check

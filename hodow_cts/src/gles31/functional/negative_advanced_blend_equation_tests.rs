@@ -120,7 +120,7 @@ fn attachment_advanced_equation(ctx: &mut NegativeTestContext<'_>) -> Result<(),
     // SAFETY: the texture and framebuffer are this function's own and are deleted at the
     // end; the two-element attachment list matches the count passed with it.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -133,7 +133,7 @@ fn attachment_advanced_equation(ctx: &mut NegativeTestContext<'_>) -> Result<(),
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         ctx.gl().framebuffer_texture_2d(
             glw::GL_FRAMEBUFFER,
@@ -191,8 +191,8 @@ fn attachment_advanced_equation(ctx: &mut NegativeTestContext<'_>) -> Result<(),
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().delete_framebuffers(1, &fbo);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
+        ctx.gl().delete_textures(1, &raw const texture);
     }
     Ok(())
 }

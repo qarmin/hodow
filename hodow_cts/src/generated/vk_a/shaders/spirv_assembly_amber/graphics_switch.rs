@@ -7,9 +7,14 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("graphics_switch.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("graphics_switch.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("graphics_switch.glsl")
+} else {
+    ""
+};
 
-static SPV_AMBER_GRAPHICS_SWITCH_BLOCK_ORDER_SWITCH_CASE_TO_MERGE_BLOCK_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 201);
+static SPV_AMBER_GRAPHICS_SWITCH_BLOCK_ORDER_SWITCH_CASE_TO_MERGE_BLOCK_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 201);
 static PROGRAMS_AMBER_GRAPHICS_SWITCH_BLOCK_ORDER_SWITCH_CASE_TO_MERGE_BLOCK: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_AMBER_GRAPHICS_SWITCH_BLOCK_ORDER_SWITCH_CASE_TO_MERGE_BLOCK_COMPUTE,

@@ -90,7 +90,7 @@ fn query_dynamic_state_features(context: &Context<'_>) -> DynamicStateFeatures {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     DynamicStateFeatures {
@@ -367,11 +367,11 @@ fn make_graphics_pipeline<'a>(
     create_draw_pipeline(device, layout, render_pass, stages, state)
 }
 
-fn make_compute_pipeline<'a>(
-    device: &'a Device,
+fn make_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -548,8 +548,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
     if extension_enabled(&extensions, "VK_EXT_conservative_rasterization")
         && features.eds3.extended_dynamic_state3_conservative_rasterization_mode != vk::FALSE
     {
-        rasterization.next =
-            (&conservative_state as *const vk::PipelineRasterizationConservativeStateCreateInfoEXT).cast();
+        rasterization.next = (&raw const conservative_state).cast();
     }
 
     let local_size_x = 16u32;
@@ -593,7 +592,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
     state.rasterization = rasterization;
     state.rendering_format = if render_pass_cases { None } else { Some(COLOR_FORMAT) };
     if create_dynamic_pipeline {
-        state.viewport_count = if extended_dynamic_state { 0 } else { 1 };
+        state.viewport_count = u32::from(!extended_dynamic_state);
         state.dynamic_states = dynamic_states;
     } else {
         state.viewports = vec![static_viewport];
@@ -640,7 +639,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
         TestType::ComputeShaderObjectMinPipeline | TestType::ShaderObjectComputePipeline
     );
     let bind_pipeline = |pipeline: &Unique<'_, vk::Pipeline>| unsafe {
-        device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline.get())
+        device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline.get());
     };
     let draw = || unsafe { device.cmd_draw(cmd, 4, 1, 0, 0) };
     let set_states = || {
@@ -653,7 +652,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
             !extended_dynamic_state,
             RENDER_SIZE,
             RENDER_SIZE,
-        )
+        );
     };
     let bind_shaders = |vert: &ShaderObject<'_>, frag: &ShaderObject<'_>| {
         bind_graphics_shaders(
@@ -776,7 +775,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
                     0,
                     &[descriptor_set.get()],
                     &[] as &[u32],
-                )
+                );
             };
 
             bind_compute_shader(device, cmd, comp_shader.get());
@@ -796,7 +795,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
                     0,
                     &[descriptor_set.get()],
                     &[] as &[u32],
-                )
+                );
             };
 
             begin();
@@ -832,7 +831,7 @@ fn run_interaction(context: &Context<'_>, test_type: TestType) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     }
 
@@ -1122,7 +1121,7 @@ fn run_stage_binding(context: &Context<'_>, params: &StageTestParams) -> TestOut
             &[] as &[vk::MemoryBarrier],
             &[output_barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     end_command_buffer(device, cmd)?;

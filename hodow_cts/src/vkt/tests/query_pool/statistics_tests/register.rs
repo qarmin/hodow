@@ -153,7 +153,7 @@ impl ResetGroup {
 
     /// The groups a case with this copy type is added to: a reset after the copy only makes sense for a copy command, and
     /// `vertex_only` only exists for the statistics that have a vertex stage to run on its own.
-    fn groups(copy_type: CopyType, with_vertex_only: bool) -> Vec<ResetGroup> {
+    fn groups(copy_type: CopyType, with_vertex_only: bool) -> Vec<Self> {
         let mut groups = vec![Self::Normal];
         if with_vertex_only {
             groups.push(Self::VertexOnly);
@@ -168,7 +168,7 @@ impl ResetGroup {
 }
 
 enum Node {
-    Group(String, Vec<Node>),
+    Group(String, Vec<Self>),
     Case(Case),
 }
 
@@ -182,15 +182,14 @@ impl Tree {
         match path.split_first() {
             None => nodes.push(Node::Case(case)),
             Some((head, rest)) => {
-                let index = match nodes
+                let index = if let Some(index) = nodes
                     .iter()
                     .position(|n| matches!(n, Node::Group(name, _) if name == head))
                 {
-                    Some(index) => index,
-                    None => {
-                        nodes.push(Node::Group((*head).to_string(), Vec::new()));
-                        nodes.len() - 1
-                    }
+                    index
+                } else {
+                    nodes.push(Node::Group((*head).to_string(), Vec::new()));
+                    nodes.len() - 1
                 };
                 if let Node::Group(_, children) = &mut nodes[index] {
                     Self::insert(children, rest, case);
@@ -202,15 +201,14 @@ impl Tree {
     /// Makes sure a group exists, so an order upstream gives its groups can be fixed before any case is added.
     fn ensure(nodes: &mut Vec<Node>, path: &[&str]) {
         if let Some((head, rest)) = path.split_first() {
-            let index = match nodes
+            let index = if let Some(index) = nodes
                 .iter()
                 .position(|n| matches!(n, Node::Group(name, _) if name == head))
             {
-                Some(index) => index,
-                None => {
-                    nodes.push(Node::Group((*head).to_string(), Vec::new()));
-                    nodes.len() - 1
-                }
+                index
+            } else {
+                nodes.push(Node::Group((*head).to_string(), Vec::new()));
+                nodes.len() - 1
             };
             if let Node::Group(_, children) = &mut nodes[index] {
                 Self::ensure(children, rest);
@@ -370,7 +368,7 @@ fn add_topology_family(tree: &mut Tree, family: &TopologyFamily) {
                                     CommandBufferType::Primary,
                                     params(family.base_clear, true).device_address(true),
                                 ),
-                            )
+                            );
                         }
                         DeviceAddressCase::Secondary(address_topology, index)
                             if address_topology == topology && index == variant.index =>
@@ -385,7 +383,7 @@ fn add_topology_family(tree: &mut Tree, family: &TopologyFamily) {
                                     CommandBufferType::Secondary,
                                     params(family.base_clear, false).device_address(true),
                                 ),
-                            )
+                            );
                         }
                         _ => {}
                     }

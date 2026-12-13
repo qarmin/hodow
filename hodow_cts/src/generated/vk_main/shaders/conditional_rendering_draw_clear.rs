@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::conditional_rendering::draw_and_clear_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("conditional_rendering_draw_clear.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("conditional_rendering_draw_clear.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("conditional_rendering_draw_clear.glsl")
+} else {
+    ""
+};
 
 static SPV_DRAW_CLEAR_DRAW_POSITION_ONLY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_DRAW_CLEAR_DRAW_ONLY_COLOR_OUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 196, 511);
@@ -91,4 +95,8 @@ pub static DRAW_CLEAR_UPDATE_NO_DISCARD: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_DRAW_CLEAR_UPDATE_NO_DISCARD),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&DRAW_CLEAR_DRAW, &DRAW_CLEAR_UPDATE_DISCARD, &DRAW_CLEAR_UPDATE_NO_DISCARD];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &DRAW_CLEAR_DRAW,
+    &DRAW_CLEAR_UPDATE_DISCARD,
+    &DRAW_CLEAR_UPDATE_NO_DISCARD,
+];

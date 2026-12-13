@@ -127,7 +127,7 @@ const RGBA_MAPPING: vk::ComponentMapping = vk::ComponentMapping {
 };
 
 impl SamplerCase {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         name: impl Into<String>,
         view_type: SamplerViewType,
@@ -171,13 +171,13 @@ impl SamplerCase {
     /// `createVertices`
     fn create_vertices(&self) -> Vec<crate::vkt::tests::pipeline::image_util::Vertex4Tex4> {
         let mut vertices = create_test_quad_mosaic(self.view_type.view_type);
-        for vertex in vertices.iter_mut() {
-            for coord in vertex.tex_coord[..3].iter_mut() {
+        for vertex in &mut vertices {
+            for coord in &mut vertex.tex_coord[..3] {
                 *coord += 0.002;
             }
             if !self.view_type.normalized {
                 let image_size = self.image_size as f32;
-                for coord in vertex.tex_coord.iter_mut() {
+                for coord in &mut vertex.tex_coord {
                     *coord *= image_size;
                 }
             }
@@ -186,20 +186,20 @@ impl SamplerCase {
         if let SamplerKind::AddressModes(_) = self.kind {
             match self.view_type.view_type {
                 vk::ImageViewType::_1D | vk::ImageViewType::_1D_ARRAY => {
-                    for vertex in vertices.iter_mut() {
+                    for vertex in &mut vertices {
                         vertex.tex_coord[0] = (vertex.tex_coord[0] - 0.5) * 4.0;
                     }
                 }
                 vk::ImageViewType::_2D | vk::ImageViewType::_2D_ARRAY => {
-                    for vertex in vertices.iter_mut() {
-                        for coord in vertex.tex_coord[..2].iter_mut() {
+                    for vertex in &mut vertices {
+                        for coord in &mut vertex.tex_coord[..2] {
                             *coord = (*coord - 0.5) * 4.0;
                         }
                     }
                 }
                 vk::ImageViewType::_3D => {
-                    for vertex in vertices.iter_mut() {
-                        for coord in vertex.tex_coord[..3].iter_mut() {
+                    for vertex in &mut vertices {
+                        for coord in &mut vertex.tex_coord[..3] {
                             *coord = (*coord - 0.5) * 4.0;
                         }
                     }

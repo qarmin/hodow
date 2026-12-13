@@ -25,28 +25,20 @@ POSITIONS = (
 )
 
 VERT = (
-    "#version 460\n"
-    + POSITIONS
-    + "void main() {\n"
+    "#version 460\n" + POSITIONS + "void main() {\n"
     "    gl_Position  = vec4(positions[gl_VertexIndex % 4], 0.0, 1.0);\n"
     "    gl_PointSize = 1.0;\n"
     "}\n"
 )
 
 FRAG = (
-    "#version 460\n"
-    "layout (location=0) out vec4 outColor;\n"
-    "void main() {\n"
-    "    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n"
-    "}\n"
+    "#version 460\nlayout (location=0) out vec4 outColor;\nvoid main() {\n    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n}\n"
 )
 
 
 def tesc(patch_size):
     return (
-        "#version 460\n"
-        + POSITIONS
-        + f"layout (vertices={patch_size}) out;\n"
+        "#version 460\n" + POSITIONS + f"layout (vertices={patch_size}) out;\n"
         "void main() {\n"
         "    if (gl_InvocationID >= gl_PatchVerticesIn) {\n"
         "        gl_out[gl_InvocationID].gl_Position  = vec4(positions[3], 0.0, 1.0);\n"
@@ -115,9 +107,7 @@ def tese(prim, spacing_name, size, layer):
         "#extension GL_ARB_shader_viewport_layer_array : enable\n"
         f"layout({prim}, {spacing_name}, point_mode) in;\n"
         "void main()\n"
-        "{\n"
-        + position_calc(prim, size)
-        + "    gl_PointSize = 1.0;\n"
+        "{\n" + position_calc(prim, size) + "    gl_PointSize = 1.0;\n"
         f"    gl_Layer = {layer};\n"
         "}\n"
     )

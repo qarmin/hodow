@@ -535,7 +535,7 @@ impl IntegerFunctionInstance<'_> {
                         outputs[1][comp_ndx],
                     );
                     let ref0 = in0.wrapping_sub(in1);
-                    let ref1 = if in0 >= in1 { 0 } else { 1 };
+                    let ref1 = u32::from(in0 < in1);
                     if (out0 & mask0) != (ref0 & mask0) || out1 != ref1 {
                         return Err(format!("Expected [{comp_ndx}] = {ref0:#x}, {ref1:#x}"));
                     }
@@ -702,9 +702,9 @@ impl TestInstance for IntegerFunctionInstance<'_> {
 
         {
             let input_bytes: Vec<Vec<u8>> = input_data.iter().map(|values| to_bytes(values)).collect();
-            let input_refs: Vec<&[u8]> = input_bytes.iter().map(|bytes| bytes.as_slice()).collect();
+            let input_refs: Vec<&[u8]> = input_bytes.iter().map(std::vec::Vec::as_slice).collect();
             let mut output_bytes: Vec<Vec<u8>> = output_data.iter().map(|values| vec![0u8; values.len() * 4]).collect();
-            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(|bytes| bytes.as_mut_slice()).collect();
+            let mut output_refs: Vec<&mut [u8]> = output_bytes.iter_mut().map(std::vec::Vec::as_mut_slice).collect();
             execute(
                 self.context,
                 case.params.shader_type,

@@ -124,14 +124,21 @@ def buffer_bytes(type_, number, elements):
 
 
 class ConvertCase:
-    def __init__(self, instruction, from_, to, number, separate_output=False, output_number=0, suffix=None, use_storage_ext=True):
+    def __init__(
+        self, instruction, from_, to, number, separate_output=False, output_number=0, suffix=None, use_storage_ext=True
+    ):
         self.from_ = from_
         self.to = to
         self.elements = 1
         self.use_storage_ext = use_storage_ext
         suffix_text = "" if suffix is None else "_" + suffix
         self.name = f"{type_name(from_)}_to_{type_name(to)}{suffix_text}"
-        types = {"inStorageType": asm_type_name(from_), "outStorageType": asm_type_name(to), "inCast": "OpCopyObject", "outCast": "OpCopyObject"}
+        types = {
+            "inStorageType": asm_type_name(from_),
+            "outStorageType": asm_type_name(to),
+            "inCast": "OpCopyObject",
+            "outCast": "OpCopyObject",
+        }
 
         if not use_storage_ext:
             in_change = out_change = False
@@ -170,7 +177,9 @@ class ConvertCase:
 
         if uses_int16(from_, to):
             requires_int16 = True
-            if instruction in ("OpUConvert", "OpSConvert", "OpFConvert") and (uses_int32(from_, to) or uses_float32(from_, to)):
+            if instruction in ("OpUConvert", "OpSConvert", "OpFConvert") and (
+                uses_int32(from_, to) or uses_float32(from_, to)
+            ):
                 requires_int16 = False
             decl += "%i16        = OpTypeInt 16 1\n%u16        = OpTypeInt 16 0\n"
             if self.elements == 2:
@@ -277,7 +286,11 @@ class ConvertCase:
             if uses_float16(a, b):
                 tokens.append("Float16Int8Features.shaderFloat16")
             if uses_int8(a, b):
-                tokens += ["Float16Int8Features.shaderInt8", "VK_KHR_8bit_storage", "Storage8BitFeatures.storageBuffer8BitAccess"]
+                tokens += [
+                    "Float16Int8Features.shaderInt8",
+                    "VK_KHR_8bit_storage",
+                    "Storage8BitFeatures.storageBuffer8BitAccess",
+                ]
         return tokens
 
 
@@ -306,7 +319,7 @@ def parse_cases(source, instruction):
     start = source.index("void createConvertCases")
     end = source.index("\n}\n", start)
     body = source[start:end]
-    body = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
+    body = re.sub(r"/\*.*?\*/", "", body, flags=re.DOTALL)
     marker = body.index(f'instruction == "{instruction}"')
     following = re.search(r'else if \(instruction == "', body[marker + 1 :])
     block = body[marker : marker + 1 + following.start()] if following else body[marker:]
@@ -329,7 +342,9 @@ def parse_cases(source, instruction):
         output_number = evaluate_number(rest[1]) if len(rest) > 1 else 0
         suffix = json.loads(rest[2]) if len(rest) > 2 and rest[2] != "nullptr" else None
         use_storage = rest[3] == "true" if len(rest) > 3 else True
-        cases.append(ConvertCase(instruction, from_, to, evaluate_number(number), separate, output_number, suffix, use_storage))
+        cases.append(
+            ConvertCase(instruction, from_, to, evaluate_number(number), separate, output_number, suffix, use_storage)
+        )
     return cases
 
 

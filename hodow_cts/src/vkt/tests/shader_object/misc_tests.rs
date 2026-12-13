@@ -316,9 +316,9 @@ fn run_blend(context: &Context<'_>, params: &BlendParams) -> TestOutcome {
                 cmd,
                 0,
                 1,
-                &buffer,
+                &raw const buffer,
                 &0,
-                &vertex_buffer_size,
+                &raw const vertex_buffer_size,
                 std::ptr::null(),
             );
         } else {
@@ -337,7 +337,7 @@ fn run_blend(context: &Context<'_>, params: &BlendParams) -> TestOutcome {
             0,
             &[descriptor_set.get()],
             &[] as &[u32],
-        )
+        );
     };
 
     let null = vk::ShaderEXT::null();
@@ -905,7 +905,7 @@ fn run_tess_patch_non_match(context: &Context<'_>, reverse: bool) -> TestOutcome
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
     }
 

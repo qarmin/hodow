@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::inverted_depth_ranges_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_inverted_depth_ranges.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_inverted_depth_ranges.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_inverted_depth_ranges.glsl")
+} else {
+    ""
+};
 
 static SPV_INVERTED_DEPTH_RANGES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_INVERTED_DEPTH_RANGES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 128);

@@ -173,7 +173,7 @@ impl TestCase for DepthStencilResolveTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut props)
+                .get_physical_device_properties2(context.get_physical_device(), &mut props);
         };
 
         if c.depth_resolve_mode != vk::ResolveModeFlags::NONE
@@ -1070,10 +1070,9 @@ fn pixel_step(format: vk::Format, testing_depth: bool) -> u32 {
 }
 
 impl DepthStencilResolveInstance<'_> {
-    /// `createRenderPipeline`. Depth writes go through gl_FragDepth at sample rate, so
+    /// `createRenderPipeline`. Depth writes go through `gl_FragDepth` at sample rate, so
     /// each sample can be given a different value; stencil takes a dynamic reference
     /// because only one value can be written per pass.
-    #[allow(clippy::too_many_arguments)]
     fn create_render_pipeline(
         &self,
         render_pass: vk::RenderPass,
@@ -1181,7 +1180,7 @@ impl DepthStencilResolveInstance<'_> {
     }
 
     /// `submit`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit(
         &self,
         queue: vk::Queue,
@@ -1639,7 +1638,7 @@ impl TestInstance for PropertiesInstance<'_> {
         unsafe {
             self.context
                 .get_instance()
-                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2);
         };
 
         if !dsr_properties
@@ -1767,7 +1766,7 @@ impl ResolveNonPresentAspectInstance<'_> {
         Ok(Unique::new(device, handle))
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn create_pipeline(
         &self,
         pipeline_layout: vk::PipelineLayout,

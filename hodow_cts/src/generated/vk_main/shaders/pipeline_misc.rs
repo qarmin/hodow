@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_MISC_IMPLICIT_PRIMITIVE_ID_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 310);
 static SPV_MISC_IMPLICIT_PRIMITIVE_ID_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 310, 164);

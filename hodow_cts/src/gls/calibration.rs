@@ -60,7 +60,7 @@ fn destructive_median(data: &mut [f32]) -> f32 {
     data.sort_by(f32_cmp);
     let mid = data.len() / 2;
     if data.len().is_multiple_of(2) {
-        (data[mid] + data[mid - 1]) * 0.5
+        f32::midpoint(data[mid], data[mid - 1])
     } else {
         data[mid]
     }
@@ -251,7 +251,6 @@ pub struct CalibratorParameters {
 }
 
 impl CalibratorParameters {
-    #[allow(clippy::too_many_arguments)]
     pub fn new(
         num_initial_calls: i32,
         max_calibrate_iteration_frames: i32,
@@ -390,7 +389,7 @@ impl TheilSenCalibrator {
     /// `recordIteration`) or starts another calibration iteration at a new call
     /// count.
     pub fn recompute_parameters(&mut self) {
-        debug_assert!(self.state == InternalState::Calibrating);
+        debug_assert_eq!(self.state, InternalState::Calibrating);
         debug_assert!(self.measure_state.is_done());
 
         let min_good_frame_time_us = self.params.target_frame_time_us * 0.95;
@@ -450,7 +449,7 @@ impl TheilSenCalibrator {
             }
         }
 
-        debug_assert!(self.state == InternalState::Calibrating);
+        debug_assert_eq!(self.state, InternalState::Calibrating);
 
         let new_call_count = if num_iterations == 0 {
             self.params.num_initial_calls

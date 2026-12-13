@@ -54,9 +54,9 @@ fn query_rates(context: &Context<'_>) -> Vec<Rate> {
         .commands()
         .get_physical_device_fragment_shading_rates_khr;
     let mut count = 0u32;
-    unsafe { get_rates(context.get_physical_device(), &mut count, std::ptr::null_mut()) };
+    unsafe { get_rates(context.get_physical_device(), &raw mut count, std::ptr::null_mut()) };
     let mut rates = vec![vk::PhysicalDeviceFragmentShadingRateKHR::default(); count as usize];
-    unsafe { get_rates(context.get_physical_device(), &mut count, rates.as_mut_ptr()) };
+    unsafe { get_rates(context.get_physical_device(), &raw mut count, rates.as_mut_ptr()) };
     rates
         .iter()
         .map(|rate| (rate.fragment_size, rate.sample_counts))
@@ -69,7 +69,7 @@ fn pipeline_fragment_shading_rate(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     features.pipeline_fragment_shading_rate != vk::FALSE
 }

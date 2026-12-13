@@ -7,6 +7,7 @@ vktSpvAsmGraphicsShaderTestUtil.cpp. The strings with arbitrary bytes upstream a
 same byte values (latin-1), because a manifest is UTF-8 text.
 
 A pure text generator: no spirv-as and no cargo."""
+
 import json
 import re
 import struct
@@ -20,7 +21,16 @@ import gen_spirv_assembly_type_manifest as stages  # noqa: E402
 
 CRATE = HERE.parent
 OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_graphics_fragments.toml"
-CPP = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsmInstructionTests.cpp"
+CPP = (
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "spirv_assembly"
+    / "vktSpvAsmInstructionTests.cpp"
+)
 KEYS = stages.FRAGMENT_KEYS + ("debug", "execution_mode", "moduleprocessed", "GL_entrypoint")
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmInstructionTests.cpp"
 ALL_STAGES = ("vert", "tessc", "tesse", "geom", "frag")
@@ -98,10 +108,7 @@ def name_abuse_cases():
         ("_utf8_overlong", cpp_string("utf8overlong")),
         ("_utf8_zalgo", cpp_string("utf8zalgo")),
     ]
-    for word in (
-        "gl_Position gl_InstanceID gl_PrimitiveID gl_TessCoord gl_PerVertex gl_InvocationID gl_PointSize gl_PointCoord gl_Layer gl_FragDepth "
-        "gl_NumWorkGroups gl_WorkGroupID gl_LocalInvocationID gl_GlobalInvocationID gl_MaxVertexAttribs gl_MaxViewports gl_MaxComputeWorkGroupCount"
-    ).split():
+    for word in ["gl_Position", "gl_InstanceID", "gl_PrimitiveID", "gl_TessCoord", "gl_PerVertex", "gl_InvocationID", "gl_PointSize", "gl_PointCoord", "gl_Layer", "gl_FragDepth", "gl_NumWorkGroups", "gl_WorkGroupID", "gl_LocalInvocationID", "gl_GlobalInvocationID", "gl_MaxVertexAttribs", "gl_MaxViewports", "gl_MaxComputeWorkGroupCount"]:
         cases.append((f"_is_{word}", word.encode()))
     for word in ("mat3", "volatile", "inout", "isampler3d"):
         cases.append((f"_is_{word}", word.encode()))
@@ -126,7 +133,7 @@ DEFAULT_COLORS = ((255, 255, 255, 255), (255, 0, 0, 255), (0, 255, 0, 255), (0, 
 HALF_COLORS = ((127, 127, 127, 255), (127, 0, 0, 255), (0, 127, 0, 255), (0, 0, 127, 255))
 COMPOSITE_OUT_COLORS = ((255, 255, 255, 255), (255, 127, 127, 255), (127, 255, 127, 255), (127, 127, 255, 255))
 INVERTED_COLORS = ((0, 0, 0, 255), (0, 255, 255, 255), (255, 0, 255, 255), (255, 255, 0, 255))
-LONG_UTF8 = "\U0001F30D"
+LONG_UTF8 = "\U0001f30d"
 FUNCTION_START = "%test_code = OpFunction %v4f32 None %v4f32_v4f32_function\n%param1 = OpFunctionParameter %v4f32\n%lbl    = OpLabel\n"
 FUNCTION_END = "OpReturnValue %transformed_param\nOpFunctionEnd\n"
 
@@ -224,7 +231,9 @@ def run_group(function, group, colors=None, only=None, want_consts=False):
         if m:
             return re.sub(r"\$\{(\w+)\}", lambda k: maps[m.group(2)][k.group(1)], templates[m.group(1)])
         value = ""
-        for ident in re.finditer(r'"(?:[^"\\]|\\.)*"|\bstring\((\w+)\)|(?<![\w"])([A-Za-z_]\w*)(?![\w"(])', re.sub(r"//[^\n]*", "", expr)):
+        for ident in re.finditer(
+            r'"(?:[^"\\]|\\.)*"|\bstring\((\w+)\)|(?<![\w"])([A-Za-z_]\w*)(?![\w"(])', re.sub(r"//[^\n]*", "", expr)
+        ):
             token = ident.group(0)
             if token.startswith('"'):
                 value += token[1:-1].encode().decode("unicode_escape")
@@ -239,13 +248,26 @@ def run_group(function, group, colors=None, only=None, want_consts=False):
         if re.fullmatch(r"\w+\.clear\(\)", statement):
             maps[statement.split(".")[0]].clear()
             continue
-        m = re.fullmatch(r"get(Default|HalfFullAlpha|InvertedDefault|HalfColorsFullAlpha|InvertedDefaultColors)(?:Colors)?\((\w+)\)", statement)
+        m = re.fullmatch(
+            r"get(Default|HalfFullAlpha|InvertedDefault|HalfColorsFullAlpha|InvertedDefaultColors)(?:Colors)?\((\w+)\)",
+            statement,
+        )
         if m:
-            color_sets[m.group(2)] = list({"Default": DEFAULT_COLORS, "HalfFullAlpha": HALF_COLORS, "HalfColorsFullAlpha": HALF_COLORS, "InvertedDefault": INVERTED_COLORS, "InvertedDefaultColors": INVERTED_COLORS}[m.group(1)])
+            color_sets[m.group(2)] = list(
+                {
+                    "Default": DEFAULT_COLORS,
+                    "HalfFullAlpha": HALF_COLORS,
+                    "HalfColorsFullAlpha": HALF_COLORS,
+                    "InvertedDefault": INVERTED_COLORS,
+                    "InvertedDefaultColors": INVERTED_COLORS,
+                }[m.group(1)]
+            )
             continue
         m = re.fullmatch(r"(\w+)\[(\d)\]\s*=\s*RGBA\(([^)]*)\)", statement)
         if m:
-            color_sets.setdefault(m.group(1), [(0, 0, 0, 0)] * 4)[int(m.group(2))] = tuple(int(v) for v in m.group(3).split(","))
+            color_sets.setdefault(m.group(1), [(0, 0, 0, 0)] * 4)[int(m.group(2))] = tuple(
+                int(v) for v in m.group(3).split(",")
+            )
             continue
         m = re.fullmatch(r"(\w+)\[(\d)\]\.set(Red|Green|Blue|Alpha)\((\d+)\)", statement)
         if m:
@@ -254,28 +276,36 @@ def run_group(function, group, colors=None, only=None, want_consts=False):
             color[index] = int(m.group(4))
             color_sets[m.group(1)][int(m.group(2))] = tuple(color)
             continue
-        m = re.match(r'(?:const char|const std::string|std::string)\s+(\w+)(?:\[\])?\s*=\s*(.*)', statement, re.S)
+        m = re.match(r"(?:const char|const std::string|std::string)\s+(\w+)(?:\[\])?\s*=\s*(.*)", statement, re.DOTALL)
         if m:
             consts[m.group(1)] = evaluate(m.group(2))
             continue
-        m = re.match(r"(?:const\s+)?StringTemplate\s+(\w+)\((.*)\)$", statement, re.S)
+        m = re.match(r"(?:const\s+)?StringTemplate\s+(\w+)\((.*)\)$", statement, re.DOTALL)
         if m:
             templates[m.group(1)] = decode_literals(m.group(2))
             continue
-        m = re.match(r'(\w+)\["(\w+)"\]\s*(\+?=)\s*(.*)', statement, re.S)
+        m = re.match(r'(\w+)\["(\w+)"\]\s*(\+?=)\s*(.*)', statement, re.DOTALL)
         if m:
             target = maps.setdefault(m.group(1), {})
             value = evaluate(m.group(4))
             target[m.group(2)] = (target.get(m.group(2), "") + value) if m.group(3) == "+=" else value
             continue
-        m = re.match(r'createTestsForAllStages\((.*)\)$', statement, re.S)
+        m = re.match(r"createTestsForAllStages\((.*)\)$", statement, re.DOTALL)
         if m:
             args = split_top(m.group(1))
             literal = re.fullmatch(r'"(\w+)"', args[0])
             if literal and (only is None or literal.group(1) in only) and args[3] in maps:
-                in_colors, out_colors = colors if colors else (tuple(color_sets[args[1]]), tuple(color_sets[args[2]]))
-                cases.append((group, literal.group(1), dict(maps[args[3]]), {"inc": in_colors, "outc": out_colors, "spv13": False}))
+                in_colors, out_colors = colors or (tuple(color_sets[args[1]]), tuple(color_sets[args[2]]))
+                cases.append(
+                    (
+                        group,
+                        literal.group(1),
+                        dict(maps[args[3]]),
+                        {"inc": in_colors, "outc": out_colors, "spv13": False},
+                    )
+                )
     return (cases, consts) if want_consts else cases
+
 
 def build_cases():
     """(group, name, fragments, options) in the order of the upstream calls."""
@@ -339,18 +369,26 @@ def build_cases():
     no_contraction = CppGroup("createNoContractionTests").body
     table = no_contraction[no_contraction.index("CaseNameDecoration tests[] = {") :]
     table = table[: table.index("};")]
-    _, nc_consts = run_group("createNoContractionTests", "nocontraction", (DEFAULT_COLORS, DEFAULT_COLORS), want_consts=True)
+    _, nc_consts = run_group(
+        "createNoContractionTests", "nocontraction", (DEFAULT_COLORS, DEFAULT_COLORS), want_consts=True
+    )
     no_red = tuple((0, g, b, a) for _, g, b, a in HALF_COLORS)
     for name, decoration in re.findall(r'\{"(\w+)",\s*((?:"(?:[^"\\]|\\.)*"\s*)+)\}', table):
         cases.append(
             (
                 "nocontraction",
                 name,
-                {"decoration": decode_literals(decoration), "pre_main": nc_consts["constantsAndTypes"], "testfun": nc_consts["function"]},
+                {
+                    "decoration": decode_literals(decoration),
+                    "pre_main": nc_consts["constantsAndTypes"],
+                    "testfun": nc_consts["function"],
+                },
                 {"inc": no_red, "outc": ((0, 0, 0, 255),) * 4, "spv13": False},
             )
         )
-    _, consts = run_group("createDecorationGroupTests", "decoration_group", (HALF_COLORS, HALF_COLORS), want_consts=True)
+    _, consts = run_group(
+        "createDecorationGroupTests", "decoration_group", (HALF_COLORS, HALF_COLORS), want_consts=True
+    )
     table = CppGroup("createDecorationGroupTests").body
     table = table[table.index("CaseNameDecoration tests[] = {") :]
     table = table[: table.index("};")]
@@ -360,7 +398,11 @@ def build_cases():
             (
                 "decoration_group",
                 name,
-                {"decoration": consts["decorations"] + decoration, "pre_main": consts["typesAndConstants"], "testfun": consts["function"]},
+                {
+                    "decoration": consts["decorations"] + decoration,
+                    "pre_main": consts["typesAndConstants"],
+                    "testfun": consts["function"],
+                },
                 {"inc": HALF_COLORS, "outc": HALF_COLORS, "spv13": False},
             )
         )
@@ -436,8 +478,19 @@ def build_conditional_branch_cases(cases):
         "                       OpFunctionEnd\n"
     )
     for condition in ("true", "false"):
-        frags = {"pre_main": pre_main, "decoration": decoration, "testfun": specialize(test_fun, {"condition": condition})}
-        cases.append(("conditional_branch", f"same_labels_{condition}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [data]}))
+        frags = {
+            "pre_main": pre_main,
+            "decoration": decoration,
+            "testfun": specialize(test_fun, {"condition": condition}),
+        }
+        cases.append(
+            (
+                "conditional_branch",
+                f"same_labels_{condition}",
+                frags,
+                {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [data]},
+            )
+        )
 
 
 def build_spirv_version_cases(cases):
@@ -453,12 +506,32 @@ def build_spirv_version_cases(cases):
         "OpReturnValue %ret\n"
         "OpFunctionEnd\n"
     )
-    for minor in range(0, 7):
-        for operation, stage in (("vertex", "vert"), ("tesselation_evaluation", "tesse"), ("tesselation_control", "tessc"), ("geometry", "geom"), ("fragment", "frag")):
+    for minor in range(7):
+        for operation, stage in (
+            ("vertex", "vert"),
+            ("tesselation_evaluation", "tesse"),
+            ("tesselation_control", "tessc"),
+            ("geometry", "geom"),
+            ("fragment", "frag"),
+        ):
             frags = {"testfun": test_fun}
             if minor > 3:
                 frags["GL_entrypoint"] = "%BP_vertexIdInCurrentPatch"
-            cases.append(("spirv_version", f"1_{minor}_{operation}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "minor": minor, "stages": (stage,), "exact": True}))
+            cases.append(
+                (
+                    "spirv_version",
+                    f"1_{minor}_{operation}",
+                    frags,
+                    {
+                        "inc": DEFAULT_COLORS,
+                        "outc": DEFAULT_COLORS,
+                        "spv13": False,
+                        "minor": minor,
+                        "stages": (stage,),
+                        "exact": True,
+                    },
+                )
+            )
 
 
 VARIABLE_INIT_COMMON = (
@@ -526,7 +599,13 @@ def build_variable_init_cases(cases):
     """addGraphicsVariableInitPrivateTest of vktSpvAsmVariableInitTests.cpp: the five private variables initialised from a constant (the `extension` fragment keeps
     growing by one line per case, as upstream's shared `fragments` map does). The output group needs a runner of its own and is not here."""
     extension = ""
-    for name, type_name, components in (("float", "f32", 1), ("vec4", "v4f32", 4), ("matrix", "matrix", 8), ("floatarray", "floatArray", 8), ("struct", "struct", 16)):
+    for name, type_name, components in (
+        ("float", "f32", 1),
+        ("vec4", "v4f32", 4),
+        ("matrix", "matrix", 8),
+        ("floatarray", "floatArray", 8),
+        ("struct", "struct", 16),
+    ):
         num_floats = 128
         values = {
             "type": type_name,
@@ -537,15 +616,33 @@ def build_variable_init_cases(cases):
             "dataLoad": f"     %outputData = OpLoad %{type_name} %f1\n",
         }
         if type_name == "matrix":
-            values["extraDecorations"] = "                         OpMemberDecorate %Output 0 ColMajor\n                         OpMemberDecorate %Output 0 MatrixStride 16\n"
+            values["extraDecorations"] = (
+                "                         OpMemberDecorate %Output 0 ColMajor\n                         OpMemberDecorate %Output 0 MatrixStride 16\n"
+            )
         extension += 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
         frags = {
             "extension": extension,
-            "pre_main": specialize(VARIABLE_INIT_COMMON + "              %dataPtr = OpTypePointer Private %${type}\n${variableInit}", values),
+            "pre_main": specialize(
+                VARIABLE_INIT_COMMON + "              %dataPtr = OpTypePointer Private %${type}\n${variableInit}",
+                values,
+            ),
             "decoration": specialize(VARIABLE_INIT_DECORATIONS, values),
             "testfun": specialize(VARIABLE_INIT_TEST_FUN, values),
         }
-        cases.append(("variable_init/private", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [f32_bytes([1.0] * num_floats)], "ext": ["VK_KHR_storage_buffer_storage_class"]}))
+        cases.append(
+            (
+                "variable_init/private",
+                name,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "out": [f32_bytes([1.0] * num_floats)],
+                    "ext": ["VK_KHR_storage_buffer_storage_class"],
+                },
+            )
+        )
 
 
 INDEXING_PRE_MAIN = (
@@ -649,29 +746,57 @@ def build_indexing_cases(cases):
     """addGraphicsIndexingStructTests of vktSpvAsmIndexingTests.cpp (indexing.input.struct): the data of a case is drawn in Rust from the stream seeded with the hash of
     "input", as the compute twin does. Each case also runs with 64 bit indexing. indexing.output.component needs the interface machinery and is not here."""
     for chain, access_chain, decoration, storage_class in (
-        ("opaccesschain", "OpAccessChain %_ptr_Uniform_float %inputFirstElement %int_0 %i0 %i1 %i2 %i3\n", "BufferBlock", "Uniform"),
-        ("opinboundsaccesschain", "OpInBoundsAccessChain %_ptr_Uniform_float %inputFirstElement %int_0 %i0 %i1 %i2 %i3\n", "BufferBlock", "Uniform"),
-        ("opptraccesschain", "OpPtrAccessChain %_ptr_StorageBuffer_float %inputFirstElement %uint_1 %int_0 %i0 %i1 %i2 %i3\n", "Block", "StorageBuffer"),
+        (
+            "opaccesschain",
+            "OpAccessChain %_ptr_Uniform_float %inputFirstElement %int_0 %i0 %i1 %i2 %i3\n",
+            "BufferBlock",
+            "Uniform",
+        ),
+        (
+            "opinboundsaccesschain",
+            "OpInBoundsAccessChain %_ptr_Uniform_float %inputFirstElement %int_0 %i0 %i1 %i2 %i3\n",
+            "BufferBlock",
+            "Uniform",
+        ),
+        (
+            "opptraccesschain",
+            "OpPtrAccessChain %_ptr_StorageBuffer_float %inputFirstElement %uint_1 %int_0 %i0 %i1 %i2 %i3\n",
+            "Block",
+            "StorageBuffer",
+        ),
     ):
         for idx_size in (16, 32, 64):
             for sign in (0, 1):
-                values = {"convert": "OpCopyObject", "idx_uint": f"%u{idx_size}", "idx_int": ("%i" if sign else "%u") + str(idx_size), "accesschain": access_chain, "inputdecoration": decoration, "inputstorageclass": storage_class}
+                values = {
+                    "convert": "OpCopyObject",
+                    "idx_uint": f"%u{idx_size}",
+                    "idx_int": ("%i" if sign else "%u") + str(idx_size),
+                    "accesschain": access_chain,
+                    "inputdecoration": decoration,
+                    "inputstorageclass": storage_class,
+                }
                 frags, flags, extensions = {}, [], []
                 if idx_size == 16:
                     frags["capability"] = "OpCapability Int16\n"
                     values["convert"] = "OpUConvert"
-                    values["intdecl"] = "                      %u16 = OpTypeInt 16 0\n                      %i16 = OpTypeInt 16 1\n"
+                    values["intdecl"] = (
+                        "                      %u16 = OpTypeInt 16 0\n                      %i16 = OpTypeInt 16 1\n"
+                    )
                     flags.append("int16=1")
                 elif idx_size == 64:
                     frags["capability"] = "OpCapability Int64\n"
                     values["convert"] = "OpUConvert"
-                    values["intdecl"] = "                      %u64 = OpTypeInt 64 0\n                      %i64 = OpTypeInt 64 1\n"
+                    values["intdecl"] = (
+                        "                      %u64 = OpTypeInt 64 0\n                      %i64 = OpTypeInt 64 1\n"
+                    )
                     flags.append("int64=1")
                 element = 0
                 if chain == "opptraccesschain":
                     values["ptr_buffer_float"] = "%_ptr_StorageBuffer_float = OpTypePointer StorageBuffer %f32"
                     frags["capability"] = frags.get("capability", "") + "OpCapability VariablePointersStorageBuffer"
-                    frags["extension"] = 'OpExtension "SPV_KHR_variable_pointers"\nOpExtension "SPV_KHR_storage_buffer_storage_class"'
+                    frags["extension"] = (
+                        'OpExtension "SPV_KHR_variable_pointers"\nOpExtension "SPV_KHR_storage_buffer_storage_class"'
+                    )
                     extensions.append("VK_KHR_variable_pointers")
                     flags.append("varptr=1")
                     element = 1
@@ -681,10 +806,26 @@ def build_indexing_cases(cases):
                 name = f"{chain}_{'s' if sign else 'u'}{idx_size}"
                 for suffix, indexing_flag in (("", ()), ("_64bit_indexing", ("i64idx=1",))):
                     gen = ";".join(("gen=indexing", f"elem={element}", *flags, *indexing_flag))
-                    cases.append(("indexing/input/struct", name + suffix, dict(frags), {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": extensions, "gen": gen}))
+                    cases.append(
+                        (
+                            "indexing/input/struct",
+                            name + suffix,
+                            dict(frags),
+                            {
+                                "inc": DEFAULT_COLORS,
+                                "outc": DEFAULT_COLORS,
+                                "spv13": False,
+                                "ext": extensions,
+                                "gen": gen,
+                            },
+                        )
+                    )
 
 
-STORAGE16_CAPABILITIES = (("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock", "sb16=1"), ("uniform", "StorageUniform16", "Block", "ub16=1;uin=1"))
+STORAGE16_CAPABILITIES = (
+    ("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock", "sb16=1"),
+    ("uniform", "StorageUniform16", "Block", "ub16=1;uin=1"),
+)
 STORAGE16_INT_FACTS = (("sint", "%i32", "%i16", "OpSConvert", "1"), ("uint", "%u32", "%u16", "OpUConvert", "0"))
 
 
@@ -702,9 +843,7 @@ def storage16_loop(count_const, access_src, load, convert, store_access, store_t
         "         OpLoopMerge %merge %inc None\n"
         "         OpBranchConditional %lt %write %merge\n"
         "%write = OpLabel\n"
-        "   %30 = OpLoad %i32 %i\n"
-        + access_src + load + convert + store_access +
-        "         OpBranch %inc\n"
+        "   %30 = OpLoad %i32 %i\n" + access_src + load + convert + store_access + "         OpBranch %inc\n"
         "  %inc = OpLabel\n"
         "   %37 = OpLoad %i32 %i\n"
         "   %39 = OpIAdd %i32 %37 %c_i32_1\n"
@@ -791,7 +930,10 @@ def build_storage16_int_cases(cases):
         "%val32 = ${convert} ${v2itype32} %val16\n",
         "  %dst = OpAccessChain %up_v2i32 %ssbo32 %c_i32_0 %30\n         OpStore %dst %val32\n",
     )
-    categories = (("scalar", scalar_pre, scalar_decoration, scalar_fun, 1), ("vector", vec_pre, vec_decoration, vec_fun, 2))
+    categories = (
+        ("scalar", scalar_pre, scalar_decoration, scalar_fun, 1),
+        ("vector", vec_pre, vec_decoration, vec_fun, 2),
+    )
     min_array_stride = (2, 16)
     for cat_name, pre, decoration, fun, num_elements in categories:
         for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
@@ -799,14 +941,24 @@ def build_storage16_int_cases(cases):
                 for use_const, const_idx in ((False, 0), (True, 4), (True, 5), (True, 6)):
                     array_stride = max(num_elements * 2, min_array_stride[cap_idx])
                     values = {
-                        "cap": cap, "indecor": decor, "arraystride": str(array_stride), "itype32": type32, "v2itype32": "%v2" + type32[1:],
-                        "itype16": type16, "signed": signed, "convert": opcode, "constarrayidx": str(const_idx),
+                        "cap": cap,
+                        "indecor": decor,
+                        "arraystride": str(array_stride),
+                        "itype32": type32,
+                        "v2itype32": "%v2" + type32[1:],
+                        "itype16": type16,
+                        "signed": signed,
+                        "convert": opcode,
+                        "constarrayidx": str(const_idx),
                         "arrayindex": "c_i32_ci" if use_const else "30",
                     }
                     name = f"{cap_name}_{cat_name}_{fact_name}" + (f"_const_idx_{const_idx}" if use_const else "")
                     frags = {
-                        "extension": extension, "pre_main": specialize(pre, values), "testfun": specialize(fun, values),
-                        "capability": f"OpCapability {cap}\n", "decoration": specialize(decoration, values),
+                        "extension": extension,
+                        "pre_main": specialize(pre, values),
+                        "testfun": specialize(fun, values),
+                        "capability": f"OpCapability {cap}\n",
+                        "decoration": specialize(decoration, values),
                     }
                     gen = f"gen=s16i_16to32;seed=uniform_int_16_to_32;vec={num_elements - 1};cap={cap_idx};signed={signed};cidx={const_idx if use_const else -1};{cap_flags}"
                     cases.append(("16bit_storage/uniform_int_16_to_32", name, frags, {**colors, "gen": gen}))
@@ -878,19 +1030,38 @@ def build_storage16_int_cases(cases):
         "%val16 = ${convert} %v4itype16 %val32\n",
         "  %dst = OpAccessChain %up_v4i16 %ssbo16 %c_i32_0 %30\n         OpStore %dst %val16\n",
     )
-    for cat_name, pre, decoration, fun in (("scalar", pre32, decoration32, fun32), ("vector", vec_pre32, vec_decoration32, vec_fun32)):
+    for cat_name, pre, decoration, fun in (
+        ("scalar", pre32, decoration32, fun32),
+        ("vector", vec_pre32, vec_decoration32, vec_fun32),
+    ):
         for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
             for fact_name, type32, type16, opcode, signed in STORAGE16_INT_FACTS:
                 values = {
-                    "cap": cap, "indecor": decor, "itype32": type32, "v4itype32": "%v4" + type32[1:], "itype16": type16, "signed": signed,
-                    "convert": opcode, "arraystride": str((4, 16)[cap_idx]),
+                    "cap": cap,
+                    "indecor": decor,
+                    "itype32": type32,
+                    "v4itype32": "%v4" + type32[1:],
+                    "itype16": type16,
+                    "signed": signed,
+                    "convert": opcode,
+                    "arraystride": str((4, 16)[cap_idx]),
                 }
                 frags = {
-                    "extension": extension, "pre_main": specialize(pre, values), "testfun": specialize(fun, values),
-                    "capability": f"OpCapability {cap}\n", "decoration": specialize(decoration, values),
+                    "extension": extension,
+                    "pre_main": specialize(pre, values),
+                    "testfun": specialize(fun, values),
+                    "capability": f"OpCapability {cap}\n",
+                    "decoration": specialize(decoration, values),
                 }
                 gen = f"gen=s16i_32to16;seed=uniform_int_32_to_16;vec={int(cat_name == 'vector')};cap={cap_idx};{cap_flags}"
-                cases.append(("16bit_storage/uniform_int_32_to_16", f"{cap_name}_{cat_name}_{fact_name}", frags, {**colors, "gen": gen}))
+                cases.append(
+                    (
+                        "16bit_storage/uniform_int_32_to_16",
+                        f"{cap_name}_{cat_name}_{fact_name}",
+                        frags,
+                        {**colors, "gen": gen},
+                    )
+                )
 
 
 def build_storage16_float_cases(cases):
@@ -901,9 +1072,7 @@ def build_storage16_float_cases(cases):
     def storage_decoration(ra32, ra16, stride32, stride16_template, extra=""):
         return (
             f"OpDecorate {ra32} ArrayStride {stride32}\n"
-            f"OpDecorate {ra16} ArrayStride {stride16_template}\n"
-            + extra +
-            "OpMemberDecorate %SSBO32 0 Offset 0\n"
+            f"OpDecorate {ra16} ArrayStride {stride16_template}\n" + extra + "OpMemberDecorate %SSBO32 0 Offset 0\n"
             "OpMemberDecorate %SSBO16 0 Offset 0\n"
             "OpDecorate %SSBO32 BufferBlock\n"
             "OpDecorate %SSBO16 ${indecor}\n"
@@ -960,13 +1129,25 @@ def build_storage16_float_cases(cases):
         "%val32 = OpFConvert %v2f32 %val16\n",
         "  %dst = OpAccessChain %up_v2f32 %ssbo32 %c_i32_0 %30\n         OpStore %dst %val32\n",
     )
-    for kind, pre, decoration, fun, strides in (("scalar", scalar_pre, scalar_decoration, scalar_fun, (2, 16)), ("vector", vec_pre, vec_decoration, vec_fun, (4, 16))):
+    for kind, pre, decoration, fun, strides in (
+        ("scalar", scalar_pre, scalar_decoration, scalar_fun, (2, 16)),
+        ("vector", vec_pre, vec_decoration, vec_fun, (4, 16)),
+    ):
         for use_const, const_idx in ((False, 0), (True, 4), (True, 5), (True, 6)):
             for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
-                values = {"cap": cap, "indecor": decor, "arraystride": str(strides[cap_idx]), "constarrayidx": str(const_idx), "arrayindex": "c_i32_ci" if use_const else "30"}
+                values = {
+                    "cap": cap,
+                    "indecor": decor,
+                    "arraystride": str(strides[cap_idx]),
+                    "constarrayidx": str(const_idx),
+                    "arrayindex": "c_i32_ci" if use_const else "30",
+                }
                 frags = {
-                    "extension": extension, "capability": f"OpCapability {cap}\n", "decoration": specialize(decoration, values),
-                    "pre_main": specialize(pre, values), "testfun": specialize(fun, values),
+                    "extension": extension,
+                    "capability": f"OpCapability {cap}\n",
+                    "decoration": specialize(decoration, values),
+                    "pre_main": specialize(pre, values),
+                    "testfun": specialize(fun, values),
                 }
                 name = f"{cap_name}_{kind}_float" + (f"_const_idx_{const_idx}" if use_const else "")
                 gen = f"gen=s16f_16to32;seed=uniform_float_16_to_32;kind={kind};cap={cap_idx};cidx={const_idx if use_const else -1};vf32=1;{cap_flags}"
@@ -1027,9 +1208,7 @@ def build_storage16_float_cases(cases):
         "   %15 = OpLoad %i32 %i\n"
         "   %lt = OpSLessThan %bool %15 %c_i32_32\n"
         "         OpLoopMerge %merge %inc None\n"
-        "         OpBranchConditional %lt %write %merge\n"
-        + matrix_access +
-        "  %inc = OpLabel\n"
+        "         OpBranchConditional %lt %write %merge\n" + matrix_access + "  %inc = OpLabel\n"
         "   %37 = OpLoad %i32 %i\n"
         "   %39 = OpIAdd %i32 %37 %c_i32_1\n"
         "         OpStore %i %39\n"
@@ -1041,11 +1220,16 @@ def build_storage16_float_cases(cases):
     for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
         values = {"indecor": decor}
         frags = {
-            "extension": extension, "capability": f"OpCapability {cap}\n", "decoration": specialize(matrix_decoration, values),
-            "pre_main": matrix_pre, "testfun": matrix_fun,
+            "extension": extension,
+            "capability": f"OpCapability {cap}\n",
+            "decoration": specialize(matrix_decoration, values),
+            "pre_main": matrix_pre,
+            "testfun": matrix_fun,
         }
         gen = f"gen=s16f_16to32;seed=uniform_float_16_to_32;kind=matrix;cap={cap_idx};cidx=-1;vf32=1;{cap_flags}"
-        cases.append(("16bit_storage/uniform_float_16_to_32", f"{cap_name}_matrix_float", frags, {**colors, "gen": gen}))
+        cases.append(
+            ("16bit_storage/uniform_float_16_to_32", f"{cap_name}_matrix_float", frags, {**colors, "gen": gen})
+        )
 
 
 STORAGE8_CPP = CPP.with_name("vktSpvAsm8bitStorageTests.cpp")
@@ -1070,10 +1254,38 @@ def build_storage8_uniform_cases(cases):
     text = STORAGE8_CPP.read_text(encoding="utf-8")
     constant_indices = ((False, 0), (True, 4), (True, 5), (True, 6))
     for function, group, wide, narrow_to_wide, extension_lines, ext in (
-        ("addGraphics8BitStorageUniformInt32To8Group", "storagebuffer_int_32_to_8", 32, False, 'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"', ["VK_KHR_8bit_storage"]),
-        ("addGraphics8BitStorageUniformInt8To32Group", "uniform_int_8_to_32", 32, True, 'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"', ["VK_KHR_8bit_storage"]),
-        ("addGraphics8BitStorageUniformInt16To8Group", "storagebuffer_int_16_to_8", 16, False, 'OpCapability StorageUniform16\nOpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_16bit_storage"\n', ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"]),
-        ("addGraphics8BitStorageUniformInt8To16Group", "uniform_int_8_to_16", 16, True, 'OpCapability StorageUniform16\nOpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_16bit_storage"\n', ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"]),
+        (
+            "addGraphics8BitStorageUniformInt32To8Group",
+            "storagebuffer_int_32_to_8",
+            32,
+            False,
+            'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"',
+            ["VK_KHR_8bit_storage"],
+        ),
+        (
+            "addGraphics8BitStorageUniformInt8To32Group",
+            "uniform_int_8_to_32",
+            32,
+            True,
+            'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"',
+            ["VK_KHR_8bit_storage"],
+        ),
+        (
+            "addGraphics8BitStorageUniformInt16To8Group",
+            "storagebuffer_int_16_to_8",
+            16,
+            False,
+            'OpCapability StorageUniform16\nOpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_16bit_storage"\n',
+            ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"],
+        ),
+        (
+            "addGraphics8BitStorageUniformInt8To16Group",
+            "uniform_int_8_to_16",
+            16,
+            True,
+            'OpCapability StorageUniform16\nOpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_16bit_storage"\n',
+            ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"],
+        ),
     ):
         templates = cpp_string_templates(cpp_function_body(text, function))
         categories = (("scalar", "scalar", 1), ("vector", "vec", 4 if not narrow_to_wide else 2))
@@ -1085,7 +1297,9 @@ def build_storage8_uniform_cases(cases):
                     values = {
                         "cap": "UniformAndStorageBuffer8BitAccess",
                         f"itype{wide}": ("%i" if signed == "1" else "%u") + str(wide),
-                        f"v{num_elements}itype{wide}": f"%v{num_elements}" + ("i" if signed == "1" else "u") + str(wide),
+                        f"v{num_elements}itype{wide}": f"%v{num_elements}"
+                        + ("i" if signed == "1" else "u")
+                        + str(wide),
                         "itype8": "%i8" if signed == "1" else "%u8",
                         "signed": signed,
                         "convert": convert,
@@ -1103,7 +1317,14 @@ def build_storage8_uniform_cases(cases):
                     exact = int(not narrow_to_wide and wide == 32 and cat_name == "vector")
                     narrow, res = (8, wide // 8) if narrow_to_wide else (wide, 1)
                     gen = f"gen=s8u;seed={group};orig={narrow // 8};res={res};comps={comps};cat={cat_idx};cidx={const_idx if use_const else -1};exact={exact};{flags}"
-                    cases.append((f"8bit_storage/{group}", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ext, "gen": gen}))
+                    cases.append(
+                        (
+                            f"8bit_storage/{group}",
+                            name,
+                            frags,
+                            {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ext, "gen": gen},
+                        )
+                    )
 
 
 STORAGE16_CPP = CPP.with_name("vktSpvAsm16bitStorageTests.cpp")
@@ -1112,7 +1333,9 @@ STORAGE16_CPP = CPP.with_name("vktSpvAsm16bitStorageTests.cpp")
 def build_storage16_push_constant_float_cases(cases):
     """addGraphics16BitStoragePushConstantFloat16To32Group (push_constant_float_16_to_32): 64 binary16 push constants widened and stored. The test function is read out of the C++."""
     text = STORAGE16_CPP.read_text(encoding="utf-8")
-    test_fun = cpp_string_templates(cpp_function_body(text, "addGraphics16BitStoragePushConstantFloat16To32Group"))["testFun"]
+    test_fun = cpp_string_templates(cpp_function_body(text, "addGraphics16BitStoragePushConstantFloat16To32Group"))[
+        "testFun"
+    ]
     common_decoration = (
         "OpDecorate %SSBO32 BufferBlock\n"
         "OpMemberDecorate %SSBO32 0 Offset 0\n"
@@ -1137,7 +1360,13 @@ def build_storage16_push_constant_float_cases(cases):
             "  %pp_PC16 = OpTypePointer PushConstant %PC16\n"
             "     %pc16 = OpVariable %pp_PC16 PushConstant\n",
             "OpDecorate %a64f16 ArrayStride 2\nOpDecorate %a64f32 ArrayStride 4\n" + common_decoration,
-            {"count": "%c_i32_64", "pp_type16": "%pp_f16", "f_type16": "%f16", "f_type32": "%f32", "up_type32": "%up_f32"},
+            {
+                "count": "%c_i32_64",
+                "pp_type16": "%pp_f16",
+                "f_type16": "%f16",
+                "f_type32": "%f32",
+                "up_type32": "%up_f32",
+            },
         ),
         "vector": (
             "      %f16 = OpTypeFloat 16\n"
@@ -1155,7 +1384,13 @@ def build_storage16_push_constant_float_cases(cases):
             "  %pp_PC16 = OpTypePointer PushConstant %PC16\n"
             "     %pc16 = OpVariable %pp_PC16 PushConstant\n",
             "OpDecorate %a16v4f16 ArrayStride 8\nOpDecorate %a16v4f32 ArrayStride 16\n" + common_decoration,
-            {"count": "%c_i32_16", "pp_type16": "%pp_v4f16", "f_type16": "%v4f16", "f_type32": "%v4f32", "up_type32": "%up_v4f32"},
+            {
+                "count": "%c_i32_16",
+                "pp_type16": "%pp_v4f16",
+                "f_type16": "%v4f16",
+                "f_type32": "%v4f32",
+                "up_type32": "%up_v4f32",
+            },
         ),
         "matrix": (
             "   %c_i32_8 = OpConstant %i32 8\n"
@@ -1186,7 +1421,14 @@ def build_storage16_push_constant_float_cases(cases):
             "OpMemberDecorate %PC16 0 MatrixStride 8\n"
             "OpDecorate %ssbo32 DescriptorSet 0\n"
             "OpDecorate %ssbo32 Binding 0\n",
-            {"count": "%c_i32_8", "pp_type16": "%pp_v4f16", "up_type32": "%up_v4f32", "f_type16": "%v4f16", "f_type32": "%v4f32", "index0": "%c_i32_0"},
+            {
+                "count": "%c_i32_8",
+                "pp_type16": "%pp_v4f16",
+                "up_type32": "%up_v4f32",
+                "f_type16": "%v4f16",
+                "f_type32": "%v4f32",
+                "index0": "%c_i32_0",
+            },
         ),
     }
     store = (
@@ -1210,14 +1452,32 @@ def build_storage16_push_constant_float_cases(cases):
             }
             gen = f"gen=s16pf;seed=push_constant_float_16_to_32;kind={kind};cidx={const_idx if use_const else -1};vf32=1;pc16=1"
             name = kind + (f"_const_idx_{const_idx}" if use_const else "")
-            cases.append(("16bit_storage/push_constant_float_16_to_32", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+            cases.append(
+                (
+                    "16bit_storage/push_constant_float_16_to_32",
+                    name,
+                    frags,
+                    {
+                        "inc": DEFAULT_COLORS,
+                        "outc": DEFAULT_COLORS,
+                        "spv13": False,
+                        "ext": ["VK_KHR_16bit_storage"],
+                        "gen": gen,
+                    },
+                )
+            )
 
 
 def build_storage16_push_constant_int_cases(cases):
     """addGraphics16BitStoragePushConstantInt16To32Group (push_constant_int_16_to_32): 64 int16 push constants widened, as scalars or vec2s, signed and unsigned. The templates are
     read out of the C++."""
-    body = cpp_function_body(STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStoragePushConstantInt16To32Group")
-    found = [(m.group(1), decode_literals(m.group(2))) for m in re.finditer(r'const StringTemplate (\w+)\(((?:\s*(?://[^\n]*\n)?\s*"(?:[^"\\]|\\.)*"\s*)+)\);', body)]
+    body = cpp_function_body(
+        STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStoragePushConstantInt16To32Group"
+    )
+    found = [
+        (m.group(1), decode_literals(m.group(2)))
+        for m in re.finditer(r'const StringTemplate (\w+)\(((?:\s*(?://[^\n]*\n)?\s*"(?:[^"\\]|\\.)*"\s*)+)\);', body)
+    ]
     test_fun = next(text for name, text in found if name == "testFun")
     pre = [text for name, text in found if name == "preMain"]
     decoration = [text for name, text in found if name == "decoration"]
@@ -1225,7 +1485,10 @@ def build_storage16_push_constant_int_cases(cases):
         for sign_name, signed, convert, letter in (("sint", "1", "OpSConvert", "i"), ("uint", "0", "OpUConvert", "u")):
             for use_const, const_idx in ((False, 0), (True, 4), (True, 5), (True, 6)):
                 values = {
-                    "signed": signed, "convert": convert, "constarrayidx": str(const_idx), "arrayindex": "c_i32_ci" if use_const else "30",
+                    "signed": signed,
+                    "convert": convert,
+                    "constarrayidx": str(const_idx),
+                    "arrayindex": "c_i32_ci" if use_const else "30",
                     "count": "64" if kind == "scalar" else "32",
                 }
                 if kind == "scalar":
@@ -1241,7 +1504,20 @@ def build_storage16_push_constant_int_cases(cases):
                 }
                 name = f"{sign_name}_{kind}" + (f"_const_idx_{const_idx}" if use_const else "")
                 gen = f"gen=s16pi;seed=push_constant_int_16_to_32;kind={kind};signed={signed};cidx={const_idx if use_const else -1};pc16=1"
-                cases.append(("16bit_storage/push_constant_int_16_to_32", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+                cases.append(
+                    (
+                        "16bit_storage/push_constant_int_16_to_32",
+                        name,
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_16bit_storage"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 def build_storage8_push_constant_cases(cases):
@@ -1250,34 +1526,55 @@ def build_storage8_push_constant_cases(cases):
     text = STORAGE8_CPP.read_text(encoding="utf-8")
     for function, group, wide, capability, extension, ext, flags in (
         (
-            "addGraphics8BitStoragePushConstantInt8To32Group", "push_constant_int_8_to_32", 32,
+            "addGraphics8BitStoragePushConstantInt8To32Group",
+            "push_constant_int_8_to_32",
+            32,
             "OpCapability StoragePushConstant8\n",
             'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"',
-            ["VK_KHR_8bit_storage"], "pc8=1",
+            ["VK_KHR_8bit_storage"],
+            "pc8=1",
         ),
         (
-            "addGraphics8BitStoragePushConstantInt8To16Group", "push_constant_int_8_to_16", 16,
+            "addGraphics8BitStoragePushConstantInt8To16Group",
+            "push_constant_int_8_to_16",
+            16,
             "OpCapability StoragePushConstant8\nOpCapability StorageUniform16\n",
             'OpExtension "SPV_KHR_storage_buffer_storage_class"\nOpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_16bit_storage"\n',
-            ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"], "pc8=1;ub16=1",
+            ["VK_KHR_8bit_storage", "VK_KHR_16bit_storage"],
+            "pc8=1;ub16=1",
         ),
     ):
         body = cpp_function_body(text, function)
-        found = [(m.group(1), decode_literals(m.group(2))) for m in re.finditer(r'const StringTemplate (\w+)\(((?:\s*(?://[^\n]*\n)?\s*"(?:[^"\\]|\\.)*"\s*)+)\);', body)]
+        found = [
+            (m.group(1), decode_literals(m.group(2)))
+            for m in re.finditer(
+                r'const StringTemplate (\w+)\(((?:\s*(?://[^\n]*\n)?\s*"(?:[^"\\]|\\.)*"\s*)+)\);', body
+            )
+        ]
         test_fun = next(t for n, t in found if n == "testFun")
         pre = [t for n, t in found if n == "preMain"]
         decoration = [t for n, t in found if n == "decoration"]
         for kind_index, kind in enumerate(("scalar", "vector")):
-            for sign_name, signed, convert, letter in (("sint", "1", "OpSConvert", "i"), ("uint", "0", "OpUConvert", "u")):
+            for sign_name, signed, convert, letter in (
+                ("sint", "1", "OpSConvert", "i"),
+                ("uint", "0", "OpUConvert", "u"),
+            ):
                 for use_const, const_idx in ((False, 0), (True, 4), (True, 5), (True, 6)):
                     values = {
-                        "signed": signed, "convert": convert, "constarrayidx": str(const_idx), "arrayindex": "c_i32_ci" if use_const else "30",
+                        "signed": signed,
+                        "convert": convert,
+                        "constarrayidx": str(const_idx),
+                        "arrayindex": "c_i32_ci" if use_const else "30",
                         "count": "64" if kind == "scalar" else "32",
                     }
                     if kind == "scalar":
                         values.update(type8=f"{letter}8", **{f"type{wide}": f"{letter}{wide}"})
                     else:
-                        values.update(base_type8=f"{letter}8", type8=f"v2{letter}8", **{f"type{wide}": f"v2{letter}{wide}", f"base_type{wide}": f"{letter}{wide}"})
+                        values.update(
+                            base_type8=f"{letter}8",
+                            type8=f"v2{letter}8",
+                            **{f"type{wide}": f"v2{letter}{wide}", f"base_type{wide}": f"{letter}{wide}"},
+                        )
                     frags = {
                         "capability": capability,
                         "extension": extension,
@@ -1287,29 +1584,61 @@ def build_storage8_push_constant_cases(cases):
                     }
                     name = f"{sign_name}_{kind}" + (f"_const_idx_{const_idx}" if use_const else "")
                     gen = f"gen=s8pi;seed={group};kind={kind};signed={signed};res={wide // 8};cidx={const_idx if use_const else -1};{flags}"
-                    cases.append((f"8bit_storage/{group}", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ext, "gen": gen}))
+                    cases.append(
+                        (
+                            f"8bit_storage/{group}",
+                            name,
+                            frags,
+                            {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ext, "gen": gen},
+                        )
+                    )
 
 
 def build_storage16_float32_to_16_cases(cases):
     """addGraphics16BitStorageUniformFloat32To16Group (uniform_float_32_to_16): scalar, vec4 and 4x4 matrix of binary32 narrowed under each rounding mode decoration; the result is
     checked against the inputs by graphicsCheck16BitFloats. The templates are read out of the C++."""
-    body = cpp_function_body(STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat32To16Group")
+    body = cpp_function_body(
+        STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat32To16Group"
+    )
     literal = r'((?:\s*(?://[^\n]*\n)?\s*"(?:[^"\\]|\\.)*"\s*)+)'
     pre = [decode_literals(m.group(1)) for m in re.finditer(r'fragments\["pre_main"\]\s*=' + literal + ";", body)]
     fun = [decode_literals(m.group(1)) for m in re.finditer(r'fragments\["testfun"\]\s*=' + literal + ";", body)]
-    decoration = [decode_literals(m.group(2)) for m in re.finditer(r'const StringTemplate (decoration)\(' + literal + r"\);", body)]
+    decoration = [
+        decode_literals(m.group(2))
+        for m in re.finditer(r"const StringTemplate (decoration)\(" + literal + r"\);", body)
+    ]
     assert len(pre) == len(fun) == len(decoration) == 3
-    rounding = (("rtz", "OpDecorate %val16  FPRoundingMode RTZ", "2"), ("rte", "OpDecorate %val16  FPRoundingMode RTE", "1"), ("unspecified_rnd_mode", "", "3"))
+    rounding = (
+        ("rtz", "OpDecorate %val16  FPRoundingMode RTZ", "2"),
+        ("rte", "OpDecorate %val16  FPRoundingMode RTE", "1"),
+        ("unspecified_rnd_mode", "", "3"),
+    )
     for index, kind in enumerate(("scalar", "vector", "matrix")):
         for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
             for round_name, round_decor, round_flag in rounding:
                 values = {"cap": cap, "indecor": decor, "arraystride": str((4, 16)[cap_idx]), "rounddecor": round_decor}
                 frags = {
-                    "extension": 'OpExtension "SPV_KHR_16bit_storage"', "capability": f"OpCapability {cap}\n",
-                    "pre_main": pre[index], "testfun": fun[index], "decoration": specialize(decoration[index], values),
+                    "extension": 'OpExtension "SPV_KHR_16bit_storage"',
+                    "capability": f"OpCapability {cap}\n",
+                    "pre_main": pre[index],
+                    "testfun": fun[index],
+                    "decoration": specialize(decoration[index], values),
                 }
                 gen = f"gen=s16f_32to16;seed=uniform_float_32_to_16;kind={kind};cap={cap_idx};vf16={round_flag};{cap_flags}"
-                cases.append(("16bit_storage/uniform_float_32_to_16", f"{cap_name}_{kind}_float_{round_name}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+                cases.append(
+                    (
+                        "16bit_storage/uniform_float_32_to_16",
+                        f"{cap_name}_{kind}_float_{round_name}",
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_16bit_storage"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 VP_CPP = CPP.with_name("vktSpvAsmVariablePointersTests.cpp")
@@ -1317,19 +1646,36 @@ CPP_LITERALS = r'((?:(?:\s*//[^\n]*\n)*\s*"(?:[^"\\]|\\.)*"\s*)+)'
 
 
 def cpp_templates_by_name(body):
-    return {m.group(1): decode_literals(m.group(2)) for m in re.finditer(r"const (?:tcu::)?StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)}
+    return {
+        m.group(1): decode_literals(m.group(2))
+        for m in re.finditer(r"const (?:tcu::)?StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)
+    }
 
 
 def cpp_string_array(body, name):
     """`const string name[] = {...};` as a list of decoded strings (adjacent literals folded)."""
-    m = re.search(r"const string " + name + r"\[\]\s*=\s*\{(.*?)\};", body, re.S)
+    m = re.search(r"const string " + name + r"\[\]\s*=\s*\{(.*?)\};", body, re.DOTALL)
     text = re.sub(r"//[^\n]*", "", m.group(1))
     return [decode_literals(element) or "" for element in split_top(text) if element.strip()]
 
 
 def build_variable_pointer_single_cases(cases):
-    build_variable_pointer_cases(cases, "addSingleInputBufferReadOnlyVariablePointersGraphicsGroup", "single_buffer_read_only_graphics", "vp1", "OpCapability VariablePointersStorageBuffer                \n", "varptr=1")
-    build_variable_pointer_cases(cases, "addTwoInputBufferReadOnlyVariablePointersGraphicsGroup", "multi_buffer_read_only_graphics", "vp2", "OpCapability VariablePointers                            \n", "varptrfull=1")
+    build_variable_pointer_cases(
+        cases,
+        "addSingleInputBufferReadOnlyVariablePointersGraphicsGroup",
+        "single_buffer_read_only_graphics",
+        "vp1",
+        "OpCapability VariablePointersStorageBuffer                \n",
+        "varptr=1",
+    )
+    build_variable_pointer_cases(
+        cases,
+        "addTwoInputBufferReadOnlyVariablePointersGraphicsGroup",
+        "multi_buffer_read_only_graphics",
+        "vp2",
+        "OpCapability VariablePointers                            \n",
+        "varptrfull=1",
+    )
 
 
 def build_variable_pointer_cases(cases, function, group, family, capability, flag):
@@ -1338,9 +1684,20 @@ def build_variable_pointer_cases(cases, function, group, family, capability, fla
     colours are made in Rust from the level and the chosen input."""
     body = cpp_function_body(VP_CPP.read_text(encoding="utf-8"), function)
     templates = cpp_templates_by_name(body)
-    arrays = {name: cpp_string_array(body, name) for name in (
-        "indexLevelNames", "inputALocations", "inputBLocations", "inputAPtrAccessChain", "inputBPtrAccessChain", "remainingIndexesAtLevel", "pointerTypeAtLevel", "baseANameAtLevel", "baseBNameAtLevel",
-    )}
+    arrays = {
+        name: cpp_string_array(body, name)
+        for name in (
+            "indexLevelNames",
+            "inputALocations",
+            "inputBLocations",
+            "inputAPtrAccessChain",
+            "inputBPtrAccessChain",
+            "remainingIndexesAtLevel",
+            "pointerTypeAtLevel",
+            "baseANameAtLevel",
+            "baseBNameAtLevel",
+        )
+    }
     assert all(len(v) == 7 for v in arrays.values()), {k: len(v) for k, v in arrays.items()}
     frags_fixed = {
         "capability": capability,
@@ -1351,42 +1708,94 @@ def build_variable_pointer_cases(cases, function, group, family, capability, fla
         spirv_select = "%c_bool_true" if select_a else "%c_bool_false"
         outer = 0 if select_a else 1
         for level in range(7):
-            ptr_type, base_a, base_b = arrays["pointerTypeAtLevel"][level], arrays["baseANameAtLevel"][level], arrays["baseBNameAtLevel"][level]
+            ptr_type, base_a, base_b = (
+                arrays["pointerTypeAtLevel"][level],
+                arrays["baseANameAtLevel"][level],
+                arrays["baseBNameAtLevel"][level],
+            )
             variants = {
-                "opselect": ("", arrays["inputALocations"][level], arrays["inputBLocations"][level], f"%var_ptr = OpSelect {ptr_type} {spirv_select} {base_a} {base_b}\n"),
+                "opselect": (
+                    "",
+                    arrays["inputALocations"][level],
+                    arrays["inputBLocations"][level],
+                    f"%var_ptr = OpSelect {ptr_type} {spirv_select} {base_a} {base_b}\n",
+                ),
                 "opcopyobject": (
-                    "", arrays["inputALocations"][level], arrays["inputBLocations"][level],
+                    "",
+                    arrays["inputALocations"][level],
+                    arrays["inputBLocations"][level],
                     f"%in_a_copy = OpCopyObject {ptr_type} {base_a}\n%in_b_copy = OpCopyObject {ptr_type} {base_b}\n%var_ptr = OpSelect {ptr_type} {spirv_select} %in_a_copy %in_b_copy\n",
                 ),
                 "opphi": (
-                    "", arrays["inputALocations"][level], arrays["inputBLocations"][level],
-                    "                  OpSelectionMerge %end_label None\n                  OpBranchConditional " + spirv_select + " %take_input_a %take_input_b\n"
+                    "",
+                    arrays["inputALocations"][level],
+                    arrays["inputBLocations"][level],
+                    "                  OpSelectionMerge %end_label None\n                  OpBranchConditional "
+                    + spirv_select
+                    + " %take_input_a %take_input_b\n"
                     "%take_input_a = OpLabel\n                  OpBranch %end_label\n%take_input_b = OpLabel\n                  OpBranch %end_label\n"
                     f"%end_label = OpLabel\n%var_ptr = OpPhi {ptr_type} {base_a} %take_input_a {base_b} %take_input_b\n",
                 ),
                 "opfunctioncall": (
-                    specialize(templates["selectorFunctions"], {"selected_type": ptr_type}), arrays["inputALocations"][level], arrays["inputBLocations"][level],
+                    specialize(templates["selectorFunctions"], {"selected_type": ptr_type}),
+                    arrays["inputALocations"][level],
+                    arrays["inputBLocations"][level],
                     f"%var_ptr = OpFunctionCall {ptr_type} %choose_input_func {spirv_select} {base_a} {base_b}\n",
                 ),
-                "opptraccesschain": ("", arrays["inputAPtrAccessChain"][level], arrays["inputBPtrAccessChain"][level], f"%var_ptr = OpSelect {ptr_type} {spirv_select} {base_a} {base_b}\n"),
+                "opptraccesschain": (
+                    "",
+                    arrays["inputAPtrAccessChain"][level],
+                    arrays["inputBPtrAccessChain"][level],
+                    f"%var_ptr = OpSelect {ptr_type} {spirv_select} {base_a} {base_b}\n",
+                ),
             }
             for op_name, (helpers, a_loc, b_loc, strategy) in variants.items():
                 values = {
-                    "select_inputA": spirv_select, "helper_functions": helpers, "a_loc": a_loc, "b_loc": b_loc,
-                    "remaining_indexes": arrays["remainingIndexesAtLevel"][level], "selection_strategy": strategy,
+                    "select_inputA": spirv_select,
+                    "helper_functions": helpers,
+                    "a_loc": a_loc,
+                    "b_loc": b_loc,
+                    "remaining_indexes": arrays["remainingIndexesAtLevel"][level],
+                    "selection_strategy": strategy,
                 }
-                frags = dict(frags_fixed, decoration=specialize(templates["decoration"], values), pre_main=specialize(templates["preMain"], values), testfun=specialize(templates["testFunction"], values))
+                frags = dict(
+                    frags_fixed,
+                    decoration=specialize(templates["decoration"], values),
+                    pre_main=specialize(templates["preMain"], values),
+                    testfun=specialize(templates["testFunction"], values),
+                )
                 gen = f"gen={family};level={level};outer={outer};{flag}"
-                cases.append((f"variable_pointers/{group}", f"{op_name}{arrays['indexLevelNames'][level]}{selected}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_variable_pointers"], "gen": gen}))
+                cases.append(
+                    (
+                        f"variable_pointers/{group}",
+                        f"{op_name}{arrays['indexLevelNames'][level]}{selected}",
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_variable_pointers"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 def build_storage16_float16_to_64_cases(cases):
     """addGraphics16BitStorageUniformFloat16To64Group (uniform_float_16_to_64): scalar, vec2 and 4x2 matrix of binary16 widened to binary64, compared with check64BitFloats.
     The templates are read out of the C++."""
-    body = cpp_function_body(STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat16To64Group")
+    body = cpp_function_body(
+        STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat16To64Group"
+    )
     found = sorted(
-        [(m.start(), m.group(1), decode_literals(m.group(2))) for m in re.finditer(r"const StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)]
-        + [(m.start(), "fragments:" + m.group(1), decode_literals(m.group(2))) for m in re.finditer(r'fragments\["(\w+)"\]\s*=' + CPP_LITERALS + ";", body)]
+        [
+            (m.start(), m.group(1), decode_literals(m.group(2)))
+            for m in re.finditer(r"const StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)
+        ]
+        + [
+            (m.start(), "fragments:" + m.group(1), decode_literals(m.group(2)))
+            for m in re.finditer(r'fragments\["(\w+)"\]\s*=' + CPP_LITERALS + ";", body)
+        ]
     )
     named = lambda name: [text for _, n, text in found if n == name]
     capabilities = named("capabilities")[0]
@@ -1396,32 +1805,63 @@ def build_storage16_float16_to_64_cases(cases):
         "matrix": (named("fragments:pre_main")[0], named("decoration")[2], named("fragments:testfun")[0], None),
     }
     for kind, (pre, decoration, fun, strides) in sections.items():
-        for use_const, const_idx in ((False, 0), (True, 4), (True, 5), (True, 6)) if kind != "matrix" else ((False, 0),):
+        for use_const, const_idx in (
+            ((False, 0), (True, 4), (True, 5), (True, 6)) if kind != "matrix" else ((False, 0),)
+        ):
             for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
-                values = {"cap": cap, "indecor": decor, "constarrayidx": str(const_idx), "arrayindex": "c_i32_ci" if use_const else "30"}
+                values = {
+                    "cap": cap,
+                    "indecor": decor,
+                    "constarrayidx": str(const_idx),
+                    "arrayindex": "c_i32_ci" if use_const else "30",
+                }
                 if strides:
                     values["stride16"] = str(strides[cap_idx])
                 frags = {
-                    "extension": 'OpExtension "SPV_KHR_16bit_storage"', "capability": specialize(capabilities, values), "decoration": specialize(decoration, values),
-                    "pre_main": specialize(pre, values), "testfun": specialize(fun, values),
+                    "extension": 'OpExtension "SPV_KHR_16bit_storage"',
+                    "capability": specialize(capabilities, values),
+                    "decoration": specialize(decoration, values),
+                    "pre_main": specialize(pre, values),
+                    "testfun": specialize(fun, values),
                 }
                 name = f"{cap_name}_{kind}_float" + (f"_const_idx_{const_idx}" if use_const else "")
                 gen = f"gen=s16f_16to64;seed=uniform_float_16_to_64;kind={kind};cap={cap_idx};cidx={const_idx if use_const else -1};vf64=1;f64=1;{cap_flags}"
-                cases.append(("16bit_storage/uniform_float_16_to_64", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+                cases.append(
+                    (
+                        "16bit_storage/uniform_float_16_to_64",
+                        name,
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_16bit_storage"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 def build_storage16_float64_to_16_cases(cases):
     """addGraphics16BitStorageUniformFloat64To16Group (uniform_float_64_to_16): scalar, vec2 and 2x4 matrix of binary64 narrowed under each rounding mode decoration, checked against the
     inputs. The templates and the rounding mode tables are read out of the C++."""
-    body = cpp_function_body(STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat64To16Group")
+    body = cpp_function_body(
+        STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStorageUniformFloat64To16Group"
+    )
     found = sorted(
-        [(m.start(), m.group(1), decode_literals(m.group(2))) for m in re.finditer(r"const StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)]
-        + [(m.start(), "fragments:" + m.group(1), decode_literals(m.group(2))) for m in re.finditer(r'fragments\["(\w+)"\]\s*=' + CPP_LITERALS + ";", body)]
+        [
+            (m.start(), m.group(1), decode_literals(m.group(2)))
+            for m in re.finditer(r"const StringTemplate (\w+)\(" + CPP_LITERALS + r"\);", body)
+        ]
+        + [
+            (m.start(), "fragments:" + m.group(1), decode_literals(m.group(2)))
+            for m in re.finditer(r'fragments\["(\w+)"\]\s*=' + CPP_LITERALS + ";", body)
+        ]
     )
     named = lambda name: [text for _, n, text in found if n == name]
     capabilities = named("capabilities")[0]
     modes = []
-    for m in re.finditer(r"const RndMode rndModes\[\] = \{(.*?)\n\s*\};", body, re.S):
+    for m in re.finditer(r"const RndMode rndModes\[\] = \{(.*?)\n\s*\};", body, re.DOTALL):
         entries = []
         for entry in split_top(m.group(1).strip().rstrip(",")):
             parts = split_top(entry.strip()[1:-1])
@@ -1430,28 +1870,50 @@ def build_storage16_float64_to_16_cases(cases):
             entries.append((decode_literals(parts[0]), decode_literals(parts[1]) or "", str(flags)))
         modes.append(entries)
     assert len(modes) == 3
-    sections = (("scalar", named("fragments:pre_main")[0], named("decoration")[0], named("fragments:testfun")[0]),
-                ("vector", named("fragments:pre_main")[1], named("decoration")[1], named("fragments:testfun")[1]),
-                ("matrix", named("fragments:pre_main")[2], named("decoration")[2], named("fragments:testfun")[2]))
+    sections = (
+        ("scalar", named("fragments:pre_main")[0], named("decoration")[0], named("fragments:testfun")[0]),
+        ("vector", named("fragments:pre_main")[1], named("decoration")[1], named("fragments:testfun")[1]),
+        ("matrix", named("fragments:pre_main")[2], named("decoration")[2], named("fragments:testfun")[2]),
+    )
     for index, (kind, pre, decoration, fun) in enumerate(sections):
         for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
             for round_name, round_decor, round_flag in modes[index]:
                 values = {"cap": cap, "indecor": decor, "rounddecor": round_decor, "stride64": str((8, 16)[cap_idx])}
                 frags = {
-                    "extension": 'OpExtension "SPV_KHR_16bit_storage"', "capability": specialize(capabilities, values), "decoration": specialize(decoration, values),
-                    "pre_main": pre, "testfun": fun,
+                    "extension": 'OpExtension "SPV_KHR_16bit_storage"',
+                    "capability": specialize(capabilities, values),
+                    "decoration": specialize(decoration, values),
+                    "pre_main": pre,
+                    "testfun": fun,
                 }
                 gen = f"gen=s16f_64to16;seed=uniform_float_64_to_16;kind={kind};cap={cap_idx};vf16d={round_flag};f64=1;{cap_flags}"
-                cases.append(("16bit_storage/uniform_float_64_to_16", f"{cap_name}_{kind}_float_{round_name}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+                cases.append(
+                    (
+                        "16bit_storage/uniform_float_64_to_16",
+                        f"{cap_name}_{kind}_float_{round_name}",
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_16bit_storage"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 def build_storage16_push_constant_float64_cases(cases):
     """addGraphics16BitStoragePushConstantFloat16To64Group (push_constant_float_16_to_64): scalar, vector and matrix cases of 64 binary16 push constants widened to binary64. The templates are
     read out of the C++."""
-    body = cpp_function_body(STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStoragePushConstantFloat16To64Group")
+    body = cpp_function_body(
+        STORAGE16_CPP.read_text(encoding="utf-8"), "addGraphics16BitStoragePushConstantFloat16To64Group"
+    )
     test_fun = cpp_templates_by_name(body)["testFun"]
     pre = [decode_literals(m.group(1)) for m in re.finditer(r'fragments\["pre_main"\]\s*=' + CPP_LITERALS + ";", body)]
-    decoration = [decode_literals(m.group(1)) for m in re.finditer(r'fragments\["decoration"\]\s*=' + CPP_LITERALS + ";", body)]
+    decoration = [
+        decode_literals(m.group(1)) for m in re.finditer(r'fragments\["decoration"\]\s*=' + CPP_LITERALS + ";", body)
+    ]
     matrix_store = (
         "  %src_1 = OpAccessChain %pp_v4f16 %pc16 %c_i32_0 %30 %c_i32_1\n"
         "%val16_1 = OpLoad %v4f16 %src_1\n"
@@ -1460,18 +1922,63 @@ def build_storage16_push_constant_float64_cases(cases):
         "           OpStore %dst_1 %val64_1\n"
     )
     specs = (
-        ("scalar", {"count": "%c_i32_64", "pp_type16": "%pp_f16", "f_type16": "%f16", "f_type64": "%f64", "up_type64": "%up_f64"}),
-        ("vector", {"count": "%c_i32_16", "pp_type16": "%pp_v4f16", "f_type16": "%v4f16", "f_type64": "%v4f64", "up_type64": "%up_v4f64"}),
-        ("matrix", {"count": "%c_i32_8", "pp_type16": "%pp_v4f16", "up_type64": "%up_v4f64", "f_type16": "%v4f16", "f_type64": "%v4f64", "index0": "%c_i32_0", "store": matrix_store}),
+        (
+            "scalar",
+            {
+                "count": "%c_i32_64",
+                "pp_type16": "%pp_f16",
+                "f_type16": "%f16",
+                "f_type64": "%f64",
+                "up_type64": "%up_f64",
+            },
+        ),
+        (
+            "vector",
+            {
+                "count": "%c_i32_16",
+                "pp_type16": "%pp_v4f16",
+                "f_type16": "%v4f16",
+                "f_type64": "%v4f64",
+                "up_type64": "%up_v4f64",
+            },
+        ),
+        (
+            "matrix",
+            {
+                "count": "%c_i32_8",
+                "pp_type16": "%pp_v4f16",
+                "up_type64": "%up_v4f64",
+                "f_type16": "%v4f16",
+                "f_type64": "%v4f64",
+                "index0": "%c_i32_0",
+                "store": matrix_store,
+            },
+        ),
     )
     assert len(pre) == len(decoration) == 3
     for index, (kind, values) in enumerate(specs):
         frags = {
-            "capability": "OpCapability StoragePushConstant16\nOpCapability Float64\n", "extension": 'OpExtension "SPV_KHR_16bit_storage"',
-            "pre_main": pre[index], "decoration": decoration[index], "testfun": specialize(test_fun, values),
+            "capability": "OpCapability StoragePushConstant16\nOpCapability Float64\n",
+            "extension": 'OpExtension "SPV_KHR_16bit_storage"',
+            "pre_main": pre[index],
+            "decoration": decoration[index],
+            "testfun": specialize(test_fun, values),
         }
         gen = "gen=s16pf64;seed=push_constant_float_16_to_64;vf64=1;f64=1;pc16=1"
-        cases.append(("16bit_storage/push_constant_float_16_to_64", kind, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+        cases.append(
+            (
+                "16bit_storage/push_constant_float_16_to_64",
+                kind,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "ext": ["VK_KHR_16bit_storage"],
+                    "gen": gen,
+                },
+            )
+        )
 
 
 def build_storage16_struct_cases(cases):
@@ -1491,16 +1998,40 @@ def build_storage16_struct_cases(cases):
         for cap_idx, (cap_name, cap, decor, cap_flags) in enumerate(STORAGE16_CAPABILITIES):
             std430 = cap_idx == 0
             if narrow_first:
-                values = {"cap": cap, "strideF16": structs.component(source, "STRIDE16BIT_STD430" if std430 else "STRIDE16BIT_STD140"), "strideF32": structs.component(source, "STRIDE32BIT_STD430")}
+                values = {
+                    "cap": cap,
+                    "strideF16": structs.component(source, "STRIDE16BIT_STD430" if std430 else "STRIDE16BIT_STD140"),
+                    "strideF32": structs.component(source, "STRIDE32BIT_STD430"),
+                }
             else:
-                values = {"cap": "StorageUniformBufferBlock16", "strideF16": structs.component(source, "STRIDE16BIT_STD430"), "strideF32": structs.component(source, "STRIDE32BIT_STD430" if std430 else "STRIDE32BIT_STD140")}
+                values = {
+                    "cap": "StorageUniformBufferBlock16",
+                    "strideF16": structs.component(source, "STRIDE16BIT_STD430"),
+                    "strideF32": structs.component(source, "STRIDE32BIT_STD430" if std430 else "STRIDE32BIT_STD140"),
+                }
             values.update({"indecor": decor, "types": types})
             frags = {
-                "extension": 'OpExtension "SPV_KHR_16bit_storage"', "capability": specialize(templates["capabilities"], values),
-                "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values), "testfun": test_fun,
+                "extension": 'OpExtension "SPV_KHR_16bit_storage"',
+                "capability": specialize(templates["capabilities"], values),
+                "decoration": specialize(templates["decoration"], values),
+                "pre_main": specialize(templates["preMain"], values),
+                "testfun": test_fun,
             }
             gen = f"gen=s16st;group={'16to32' if narrow_first else '32to16'};cap={cap_idx}"
-            cases.append((f"16bit_storage/{group}", cap_name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+            cases.append(
+                (
+                    f"16bit_storage/{group}",
+                    cap_name,
+                    frags,
+                    {
+                        "inc": DEFAULT_COLORS,
+                        "outc": DEFAULT_COLORS,
+                        "spv13": False,
+                        "ext": ["VK_KHR_16bit_storage"],
+                        "gen": gen,
+                    },
+                )
+            )
 
 
 def build_variable_pointer_nullptr_cases(cases):
@@ -1517,9 +2048,24 @@ def build_variable_pointer_nullptr_cases(cases):
         frags = {
             "capability": "OpCapability VariablePointers                            \n",
             "extension": 'OpExtension "SPV_KHR_variable_pointers"                \nOpExtension "SPV_KHR_storage_buffer_storage_class"    \n',
-            "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values), "testfun": specialize(templates["testFunction"], values),
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFunction"], values),
         }
-        cases.append(("variable_pointers/nullptr_graphics", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_variable_pointers"], "gen": "gen=vpn;varptrfull=1"}))
+        cases.append(
+            (
+                "variable_pointers/nullptr_graphics",
+                name,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "ext": ["VK_KHR_variable_pointers"],
+                    "gen": "gen=vpn;varptrfull=1",
+                },
+            )
+        )
 
 
 def build_variable_pointer_mux_cases(cases):
@@ -1528,7 +2074,9 @@ def build_variable_pointer_mux_cases(cases):
     expected output are made in Rust (pointers_tests.rs::mux_io)."""
     body = cpp_function_body(VP_CPP.read_text(encoding="utf-8"), "addVariablePointersGraphicsGroup")
     templates = cpp_templates_by_name(body)
-    selector_function = decode_literals(re.search(r"const std::string selectorFunction\(" + CPP_LITERALS + r"\);", body).group(1))
+    selector_function = decode_literals(
+        re.search(r"const std::string selectorFunction\(" + CPP_LITERALS + r"\);", body).group(1)
+    )
     pre_main = (
         "%c_i32_limit = OpConstant %i32 100\n"
         "     %sb_f32 = OpTypePointer StorageBuffer %f32\n"
@@ -1548,10 +2096,31 @@ def build_variable_pointer_mux_cases(cases):
         buffer_type = "single_buffer" if single else "two_buffers"
         mux1 = " %loc_a_2i " if single else " %loc_a_i "
         mux2 = " %loc_a_2i_plus_1 " if single else " %loc_b_i "
-        base = {"ExtraTypes": "", "ExtraGlobalScopeVars": "", "ExtraFunctionScopeVars": "", "ExtraFunctions": "", "VarPtrName": "%mux_output_var_ptr"}
+        base = {
+            "ExtraTypes": "",
+            "ExtraGlobalScopeVars": "",
+            "ExtraFunctionScopeVars": "",
+            "ExtraFunctions": "",
+            "VarPtrName": "%mux_output_var_ptr",
+        }
         variants = [
-            (f"reads_opselect_{buffer_type}", dict(base, ResultStrategy="%mux_output_var_ptr = OpSelect %sb_f32 %is_neg" + mux1 + mux2 + "\n"), False),
-            (f"reads_opfunctioncall_{buffer_type}", dict(base, ExtraFunctions=selector_function, ResultStrategy="%mux_output_var_ptr = OpFunctionCall %sb_f32 %choose_input_func %is_neg" + mux1 + mux2 + "\n"), False),
+            (
+                f"reads_opselect_{buffer_type}",
+                dict(base, ResultStrategy="%mux_output_var_ptr = OpSelect %sb_f32 %is_neg" + mux1 + mux2 + "\n"),
+                False,
+            ),
+            (
+                f"reads_opfunctioncall_{buffer_type}",
+                dict(
+                    base,
+                    ExtraFunctions=selector_function,
+                    ResultStrategy="%mux_output_var_ptr = OpFunctionCall %sb_f32 %choose_input_func %is_neg"
+                    + mux1
+                    + mux2
+                    + "\n",
+                ),
+                False,
+            ),
             (
                 f"reads_opphi_{buffer_type}",
                 dict(
@@ -1560,13 +2129,24 @@ def build_variable_pointer_mux_cases(cases):
                     "                              OpBranchConditional %is_neg %take_mux_input_1 %take_mux_input_2\n"
                     "%take_mux_input_1 = OpLabel\n                              OpBranch %end_label\n"
                     "%take_mux_input_2 = OpLabel\n                              OpBranch %end_label\n"
-                    "%end_label = OpLabel\n%mux_output_var_ptr = OpPhi %sb_f32" + mux1 + "%take_mux_input_1" + mux2 + "%take_mux_input_2\n",
+                    "%end_label = OpLabel\n%mux_output_var_ptr = OpPhi %sb_f32"
+                    + mux1
+                    + "%take_mux_input_1"
+                    + mux2
+                    + "%take_mux_input_2\n",
                 ),
                 False,
             ),
             (
                 f"reads_opcopyobject_{buffer_type}",
-                dict(base, ResultStrategy="%mux_input_1_copy = OpCopyObject %sb_f32" + mux1 + "\n%mux_input_2_copy = OpCopyObject %sb_f32" + mux2 + "\n%mux_output_var_ptr = OpSelect %sb_f32 %is_neg %mux_input_1_copy %mux_input_2_copy\n"),
+                dict(
+                    base,
+                    ResultStrategy="%mux_input_1_copy = OpCopyObject %sb_f32"
+                    + mux1
+                    + "\n%mux_input_2_copy = OpCopyObject %sb_f32"
+                    + mux2
+                    + "\n%mux_output_var_ptr = OpSelect %sb_f32 %is_neg %mux_input_1_copy %mux_input_2_copy\n",
+                ),
                 False,
             ),
         ]
@@ -1580,7 +2160,10 @@ def build_variable_pointer_mux_cases(cases):
                         ExtraTypes=f"%sb_f32ptrptr = OpTypePointer {storage_class} %sb_f32\n",
                         ExtraGlobalScopeVars=extra_variable if class_id == 0 else "",
                         ExtraFunctionScopeVars=extra_variable if class_id == 1 else "",
-                        ResultStrategy="%opselect_result = OpSelect %sb_f32 %is_neg" + mux1 + mux2 + "\n                              OpStore %mux_output_copy %opselect_result\n%mux_output_var_ptr = OpLoad %sb_f32 %mux_output_copy\n",
+                        ResultStrategy="%opselect_result = OpSelect %sb_f32 %is_neg"
+                        + mux1
+                        + mux2
+                        + "\n                              OpStore %mux_output_copy %opselect_result\n%mux_output_var_ptr = OpLoad %sb_f32 %mux_output_copy\n",
                     ),
                     False,
                 )
@@ -1621,17 +2204,42 @@ def build_variable_pointer_mux_cases(cases):
         )
         for name, values, write in variants:
             frags = {
-                "capability": cap, "extension": 'OpExtension "SPV_KHR_variable_pointers"\nOpExtension "SPV_KHR_storage_buffer_storage_class"\n',
-                "decoration": specialize(templates["decoration"], values), "pre_main": specialize(pre_main, values), "testfun": specialize(templates["testFunction"], values),
+                "capability": cap,
+                "extension": 'OpExtension "SPV_KHR_variable_pointers"\nOpExtension "SPV_KHR_storage_buffer_storage_class"\n',
+                "decoration": specialize(templates["decoration"], values),
+                "pre_main": specialize(pre_main, values),
+                "testfun": specialize(templates["testFunction"], values),
             }
             gen = f"gen=vpg;single={int(single)};write={int(write)};{'varptr=1' if single else 'varptrfull=1'}"
-            cases.append(("variable_pointers/graphics", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_variable_pointers"], "gen": gen}))
+            cases.append(
+                (
+                    "variable_pointers/graphics",
+                    name,
+                    frags,
+                    {
+                        "inc": DEFAULT_COLORS,
+                        "outc": DEFAULT_COLORS,
+                        "spv13": False,
+                        "ext": ["VK_KHR_variable_pointers"],
+                        "gen": gen,
+                    },
+                )
+            )
 
 
 def build_varying_name_cases(cases):
     """vktSpvAsmVaryingNameTests.cpp (varying_name.{names_match,names_differ,no_names}): a vertex shader passing a float and a fragment shader writing it to an output buffer, with the
     OpName of the varying the same, different or absent in the two. The templates are the two shaders of `createShaders` with the OpName lines as `${OPNAME_VERT}`/`${OPNAME_FRAG}`."""
-    text = (CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsmVaryingNameTests.cpp").read_text(encoding="utf-8")
+    text = (
+        CRATE
+        / "upstream"
+        / "external"
+        / "vulkancts"
+        / "modules"
+        / "vulkan"
+        / "spirv_assembly"
+        / "vktSpvAsmVaryingNameTests.cpp"
+    ).read_text(encoding="utf-8")
     body = cpp_function_body(text, "createShaders")
     pieces = {}
     for variable, key in (("vertexShader", "OPNAME_VERT"), ("fragmentShader", "OPNAME_FRAG")):
@@ -1639,38 +2247,76 @@ def build_varying_name_cases(cases):
         end = body.index(";\n", start)
         out = ""
         for token in re.findall(r'"(?:[^"\\]|\\.)*"|opNameVert|opNameFrag', body[start:end]):
-            out += "${OPNAME_VERT}" if token == "opNameVert" else "${OPNAME_FRAG}" if token == "opNameFrag" else token[1:-1].encode().decode("unicode_escape")
+            out += (
+                "${OPNAME_VERT}"
+                if token == "opNameVert"
+                else "${OPNAME_FRAG}"
+                if token == "opNameFrag"
+                else token[1:-1].encode().decode("unicode_escape")
+            )
         pieces[variable] = out
     (SRC_DIR / "varying_name_vert.asm").write_text(pieces["vertexShader"], encoding="utf-8")
     (SRC_DIR / "varying_name_frag.asm").write_text(pieces["fragmentShader"], encoding="utf-8")
-    for name, vert_name, frag_name in (("names_match", "data", "data"), ("names_differ", "dataOut", "dataIn"), ("no_names", "", "")):
+    for name, vert_name, frag_name in (
+        ("names_match", "data", "data"),
+        ("names_differ", "dataOut", "dataIn"),
+        ("no_names", "", ""),
+    ):
         values = {
             "OPNAME_VERT": f'                             OpName %dataOut "{vert_name}"\n' if vert_name else "",
             "OPNAME_FRAG": f'                        OpName %dataIn "{frag_name}"\n' if frag_name else "",
         }
-        cases.append((
-            "varying_name", name, values,
-            {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [f32_bytes([1.0])], "ext": ["VK_KHR_storage_buffer_storage_class"], "stages": ("vert",), "exact": True,
-             "custom": (("vert", "spirv_assembly/varying_name_vert.asm"), ("frag", "spirv_assembly/varying_name_frag.asm"))},
-        ))
+        cases.append(
+            (
+                "varying_name",
+                name,
+                values,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "out": [f32_bytes([1.0])],
+                    "ext": ["VK_KHR_storage_buffer_storage_class"],
+                    "stages": ("vert",),
+                    "exact": True,
+                    "custom": (
+                        ("vert", "spirv_assembly/varying_name_vert.asm"),
+                        ("frag", "spirv_assembly/varying_name_frag.asm"),
+                    ),
+                },
+            )
+        )
 
 
 def build_variable_init_output_cases(cases):
     """addGraphicsVariableInitOutputTest (variable_init.output) of vktSpvAsmVariableInitTests.cpp: a vertex shader initialising an Output variable of each type with ones and a fragment shader
     copying the input into the output buffer. The shader templates are read out of `addShaderCodeOutput` (the struct has shaders of its own); the spec keys become manifest keys."""
-    text = (CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsmVariableInitTests.cpp").read_text(encoding="utf-8")
+    text = (
+        CRATE
+        / "upstream"
+        / "external"
+        / "vulkancts"
+        / "modules"
+        / "vulkan"
+        / "spirv_assembly"
+        / "vktSpvAsmVariableInitTests.cpp"
+    ).read_text(encoding="utf-8")
     body = cpp_function_body(text, "addShaderCodeOutput")
     struct_part, other_part = body.split("\n    else\n    {", 1)
 
     def fold(match_text):
         return re.sub(r"\$\{(\w+):opt\}", lambda m: "${" + m.group(1) + "}", match_text)
 
-    struct_vert = fold(decode_literals(re.search(r"const StringTemplate vertexShader\(" + CPP_LITERALS + r"\);", struct_part).group(1)))
-    struct_frag = fold(decode_literals(re.search(r"const string fragmentShader =" + CPP_LITERALS + ";", struct_part).group(1)))
+    struct_vert = fold(
+        decode_literals(re.search(r"const StringTemplate vertexShader\(" + CPP_LITERALS + r"\);", struct_part).group(1))
+    )
+    struct_frag = fold(
+        decode_literals(re.search(r"const string fragmentShader =" + CPP_LITERALS + ";", struct_part).group(1))
+    )
     types = decode_literals(re.search(r"const string types =" + CPP_LITERALS + ";", other_part).group(1))
 
     def folded_expression(name):
-        expression = re.search(r"const StringTemplate " + name + r"\((.*?)\);\n", other_part, re.S).group(1)
+        expression = re.search(r"const StringTemplate " + name + r"\((.*?)\);\n", other_part, re.DOTALL).group(1)
         out = ""
         for token in re.findall(r'"(?:[^"\\]|\\.)*"|\btypes\b', re.sub(r"//[^\n]*", "", expression)):
             out += types if token == "types" else token[1:-1].encode().decode("unicode_escape")
@@ -1680,30 +2326,57 @@ def build_variable_init_output_cases(cases):
     (SRC_DIR / "variable_init_output_struct_frag.asm").write_text(struct_frag, encoding="utf-8")
     (SRC_DIR / "variable_init_output_vert.asm").write_text(folded_expression("vertexShader"), encoding="utf-8")
     (SRC_DIR / "variable_init_output_frag.asm").write_text(folded_expression("fragmentShader"), encoding="utf-8")
-    for name, type_name, components in (("float", "f32", 1), ("vec4", "v4f32", 4), ("matrix", "matrix", 8), ("floatarray", "floatArray", 8), ("struct", "struct", 16)):
+    for name, type_name, components in (
+        ("float", "f32", 1),
+        ("vec4", "v4f32", 4),
+        ("matrix", "matrix", 8),
+        ("floatarray", "floatArray", 8),
+        ("struct", "struct", 16),
+    ):
         values = {"type": type_name, "initSource": type_name + "_1", "extraDecorations": ""}
         if type_name == "v4f32":
             values.update(vec4ptrDeclOutput="", vec4ptrOutput="outputPtr", vec4ptrDeclInput="", vec4ptrInput="inputPtr")
         else:
             values.update(
-                vec4ptrDeclOutput="     %_ptr_Output_v4f32 = OpTypePointer Output %v4f32\n", vec4ptrOutput="_ptr_Output_v4f32",
-                vec4ptrDeclInput="     %_ptr_Input_v4f32 = OpTypePointer Input %v4f32\n", vec4ptrInput="_ptr_Input_v4f32",
+                vec4ptrDeclOutput="     %_ptr_Output_v4f32 = OpTypePointer Output %v4f32\n",
+                vec4ptrOutput="_ptr_Output_v4f32",
+                vec4ptrDeclInput="     %_ptr_Input_v4f32 = OpTypePointer Input %v4f32\n",
+                vec4ptrInput="_ptr_Input_v4f32",
             )
         if type_name == "matrix":
             values["extraDecorations"] = "                       OpMemberDecorate %Output 0 ColMajor\n"
         suffix = "_struct" if type_name == "struct" else ""
-        cases.append((
-            "variable_init/output", name, values,
-            {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [f32_bytes([1.0] * components)], "ext": ["VK_KHR_storage_buffer_storage_class"], "stages": ("vert",), "exact": True,
-             "custom": (("vert", f"spirv_assembly/variable_init_output{suffix}_vert.asm"), ("frag", f"spirv_assembly/variable_init_output{suffix}_frag.asm"))},
-        ))
+        cases.append(
+            (
+                "variable_init/output",
+                name,
+                values,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "out": [f32_bytes([1.0] * components)],
+                    "ext": ["VK_KHR_storage_buffer_storage_class"],
+                    "stages": ("vert",),
+                    "exact": True,
+                    "custom": (
+                        ("vert", f"spirv_assembly/variable_init_output{suffix}_vert.asm"),
+                        ("frag", f"spirv_assembly/variable_init_output{suffix}_frag.asm"),
+                    ),
+                },
+            )
+        )
 
 
 def build_float16_cases(cases):
     """createFloat16FuncSet (float16.function) and createFloat16VectorExtractSet (float16.opvectorextractdynamic) of vktSpvAsmInstructionTests.cpp, graphics half: binary16 data copied
     or extracted through helper functions that load and store them packed in 32 bit words. The templates and helper functions are read out of the C++; the data is drawn in Rust."""
     text = CPP.read_text(encoding="utf-8")
-    helpers = {m.group(1): decode_literals(m.group(2)) for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text) if m.group(1).startswith(("load", "store"))}
+    helpers = {
+        m.group(1): decode_literals(m.group(2))
+        for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text)
+        if m.group(1).startswith(("load", "store"))
+    }
 
     def template_body(name):
         start = text.index(f"{name}(tcu::TestContext &testCtx")
@@ -1713,52 +2386,167 @@ def build_float16_cases(cases):
         return "".join(strings)
 
     func_types = (
-        ("f16", 1, "      %v2f16 = OpTypeVector %f16 2\n%f16_i32_fn = OpTypeFunction %f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n", "u32_hndp", "loadScalarF16FromUint", "storeScalarF16AsUint"),
-        ("v2f16", 2, "      %v2f16 = OpTypeVector %f16 2\n  %c_v2f16_0 = OpConstantComposite %v2f16 %c_f16_0 %c_f16_0\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_v2f16_i32_fn = OpTypeFunction %void %v2f16 %i32\n", "u32_ndp", "loadV2F16FromUint", "storeV2F16AsUint"),
-        ("v4f16", 4, "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n  %c_v4f16_0 = OpConstantComposite %v4f16 %c_f16_0 %c_f16_0 %c_f16_0 %c_f16_0\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_v4f16_i32_fn = OpTypeFunction %void %v4f16 %i32\n", "ra_u32_2", "loadV4F16FromUints", "storeV4F16AsUints"),
+        (
+            "f16",
+            1,
+            "      %v2f16 = OpTypeVector %f16 2\n%f16_i32_fn = OpTypeFunction %f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n",
+            "u32_hndp",
+            "loadScalarF16FromUint",
+            "storeScalarF16AsUint",
+        ),
+        (
+            "v2f16",
+            2,
+            "      %v2f16 = OpTypeVector %f16 2\n  %c_v2f16_0 = OpConstantComposite %v2f16 %c_f16_0 %c_f16_0\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_v2f16_i32_fn = OpTypeFunction %void %v2f16 %i32\n",
+            "u32_ndp",
+            "loadV2F16FromUint",
+            "storeV2F16AsUint",
+        ),
+        (
+            "v4f16",
+            4,
+            "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n  %c_v4f16_0 = OpConstantComposite %v4f16 %c_f16_0 %c_f16_0 %c_f16_0 %c_f16_0\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_v4f16_i32_fn = OpTypeFunction %void %v4f16 %i32\n",
+            "ra_u32_2",
+            "loadV4F16FromUints",
+            "storeV4F16AsUints",
+        ),
     )
     extract_types = (
-        ("v2f16", 2, 4, "      %v2f16 = OpTypeVector %f16 2\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n", "u32", "loadV2F16FromUint"),
-        ("v3f16", 3, 8, "      %v2f16 = OpTypeVector %f16 2\n      %v3f16 = OpTypeVector %f16 3\n%v3f16_i32_fn = OpTypeFunction %v3f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n", "ra_u32_2", "loadV3F16FromUints"),
-        ("v4f16", 4, 8, "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n", "ra_u32_2", "loadV4F16FromUints"),
+        (
+            "v2f16",
+            2,
+            4,
+            "      %v2f16 = OpTypeVector %f16 2\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n",
+            "u32",
+            "loadV2F16FromUint",
+        ),
+        (
+            "v3f16",
+            3,
+            8,
+            "      %v2f16 = OpTypeVector %f16 2\n      %v3f16 = OpTypeVector %f16 3\n%v3f16_i32_fn = OpTypeFunction %v3f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n",
+            "ra_u32_2",
+            "loadV3F16FromUints",
+        ),
+        (
+            "v4f16",
+            4,
+            8,
+            "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_f16_i32_fn = OpTypeFunction %void %f16 %i32\n%c_u32_high_ones = OpConstant %u32 0xffff0000\n %c_u32_low_ones = OpConstant %u32 0x0000ffff\n",
+            "ra_u32_2",
+            "loadV4F16FromUints",
+        ),
     )
     colors = {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_shader_float16_int8"]}
 
     templates = cpp_templates_by_name(template_body("createFloat16FuncSet"))
     for name, components, decls, storage, load, store in func_types:
-        values = {"num_data_points": str(256 // components), "tt": name, "ts": storage, "tt_stride": str(components * 2), "type_decls": decls}
-        frags = {
-            "capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values),
-            "testfun": specialize(templates["testFun"], values) + specialize(helpers[load], {"var": "ssbo_src"}) + specialize(helpers[store], {"var": "ssbo_dst"}),
+        values = {
+            "num_data_points": str(256 // components),
+            "tt": name,
+            "ts": storage,
+            "tt_stride": str(components * 2),
+            "type_decls": decls,
         }
-        cases.append(("float16/function", name, frags, dict(colors, gen=f"gen=f16fn;seed=function;f16=1")))
+        frags = {
+            "capability": "OpCapability Float16\n",
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFun"], values)
+            + specialize(helpers[load], {"var": "ssbo_src"})
+            + specialize(helpers[store], {"var": "ssbo_dst"}),
+        }
+        cases.append(("float16/function", name, frags, dict(colors, gen="gen=f16fn;seed=function;f16=1")))
 
     templates = cpp_templates_by_name(template_body("createFloat16VectorExtractSet"))
     for index, (name, components, stride, decls, storage, load) in enumerate(extract_types):
         items_per_type = stride // 2
-        values = {"num_data_points": str(256 // items_per_type), "tt": name, "ts": storage, "tt_stride": str(stride), "type_decl": decls}
-        frags = {
-            "capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values),
-            "testfun": specialize(templates["testFun"], values) + specialize(helpers[load], {"var": "ssbo_src"}) + specialize(helpers["storeScalarF16AsUint"], {"var": "ssbo_dst"}),
+        values = {
+            "num_data_points": str(256 // items_per_type),
+            "tt": name,
+            "ts": storage,
+            "tt_stride": str(stride),
+            "type_decl": decls,
         }
-        cases.append(("float16/opvectorextractdynamic", name, frags, dict(colors, gen=f"gen=f16vx;seed=opvectorextractdynamic;typeidx={index};f16=1")))
+        frags = {
+            "capability": "OpCapability Float16\n",
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFun"], values)
+            + specialize(helpers[load], {"var": "ssbo_src"})
+            + specialize(helpers["storeScalarF16AsUint"], {"var": "ssbo_dst"}),
+        }
+        cases.append(
+            (
+                "float16/opvectorextractdynamic",
+                name,
+                frags,
+                dict(colors, gen=f"gen=f16vx;seed=opvectorextractdynamic;typeidx={index};f16=1"),
+            )
+        )
 
     templates = cpp_templates_by_name(template_body("createFloat16VectorInsertSet"))
     insert_types = (
-        ("v2f16", 2, 4, "      %v2f16 = OpTypeVector %f16 2\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_v2f16_i32_fn = OpTypeFunction %void %v2f16 %i32\n", "u32", "loadV2F16FromUint", "storeV2F16AsUint"),
-        ("v3f16", 3, 8, "      %v2f16 = OpTypeVector %f16 2\n      %v3f16 = OpTypeVector %f16 3\n%v3f16_i32_fn = OpTypeFunction %v3f16 %i32\n%void_v3f16_i32_fn = OpTypeFunction %void %v3f16 %i32\n", "ra_u32_2", "loadV3F16FromUints", "storeV3F16AsUints"),
-        ("v4f16", 4, 8, "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_v4f16_i32_fn = OpTypeFunction %void %v4f16 %i32\n", "ra_u32_2", "loadV4F16FromUints", "storeV4F16AsUints"),
+        (
+            "v2f16",
+            2,
+            4,
+            "      %v2f16 = OpTypeVector %f16 2\n%v2f16_i32_fn = OpTypeFunction %v2f16 %i32\n%void_v2f16_i32_fn = OpTypeFunction %void %v2f16 %i32\n",
+            "u32",
+            "loadV2F16FromUint",
+            "storeV2F16AsUint",
+        ),
+        (
+            "v3f16",
+            3,
+            8,
+            "      %v2f16 = OpTypeVector %f16 2\n      %v3f16 = OpTypeVector %f16 3\n%v3f16_i32_fn = OpTypeFunction %v3f16 %i32\n%void_v3f16_i32_fn = OpTypeFunction %void %v3f16 %i32\n",
+            "ra_u32_2",
+            "loadV3F16FromUints",
+            "storeV3F16AsUints",
+        ),
+        (
+            "v4f16",
+            4,
+            8,
+            "      %v2f16 = OpTypeVector %f16 2\n      %v4f16 = OpTypeVector %f16 4\n%v4f16_i32_fn = OpTypeFunction %v4f16 %i32\n%void_v4f16_i32_fn = OpTypeFunction %void %v4f16 %i32\n",
+            "ra_u32_2",
+            "loadV4F16FromUints",
+            "storeV4F16AsUints",
+        ),
     )
     for index, (name, components, stride, decls, storage, load, store) in enumerate(insert_types):
-        values = {"num_data_points": str(256 // (stride // 2)), "tt": name, "ts": storage, "tt_stride": str(stride), "type_decl": decls, "replacement": "42"}
-        frags = {
-            "capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values),
-            "testfun": specialize(templates["testFun"], values) + specialize(helpers[load], {"var": "ssbo_src"}) + specialize(helpers[store], {"var": "ssbo_dst"}),
+        values = {
+            "num_data_points": str(256 // (stride // 2)),
+            "tt": name,
+            "ts": storage,
+            "tt_stride": str(stride),
+            "type_decl": decls,
+            "replacement": "42",
         }
-        cases.append(("float16/opvectorinsertdynamic", name, frags, dict(colors, gen=f"gen=f16vi;seed=opvectorinsertdynamic;typeidx={index};comps={components};f16=1")))
+        frags = {
+            "capability": "OpCapability Float16\n",
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFun"], values)
+            + specialize(helpers[load], {"var": "ssbo_src"})
+            + specialize(helpers[store], {"var": "ssbo_dst"}),
+        }
+        cases.append(
+            (
+                "float16/opvectorinsertdynamic",
+                name,
+                frags,
+                dict(colors, gen=f"gen=f16vi;seed=opvectorinsertdynamic;typeidx={index};comps={components};f16=1"),
+            )
+        )
 
     templates = cpp_templates_by_name(template_body("createFloat16VectorShuffleSet"))
-    shuffle_types = (("v2f16", 2, "loadV2F16FromUint", "storeV2F16AsUint"), ("v3f16", 3, "loadV3F16FromUints", "storeV3F16AsUints"), ("v4f16", 4, "loadV4F16FromUints", "storeV4F16AsUints"))
+    shuffle_types = (
+        ("v2f16", 2, "loadV2F16FromUint", "storeV2F16AsUint"),
+        ("v3f16", 3, "loadV3F16FromUints", "storeV3F16AsUints"),
+        ("v4f16", 4, "loadV4F16FromUints", "storeV4F16AsUints"),
+    )
     for dst_name, dst_components, _, dst_store in shuffle_types:
         for src0_name, src0_components, src0_load, _ in shuffle_types:
             for src1_name, src1_components, src1_load, _ in shuffle_types:
@@ -1767,16 +2555,39 @@ def build_float16_cases(cases):
                 for first in component_list:
                     for second in component_list:
                         shuffle = first + " " + second + "".join(f" {n - 2}" for n in range(2, dst_components))
-                        case_bodies += specialize(templates["testCaseBody"], {"case_ndx": str(case_count), "shuffle": shuffle, "tt_dst": dst_name})
+                        case_bodies += specialize(
+                            templates["testCaseBody"],
+                            {"case_ndx": str(case_count), "shuffle": shuffle, "tt_dst": dst_name},
+                        )
                         case_list += f"{case_count} %case_{case_count} "
                         case_count += 1
-                values = {"num_data_points": "128", "tt_dst": dst_name, "tt_src0": src0_name, "tt_src1": src1_name, "case_bodies": case_bodies, "case_list": case_list, "case_count": str(case_count)}
+                values = {
+                    "num_data_points": "128",
+                    "tt_dst": dst_name,
+                    "tt_src0": src0_name,
+                    "tt_src1": src1_name,
+                    "case_bodies": case_bodies,
+                    "case_list": case_list,
+                    "case_count": str(case_count),
+                }
                 frags = {
-                    "capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values),
-                    "testfun": specialize(templates["testFun"], values) + specialize(helpers[src0_load], {"var": "ssbo_src0"}) + specialize(helpers[src1_load], {"var": "ssbo_src1"}) + specialize(helpers[dst_store], {"var": "ssbo_dst"}),
+                    "capability": "OpCapability Float16\n",
+                    "decoration": specialize(templates["decoration"], values),
+                    "pre_main": specialize(templates["preMain"], values),
+                    "testfun": specialize(templates["testFun"], values)
+                    + specialize(helpers[src0_load], {"var": "ssbo_src0"})
+                    + specialize(helpers[src1_load], {"var": "ssbo_src1"})
+                    + specialize(helpers[dst_store], {"var": "ssbo_dst"}),
                 }
                 code = f"{dst_components}{src0_components}{src1_components}"
-                cases.append(("float16/opvectorshuffle", code, frags, dict(colors, gen=f"gen=f16vs;seed=opvectorshuffle;shuf={code};f16=1")))
+                cases.append(
+                    (
+                        "float16/opvectorshuffle",
+                        code,
+                        frags,
+                        dict(colors, gen=f"gen=f16vs;seed=opvectorshuffle;shuf={code};f16=1"),
+                    )
+                )
 
 
 def build_float16_composite_construct_cases(cases):
@@ -1785,17 +2596,26 @@ def build_float16_composite_construct_cases(cases):
     text = CPP.read_text(encoding="utf-8")
     start = text.index("createFloat16CompositeConstructSet(tcu::TestContext &testCtx")
     body = text[start : text.index("\n}\n", start)]
-    body = re.sub(r"^[ \t]*//[^\n]*\n", "", body, flags=re.M)
+    body = re.sub(r"^[ \t]*//[^\n]*\n", "", body, flags=re.MULTILINE)
     templates = cpp_templates_by_name(body)
     num_elements, item_count, modifier = 8, 88, 2
     consts = "".join(f"     %c_f16_{i} = OpConstant %f16 {i}\n" for i in range(item_count))
-    values = {"num_elements": str(num_elements), "struct_item_size": str(item_count * 2), "field_modifier": str(modifier), "consts": consts}
+    values = {
+        "num_elements": str(num_elements),
+        "struct_item_size": str(item_count * 2),
+        "field_modifier": str(modifier),
+        "consts": consts,
+    }
     frags = {
-        "capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values),
-        "pre_main": specialize(templates["preMain"], values), "testfun": specialize(templates["testFun"], values),
+        "capability": "OpCapability Float16\n",
+        "decoration": specialize(templates["decoration"], values),
+        "pre_main": specialize(templates["preMain"], values),
+        "testfun": specialize(templates["testFun"], values),
     }
     colors = {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_shader_float16_int8"]}
-    cases.append(("float16/opcompositeconstruct", "struct", frags, dict(colors, gen="gen=f16cc;seed=opcompositeconstruct;f16=1")))
+    cases.append(
+        ("float16/opcompositeconstruct", "struct", frags, dict(colors, gen="gen=f16cc;seed=opcompositeconstruct;f16=1"))
+    )
 
 
 def strip_cpp_line_comments(text):
@@ -1825,14 +2645,24 @@ def build_float16_composite_insert_extract_cases(cases):
     start = text.index("createFloat16CompositeInsertExtractSet(tcu::TestContext &testCtx")
     body = strip_cpp_line_comments(text[start : text.index("\n}\n", start)])
     templates = cpp_templates_by_name(body)
-    file_helpers = {m.group(1): decode_literals(m.group(2)) for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text) if m.group(1).startswith(("load", "store"))}
+    file_helpers = {
+        m.group(1): decode_literals(m.group(2))
+        for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text)
+        if m.group(1).startswith(("load", "store"))
+    }
     functions = {}
-    for m in re.finditer(r"const string ((?:load|store)\w+)\(((?:\s*\"(?:[^\"\\]|\\.)*\"\s*)+)(?:\+\s*(\w+))?\);", body):
+    for m in re.finditer(
+        r"const string ((?:load|store)\w+)\(((?:\s*\"(?:[^\"\\]|\\.)*\"\s*)+)(?:\+\s*(\w+))?\);", body
+    ):
         functions[m.group(1)] = decode_literals(m.group(2)) + (file_helpers[m.group(3)] if m.group(3) else "")
 
     def access_path(name):
-        m = re.search(r"const char \*accessPath" + name + r"\[\] = \{(.*?)\};", body, re.S)
-        return [None if element.strip() == "nullptr" else element.strip().strip('"') for element in split_top(m.group(1)) if element.strip()]
+        m = re.search(r"const char \*accessPath" + name + r"\[\] = \{(.*?)\};", body, re.DOTALL)
+        return [
+            None if element.strip() == "nullptr" else element.strip().strip('"')
+            for element in split_top(m.group(1))
+            if element.strip()
+        ]
 
     op_parts = {
         "OpCompositeInsert": (
@@ -1851,8 +2681,15 @@ def build_float16_composite_insert_extract_cases(cases):
         ),
     }
     types = (
-        ("f16", "F16", "F16"), ("v2f16", "V2F16", "V2F16"), ("v3f16", "V3F16", "V3F16"), ("v4f16", "V4F16", "V4F16"), ("f16arr3", "F16Arr3", "F16Arr3"),
-        ("v2f16arr5", "V2F16Arr5", "V2F16Arr5"), ("v3f16arr5", "V3F16Arr5", "V3F16Arr5"), ("v4f16arr3", "V4F16Arr3", "V4F16Arr3"), ("struct16arr3", "Struct16Arr3", "Struct16Arr3"),
+        ("f16", "F16", "F16"),
+        ("v2f16", "V2F16", "V2F16"),
+        ("v3f16", "V3F16", "V3F16"),
+        ("v4f16", "V4F16", "V4F16"),
+        ("f16arr3", "F16Arr3", "F16Arr3"),
+        ("v2f16arr5", "V2F16Arr5", "V2F16Arr5"),
+        ("v3f16arr5", "V3F16Arr5", "V3F16Arr5"),
+        ("v4f16arr3", "V4F16Arr3", "V4F16Arr3"),
+        ("struct16arr3", "Struct16Arr3", "Struct16Arr3"),
     )
     colors = {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_shader_float16_int8"]}
     for op_name, group in (("OpCompositeInsert", "opcompositeinsert"), ("OpCompositeExtract", "opcompositeextract")):
@@ -1863,22 +2700,52 @@ def build_float16_composite_insert_extract_cases(cases):
             case_bodies, case_list = "", ""
             for index, path in enumerate(paths):
                 if path is not None:
-                    case_bodies += specialize(templates["testCaseBody"], {"case_ndx": str(index), "access_path": path, "op_args_part": args, "op_name": op_name})
+                    case_bodies += specialize(
+                        templates["testCaseBody"],
+                        {"case_ndx": str(index), "access_path": path, "op_args_part": args, "op_name": op_name},
+                    )
                     case_list += f"{index} %case_{index} "
             count = len(paths)
             values = {
-                "num_elements": str(count), "field_type": name, "struct_item_size": str(count * 2), "struct_u32s": str(count // 2), "op_premain_decls": premain_decls,
-                "op_sw_fun_call": sw_call, "op_sw_fun_header": sw_header, "op_case_default_value": default_value, "case_bodies": case_bodies, "case_list": case_list,
-                "st_call": "st_ssbo_dst" if insert else "st_fn_ssbo_dst", "st_ndx": "c_i32_0" if insert else "ndx",
+                "num_elements": str(count),
+                "field_type": name,
+                "struct_item_size": str(count * 2),
+                "struct_u32s": str(count // 2),
+                "op_premain_decls": premain_decls,
+                "op_sw_fun_call": sw_call,
+                "op_sw_fun_header": sw_header,
+                "op_case_default_value": default_value,
+                "case_bodies": case_bodies,
+                "case_list": case_list,
+                "st_call": "st_ssbo_dst" if insert else "st_fn_ssbo_dst",
+                "st_ndx": "c_i32_0" if insert else "ndx",
             }
             testfun = specialize(templates["testFun"], values)
             if insert:
-                testfun += specialize(file_helpers["loadScalarF16FromUint"], {"var": "ssbo_src"}) + specialize(functions["load" + load_suffix], {"var": "ssbo_dst"}) + specialize(functions["store" + store_suffix], {"var": "ssbo_dst"})
+                testfun += (
+                    specialize(file_helpers["loadScalarF16FromUint"], {"var": "ssbo_src"})
+                    + specialize(functions["load" + load_suffix], {"var": "ssbo_dst"})
+                    + specialize(functions["store" + store_suffix], {"var": "ssbo_dst"})
+                )
             else:
-                testfun += specialize(functions["load" + load_suffix], {"var": "ssbo_src"}) + specialize(file_helpers["storeScalarF16AsUint"], {"var": "ssbo_dst"})
-            frags = {"capability": "OpCapability Float16\n", "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values), "testfun": testfun}
+                testfun += specialize(functions["load" + load_suffix], {"var": "ssbo_src"}) + specialize(
+                    file_helpers["storeScalarF16AsUint"], {"var": "ssbo_dst"}
+                )
+            frags = {
+                "capability": "OpCapability Float16\n",
+                "decoration": specialize(templates["decoration"], values),
+                "pre_main": specialize(templates["preMain"], values),
+                "testfun": testfun,
+            }
             nulls = ",".join(str(index) for index, path in enumerate(paths) if path is None)
-            cases.append((f"float16/{group}", name, frags, dict(colors, gen=f"gen=f16ci;seed={group};n={count};nulls={nulls};f16=1")))
+            cases.append(
+                (
+                    f"float16/{group}",
+                    name,
+                    frags,
+                    dict(colors, gen=f"gen=f16ci;seed={group};n={count};nulls={nulls};f16=1"),
+                )
+            )
 
 
 def build_float16_logical_cases(cases):
@@ -1890,52 +2757,111 @@ def build_float16_logical_cases(cases):
     first = body.index("const StringTemplate preMain(")
     scalar = body[first : body.index("const StringTemplate preMain(", first + 10)]
     templates = cpp_templates_by_name(scalar)
-    arg1_calc = templates["arg1Calc"] if "arg1Calc" in templates else decode_literals(re.search(r"const StringTemplate arg1Calc\(" + CPP_LITERALS + r"\);", scalar).group(1))
-    file_helpers = {m.group(1): decode_literals(m.group(2)) for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text) if m.group(1).startswith(("load", "store"))}
-    ops = ("OpIsNan", "OpIsInf", "OpFOrdEqual", "OpFUnordEqual", "OpFOrdNotEqual", "OpFUnordNotEqual", "OpFOrdLessThan", "OpFUnordLessThan", "OpFOrdGreaterThan", "OpFUnordGreaterThan",
-           "OpFOrdLessThanEqual", "OpFUnordLessThanEqual", "OpFOrdGreaterThanEqual", "OpFUnordGreaterThanEqual")
+    arg1_calc = (
+        templates["arg1Calc"]
+        if "arg1Calc" in templates
+        else decode_literals(re.search(r"const StringTemplate arg1Calc\(" + CPP_LITERALS + r"\);", scalar).group(1))
+    )
+    file_helpers = {
+        m.group(1): decode_literals(m.group(2))
+        for m in re.finditer(r"const string (\w+) =" + CPP_LITERALS + ";", text)
+        if m.group(1).startswith(("load", "store"))
+    }
+    ops = (
+        "OpIsNan",
+        "OpIsInf",
+        "OpFOrdEqual",
+        "OpFUnordEqual",
+        "OpFOrdNotEqual",
+        "OpFUnordNotEqual",
+        "OpFOrdLessThan",
+        "OpFUnordLessThan",
+        "OpFOrdGreaterThan",
+        "OpFUnordGreaterThan",
+        "OpFOrdLessThanEqual",
+        "OpFUnordLessThanEqual",
+        "OpFOrdGreaterThanEqual",
+        "OpFUnordGreaterThanEqual",
+    )
     for nan in (False, True):
         group = "logical_nan" if nan else "logical"
         for index, op in enumerate(ops):
             argc = 1 if index < 2 else 2
-            values = {"num_data_points": "256", "op_code": op, "op_arg1": "" if argc == 1 else "%val_src1", "op_arg1_calc": "" if argc == 1 else arg1_calc}
-            testfun = specialize(templates["testFun"], values) + specialize(file_helpers["loadScalarF16FromUint"], {"var": "ssbo_src0"})
+            values = {
+                "num_data_points": "256",
+                "op_code": op,
+                "op_arg1": "" if argc == 1 else "%val_src1",
+                "op_arg1_calc": "" if argc == 1 else arg1_calc,
+            }
+            testfun = specialize(templates["testFun"], values) + specialize(
+                file_helpers["loadScalarF16FromUint"], {"var": "ssbo_src0"}
+            )
             if argc > 1:
                 testfun += specialize(file_helpers["loadScalarF16FromUint"], {"var": "ssbo_src1"})
             testfun += specialize(file_helpers["storeScalarF16AsUint"], {"var": "ssbo_dst"})
             frags = {
                 "capability": "OpCapability Float16\n" + ("OpCapability SignedZeroInfNanPreserve\n" if nan else ""),
-                "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values), "testfun": testfun,
+                "decoration": specialize(templates["decoration"], values),
+                "pre_main": specialize(templates["preMain"], values),
+                "testfun": testfun,
             }
             if nan:
                 frags["extension"] = 'OpExtension "SPV_KHR_float_controls"\n'
                 frags["execution_mode"] = "OpExecutionMode %BP_main SignedZeroInfNanPreserve 16\n"
             extensions = ["VK_KHR_shader_float16_int8"] + (["VK_KHR_shader_float_controls"] if nan else [])
             colors = {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": extensions}
-            cases.append((f"float16/{group}", op.lower() + "_scalar", frags, dict(colors, gen=f"gen=f16lg;seed={group};op={index};nan={int(nan)};f16=1;fc16={int(nan)}")))
+            cases.append(
+                (
+                    f"float16/{group}",
+                    op.lower() + "_scalar",
+                    frags,
+                    dict(colors, gen=f"gen=f16lg;seed={group};op={index};nan={int(nan)};f16=1;fc16={int(nan)}"),
+                )
+            )
 
     vector = body[body.index("const StringTemplate preMain(", first + 10) :]
     vector_templates = cpp_templates_by_name(vector)
-    vector_arg1 = decode_literals(re.search(r"const StringTemplate arg1Calc\(" + CPP_LITERALS + r"\);", vector).group(1))
+    vector_arg1 = decode_literals(
+        re.search(r"const StringTemplate arg1Calc\(" + CPP_LITERALS + r"\);", vector).group(1)
+    )
     for nan in (False, True):
         group = "logical_nan" if nan else "logical"
         for index, op in enumerate(ops):
             argc = 1 if index < 2 else 2
-            values = {"num_data_points": "38416", "op_code": op, "op_arg1": "" if argc == 1 else "%val_src1", "op_arg1_calc": "" if argc == 1 else vector_arg1}
-            testfun = specialize(vector_templates["testFun"], values) + specialize(file_helpers["loadV2F16FromUint"], {"var": "ssbo_src0"})
+            values = {
+                "num_data_points": "38416",
+                "op_code": op,
+                "op_arg1": "" if argc == 1 else "%val_src1",
+                "op_arg1_calc": "" if argc == 1 else vector_arg1,
+            }
+            testfun = specialize(vector_templates["testFun"], values) + specialize(
+                file_helpers["loadV2F16FromUint"], {"var": "ssbo_src0"}
+            )
             if argc > 1:
                 testfun += specialize(file_helpers["loadV2F16FromUint"], {"var": "ssbo_src1"})
             testfun += specialize(file_helpers["storeV2F16AsUint"], {"var": "ssbo_dst"})
             frags = {
                 "capability": "OpCapability Float16\n" + ("OpCapability SignedZeroInfNanPreserve\n" if nan else ""),
-                "decoration": specialize(vector_templates["decoration"], values), "pre_main": specialize(vector_templates["preMain"], values), "testfun": testfun,
+                "decoration": specialize(vector_templates["decoration"], values),
+                "pre_main": specialize(vector_templates["preMain"], values),
+                "testfun": testfun,
             }
             if nan:
                 frags["extension"] = 'OpExtension "SPV_KHR_float_controls"\n'
                 frags["execution_mode"] = "OpExecutionMode %BP_main SignedZeroInfNanPreserve 16\n"
             extensions = ["VK_KHR_shader_float16_int8"] + (["VK_KHR_shader_float_controls"] if nan else [])
             colors = {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": extensions}
-            cases.append((f"float16/{group}", op.lower() + "_vector", frags, dict(colors, gen=f"gen=f16lg;seed={group};op={index};nan={int(nan)};vec=1;f16=1;fc16={int(nan)};split=1")))
+            cases.append(
+                (
+                    f"float16/{group}",
+                    op.lower() + "_vector",
+                    frags,
+                    dict(
+                        colors,
+                        gen=f"gen=f16lg;seed={group};op={index};nan={int(nan)};vec=1;f16=1;fc16={int(nan)};split=1",
+                    ),
+                )
+            )
 
 
 def build_float16_opconstant_cases(cases):
@@ -1946,17 +2872,38 @@ def build_float16_opconstant_cases(cases):
     function_start = decode_literals(re.search(r"const char functionStart\[\] =" + CPP_LITERALS + ";", body).group(1))
     function_end = decode_literals(re.search(r"const char functionEnd\[\] =" + CPP_LITERALS + ";", body).group(1))
     macro_start = body.index("#define FLOAT_16_COMMON_TYPES_AND_CONSTS")
-    macro = decode_literals(body[macro_start : body.index("NameConstantsCode tests[]", macro_start)].replace("\\\n", "\n"))
+    macro = decode_literals(
+        body[macro_start : body.index("NameConstantsCode tests[]", macro_start)].replace("\\\n", "\n")
+    )
     table = body[body.index("NameConstantsCode tests[] = {") : body.index("getHalfColorsFullAlpha(inputColors);")]
     table = re.sub(r"//[^\n]*", "", table).replace("FLOAT_16_COMMON_TYPES_AND_CONSTS", '"@@MACRO@@"')
-    entries = re.findall(r'\{\s*\{?\s*("(?:\w+)")\s*,((?:\s*"(?:[^"\\]|\\.)*"\s*)+),((?:\s*"(?:[^"\\]|\\.)*"\s*)+)\}', table)
+    entries = re.findall(
+        r'\{\s*\{?\s*("(?:\w+)")\s*,((?:\s*"(?:[^"\\]|\\.)*"\s*)+),((?:\s*"(?:[^"\\]|\\.)*"\s*)+)\}', table
+    )
     assert len(entries) == 5, len(entries)
     output_colors = ((255, 255, 255, 255), (255, 127, 127, 255), (127, 255, 127, 255), (127, 127, 255, 255))
     for name_literal, constants, code in entries:
         name = name_literal.strip('"')
         constants_text = decode_literals(constants).replace("@@MACRO@@", macro)
-        frags = {"capability": "OpCapability Float16\n", "pre_main": constants_text, "testfun": function_start + decode_literals(code) + function_end}
-        cases.append(("float16/opconstant", name, frags, {"inc": HALF_COLORS, "outc": output_colors, "spv13": False, "ext": ["VK_KHR_shader_float16_int8"], "gen": "f16=1"}))
+        frags = {
+            "capability": "OpCapability Float16\n",
+            "pre_main": constants_text,
+            "testfun": function_start + decode_literals(code) + function_end,
+        }
+        cases.append(
+            (
+                "float16/opconstant",
+                name,
+                frags,
+                {
+                    "inc": HALF_COLORS,
+                    "outc": output_colors,
+                    "spv13": False,
+                    "ext": ["VK_KHR_shader_float16_int8"],
+                    "gen": "f16=1",
+                },
+            )
+        )
 
 
 def build_storage16_mixed_cases(cases):
@@ -1967,8 +2914,12 @@ def build_storage16_mixed_cases(cases):
     source = STORAGE16_CPP.read_text(encoding="utf-8")
     body = cpp_function_body(source, "addGraphics16bitStructMixedTypesGroup")
     templates = cpp_templates_by_name(body)
-    begin_loop = cpp_templates_by_name(source[source.index("std::string beginLoop(") : source.index("std::string endLoop(")])["loopBegin"]
-    end_loop = cpp_templates_by_name(source[source.index("std::string endLoop(") : source.index("std::string endLoop(") + 800])["loopEnd"]
+    begin_loop = cpp_templates_by_name(
+        source[source.index("std::string beginLoop(") : source.index("std::string endLoop(")]
+    )["loopBegin"]
+    end_loop = cpp_templates_by_name(
+        source[source.index("std::string endLoop(") : source.index("std::string endLoop(") + 800]
+    )["loopEnd"]
 
     def loops(name, count):
         values = {"exeCount": count, "loopName": name}
@@ -1976,7 +2927,11 @@ def build_storage16_mixed_cases(cases):
 
     def mix_component(label):
         start = source.index(f"case SHADERTEMPLATE_{label}:", source.index("string getStructShaderComponet("))
-        ends = [source.index(marker, start + 10) for marker in ("    case SHADERTEMPLATE_", "    default:") if marker in source[start + 10 :]]
+        ends = [
+            source.index(marker, start + 10)
+            for marker in ("    case SHADERTEMPLATE_", "    default:")
+            if marker in source[start + 10 :]
+        ]
         return structs.literals(source[start : min(ends)])
 
     x_begin, x_end = loops("x", "c_i32_7")
@@ -1987,15 +2942,40 @@ def build_storage16_mixed_cases(cases):
         in_offsets = specialize(mix_component("STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430"), {"InOut": "In"})
         out_offsets = specialize(mix_component("STRIDEMIX_STD430"), {"InOut": "Out"})
         values = {
-            "xBeginLoop": x_begin, "xEndLoop": x_end, "yBeginLoop": y_begin, "yEndLoop": y_end, "zBeginLoop": z_begin, "zEndLoop": z_end,
-            "storage": "Block" if uniform else "BufferBlock", "cap": f"OpCapability {cap}" if uniform else "", "inPtr": "outPtr", "InOffsets": in_offsets, "OutOffsets": out_offsets,
+            "xBeginLoop": x_begin,
+            "xEndLoop": x_end,
+            "yBeginLoop": y_begin,
+            "yEndLoop": y_end,
+            "zBeginLoop": z_begin,
+            "zEndLoop": z_end,
+            "storage": "Block" if uniform else "BufferBlock",
+            "cap": f"OpCapability {cap}" if uniform else "",
+            "inPtr": "outPtr",
+            "InOffsets": in_offsets,
+            "OutOffsets": out_offsets,
         }
         frags = {
-            "extension": 'OpExtension "SPV_KHR_16bit_storage"\n', "capability": specialize(templates["capabilities"], values), "decoration": specialize(templates["decoration"], values),
-            "pre_main": specialize(templates["preMain"], values), "testfun": specialize(templates["testFun"], values),
+            "extension": 'OpExtension "SPV_KHR_16bit_storage"\n',
+            "capability": specialize(templates["capabilities"], values),
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFun"], values),
         }
         gen = f"gen=s16mix;seed=struct_mixed_types;cap={cap_idx};{cap_flags}"
-        cases.append(("16bit_storage/struct_mixed_types", cap_name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_16bit_storage"], "gen": gen}))
+        cases.append(
+            (
+                "16bit_storage/struct_mixed_types",
+                cap_name,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "ext": ["VK_KHR_16bit_storage"],
+                    "gen": gen,
+                },
+            )
+        )
 
 
 def build_storage8_struct_cases(cases):
@@ -2005,12 +2985,19 @@ def build_storage8_struct_cases(cases):
 
     def component(label):
         start = source.index(f"case SHADERTEMPLATE_{label}:", source.index("string getStructShaderComponet("))
-        ends = [source.index(marker, start + 10) for marker in ("    case SHADERTEMPLATE_", "    default:") if marker in source[start + 10 :]]
+        ends = [
+            source.index(marker, start + 10)
+            for marker in ("    case SHADERTEMPLATE_", "    default:")
+            if marker in source[start + 10 :]
+        ]
         return decode_literals(source[start : min(ends)]) or ""
 
     facts = (("sint", "1", "OpSConvert", "i32"), ("uint", "0", "OpUConvert", "u32"))
     capabilities = (("storage_buffer", "StorageBuffer8BitAccess"), ("uniform", "UniformAndStorageBuffer8BitAccess"))
-    for function, group, to_wide in (("addGraphics8BitStorageUniformStruct8To32Group", "8struct_to_32struct", True), ("addGraphics8BitStorageUniformStruct32To8Group", "32struct_to_8struct", False)):
+    for function, group, to_wide in (
+        ("addGraphics8BitStorageUniformStruct8To32Group", "8struct_to_32struct", True),
+        ("addGraphics8BitStorageUniformStruct32To8Group", "32struct_to_8struct", False),
+    ):
         body = cpp_function_body(source, function)
         templates = cpp_templates_by_name(body)
         extension = decode_literals(re.search(r'fragments\["extension"\]\s*=' + CPP_LITERALS + ";", body).group(1))
@@ -2019,22 +3006,50 @@ def build_storage8_struct_cases(cases):
             for fact_idx, (fact_name, signed, convert, type32) in enumerate(facts):
                 if to_wide:
                     values = {
-                        "cap": cap, "stridei8": component("STRIDE8BIT_STD140" if uniform else "STRIDE8BIT_STD430"), "stridei32": component("STRIDE32BIT_STD430"),
-                        "32Storage": "StorageBuffer", "8Storage": "Uniform" if uniform else "StorageBuffer", "signed": signed, "convert": convert, "32type": type32,
+                        "cap": cap,
+                        "stridei8": component("STRIDE8BIT_STD140" if uniform else "STRIDE8BIT_STD430"),
+                        "stridei32": component("STRIDE32BIT_STD430"),
+                        "32Storage": "StorageBuffer",
+                        "8Storage": "Uniform" if uniform else "StorageBuffer",
+                        "signed": signed,
+                        "convert": convert,
+                        "32type": type32,
                     }
                     origin, result, flags = (1 if uniform else 0), 2, ("ub8=1;uin=1" if uniform else "sb8=1")
                 else:
                     values = {
-                        "cap": "StorageBuffer8BitAccess", "stridei8": component("STRIDE8BIT_STD430"), "stridei32": component("STRIDE32BIT_STD140" if uniform else "STRIDE32BIT_STD430"),
-                        "8Storage": "StorageBuffer", "32Storage": "Uniform" if uniform else "StorageBuffer", "signed": signed, "convert": convert, "32type": type32,
+                        "cap": "StorageBuffer8BitAccess",
+                        "stridei8": component("STRIDE8BIT_STD430"),
+                        "stridei32": component("STRIDE32BIT_STD140" if uniform else "STRIDE32BIT_STD430"),
+                        "8Storage": "StorageBuffer",
+                        "32Storage": "Uniform" if uniform else "StorageBuffer",
+                        "signed": signed,
+                        "convert": convert,
+                        "32type": type32,
                     }
                     origin, result, flags = (3 if uniform else 2), 0, ("sb8=1;uin=1" if uniform else "sb8=1")
                 frags = {
-                    "extension": extension, "capability": specialize(templates["capabilities"], values), "decoration": specialize(templates["decoration"], values),
-                    "pre_main": specialize(templates["preMain"], values), "testfun": specialize(templates["testFun"], values),
+                    "extension": extension,
+                    "capability": specialize(templates["capabilities"], values),
+                    "decoration": specialize(templates["decoration"], values),
+                    "pre_main": specialize(templates["preMain"], values),
+                    "testfun": specialize(templates["testFun"], values),
                 }
                 gen = f"gen=s8st;seed={group};dir={'8to32' if to_wide else '32to8'};draw={cap_idx * 2 + fact_idx};from={origin};to={result};{flags}"
-                cases.append((f"8bit_storage/{group}", f"{cap_name}_{fact_name}", frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_8bit_storage"], "gen": gen}))
+                cases.append(
+                    (
+                        f"8bit_storage/{group}",
+                        f"{cap_name}_{fact_name}",
+                        frags,
+                        {
+                            "inc": DEFAULT_COLORS,
+                            "outc": DEFAULT_COLORS,
+                            "spv13": False,
+                            "ext": ["VK_KHR_8bit_storage"],
+                            "gen": gen,
+                        },
+                    )
+                )
 
 
 def build_storage8_mixed_cases(cases):
@@ -2042,12 +3057,20 @@ def build_storage8_mixed_cases(cases):
     capability. The templates, layouts and loops are read out of the C++."""
     source = STORAGE8_CPP.read_text(encoding="utf-8")
     templates = cpp_templates_by_name(cpp_function_body(source, "addGraphics8bitStorage8bitStructMixedTypesGroup"))
-    begin_loop = cpp_templates_by_name(source[source.index("std::string beginLoop(") : source.index("std::string endLoop(")])["loopBegin"]
-    end_loop = cpp_templates_by_name(source[source.index("std::string endLoop(") : source.index("std::string endLoop(") + 800])["loopEnd"]
+    begin_loop = cpp_templates_by_name(
+        source[source.index("std::string beginLoop(") : source.index("std::string endLoop(")]
+    )["loopBegin"]
+    end_loop = cpp_templates_by_name(
+        source[source.index("std::string endLoop(") : source.index("std::string endLoop(") + 800]
+    )["loopEnd"]
 
     def component(label):
         start = source.index(f"case SHADERTEMPLATE_{label}:", source.index("string getStructShaderComponet("))
-        ends = [source.index(marker, start + 10) for marker in ("    case SHADERTEMPLATE_", "    default:") if marker in source[start + 10 :]]
+        ends = [
+            source.index(marker, start + 10)
+            for marker in ("    case SHADERTEMPLATE_", "    default:")
+            if marker in source[start + 10 :]
+        ]
         return decode_literals(source[start : min(ends)]) or ""
 
     def loops(name, count):
@@ -2061,21 +3084,46 @@ def build_storage8_mixed_cases(cases):
         "%i8inPtr     = OpTypePointer Uniform %i8\n%v2i8inPtr   = OpTypePointer Uniform %v2i8\n%v3i8inPtr   = OpTypePointer Uniform %v3i8\n%v4i8inPtr   = OpTypePointer Uniform %v4i8\n"
         "%i32inPtr    = OpTypePointer Uniform %i32\n%v2i32inPtr  = OpTypePointer Uniform %v2i32\n%v3i32inPtr  = OpTypePointer Uniform %v3i32\n%v4i32inPtr  = OpTypePointer Uniform %v4i32\n"
     )
-    for cap_idx, (cap_name, cap) in enumerate((("storage_buffer", "StorageBuffer8BitAccess"), ("uniform", "UniformAndStorageBuffer8BitAccess"))):
+    for cap_idx, (cap_name, cap) in enumerate(
+        (("storage_buffer", "StorageBuffer8BitAccess"), ("uniform", "UniformAndStorageBuffer8BitAccess"))
+    ):
         uniform = cap_idx == 1
         values = {
-            "xBeginLoop": x_begin, "xEndLoop": x_end, "yBeginLoop": y_begin, "yEndLoop": y_end, "zBeginLoop": z_begin, "zEndLoop": z_end,
-            "inStorage": "Uniform" if uniform else "StorageBuffer", "cap": f"OpCapability {cap}" if uniform else "", "uniformPtr": uniform_ptr if uniform else "",
+            "xBeginLoop": x_begin,
+            "xEndLoop": x_end,
+            "yBeginLoop": y_begin,
+            "yEndLoop": y_end,
+            "zBeginLoop": z_begin,
+            "zEndLoop": z_end,
+            "inStorage": "Uniform" if uniform else "StorageBuffer",
+            "cap": f"OpCapability {cap}" if uniform else "",
+            "uniformPtr": uniform_ptr if uniform else "",
             "inPtr": "inPtr" if uniform else "outPtr",
             "InOffsets": specialize(component("STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430"), {"InOut": "In"}),
             "OutOffsets": specialize(component("STRIDEMIX_STD430"), {"InOut": "Out"}),
         }
         frags = {
-            "extension": 'OpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_storage_buffer_storage_class"\n', "capability": specialize(templates["capabilities"], values),
-            "decoration": specialize(templates["decoration"], values), "pre_main": specialize(templates["preMain"], values), "testfun": specialize(templates["testFun"], values),
+            "extension": 'OpExtension "SPV_KHR_8bit_storage"\nOpExtension "SPV_KHR_storage_buffer_storage_class"\n',
+            "capability": specialize(templates["capabilities"], values),
+            "decoration": specialize(templates["decoration"], values),
+            "pre_main": specialize(templates["preMain"], values),
+            "testfun": specialize(templates["testFun"], values),
         }
         gen = f"gen=s8mix;seed=struct_mixed_types;cap={cap_idx};{'ub8=1;uin=1' if uniform else 'sb8=1'}"
-        cases.append(("8bit_storage/struct_mixed_types", cap_name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "ext": ["VK_KHR_8bit_storage"], "gen": gen}))
+        cases.append(
+            (
+                "8bit_storage/struct_mixed_types",
+                cap_name,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "ext": ["VK_KHR_8bit_storage"],
+                    "gen": gen,
+                },
+            )
+        )
 
 
 def build_opphi_swap16_cases(cases):
@@ -2087,7 +3135,20 @@ def build_opphi_swap16_cases(cases):
     function = decode_literals(re.search(r"const char function4\[\] =" + CPP_LITERALS + ";", body).group(1))
     output_colors = ((127, 127, 127, 255), (127, 0, 0, 255), (0, 0, 127, 255), (0, 127, 0, 255))
     frags = {"capability": "OpCapability Float16\n", "pre_main": constants, "testfun": function}
-    cases.append(("opphi", "swap16", frags, {"inc": HALF_COLORS, "outc": output_colors, "spv13": False, "ext": ["VK_KHR_shader_float16_int8"], "gen": "f16=1"}))
+    cases.append(
+        (
+            "opphi",
+            "swap16",
+            frags,
+            {
+                "inc": HALF_COLORS,
+                "outc": output_colors,
+                "spv13": False,
+                "ext": ["VK_KHR_shader_float16_int8"],
+                "gen": "f16=1",
+            },
+        )
+    )
 
 
 def f32_bytes(values):
@@ -2098,18 +3159,30 @@ def composite_insert_matrix_declarations(cols, rows, skip_col_decl=False):
     col_type = f"%v{rows}f32"
     col_decl = "" if skip_col_decl else f"                {col_type} = OpTypeVector %f32 {rows}\n"
     mat_type = f"%mat{cols}v{rows}f"
-    return col_decl + f"              {mat_type} = OpTypeMatrix {col_type} {cols}\n" + f"               %Output = OpTypeStruct {mat_type}\n"
+    return (
+        col_decl
+        + f"              {mat_type} = OpTypeMatrix {col_type} {cols}\n"
+        + f"               %Output = OpTypeStruct {mat_type}\n"
+    )
 
 
 def composite_insert_identity_vectors(cols, rows):
     text = ""
     for c in range(cols):
-        text += f"            %identity{c} = OpConstantComposite %v{rows}f32 " + "".join(f"%c_f32_{'1' if c == r else '0'} " for r in range(rows)) + "\n"
+        text += (
+            f"            %identity{c} = OpConstantComposite %v{rows}f32 "
+            + "".join(f"%c_f32_{'1' if c == r else '0'} " for r in range(rows))
+            + "\n"
+        )
     return text
 
 
 def composite_insert_vector_inserts(elements, use_undef):
-    text = f"                 %tmp0 = OpUndef %v{elements}f32\n" if use_undef else f"                 %tmp0 = OpLoad %v{elements}f32 %vec\n"
+    text = (
+        f"                 %tmp0 = OpUndef %v{elements}f32\n"
+        if use_undef
+        else f"                 %tmp0 = OpLoad %v{elements}f32 %vec\n"
+    )
     for e in range(elements):
         text += f"                 %tmp{e + 1} = OpCompositeInsert %v{elements}f32 %c_f32_{e} %tmp{e} {e}\n"
     return text
@@ -2117,18 +3190,28 @@ def composite_insert_vector_inserts(elements, use_undef):
 
 def composite_insert_matrix_inserts(cols, rows, use_undef):
     mat_type = f"%mat{cols}v{rows}f"
-    text = f"                 %tmp0 = OpUndef {mat_type}\n" if use_undef else f"                 %tmp0 = OpLoad {mat_type} %mat\n"
+    text = (
+        f"                 %tmp0 = OpUndef {mat_type}\n"
+        if use_undef
+        else f"                 %tmp0 = OpLoad {mat_type} %mat\n"
+    )
     for c in range(cols):
         text += f"                 %tmp{c + 1} = OpCompositeInsert {mat_type} %identity{c} %tmp{c} {c}\n"
     return text
 
 
 def composite_insert_nested_inserts(array_size, use_undef):
-    text = "                 %tmp0 = OpUndef %Output\n" if use_undef else "                 %tmp0 = OpLoad %Output %nestedstruct\n"
+    text = (
+        "                 %tmp0 = OpUndef %Output\n"
+        if use_undef
+        else "                 %tmp0 = OpLoad %Output %nestedstruct\n"
+    )
     for array_idx in range(array_size):
         for vector_idx in range(4):
             n = array_idx * 4 + vector_idx
-            text += f"%tmp{n + 1} = OpCompositeInsert %Output %identity{vector_idx} %tmp{n} 0 0 {array_idx} {vector_idx}\n"
+            text += (
+                f"%tmp{n + 1} = OpCompositeInsert %Output %identity{vector_idx} %tmp{n} 0 0 {array_idx} {vector_idx}\n"
+            )
     return text
 
 
@@ -2138,10 +3221,26 @@ def build_composite_insert_cases(cases):
 
     def add(name, frags, data):
         mask = b"".join(b"\x00" * 4 if value == -1.0 else b"\xff" * 4 for value in data)
-        cases.append(("composite_insert", name, frags, {"inc": DEFAULT_COLORS, "outc": DEFAULT_COLORS, "spv13": False, "out": [f32_bytes(data)], "mask": [mask]}))
+        cases.append(
+            (
+                "composite_insert",
+                name,
+                frags,
+                {
+                    "inc": DEFAULT_COLORS,
+                    "outc": DEFAULT_COLORS,
+                    "spv13": False,
+                    "out": [f32_bytes(data)],
+                    "mask": [mask],
+                },
+            )
+        )
 
     def decoration(extra=""):
-        return extra + "                         OpDecorate %Output BufferBlock\n                         OpDecorate %dataOutput DescriptorSet 0\n                         OpDecorate %dataOutput Binding 0\n"
+        return (
+            extra
+            + "                         OpDecorate %Output BufferBlock\n                         OpDecorate %dataOutput DescriptorSet 0\n                         OpDecorate %dataOutput Binding 0\n"
+        )
 
     for use_undef in (True, False):
         prefix = "undef_" if use_undef else ""
@@ -2215,13 +3314,13 @@ def build_composite_insert_cases(cases):
             "               %Output = OpTypeStruct %S\n"
             "  %_ptr_Uniform_Output = OpTypePointer Uniform %Output\n"
             " %_ptr_Function_Output = OpTypePointer Function %Output\n"
-            "           %dataOutput = OpVariable %_ptr_Uniform_Output Uniform\n" + composite_insert_identity_vectors(4, 4),
+            "           %dataOutput = OpVariable %_ptr_Uniform_Output Uniform\n"
+            + composite_insert_identity_vectors(4, 4),
             "decoration": "                         OpDecorate %_arr_mat4v4f32_uint_8 ArrayStride 64\n"
             "                         OpMemberDecorate %S 0 ColMajor\n"
             "                         OpMemberDecorate %S 0 Offset 0\n"
             "                         OpMemberDecorate %S 0 MatrixStride 16\n"
-            "                         OpMemberDecorate %Output 0 Offset 0\n"
-            + decoration(),
+            "                         OpMemberDecorate %Output 0 Offset 0\n" + decoration(),
             "testfun": "            %test_code = OpFunction %v4f32 None %v4f32_v4f32_function\n"
             "                %param = OpFunctionParameter %v4f32\n"
             "                %entry = OpLabel\n"
@@ -2306,7 +3405,11 @@ def build_debug_cases(cases):
         add(
             "opline",
             f"opline_{name}",
-            {"debug": '%other_name = OpString "other_name"\n' + f'%file_name = OpString "{text}"\n', "pre_main": opline_pre_main, "testfun": opline_testfun},
+            {
+                "debug": '%other_name = OpString "other_name"\n' + f'%file_name = OpString "{text}"\n',
+                "pre_main": opline_pre_main,
+                "testfun": opline_testfun,
+            },
         )
 
     null_tests = [
@@ -2356,10 +3459,20 @@ def build_debug_cases(cases):
         ),
     ]
     for name, constants, code in null_tests:
-        add("opconstantnull", name, {"pre_main": constants, "testfun": FUNCTION_START + code + FUNCTION_END}, HALF_COLORS, HALF_COLORS)
+        add(
+            "opconstantnull",
+            name,
+            {"pre_main": constants, "testfun": FUNCTION_START + code + FUNCTION_END},
+            HALF_COLORS,
+            HALF_COLORS,
+        )
 
     composite_tests = [
-        ("vec4", "%cval              = OpConstantComposite %v4f32 %c_f32_0_5 %c_f32_0_5 %c_f32_0_5 %c_f32_0\n", "%transformed_param = OpFAdd %v4f32 %param1 %cval\n"),
+        (
+            "vec4",
+            "%cval              = OpConstantComposite %v4f32 %c_f32_0_5 %c_f32_0_5 %c_f32_0_5 %c_f32_0\n",
+            "%transformed_param = OpFAdd %v4f32 %param1 %cval\n",
+        ),
         (
             "struct",
             "%stype             = OpTypeStruct %v4f32 %f32\n%fp_stype          = OpTypePointer Function %stype\n%f32_n_1           = OpConstant %f32 -1.0\n"
@@ -2405,7 +3518,13 @@ def build_debug_cases(cases):
         ),
     ]
     for name, constants, code in composite_tests:
-        add("opconstantcomposite", name, {"pre_main": constants, "testfun": FUNCTION_START + code + FUNCTION_END}, HALF_COLORS, COMPOSITE_OUT_COLORS)
+        add(
+            "opconstantcomposite",
+            name,
+            {"pre_main": constants, "testfun": FUNCTION_START + code + FUNCTION_END},
+            HALF_COLORS,
+            COMPOSITE_OUT_COLORS,
+        )
 
     memory_pre_main = (
         "%c_a2f32_1         = OpConstantComposite %a2f32 %c_f32_1 %c_f32_1\n%fp_a2f32          = OpTypePointer Function %a2f32\n"
@@ -2434,7 +3553,13 @@ def build_debug_cases(cases):
         ("volatile_nontemporal", "Volatile|Nontemporal"),
         ("volatile_nontermporal_aligned", "Volatile|Nontemporal|Aligned 1"),
     ):
-        add("opmemoryaccess", name, {"pre_main": memory_pre_main, "testfun": memory_function.replace("${access_type}", access)}, HALF_COLORS, HALF_COLORS)
+        add(
+            "opmemoryaccess",
+            name,
+            {"pre_main": memory_pre_main, "testfun": memory_function.replace("${access_type}", access)},
+            HALF_COLORS,
+            HALF_COLORS,
+        )
 
 
 def build_abuse_cases(cases):
@@ -2448,18 +3573,40 @@ def build_abuse_cases(cases):
         opname("main" + suffix, f'OpName %BP_main "{param}"')
     for suffix, param in abuse:
         opname("b" + suffix, f'OpName %b "{param}"')
-    opname("everything_named", 'OpName %test_code "name1"\nOpName %param1    "name2"\nOpName %a         "name3"\nOpName %b         "name4"\nOpName %c         "name5"\nOpName %ret       "name6"\n')
-    opname("everything_named_the_same", "".join(f'OpName %{n} "the_same"\n' for n in ("test_code", "param1   ", "a        ", "b        ", "c        ", "ret      ")))
+    opname(
+        "everything_named",
+        'OpName %test_code "name1"\nOpName %param1    "name2"\nOpName %a         "name3"\nOpName %b         "name4"\nOpName %c         "name5"\nOpName %ret       "name6"\n',
+    )
+    opname(
+        "everything_named_the_same",
+        "".join(
+            f'OpName %{n} "the_same"\n'
+            for n in ("test_code", "param1   ", "a        ", "b        ", "c        ", "ret      ")
+        ),
+    )
     opname("main_has_multiple_names", 'OpName %BP_main "to_be"\nOpName %BP_main "or_not"\nOpName %BP_main "to_be"\n')
     opname("b_has_multiple_names", 'OpName %b "to_be"\nOpName %b "or_not"\nOpName %b "to_be"\n')
 
     def opmember(name, debug):
-        cases.append(("opmembername_abuse", name, {"pre_main": OPMEMBERNAME_PRE_MAIN, "testfun": OPMEMBERNAME_TESTFUN, "debug": debug}, plain))
+        cases.append(
+            (
+                "opmembername_abuse",
+                name,
+                {"pre_main": OPMEMBERNAME_PRE_MAIN, "testfun": OPMEMBERNAME_TESTFUN, "debug": debug},
+                plain,
+            )
+        )
 
     for suffix, param in abuse:
         opmember("f3str_x" + suffix, f'OpMemberName %f3str 0 "{param}"')
-    opmember("everything_named", 'OpMemberName %f3str 0 "name1"\nOpMemberName %f3str 1 "name2"\nOpMemberName %f3str 2 "name3"\n')
-    opmember("everything_named_the_same", 'OpMemberName %f3str 0 "the_same"\nOpMemberName %f3str 1 "the_same"\nOpMemberName %f3str 2 "the_same"\n')
+    opmember(
+        "everything_named",
+        'OpMemberName %f3str 0 "name1"\nOpMemberName %f3str 1 "name2"\nOpMemberName %f3str 2 "name3"\n',
+    )
+    opmember(
+        "everything_named_the_same",
+        'OpMemberName %f3str 0 "the_same"\nOpMemberName %f3str 1 "the_same"\nOpMemberName %f3str 2 "the_same"\n',
+    )
     opmember(
         "f3str_x_has_multiple_names",
         'OpMemberName %f3str 0 "to_be"\nOpMemberName %f3str 1 "or_not"\nOpMemberName %f3str 0 "to_be"\nOpMemberName %f3str 2 "makes_no"\n'
@@ -2492,7 +3639,9 @@ def main():
                 "mask=" + ",".join(buffer.hex() for buffer in options.get("mask", ())),
             )
         )
-        version = f"spirv1.{options['minor']}" if "minor" in options else ("spirv1.3" if options["spv13"] else "spirv1.0")
+        version = (
+            f"spirv1.{options['minor']}" if "minor" in options else ("spirv1.3" if options["spv13"] else "spirv1.0")
+        )
         if group.startswith("float16/") and group != "float16/opconstant":
             derived = ", ".join(f"{key} = {json.dumps(repr(frags.get(key, '')), ensure_ascii=False)}" for key in KEYS)
             path = f"{group}/{name}"
@@ -2512,7 +3661,10 @@ def main():
             )
             derived = ", ".join(f"{key} = {json.dumps(repr(frags.get(key, '')), ensure_ascii=False)}" for key in KEYS)
             if "custom" in options:
-                programs = ", ".join(f'{{ name = "{p}", template = "{template}", stage = "asm", spirv_version = "{version}" }}' for p, template in options["custom"])
+                programs = ", ".join(
+                    f'{{ name = "{p}", template = "{template}", stage = "asm", spirv_version = "{version}" }}'
+                    for p, template in options["custom"]
+                )
                 derived = ", ".join(f"{key} = {json.dumps(repr(value))}" for key, value in frags.items())
             entries.append(
                 f'\n[[case]]\nname = "{path}"\nrust_const = "GFX_{re.sub("[^A-Za-z0-9]", "_", path).upper()}"\nrust_type = "GraphicsFragmentsCase"\n'
@@ -2527,9 +3679,16 @@ def main():
     COMPUTE_OUT.write_text(compute_header + "".join(compute_entries), encoding="utf-8")
     print(f"{len(compute_entries)} compute cases -> {COMPUTE_OUT}", file=sys.stderr)
     missing = Path(HERE.parent.parent / "tmp" / "missing" / "spirv_assembly.txt").read_text().splitlines()
-    want = {line.split("instruction.graphics.", 1)[1].replace(".", "/") for line in missing if re.search(r"instruction\.graphics\.(" + "|".join(sorted({c[0] for c in cases})) + r")\.", line)}
+    want = {
+        line.split("instruction.graphics.", 1)[1].replace(".", "/")
+        for line in missing
+        if re.search(r"instruction\.graphics\.(" + "|".join(sorted({c[0] for c in cases})) + r")\.", line)
+    }
     want |= {w for w in want if False}
-    print(f"{len(entries)} cases -> {OUT}; mustpass {len(want)}, missing {len(want - names)}, extra {len(names - want)}", file=sys.stderr)
+    print(
+        f"{len(entries)} cases -> {OUT}; mustpass {len(want)}, missing {len(want - names)}, extra {len(names - want)}",
+        file=sys.stderr,
+    )
 
 
 if __name__ == "__main__":

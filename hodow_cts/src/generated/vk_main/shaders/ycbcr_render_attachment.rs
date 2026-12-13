@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::ycbcr::render_attachment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("ycbcr_render_attachment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("ycbcr_render_attachment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("ycbcr_render_attachment.glsl")
+} else {
+    ""
+};
 
 static SPV_RENDER_ATTACHMENT_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 216);
 static SPV_RENDER_ATTACHMENT_PROGRAMS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 216, 202);

@@ -5,6 +5,7 @@
 along unless the case uses the default size (`defaultSize`, the point size of 1.0 is then never written). Five stage combinations (mesh,
 vert, vert_tess, vert_geom, vert_tess_geom) times {sized (2.0), default}.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -175,7 +176,9 @@ def main() -> None:
                 programs.append(
                     f'    {{ name = "vert", template = "rasterization/polygon_points/vert_{size_key}.vert", stage = "vert" }},'
                 )
-            programs.append('    { name = "frag", template = "rasterization/polygon_points/frag.frag", stage = "frag" },')
+            programs.append(
+                '    { name = "frag", template = "rasterization/polygon_points/frag.frag", stage = "frag" },'
+            )
             if "tess" in stages:
                 programs.append(
                     f'    {{ name = "tesc", template = "rasterization/polygon_points/tesc_{size_key}.tesc", stage = "tesc" }},'

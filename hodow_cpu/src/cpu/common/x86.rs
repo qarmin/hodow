@@ -9,7 +9,7 @@ use crate::cpu::common;
 /// `is_x86_feature_detected!("kl")` expands to `cfg!(target_feature = "kl") || <cpuid>`, and
 /// `-C target-cpu=native` sets `+kl` from CPUID.07H:ECX.KL - the bit saying the silicon has Key
 /// Locker, not that it is usable. Usability requires CR4.KL (mainline Linux never sets it) and
-/// shows up as CPUID.19H:EBX.AESKLE; without it every KL instruction raises #UD. WIDE_KL is
+/// shows up as CPUID.19H:EBX.AESKLE; without it every KL instruction raises #UD. `WIDE_KL` is
 /// required too because the generated `kl` group also covers the `*wide*kl` intrinsics.
 pub fn keylocker_usable() -> bool {
     // Upstream implements CPUID as inline asm, which Miri cannot execute - and this runs from
@@ -534,6 +534,10 @@ pub fn unpack__m512i_to_u64_array(val: __m512i) -> [u64; 8] {
 
 /// RDRAND/RDSEED answer 0 when no entropy is ready, which the SDM says to retry; a single attempt is flaky on a busy machine.
 /// The step runs inside the caller's `#[target_feature]` function, so it is inlined there.
+#[allow(
+    clippy::inline_always,
+    reason = "must be inlined into the caller's #[target_feature] function"
+)]
 #[inline(always)]
 pub fn retry_hw_rng(tries: usize, mut step: impl FnMut() -> i32) -> i32 {
     let mut status = 0;

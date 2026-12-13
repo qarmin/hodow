@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::dynamic_rendering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_dynamic_rendering_basic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_dynamic_rendering_basic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_dynamic_rendering_basic.glsl")
+} else {
+    ""
+};
 
 static SPV_DYNAMIC_RENDERING_BASIC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 188);
 static SPV_DYNAMIC_RENDERING_BASIC_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 188, 236);

@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_two_loops_limit_using_arguments_array_element_copies.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_two_loops_limit_using_arguments_array_element_copies.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_two_loops_limit_using_arguments_array_element_copies.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_TWO_LOOPS_LIMIT_USING_ARGUMENTS_ARRAY_ELEMENT_COPIES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_TWO_LOOPS_LIMIT_USING_ARGUMENTS_ARRAY_ELEMENT_COPIES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 877);
+static SPV_GFZ_COV_FUNCTION_TWO_LOOPS_LIMIT_USING_ARGUMENTS_ARRAY_ELEMENT_COPIES_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_TWO_LOOPS_LIMIT_USING_ARGUMENTS_ARRAY_ELEMENT_COPIES_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 877);
 static PROGRAMS_GFZ_COV_FUNCTION_TWO_LOOPS_LIMIT_USING_ARGUMENTS_ARRAY_ELEMENT_COPIES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

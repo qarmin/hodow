@@ -4,17 +4,22 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_kadd_mask32_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _kadd_mask32(create__mmask32_from(0x55555555u32), create__mmask32_from(0x55555555u32));
-        check_int_equality(result, 2863311530).map_err(|e| crate::cpu::with_call(e, "_kadd_mask32(create__mmask32_from(0x55555555u32), create__mmask32_from(0x55555555u32))"))?;
+        check_int_equality(result, 2863311530).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_kadd_mask32(create__mmask32_from(0x55555555u32), create__mmask32_from(0x55555555u32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _kadd_mask32(create_random__mmask32(), create_random__mmask32());
@@ -30,7 +35,10 @@ pub(super) fn test_x86_avx512bw_kadd_mask32() -> Result<Verdict, String> {
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_kadd_mask64_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _kadd_mask64(create__mmask64_from(0x5555555555555555u64), create__mmask64_from(0x5555555555555555u64));
+        let result = _kadd_mask64(
+            create__mmask64_from(0x5555555555555555u64),
+            create__mmask64_from(0x5555555555555555u64),
+        );
         check_int_equality(result, 12297829382473034410).map_err(|e| crate::cpu::with_call(e, "_kadd_mask64(create__mmask64_from(0x5555555555555555u64), create__mmask64_from(0x5555555555555555u64))"))?;
 
         crate::cpu::fuzz(&mut || {

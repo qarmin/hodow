@@ -41,9 +41,7 @@ def vert(color_locations, i):
         "\n"
         "void main (void)\n"
         "{\n"
-        "    gl_Position = inPos + pc.offset;\n"
-        + OUT_COLOR_ASSIGNMENTS[i]
-        + "}\n"
+        "    gl_Position = inPos + pc.offset;\n" + OUT_COLOR_ASSIGNMENTS[i] + "}\n"
     )
 
 
@@ -58,7 +56,7 @@ for suffix, locations in (("normal", [1, 2, 3]), ("reversed", [3, 2, 1])):
     programs.append('{ name = "frag", template = "dgc/ies_vtx_frag.frag", stage = "frag" }')
     CASES.append(
         f'\n[[case]]\nname = "ies_vtx_{suffix}"\nrust_const = "IES_VTX_{suffix.upper()}"\nrust_type = "SharedProgram"\n'
-        f'programs = [ {", ".join(programs)} ]\n'
+        f"programs = [ {', '.join(programs)} ]\n"
     )
 
 HEADER = """# Shader manifest for dEQP-VK.dgc.ext.graphics.misc.ies_increase_vtx_bindings_*

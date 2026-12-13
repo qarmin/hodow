@@ -126,11 +126,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 4812, 1264),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 4812, 1264),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_int8_t_requiredsubgroupsize",
@@ -251,11 +252,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 10890, 1266),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 10890, 1266),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_uint8_t_requiredsubgroupsize",
@@ -376,11 +378,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 16980, 1267),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 16980, 1267),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_int16_t_requiredsubgroupsize",
@@ -401,11 +404,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 18247, 1208),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 18247, 1208),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_uint16_t_requiredsubgroupsize",
@@ -501,11 +505,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 23073, 1269),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 23073, 1269),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_uint16_t_requiredsubgroupsize",
@@ -626,11 +631,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 28890, 1195),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 28890, 1195),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_int_requiredsubgroupsize",
@@ -751,11 +757,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 34635, 1197),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 34635, 1197),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_uint_requiredsubgroupsize",
@@ -876,11 +883,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 40656, 1267),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 40656, 1267),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_int64_t_requiredsubgroupsize",
@@ -901,11 +909,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 41923, 1208),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 41923, 1208),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_uint64_t_requiredsubgroupsize",
@@ -1001,11 +1010,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 46749, 1269),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 46749, 1269),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_uint64_t_requiredsubgroupsize",
@@ -1026,11 +1036,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 48018, 1212),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 48018, 1212),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_float16_t_requiredsubgroupsize",
@@ -1126,11 +1137,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 52854, 1273),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 52854, 1273),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_float16_t_requiredsubgroupsize",
@@ -1251,11 +1263,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 58673, 1199),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 58673, 1199),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_float_requiredsubgroupsize",
@@ -1376,11 +1389,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 64426, 1201),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 64426, 1201),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_double_requiredsubgroupsize",
@@ -1501,11 +1515,12 @@ pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL),
 };
 
-static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 70177, 1197),
-}];
+static PROGRAMS_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 70177, 1197),
+    }];
 
 pub static SG_SHUFFLE_COMPUTE_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/shuffle/compute/subgroupshuffle_vec8_bool_requiredsubgroupsize",

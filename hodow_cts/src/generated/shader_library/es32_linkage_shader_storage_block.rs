@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -289,13 +292,29 @@ static C1: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -305,13 +324,29 @@ static C2: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -321,13 +356,29 @@ static C3: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -337,13 +388,29 @@ static C4: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -353,13 +420,29 @@ static C5: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7), (ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7), (ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -369,13 +452,29 @@ static C6: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9), (ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9), (ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -385,13 +484,29 @@ static C7: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11), (ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11), (ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -401,13 +516,29 @@ static C8: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -417,13 +548,22 @@ static C9: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::CompileLinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+            reference_value: 0,
+            pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S14), (ShaderType::Fragment, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S14), (ShaderType::Fragment, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -433,13 +573,22 @@ static C10: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::CompileLinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 1, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+            reference_value: 1,
+            pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S16), (ShaderType::Fragment, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S16), (ShaderType::Fragment, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -449,13 +598,32 @@ static C11: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es320,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"# }, RequiredCapability::Limit { pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS, reference_value: 0, pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"# }],
+        required_caps: &[
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS"#,
+            },
+            RequiredCapability::Limit {
+                pname: glw::GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS,
+                reference_value: 0,
+                pname_str: r#"GL_MAX_FRAGMENT_SHADER_STORAGE_BLOCKS"#,
+            },
+        ],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S17), (ShaderType::Fragment, S18)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x3 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S17), (ShaderType::Fragment, S18)],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                effective_stages: 0x3,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -473,4 +641,7 @@ static ROOT_CHILDREN: [Node; 11] = [
     Node::Case(&C11),
 ];
 
-pub static ROOT: Group = Group { name: r#"es32"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"es32"#,
+    children: &ROOT_CHILDREN,
+};

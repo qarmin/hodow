@@ -135,7 +135,7 @@ fn create_host_buffer<'a, T: Copy>(
             data.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -286,7 +286,7 @@ impl<'a> ConditionalDraw<'a> {
         unsafe {
             self.context
                 .get_device()
-                .cmd_bind_index_buffer(cmd_buffer, buffer.get(), 0, vk::IndexType::UINT32)
+                .cmd_bind_index_buffer(cmd_buffer, buffer.get(), 0, vk::IndexType::UINT32);
         };
         Ok(buffer)
     }
@@ -460,7 +460,7 @@ impl TestInstance for ConditionalDraw<'_> {
                 0,
                 &[base.vertex_buffer.as_ref().expect("vertex buffer").get()],
                 &[0],
-            )
+            );
         };
 
         // Kept alive until the submission has finished.
@@ -471,7 +471,7 @@ impl TestInstance for ConditionalDraw<'_> {
         match spec.command {
             DrawCommandType::Draw => {}
             DrawCommandType::DrawIndexed => {
-                _index_buffer = Some(self.create_and_bind_index_buffer(target_cmd_buffer, &indexes)?)
+                _index_buffer = Some(self.create_and_bind_index_buffer(target_cmd_buffer, &indexes)?);
             }
             DrawCommandType::DrawIndirect => indirect_buffer = Some(self.create_indirect_buffer()?),
             DrawCommandType::DrawIndexedIndirect => {
@@ -613,7 +613,7 @@ impl TestInstance for ConditionalDraw<'_> {
 pub fn create_conditional_draw_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("draw");
 
-    for condition_data in TESTS_DATA.iter() {
+    for condition_data in &TESTS_DATA {
         let mut conditional_draw_root_group = TestCaseGroup::new(condition_data.to_name());
 
         for command in ALL_DRAW_COMMAND_TYPES {

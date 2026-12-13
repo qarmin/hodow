@@ -279,22 +279,19 @@ fn clear_undefined(access: &mut PixelBufferAccess<'_>, num_valid_channels: i32) 
 
     for y in 0..height {
         for x in 0..width {
-            match channel_class {
-                TextureChannelClass::FloatingPoint => {
-                    let src = access.as_const().get_pixel(x, y, 0);
-                    let mut dst = [0.0, 0.0, 0.0, 1.0];
-                    let valid = num_valid_channels as usize;
-                    dst[..valid].copy_from_slice(&src[..valid]);
-                    access.set_pixel(dst, x, y, 0);
-                }
-                _ => {
-                    let bit_depth = get_texture_format_bit_depth(access.format());
-                    let src = access.as_const().get_pixel_int(x, y, 0);
-                    let mut dst = [0, 0, 0, ((1i64 << bit_depth[3]) - 1) as i32];
-                    let valid = num_valid_channels as usize;
-                    dst[..valid].copy_from_slice(&src[..valid]);
-                    ok &= access.set_pixel_int(dst, x, y, 0);
-                }
+            if channel_class == TextureChannelClass::FloatingPoint {
+                let src = access.as_const().get_pixel(x, y, 0);
+                let mut dst = [0.0, 0.0, 0.0, 1.0];
+                let valid = num_valid_channels as usize;
+                dst[..valid].copy_from_slice(&src[..valid]);
+                access.set_pixel(dst, x, y, 0);
+            } else {
+                let bit_depth = get_texture_format_bit_depth(access.format());
+                let src = access.as_const().get_pixel_int(x, y, 0);
+                let mut dst = [0, 0, 0, ((1i64 << bit_depth[3]) - 1) as i32];
+                let valid = num_valid_channels as usize;
+                dst[..valid].copy_from_slice(&src[..valid]);
+                ok &= access.set_pixel_int(dst, x, y, 0);
             }
         }
     }
@@ -519,7 +516,7 @@ impl FragmentOutputCase {
                             for x in 0..grid_width {
                                 let xf = x as f32 / (grid_width - 1) as f32;
                                 let yf = y as f32 / (grid_height - 1) as f32;
-                                let f0 = (xf + yf) * 0.5;
+                                let f0 = f32::midpoint(xf, yf);
                                 let f1 = 0.5 + (xf - yf) * 0.5;
                                 let f = swizzle_vec([f0, f1, 1.0 - f0, 1.0 - f1], cur_in_vec);
                                 let base = (y * grid_width + x) as usize * num_scalars;

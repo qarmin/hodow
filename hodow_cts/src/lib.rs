@@ -49,7 +49,7 @@ pub mod vkt {
 /// is what makes the full case names identical to `deqp-vk`'s, which is what the
 /// differential comparison and the upstream mustpass files both depend on.
 pub fn create_test_hierarchy() -> vkt::TestCaseGroup {
-    #[allow(unused_mut)]
+    #[expect(unused_mut)]
     let mut root = vkt::TestCaseGroup::new("dEQP-VK");
     #[cfg(feature = "vulkan")]
     {
@@ -113,7 +113,7 @@ pub fn create_test_hierarchy() -> vkt::TestCaseGroup {
     root
 }
 
-/// The flat, ordered list of every Vulkan case hodow_cts knows about.
+/// The flat, ordered list of every Vulkan case `hodow_cts` knows about.
 pub fn all_cases() -> Vec<vkt::FlatCase> {
     tcu::flatten(create_test_hierarchy())
 }
@@ -146,7 +146,6 @@ pub fn all_gl_cases() -> Vec<glu::FlatCase> {
 /// The GL case trees of `apis` alone, in `Api::ALL` order. On a Cortex-A9 building all
 /// three takes over twenty seconds, which every worker process paid for one root.
 pub fn gl_cases(apis: &[runner::Api]) -> Vec<glu::FlatCase> {
-    #[allow(unused_mut)]
     let mut cases = Vec::new();
     #[cfg(feature = "gles")]
     {

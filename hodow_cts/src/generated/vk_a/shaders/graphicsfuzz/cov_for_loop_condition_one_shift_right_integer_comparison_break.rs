@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_for_loop_condition_one_shift_right_integer_comparison_break.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_for_loop_condition_one_shift_right_integer_comparison_break.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_for_loop_condition_one_shift_right_integer_comparison_break.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FOR_LOOP_CONDITION_ONE_SHIFT_RIGHT_INTEGER_COMPARISON_BREAK_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FOR_LOOP_CONDITION_ONE_SHIFT_RIGHT_INTEGER_COMPARISON_BREAK_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 435);
+static SPV_GFZ_COV_FOR_LOOP_CONDITION_ONE_SHIFT_RIGHT_INTEGER_COMPARISON_BREAK_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FOR_LOOP_CONDITION_ONE_SHIFT_RIGHT_INTEGER_COMPARISON_BREAK_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 435);
 static PROGRAMS_GFZ_COV_FOR_LOOP_CONDITION_ONE_SHIFT_RIGHT_INTEGER_COMPARISON_BREAK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

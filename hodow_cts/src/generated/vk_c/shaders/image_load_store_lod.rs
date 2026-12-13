@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::load_store_lod_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_load_store_lod.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_load_store_lod.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_load_store_lod.glsl")
+} else {
+    ""
+};
 
 static SPV_LD_1D_R32G32B32A32_SFLOAT_110_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 458);
 static PROGRAMS_LD_1D_R32G32B32A32_SFLOAT_110: [ProgramBinary; 1] = [ProgramBinary {

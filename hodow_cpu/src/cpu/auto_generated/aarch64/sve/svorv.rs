@@ -1,19 +1,20 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve_svorv_s8_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_s8(create_svbool_t(), create_svint8_t_from(2i8));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_s8(create_svbool_t(), create_svint8_t_from(2i8))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_s8(create_svbool_t(), create_svint8_t_from(2i8))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_s8(create_svbool_t(), create_random_svint8_t());
@@ -30,7 +31,8 @@ pub(super) fn test_aarch64_sve_svorv_s8() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_s16_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_s16(create_svbool_t(), create_svint16_t_from(2i16));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_s16(create_svbool_t(), create_svint16_t_from(2i16))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_s16(create_svbool_t(), create_svint16_t_from(2i16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_s16(create_svbool_t(), create_random_svint16_t());
@@ -47,7 +49,8 @@ pub(super) fn test_aarch64_sve_svorv_s16() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_s32_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_s32(create_svbool_t(), create_svint32_t_from(2i32));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_s32(create_svbool_t(), create_svint32_t_from(2i32))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_s32(create_svbool_t(), create_svint32_t_from(2i32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_s32(create_svbool_t(), create_random_svint32_t());
@@ -64,7 +67,8 @@ pub(super) fn test_aarch64_sve_svorv_s32() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_s64_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_s64(create_svbool_t(), create_svint64_t_from(2i64));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_s64(create_svbool_t(), create_svint64_t_from(2i64))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_s64(create_svbool_t(), create_svint64_t_from(2i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_s64(create_svbool_t(), create_random_svint64_t());
@@ -81,7 +85,8 @@ pub(super) fn test_aarch64_sve_svorv_s64() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_u8_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_u8(create_svbool_t(), create_svuint8_t_from(2u8));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_u8(create_svbool_t(), create_svuint8_t_from(2u8))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_u8(create_svbool_t(), create_svuint8_t_from(2u8))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_u8(create_svbool_t(), create_random_svuint8_t());
@@ -98,7 +103,8 @@ pub(super) fn test_aarch64_sve_svorv_u8() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_u16_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_u16(create_svbool_t(), create_svuint16_t_from(2u16));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_u16(create_svbool_t(), create_svuint16_t_from(2u16))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_u16(create_svbool_t(), create_svuint16_t_from(2u16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_u16(create_svbool_t(), create_random_svuint16_t());
@@ -115,7 +121,8 @@ pub(super) fn test_aarch64_sve_svorv_u16() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_u32_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_u32(create_svbool_t(), create_svuint32_t_from(2u32));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_u32(create_svbool_t(), create_svuint32_t_from(2u32))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_u32(create_svbool_t(), create_svuint32_t_from(2u32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_u32(create_svbool_t(), create_random_svuint32_t());
@@ -132,7 +139,8 @@ pub(super) fn test_aarch64_sve_svorv_u32() -> Result<Verdict, String> {
 fn test_aarch64_sve_svorv_u64_impl() -> Result<Verdict, String> {
     unsafe {
         let result = svorv_u64(create_svbool_t(), create_svuint64_t_from(2u64));
-        check_int_equality(result, 2).map_err(|e| crate::cpu::with_call(e, "svorv_u64(create_svbool_t(), create_svuint64_t_from(2u64))"))?;
+        check_int_equality(result, 2)
+            .map_err(|e| crate::cpu::with_call(e, "svorv_u64(create_svbool_t(), create_svuint64_t_from(2u64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svorv_u64(create_svbool_t(), create_random_svuint64_t());

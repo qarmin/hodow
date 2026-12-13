@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::basic_compute_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_basic_images.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_basic_images.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_basic_images.glsl")
+} else {
+    ""
+};
 
 static SPV_COPY_IMAGE_TO_SSBO_SMALL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 345);
 static PROGRAMS_COPY_IMAGE_TO_SSBO_SMALL: [ProgramBinary; 1] = [ProgramBinary {
@@ -67,6 +71,8 @@ pub static COPY_SSBO_TO_IMAGE_LARGE: CopySsboToImageCase = CopySsboToImageCase {
     programs: BinaryCollection::new(&PROGRAMS_COPY_SSBO_TO_IMAGE_LARGE),
 };
 
-pub static ALL_COPY_IMAGE_TO_SSBO_CASE: [&CopyImageToSsboCase; 2] = [&COPY_IMAGE_TO_SSBO_SMALL, &COPY_IMAGE_TO_SSBO_LARGE];
+pub static ALL_COPY_IMAGE_TO_SSBO_CASE: [&CopyImageToSsboCase; 2] =
+    [&COPY_IMAGE_TO_SSBO_SMALL, &COPY_IMAGE_TO_SSBO_LARGE];
 
-pub static ALL_COPY_SSBO_TO_IMAGE_CASE: [&CopySsboToImageCase; 2] = [&COPY_SSBO_TO_IMAGE_SMALL, &COPY_SSBO_TO_IMAGE_LARGE];
+pub static ALL_COPY_SSBO_TO_IMAGE_CASE: [&CopySsboToImageCase; 2] =
+    [&COPY_SSBO_TO_IMAGE_SMALL, &COPY_SSBO_TO_IMAGE_LARGE];

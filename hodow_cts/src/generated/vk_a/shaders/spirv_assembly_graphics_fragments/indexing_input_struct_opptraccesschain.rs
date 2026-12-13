@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("indexing_input_struct_opptraccesschain.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("indexing_input_struct_opptraccesschain.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("indexing_input_struct_opptraccesschain.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 816);
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 816, 408);
@@ -151,11 +155,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -180,11 +185,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -209,11 +215,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -233,11 +240,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -252,11 +260,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING_FRAG),
+    };
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6714, 816);
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_VERT: [ProgramBinary; 2] = [
@@ -396,11 +405,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -425,11 +435,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -454,11 +465,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -478,11 +490,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -497,11 +510,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int16=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING_FRAG),
+    };
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 11277, 806);
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_VERT: [ProgramBinary; 2] = [
@@ -641,11 +655,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -670,11 +685,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -699,11 +715,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -723,11 +740,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -742,11 +760,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING_FRAG),
+    };
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15790, 806);
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_VERT: [ProgramBinary; 2] = [
@@ -886,11 +905,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -915,11 +935,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -944,11 +965,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -968,11 +990,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -987,11 +1010,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING_FRAG),
+    };
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20303, 822);
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_VERT: [ProgramBinary; 2] = [
@@ -1131,11 +1155,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -1160,11 +1185,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -1189,11 +1215,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -1213,11 +1240,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -1232,11 +1260,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING_FRAG),
+    };
 
 static SPV_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 24896, 822);
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_VERT: [ProgramBinary; 2] = [
@@ -1376,11 +1405,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_VE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_VERT),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_VERT),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -1405,11 +1435,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSC),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSC),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -1434,11 +1465,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSE),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_TESSE),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -1458,11 +1490,12 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GE
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GEOM),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_GEOM),
+    };
 
 static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -1477,8 +1510,9 @@ static PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FR
     },
 ];
 
-pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FRAG),
-};
+pub static GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=indexing;elem=1;int64=1;varptr=1;i64idx=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING_FRAG),
+    };

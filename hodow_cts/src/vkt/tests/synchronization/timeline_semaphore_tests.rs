@@ -894,7 +894,7 @@ fn max_timeline_semaphore_value_difference(context: &Context<'_>) -> u64 {
     unsafe {
         (context.get_instance().commands().get_physical_device_properties2)(
             context.get_physical_device(),
-            &mut properties,
+            &raw mut properties,
         );
     }
     timeline.max_timeline_semaphore_value_difference
@@ -1135,7 +1135,7 @@ fn timeline_ignore_semaphore_info_run(context: &Context<'_>) -> Result<TestStatu
     };
     let command_buffers = [cmd];
     let submit_info = vk::SubmitInfo {
-        next: (&timeline_info as *const vk::TimelineSemaphoreSubmitInfo).cast(),
+        next: (&raw const timeline_info).cast(),
         wait_semaphore_count: wait_handles.len() as u32,
         wait_semaphores: wait_handles.as_ptr(),
         wait_dst_stage_mask: wait_stages.as_ptr(),
@@ -1171,7 +1171,7 @@ fn timeline_ignore_semaphore_info_run(context: &Context<'_>) -> Result<TestStatu
 struct IgnoreTimelineInfoCase;
 
 impl TestCase for IgnoreTimelineInfoCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "ignore_timeline_semaphore_info"
     }
 

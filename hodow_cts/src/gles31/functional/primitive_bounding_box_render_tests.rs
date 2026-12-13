@@ -30,8 +30,8 @@ use crate::glw;
 use crate::tcu::surface::Surface;
 use crate::tcu::{Random, TestOutcome, TestResult, TestStatus};
 
-/// What a `verify_render_result` raises instead of a failure: upstream's QualityWarning and
-/// CompatibilityWarning, which `ApiCase` has no way to express.
+/// What a `verify_render_result` raises instead of a failure: upstream's `QualityWarning` and
+/// `CompatibilityWarning`, which `ApiCase` has no way to express.
 pub type Warning = Option<(TestResult, &'static str)>;
 
 pub type Vec4 = [f32; 4];
@@ -165,8 +165,8 @@ pub fn get_viewport_pattern_area(
     let vertex_box = [
         (pattern_pos[0] * 0.5 + 0.5) * viewport_size[0] as f32,
         (pattern_pos[1] * 0.5 + 0.5) * viewport_size[1] as f32,
-        ((pattern_pos[0] + pattern_size[0]) * 0.5 + 0.5) * viewport_size[0] as f32,
-        ((pattern_pos[1] + pattern_size[1]) * 0.5 + 0.5) * viewport_size[1] as f32,
+        (f32::midpoint(pattern_pos[0], pattern_size[0]) + 0.5) * viewport_size[0] as f32,
+        (f32::midpoint(pattern_pos[1], pattern_size[1]) + 0.5) * viewport_size[1] as f32,
     ];
 
     if round_dir == AabbRoundDirection::Inwards {

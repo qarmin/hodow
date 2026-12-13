@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::input_assembly_null_state_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_input_assembly_null_state.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_input_assembly_null_state.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_input_assembly_null_state.glsl")
+} else {
+    ""
+};
 
 static SPV_NULL_STATE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 306);
 static SPV_NULL_STATE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 306, 94);

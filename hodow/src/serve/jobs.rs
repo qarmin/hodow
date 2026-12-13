@@ -86,11 +86,17 @@ pub fn validate(args: &[String]) -> Result<Validated, String> {
             }
             "bench"
         }
+        Commands::Net(a) => {
+            if a.listen.is_some() {
+                return Err("--listen waits for a peer indefinitely and is not accepted in a job".into());
+            }
+            "net"
+        }
         Commands::Cts(a) => {
             validate_cts(&a.args)?;
             "cts"
         }
-        _ => return Err("only test, burn, bench and cts can be queued".into()),
+        _ => return Err("only test, burn, bench, net and cts can be queued".into()),
     };
     Ok(Validated { module, args })
 }
@@ -111,7 +117,7 @@ mod tests {
     use super::*;
 
     fn check(args: &[&str]) -> Result<Validated, String> {
-        validate(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>())
+        validate(&args.iter().map(std::string::ToString::to_string).collect::<Vec<_>>())
     }
 
     #[test]

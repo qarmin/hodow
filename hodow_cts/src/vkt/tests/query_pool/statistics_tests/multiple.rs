@@ -16,7 +16,7 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use super::common::*;
+use super::common::{CopyType, GenericParameters, ResetType, StrideType, make_query_pool};
 use super::{ALL_STATISTICS_PROGRAM, StatisticsProgram};
 use crate::tcu::image_compare::float_threshold_compare;
 use crate::tcu::pixel::TextureLevel;
@@ -87,10 +87,10 @@ impl MultipleQueryCase {
         // These coordinates will be used with different topologies, so we try to avoid drawing points on the edges.
         let left = -1.0 + quarter_width;
         let right = 1.0 - quarter_width;
-        let center = (left + right) / 2.0;
+        let center = f32::midpoint(left, right);
         let top = -1.0 + quarter_height;
         let bottom = 1.0 - quarter_height;
-        let middle = (top + bottom) / 2.0;
+        let middle = f32::midpoint(top, bottom);
 
         let color = |rgba: RGBA| {
             let v: Vec4 = rgba.to_vec();
@@ -420,7 +420,7 @@ impl<'a> MultipleQueryInstance<'a> {
                 self.case.data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 data_bytes,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -491,7 +491,7 @@ impl<'a> MultipleQueryInstance<'a> {
                     vk::DeviceSize::from(params.dst_offset),
                     copy_stride,
                     params.query_flags,
-                )
+                );
             };
 
             let buffer_size = (NUM_QUERY_STATISTICS * std::mem::size_of::<u64>()) as vk::DeviceSize
@@ -817,7 +817,7 @@ impl TestInstance for MultipleGeomStatsInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vb_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?; // strictly speaking, not needed.
 

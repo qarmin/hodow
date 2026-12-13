@@ -55,7 +55,7 @@ pub struct FboTestCase {
 }
 
 impl FboTestCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     pub fn new(name: impl Into<String>, inner: impl FboRender + 'static) -> Box<dyn TestCase> {
         Box::new(Self {
             name: name.into(),
@@ -301,7 +301,7 @@ fn query_sample_counts(context: &Context, format: GLenum) -> Result<Vec<i32>, Te
             format,
             glw::GL_NUM_SAMPLE_COUNTS,
             1,
-            &mut num_sample_counts,
+            &raw mut num_sample_counts,
         );
 
         if num_sample_counts > 0 {

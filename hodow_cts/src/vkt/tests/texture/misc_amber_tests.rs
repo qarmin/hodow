@@ -64,7 +64,7 @@ const UFLOAT_FORMAT: vk::Format = vk::Format::B10G11R11_UFLOAT_PACK32;
 struct UfloatNegativeValuesCase;
 
 impl TestCase for UfloatNegativeValuesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "b10g11r11"
     }
 
@@ -147,7 +147,7 @@ impl TestInstance for UfloatNegativeValuesInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_IMAGE,
-                image_info: &image_descriptor,
+                image_info: &raw const image_descriptor,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             },
@@ -160,7 +160,7 @@ impl TestInstance for UfloatNegativeValuesInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_descriptor,
+                buffer_info: &raw const buffer_descriptor,
                 texel_buffer_view: std::ptr::null(),
             },
         ];
@@ -303,7 +303,7 @@ const DEPTH_FORMAT: vk::Format = vk::Format::D32_SFLOAT;
 struct TexelReplacementCase;
 
 impl TestCase for TexelReplacementCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "d32_sfloat"
     }
 
@@ -407,7 +407,7 @@ impl TestInstance for TexelReplacementInstance<'_> {
             dst_array_element: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-            image_info: &image_descriptor,
+            image_info: &raw const image_descriptor,
             buffer_info: std::ptr::null(),
             texel_buffer_view: std::ptr::null(),
         };
@@ -430,7 +430,7 @@ impl TestInstance for TexelReplacementInstance<'_> {
                 position_bytes.as_ptr(),
                 position_buffer.get_allocation().get_host_ptr(),
                 position_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, position_buffer.get_allocation())?;
 

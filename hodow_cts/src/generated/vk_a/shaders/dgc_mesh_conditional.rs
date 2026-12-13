@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_mesh_conditional_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_mesh_conditional.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_mesh_conditional.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_mesh_conditional.glsl")
+} else {
+    ""
+};
 
 static SPV_MESH_COND_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 577);
 static SPV_MESH_COND_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 577, 125);

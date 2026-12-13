@@ -102,24 +102,7 @@ pub(super) fn create_test_shader<'a>(
     let tessellation = features.tessellation_shader != vk::FALSE;
     let geometry = features.geometry_shader != vk::FALSE;
 
-    if !linked {
-        let src = binaries.get(get_shader_name(stage))?;
-        let layouts: Vec<vk::DescriptorSetLayout> = descriptor_set_layout.into_iter().collect();
-        let create_info = shader_create_info(
-            vk::ShaderCreateFlagsEXT::empty(),
-            stage,
-            get_next_stage(stage, tessellation, geometry),
-            vk::ShaderCodeTypeEXT::SPIRV,
-            std::mem::size_of_val(src.spirv),
-            src.spirv.as_ptr().cast(),
-            &layouts,
-            &[],
-        );
-
-        let (shaders, _) = unsafe { device.create_shaders_ext(std::slice::from_ref(&create_info), None) }
-            .vk_check("vkCreateShadersEXT")?;
-        Ok(ShaderObject::new(device, shaders[0]))
-    } else {
+    if linked {
         let mut stages = vec![
             ("vert", vk::ShaderStageFlags::VERTEX),
             ("frag", vk::ShaderStageFlags::FRAGMENT),
@@ -159,6 +142,23 @@ pub(super) fn create_test_shader<'a>(
         }
         kept.map(|shader| ShaderObject::new(device, shader))
             .ok_or_else(|| TestError::InternalError("the linked set has no shader of the requested stage".to_string()))
+    } else {
+        let src = binaries.get(get_shader_name(stage))?;
+        let layouts: Vec<vk::DescriptorSetLayout> = descriptor_set_layout.into_iter().collect();
+        let create_info = shader_create_info(
+            vk::ShaderCreateFlagsEXT::empty(),
+            stage,
+            get_next_stage(stage, tessellation, geometry),
+            vk::ShaderCodeTypeEXT::SPIRV,
+            std::mem::size_of_val(src.spirv),
+            src.spirv.as_ptr().cast(),
+            &layouts,
+            &[],
+        );
+
+        let (shaders, _) = unsafe { device.create_shaders_ext(std::slice::from_ref(&create_info), None) }
+            .vk_check("vkCreateShadersEXT")?;
+        Ok(ShaderObject::new(device, shaders[0]))
     }
 }
 
@@ -388,7 +388,7 @@ fn run_incompatible_binary(
             (device.commands().get_shader_binary_data_ext)(
                 device.handle(),
                 shader.get(),
-                &mut data_size,
+                &raw mut data_size,
                 data.as_mut_ptr().cast(),
             )
         };

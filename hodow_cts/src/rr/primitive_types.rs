@@ -54,7 +54,10 @@ impl PrimitiveType {
     /// switches on; the adjacency vertices themselves stay visible on the assembled
     /// primitive for anything that does need them (a geometry shader).
     pub fn base_type(self) -> PrimitiveBaseType {
-        use PrimitiveType::*;
+        use PrimitiveType::{
+            LineLoop, LineStrip, LineStripAdjacency, Lines, LinesAdjacency, Points, TriangleFan, TriangleStrip,
+            TriangleStripAdjacency, Triangles, TrianglesAdjacency,
+        };
         match self {
             Triangles | TriangleStrip | TriangleFan | TrianglesAdjacency | TriangleStripAdjacency => {
                 PrimitiveBaseType::Triangle

@@ -37,7 +37,13 @@ SET_NDX = {"single": [0], "multiple": [0, 1], "multiple_discontiguous": [0, 2]}
 # `getArbitraryBindingIndex` - the largest binding values glslang accepts.
 ARBITRARY_BINDINGS = [0x7FFE, 0xFFFE]
 
-INTERFACES = ["single_descriptor", "multiple_contiguous", "multiple_discontiguous", "multiple_arbitrary", "descriptor_array"]
+INTERFACES = [
+    "single_descriptor",
+    "multiple_contiguous",
+    "multiple_discontiguous",
+    "multiple_arbitrary",
+    "descriptor_array",
+]
 
 
 def resource_declarations(storage_type: str, set_count: str, interface: str, for_compute: bool = True) -> str:
@@ -127,6 +133,7 @@ PER_VERTEX_OUT = "out gl_PerVertex {\n    vec4  gl_Position;\n    float gl_Point
 def per_vertex_block(version: str) -> str:
     return "" if version.strip().endswith("es") else PER_VERTEX_OUT
 
+
 # `BufferDescriptorCase::genNoAccessSource` - the colours the descriptors would have
 # held, written without reading any of them.
 NO_ACCESS_SOURCE = (
@@ -137,7 +144,9 @@ NO_ACCESS_SOURCE = (
 )
 
 
-def graphics_vertex_shader(declarations: str, access: str, contributing: bool, extension: str = "", version: str = "#version 310 es\n") -> str:
+def graphics_vertex_shader(
+    declarations: str, access: str, contributing: bool, extension: str = "", version: str = "#version 310 es\n"
+) -> str:
     """`QuadrantRendederCase::genVertexSource`, the branch where the vertex stage is active.
 
     `contributing` is upstream's `!onlyVS`: when the fragment stage also reads a
@@ -160,14 +169,14 @@ def graphics_vertex_shader(declarations: str, access: str, contributing: bool, e
         + "    gl_Position = result_position;\n"
         + ("\tfrag_quadrant_id = quadrant_id;\n" if contributing else "")
         + "\n"
-        "    highp vec4 result_color;\n"
-        + access
-        + "    frag_color = result_color;\n"
+        "    highp vec4 result_color;\n" + access + "    frag_color = result_color;\n"
         "}\n"
     )
 
 
-def graphics_vertex_passthrough(extension: str = "", version: str = "#version 310 es\n", next_stage: str = "frag") -> str:
+def graphics_vertex_passthrough(
+    extension: str = "", version: str = "#version 310 es\n", next_stage: str = "frag"
+) -> str:
     """The same, for the branch where the vertex stage reads nothing.
 
     Upstream emits `genExtensionDeclarations` here too even though nothing in the shader
@@ -189,7 +198,9 @@ def graphics_vertex_passthrough(extension: str = "", version: str = "#version 31
     )
 
 
-def graphics_fragment_shader(declarations: str, access: str, contributing: bool, extension: str = "", version: str = "#version 310 es\n") -> str:
+def graphics_fragment_shader(
+    declarations: str, access: str, contributing: bool, extension: str = "", version: str = "#version 310 es\n"
+) -> str:
     """`QuadrantRendederCase::genFragmentSource`, the branch where the fragment stage is active.
 
     When it is only a contributor the two stages split the image: the fragment stage's
@@ -209,10 +220,7 @@ def graphics_fragment_shader(declarations: str, access: str, contributing: bool,
         "    highp vec4 result_color;\n"
         + access
         + (
-            "    if (frag_quadrant_id < 2)\n"
-            "        o_color = result_color;\n"
-            "    else\n"
-            "        o_color = frag_color;\n"
+            "    if (frag_quadrant_id < 2)\n        o_color = result_color;\n    else\n        o_color = frag_color;\n"
             if contributing
             else "    o_color = result_color;\n"
         )
@@ -222,8 +230,7 @@ def graphics_fragment_shader(declarations: str, access: str, contributing: bool,
 
 def graphics_fragment_passthrough(version: str = "#version 310 es\n") -> str:
     return (
-        version
-        + "layout(location = 0) in mediump vec4 frag_color;\n"
+        version + "layout(location = 0) in mediump vec4 frag_color;\n"
         "layout(location = 0) out mediump vec4 o_color;\n"
         "void main (void)\n"
         "{\n"
@@ -234,15 +241,12 @@ def graphics_fragment_passthrough(version: str = "#version 310 es\n") -> str:
 
 def graphics_fragment_no_access(version: str = "#version 310 es\n") -> str:
     return (
-        version
-        + "layout(location = 1) flat in highp int frag_quadrant_id;\n"
+        version + "layout(location = 1) flat in highp int frag_quadrant_id;\n"
         "layout(location = 0) out mediump vec4 o_color;\n"
         "void main (void)\n"
         "{\n"
         "    highp int quadrant_id = frag_quadrant_id;\n"
-        "    highp vec4 result_color;\n"
-        + NO_ACCESS_SOURCE
-        + "    o_color = result_color;\n"
+        "    highp vec4 result_color;\n" + NO_ACCESS_SOURCE + "    o_color = result_color;\n"
         "}\n"
     )
 
@@ -283,7 +287,9 @@ def texel_declarations(storage_type: str, set_count: str, interface: str, for_co
         postfix = "" if len(sets) == 1 else str(set_ndx)
 
         def one(binding: int, name: str, array: str = "") -> None:
-            out.append(f"layout(set = {descriptor_set}, binding = {binding}{fmt}) uniform highp {decl}u_texelBuffer{name}{array};")
+            out.append(
+                f"layout(set = {descriptor_set}, binding = {binding}{fmt}) uniform highp {decl}u_texelBuffer{name}{array};"
+            )
 
         if interface == "single_descriptor":
             one(desc_binding, postfix)
@@ -318,7 +324,11 @@ def texel_access(storage_type: str, set_count: str, interface: str) -> str:
     for set_ndx in range(len(sets)):
         p = "" if len(sets) == 1 else str(set_ndx)
         for quadrant in range(4):
-            cond = "    if (quadrant_id == 0)" if quadrant == 0 else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            cond = (
+                "    if (quadrant_id == 0)"
+                if quadrant == 0
+                else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            )
             out.append(cond)
             postfix = postfix_a if quadrant % 2 == 0 else postfix_b
             out.append(f"        result_color += {fetch}(u_texelBuffer{p}{postfix}, {SAMPLE_POINTS[quadrant]});")
@@ -385,8 +395,24 @@ FETCH_POSITIONS = [(6, 13, 49), (51, 40, 44), (42, 26, 19), (25, 25, 18)]
 ARRAY_VIEW_TYPES = {"1d_array", "2d_array", "cube_array"}
 
 # `genResourceDeclarations`'s dimensionBase / dimensionArray.
-DIMENSION_BASE = {"1d": "1D", "1d_array": "1D", "2d": "2D", "2d_array": "2D", "3d": "3D", "cube": "Cube", "cube_array": "Cube"}
-DIMENSION_ARRAY = {"1d": "1DArray", "1d_array": "1DArray", "2d": "2DArray", "2d_array": "2DArray", "3d": "3D", "cube": "CubeArray", "cube_array": "CubeArray"}
+DIMENSION_BASE = {
+    "1d": "1D",
+    "1d_array": "1D",
+    "2d": "2D",
+    "2d_array": "2D",
+    "3d": "3D",
+    "cube": "Cube",
+    "cube_array": "Cube",
+}
+DIMENSION_ARRAY = {
+    "1d": "1DArray",
+    "1d_array": "1DArray",
+    "2d": "2DArray",
+    "2d_array": "2DArray",
+    "3d": "3D",
+    "cube": "CubeArray",
+    "cube_array": "CubeArray",
+}
 
 
 def image_dimension(view_type: str) -> str:
@@ -429,7 +455,9 @@ def image_declarations(view_type: str, set_count: str, interface: str, for_compu
         postfix = "" if len(sets) == 1 else str(set_ndx)
 
         def one(binding: int, name: str, array: str = "") -> None:
-            out.append(f"layout(set = {descriptor_set}, binding = {binding}, rgba8) readonly uniform highp image{dimension} u_image{name}{array};")
+            out.append(
+                f"layout(set = {descriptor_set}, binding = {binding}, rgba8) readonly uniform highp image{dimension} u_image{name}{array};"
+            )
 
         if interface == "single_descriptor":
             one(desc_binding, postfix)
@@ -460,7 +488,11 @@ def image_access(view_type: str, base_mip_level: int, base_array_slice: int, set
     for set_ndx in range(len(sets)):
         p = "" if len(sets) == 1 else str(set_ndx)
         for quadrant in range(4):
-            cond = "    if (quadrant_id == 0)" if quadrant == 0 else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            cond = (
+                "    if (quadrant_id == 0)"
+                if quadrant == 0
+                else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            )
             out.append(cond)
             postfix = postfix_a if quadrant % 2 == 0 else postfix_b
             out.append(f"        result_color += imageLoad(u_image{p}{postfix}, {coords[quadrant]});")
@@ -471,7 +503,9 @@ def image_access(view_type: str, base_mip_level: int, base_array_slice: int, set
     return "\n".join(out) + "\n"
 
 
-def image_compute_shader(view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str) -> str:
+def image_compute_shader(
+    view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str
+) -> str:
     # 1D textures are not in ES, so upstream drops those cases to desktop GLSL.
     version = "#version 440\n" if view_type in ("1d", "1d_array") else "#version 310 es\n"
     extension = "#extension GL_OES_texture_cube_map_array : require\n" if view_type == "cube_array" else ""
@@ -494,7 +528,9 @@ def image_compute_shader(view_type: str, base_mip_level: int, base_array_slice: 
     )
 
 
-def sample_pos(view_type: str, base_mip_level: int, base_array_slice: int, sample_pos_ndx: int) -> tuple[float, float, float, float]:
+def sample_pos(
+    view_type: str, base_mip_level: int, base_array_slice: int, sample_pos_ndx: int
+) -> tuple[float, float, float, float]:
     """`ImageSampleInstanceImages::getSamplePos` - arbitrary values chosen so that
     NEAREST filtering does not land on a texel boundary."""
     image_size = IMAGE_SIZE >> base_mip_level
@@ -510,7 +546,12 @@ def sample_pos(view_type: str, base_mip_level: int, base_array_slice: int, sampl
         slices = [1 % array_size, 2 % array_size, 9 % array_size, 5 % array_size]
         x, y, z = coords[sample_pos_ndx]
         # map to [-1, 1]^3
-        return (x / image_size * 2.0 - 1.0, y / image_size * 2.0 - 1.0, z / image_size * 2.0 - 1.0, float(slices[sample_pos_ndx]))
+        return (
+            x / image_size * 2.0 - 1.0,
+            y / image_size * 2.0 - 1.0,
+            z / image_size * 2.0 - 1.0,
+            float(slices[sample_pos_ndx]),
+        )
 
     coords = [
         (0.75, 0.5, float(12 % image_size) + 0.25),
@@ -542,7 +583,9 @@ def sample_coord_str(view_type: str, base_mip_level: int, base_array_slice: int,
     return f"vec3(float({f(x)}), float({f(y)}), float({f(z)}))"
 
 
-def sampler_declarations(descriptor_type: str, view_type: str, set_count: str, interface: str, for_compute: bool = True) -> str:
+def sampler_declarations(
+    descriptor_type: str, view_type: str, set_count: str, interface: str, for_compute: bool = True
+) -> str:
     """`ImageDescriptorCase::genResourceDeclarations` for VK_DESCRIPTOR_TYPE_SAMPLER
     and VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER."""
     out = []
@@ -554,13 +597,19 @@ def sampler_declarations(descriptor_type: str, view_type: str, set_count: str, i
         postfix = "" if len(sets) == 1 else str(set_ndx)
 
         def texture(binding: int, name: str) -> None:
-            out.append(f"layout(set = {descriptor_set}, binding = {binding}) uniform highp texture{dimension} u_separateTexture{name};")
+            out.append(
+                f"layout(set = {descriptor_set}, binding = {binding}) uniform highp texture{dimension} u_separateTexture{name};"
+            )
 
         def sampler(binding: int, name: str, array: str = "") -> None:
-            out.append(f"layout(set = {descriptor_set}, binding = {binding}) uniform highp sampler u_separateSampler{name}{array};")
+            out.append(
+                f"layout(set = {descriptor_set}, binding = {binding}) uniform highp sampler u_separateSampler{name}{array};"
+            )
 
         def combined(binding: int, name: str, array: str = "") -> None:
-            out.append(f"layout(set = {descriptor_set}, binding = {binding}) uniform highp sampler{dimension} u_combinedTextureSampler{name}{array};")
+            out.append(
+                f"layout(set = {descriptor_set}, binding = {binding}) uniform highp sampler{dimension} u_combinedTextureSampler{name}{array};"
+            )
 
         if descriptor_type == "sampler":
             if interface == "single_descriptor":
@@ -584,25 +633,26 @@ def sampler_declarations(descriptor_type: str, view_type: str, set_count: str, i
             else:
                 texture(desc_binding, postfix)
                 sampler(desc_binding + 1, postfix, "[2]")
+        elif interface == "single_descriptor":
+            combined(desc_binding, postfix)
+        elif interface == "multiple_contiguous":
+            combined(desc_binding, f"{postfix}A")
+            combined(desc_binding + 1, f"{postfix}B")
+        elif interface == "multiple_discontiguous":
+            combined(desc_binding, f"{postfix}A")
+            combined(desc_binding + 2, f"{postfix}B")
+        elif interface == "multiple_arbitrary":
+            combined(ARBITRARY_BINDINGS[0], f"{postfix}A")
+            combined(ARBITRARY_BINDINGS[1], f"{postfix}B")
         else:
-            if interface == "single_descriptor":
-                combined(desc_binding, postfix)
-            elif interface == "multiple_contiguous":
-                combined(desc_binding, f"{postfix}A")
-                combined(desc_binding + 1, f"{postfix}B")
-            elif interface == "multiple_discontiguous":
-                combined(desc_binding, f"{postfix}A")
-                combined(desc_binding + 2, f"{postfix}B")
-            elif interface == "multiple_arbitrary":
-                combined(ARBITRARY_BINDINGS[0], f"{postfix}A")
-                combined(ARBITRARY_BINDINGS[1], f"{postfix}B")
-            else:
-                combined(desc_binding, postfix, "[2]")
+            combined(desc_binding, postfix, "[2]")
 
     return "\n".join(out) + "\n"
 
 
-def sampler_access(descriptor_type: str, view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str) -> str:
+def sampler_access(
+    descriptor_type: str, view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str
+) -> str:
     """`ImageDescriptorCase::genResourceAccessSource` for the two sampler types."""
     postfix_a = {"single_descriptor": "", "descriptor_array": "[0]"}.get(interface, "A")
     postfix_b = {"single_descriptor": "", "descriptor_array": "[1]"}.get(interface, "B")
@@ -615,7 +665,11 @@ def sampler_access(descriptor_type: str, view_type: str, base_mip_level: int, ba
     for set_ndx in range(len(sets)):
         p = "" if len(sets) == 1 else str(set_ndx)
         for quadrant in range(4):
-            cond = "    if (quadrant_id == 0)" if quadrant == 0 else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            cond = (
+                "    if (quadrant_id == 0)"
+                if quadrant == 0
+                else ("    else" if quadrant == 3 else f"    else if (quadrant_id == {quadrant})")
+            )
             out.append(cond)
             postfix = postfix_a if quadrant % 2 == 0 else postfix_b
             if descriptor_type == "sampler":
@@ -630,7 +684,9 @@ def sampler_access(descriptor_type: str, view_type: str, base_mip_level: int, ba
     return "\n".join(out) + "\n"
 
 
-def sampler_compute_shader(descriptor_type: str, view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str) -> str:
+def sampler_compute_shader(
+    descriptor_type: str, view_type: str, base_mip_level: int, base_array_slice: int, set_count: str, interface: str
+) -> str:
     version = "#version 440\n" if view_type in ("1d", "1d_array") else "#version 310 es\n"
     extension = "#extension GL_OES_texture_cube_map_array : require\n" if view_type == "cube_array" else ""
     return (
@@ -652,7 +708,9 @@ def sampler_compute_shader(descriptor_type: str, view_type: str, base_mip_level:
     )
 
 
-def image_case_exists(view_type: str, set_count: str, interface: str, descriptor_type: str = "storage_image", is_compute: bool = True) -> bool:
+def image_case_exists(
+    view_type: str, set_count: str, interface: str, descriptor_type: str = "storage_image", is_compute: bool = True
+) -> bool:
     """`createShaderAccessImageTests`' "skip some image view variations to avoid
     unnecessary bloating". Only the plain 2D view gets the arrangements that already
     multiply out, so the group does not become the product of every axis.
@@ -736,14 +794,10 @@ def graphics_tesc_active(declarations: str, access: str, extension: str, version
         + "layout(vertices=3) out;\n"
         + declarations
         + "layout(location = 1) flat in highp int tsc_quadrant_id[];\n"
-        "layout(location = 0) out highp vec4 tes_color[];\n"
-        + per_vertex("tesc", version)
-        + "void main (void)\n"
+        "layout(location = 0) out highp vec4 tes_color[];\n" + per_vertex("tesc", version) + "void main (void)\n"
         "{\n"
         "    highp vec4 result_color;\n"
-        "    highp int quadrant_id = tsc_quadrant_id[gl_InvocationID];\n"
-        + access
-        + "\n"
+        "    highp int quadrant_id = tsc_quadrant_id[gl_InvocationID];\n" + access + "\n"
         "    tes_color[gl_InvocationID] = result_color;\n"
         "\n" + TESS_COMMON_TAIL
     )
@@ -752,9 +806,7 @@ def graphics_tesc_active(declarations: str, access: str, extension: str, version
 def graphics_tesc_passthrough(version: str) -> str:
     """The same, for the branch where the evaluation stage is the reader."""
     return (
-        version
-        + tess_ext(version)
-        + "layout(vertices=3) out;\n"
+        version + tess_ext(version) + "layout(vertices=3) out;\n"
         "layout(location = 1) flat in highp int tsc_quadrant_id[];\n"
         "layout(location = 1) flat out highp int tes_quadrant_id[];\n"
         + per_vertex("tesc", version)
@@ -774,14 +826,10 @@ def graphics_tese_active(declarations: str, access: str, extension: str, version
         + "layout(triangles) in;\n"
         + declarations
         + "layout(location = 1) flat in highp int tes_quadrant_id[];\n"
-        "layout(location = 0) out mediump vec4 frag_color;\n"
-        + per_vertex("tese", version)
-        + "void main (void)\n"
+        "layout(location = 0) out mediump vec4 frag_color;\n" + per_vertex("tese", version) + "void main (void)\n"
         "{\n"
         "    highp vec4 result_color;\n"
-        "    highp int quadrant_id = tes_quadrant_id[0];\n"
-        + access
-        + "\n"
+        "    highp int quadrant_id = tes_quadrant_id[0];\n" + access + "\n"
         "    frag_color = result_color;\n" + TESE_POSITION + "}\n"
     )
 
@@ -789,13 +837,9 @@ def graphics_tese_active(declarations: str, access: str, extension: str, version
 def graphics_tese_passthrough(version: str) -> str:
     """The same, when the control stage was the reader and only forwards its colour."""
     return (
-        version
-        + tess_ext(version)
-        + "layout(triangles) in;\n"
+        version + tess_ext(version) + "layout(triangles) in;\n"
         "layout(location = 0) in highp vec4 tes_color[];\n"
-        "layout(location = 0) out mediump vec4 frag_color;\n"
-        + per_vertex("tese", version)
-        + "void main (void)\n"
+        "layout(location = 0) out mediump vec4 frag_color;\n" + per_vertex("tese", version) + "void main (void)\n"
         "{\n"
         "    frag_color = tes_color[0];\n" + TESE_POSITION + "}\n"
     )
@@ -804,26 +848,26 @@ def graphics_tese_passthrough(version: str) -> str:
 def graphics_geom_active(declarations: str, access: str, extension: str, version: str) -> str:
     """`genGeometrySource`. It reads the descriptor once per emitted vertex, and the
     quadrant it asks for is deliberately not the vertex's own on the last one."""
-    quadrants = [("0", "gl_in[0].gl_Position"), ("1", "gl_in[1].gl_Position"), ("2", "gl_in[0].gl_Position * 0.5 + gl_in[2].gl_Position * 0.5"), ("0", "gl_in[2].gl_Position")]
+    quadrants = [
+        ("0", "gl_in[0].gl_Position"),
+        ("1", "gl_in[1].gl_Position"),
+        ("2", "gl_in[0].gl_Position * 0.5 + gl_in[2].gl_Position * 0.5"),
+        ("0", "gl_in[2].gl_Position"),
+    ]
     body = ""
     for ndx, (which, position) in enumerate(quadrants):
-        body += ("" if ndx == 0 else "\n")
+        body += "" if ndx == 0 else "\n"
         body += f"    quadrant_id = geo_quadrant_id[{which}];\n"
         body += access
         body += "    frag_color = result_color;\n"
         body += f"    gl_Position = {position};\n"
         body += "    EmitVertex();\n"
     return (
-        version
-        + geom_ext(version)
-        + extension
-        + "layout(triangles) in;\n"
+        version + geom_ext(version) + extension + "layout(triangles) in;\n"
         "layout(triangle_strip, max_vertices=4) out;\n"
         + declarations
         + "layout(location = 1) flat in highp int geo_quadrant_id[];\n"
-        "layout(location = 0) out mediump vec4 frag_color;\n"
-        + per_vertex("geom", version)
-        + "void main (void)\n"
+        "layout(location = 0) out mediump vec4 frag_color;\n" + per_vertex("geom", version) + "void main (void)\n"
         "{\n"
         "    highp int quadrant_id;\n"
         "    highp vec4 result_color;\n"
@@ -831,7 +875,9 @@ def graphics_geom_active(declarations: str, access: str, extension: str, version
     )
 
 
-def emit_graphics_programs(name: str, declarations: str, access: str, extension: str = "", version: str = "#version 310 es\n") -> list[str]:
+def emit_graphics_programs(
+    name: str, declarations: str, access: str, extension: str = "", version: str = "#version 310 es\n"
+) -> list[str]:
     """The four stage-active combinations a graphics case needs, as manifest entries.
 
     `vertex`/`fragment` are the "this stage is the only reader" forms and `*_contrib`
@@ -861,7 +907,9 @@ def emit_graphics_programs(name: str, declarations: str, access: str, extension:
     entries = []
     for suffix, source, stage in variants:
         (SRC_DIR / f"{name}_{suffix}.{stage}").write_text(source)
-        entries.append(f'    {{ name = "{suffix}", template = "binding_model/generated/{name}_{suffix}.{stage}", stage = "{stage}" }},')
+        entries.append(
+            f'    {{ name = "{suffix}", template = "binding_model/generated/{name}_{suffix}.{stage}", stage = "{stage}" }},'
+        )
     return entries
 
 
@@ -955,8 +1003,12 @@ def main() -> int:
                 extension = "#extension GL_OES_texture_cube_map_array : require\n" if view_type == "cube_array" else ""
                 programs = []
                 if in_compute:
-                    (SRC_DIR / f"{name}.comp").write_text(image_compute_shader(view_type, base_mip_level, base_array_slice, set_count, interface))
-                    programs.append(f'    {{ name = "compute", template = "binding_model/generated/{name}.comp", stage = "comp" }},')
+                    (SRC_DIR / f"{name}.comp").write_text(
+                        image_compute_shader(view_type, base_mip_level, base_array_slice, set_count, interface)
+                    )
+                    programs.append(
+                        f'    {{ name = "compute", template = "binding_model/generated/{name}.comp", stage = "comp" }},'
+                    )
                 if in_graphics:
                     programs += emit_graphics_programs(
                         name,
@@ -992,16 +1044,26 @@ def main() -> int:
                         continue
                     name = f"{descriptor_type}_{view_name}_{set_count}_{interface}"
                     version = "#version 440\n" if view_type in ("1d", "1d_array") else "#version 310 es\n"
-                    extension = "#extension GL_OES_texture_cube_map_array : require\n" if view_type == "cube_array" else ""
+                    extension = (
+                        "#extension GL_OES_texture_cube_map_array : require\n" if view_type == "cube_array" else ""
+                    )
                     programs = []
                     if in_compute:
-                        (SRC_DIR / f"{name}.comp").write_text(sampler_compute_shader(descriptor_type, view_type, base_mip_level, base_array_slice, set_count, interface))
-                        programs.append(f'    {{ name = "compute", template = "binding_model/generated/{name}.comp", stage = "comp" }},')
+                        (SRC_DIR / f"{name}.comp").write_text(
+                            sampler_compute_shader(
+                                descriptor_type, view_type, base_mip_level, base_array_slice, set_count, interface
+                            )
+                        )
+                        programs.append(
+                            f'    {{ name = "compute", template = "binding_model/generated/{name}.comp", stage = "comp" }},'
+                        )
                     if in_graphics:
                         programs += emit_graphics_programs(
                             name,
                             sampler_declarations(descriptor_type, view_type, set_count, interface, for_compute=False),
-                            sampler_access(descriptor_type, view_type, base_mip_level, base_array_slice, set_count, interface),
+                            sampler_access(
+                                descriptor_type, view_type, base_mip_level, base_array_slice, set_count, interface
+                            ),
                             extension,
                             version,
                         )

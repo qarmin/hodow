@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::compare64_graphics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_compare64_graphics.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_compare64_graphics.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_compare64_graphics.glsl")
+} else {
+    ""
+};
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -50,44 +54,51 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_NONAN_SINGLE: Compare64G
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1329, 443);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1329, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 19086, 6368),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordlessthanequal_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordlessthanequal_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1772, 443);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1772, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 25454, 6366),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthan_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthan_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2215, 443);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 31820, 6371),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 2215, 443);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 31820, 6371),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthanequal_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthanequal_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_SINGLE),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2658, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -102,7 +113,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_SINGLE: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3101, 443);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3101, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE_VERT,
@@ -115,7 +127,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3544, 443);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3544, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE_VERT,
@@ -128,44 +141,52 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3987, 443);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 57283, 6370),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3987, 443);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 57283, 6370),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthanequal_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthanequal_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 4430, 443);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 4430, 443);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 63653, 6368),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthan_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthan_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 4873, 443);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 70021, 6373),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 4873, 443);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 70021, 6373),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthanequal_nonan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthanequal_nonan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5316, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -180,7 +201,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_SINGLE: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5772, 456);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5772, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE_VERT,
@@ -193,7 +215,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6228, 456);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6228, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE_VERT,
@@ -206,44 +229,52 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6684, 456);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 95846, 6490),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6684, 456);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 95846, 6490),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordlessthanequal_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordlessthanequal_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 7140, 456);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7140, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 102336, 6488),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthan_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthan_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 7596, 456);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 108824, 6493),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7596, 456);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 108824, 6493),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthanequal_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthanequal_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8052, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -258,70 +289,85 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_SINGLE: Compare64
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8508, 456);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 8508, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 121801, 6487),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordnotequal_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordnotequal_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8964, 456);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 8964, 456);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE_VERT,
     glsl: glsl_text(GLSL_BLOB, 128288, 6487),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthan_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthan_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9420, 456);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 134775, 6492),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9420, 456);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 134775, 6492),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthanequal_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthanequal_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9876, 456);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 141267, 6490),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9876, 456);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 141267, 6490),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthan_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthan_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10332, 456);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT,
-    glsl: glsl_text(GLSL_BLOB, 147757, 6495),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10332, 456);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_VERT,
+        glsl: glsl_text(GLSL_BLOB, 147757, 6495),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthanequal_withnan_single",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthanequal_withnan_single",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(
+            &PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE,
+        ),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10788, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
@@ -362,44 +408,51 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_NONAN_VECTOR: Compare64G
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12195, 469);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12195, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 174376, 6714),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordlessthanequal_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordlessthanequal_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12664, 469);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12664, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 181090, 6712),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthan_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthan_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 13133, 469);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 187802, 6717),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 13133, 469);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 187802, 6717),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthanequal_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthanequal_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_NONAN_VECTOR),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 13602, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
@@ -414,7 +467,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_VECTOR: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14071, 469);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14071, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR_VERT,
@@ -427,7 +481,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14540, 469);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14540, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR_VERT,
@@ -440,44 +495,52 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15009, 469);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 214649, 6716),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15009, 469);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 214649, 6716),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthanequal_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthanequal_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15478, 469);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15478, 469);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 221365, 6714),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthan_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthan_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15947, 469);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 228079, 6719),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15947, 469);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 228079, 6719),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthanequal_nonan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthanequal_nonan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16416, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
@@ -492,7 +555,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_VECTOR: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16898, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16898, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR_VERT,
@@ -505,7 +569,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDNOTEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 17380, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 17380, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR_VERT,
@@ -518,46 +583,55 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHAN_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 17862, 482);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 255288, 6836),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 17862, 482);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 255288, 6836),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordlessthanequal_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordlessthanequal_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 18344, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 18344, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 262124, 6834),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthan_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthan_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 18826, 482);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 268958, 6839),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 18826, 482);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 268958, 6839),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfordgreaterthanequal_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfordgreaterthanequal_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 19308, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 19308, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR_VERT,
@@ -570,70 +644,85 @@ pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR: Compare64
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 19790, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 19790, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 282627, 6833),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordnotequal_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordnotequal_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDNOTEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20272, 482);
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20272, 482);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "vert",
     spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR_VERT,
     glsl: glsl_text(GLSL_BLOB, 289460, 6833),
 }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthan_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthan_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20754, 482);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 296293, 6838),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20754, 482);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 296293, 6838),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordlessthanequal_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordlessthanequal_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 21236, 482);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 303131, 6836),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 21236, 482);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 303131, 6836),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthan_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthan_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 21718, 482);
-static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
-    name: "vert",
-    spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT,
-    glsl: glsl_text(GLSL_BLOB, 309967, 6841),
-}];
+static SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 21718, 482);
+static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "vert",
+        spirv: SPV_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_VERT,
+        glsl: glsl_text(GLSL_BLOB, 309967, 6841),
+    }];
 
-pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/vert_opfunordgreaterthanequal_withnan_vector",
-    spec: "stage=vert",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/vert_opfunordgreaterthanequal_withnan_vector",
+        spec: "stage=vert",
+        programs: BinaryCollection::new(
+            &PROGRAMS_C64_64BIT_COMPARE_DOUBLE_VERT_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR,
+        ),
+    };
 
 static SPV_C64_64BIT_COMPARE_INT64_VERT_OPIEQUAL_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 22200, 444);
 static PROGRAMS_C64_64BIT_COMPARE_INT64_VERT_OPIEQUAL_SINGLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -1008,7 +1097,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_NONAN_SINGLE: Compare64G
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34348, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 34348, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1022,13 +1112,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordlessthanequal_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordlessthanequal_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34678, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 34678, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1042,13 +1134,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE: [P
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthan_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthan_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35008, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 35008, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1062,11 +1156,12 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGL
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthanequal_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthanequal_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_SINGLE),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35338, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
@@ -1088,7 +1183,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_SINGLE: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35668, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 35668, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1108,7 +1204,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 35998, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 35998, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1128,7 +1225,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 36328, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 36328, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1142,13 +1240,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthanequal_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthanequal_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 36658, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 36658, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1162,13 +1262,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthan_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthan_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 36988, 330);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 36988, 330);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1182,11 +1284,12 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SIN
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthanequal_nonan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthanequal_nonan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_SINGLE),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37318, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
@@ -1208,7 +1311,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_SINGLE: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37661, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 37661, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1228,7 +1332,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 38004, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 38004, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1248,7 +1353,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_SINGLE: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 38347, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 38347, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1262,13 +1368,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordlessthanequal_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordlessthanequal_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 38690, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 38690, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1282,13 +1390,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthan_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthan_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 39033, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 39033, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1302,13 +1412,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SIN
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthanequal_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthanequal_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 39376, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 39376, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1328,7 +1440,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_SINGLE: Compare64
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_SINGLE),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 39719, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 39719, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1342,13 +1455,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: [
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordnotequal_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordnotequal_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 40062, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 40062, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1362,13 +1477,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE: [
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthan_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthan_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 40405, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 40405, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1382,13 +1499,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SING
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthanequal_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthanequal_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 40748, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 40748, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1402,13 +1521,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthan_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthan_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_SINGLE),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41091, 343);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 41091, 343);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1422,11 +1543,14 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_S
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthanequal_withnan_single",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthanequal_withnan_single",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(
+            &PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_SINGLE,
+        ),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41434, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
@@ -1488,7 +1612,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_NONAN_VECTOR: Compare64G
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 42493, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 42493, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1502,13 +1627,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordlessthanequal_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordlessthanequal_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 42846, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 42846, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1522,13 +1649,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR: [P
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthan_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthan_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 43199, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 43199, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1542,11 +1671,12 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTO
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthanequal_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthanequal_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_NONAN_VECTOR),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 43552, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
@@ -1568,7 +1698,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_VECTOR: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 43905, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 43905, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1588,7 +1719,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44258, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 44258, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1608,7 +1740,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_NONAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44611, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 44611, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1622,13 +1755,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthanequal_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthanequal_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 44964, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 44964, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1642,13 +1777,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthan_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthan_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_NONAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45317, 353);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 45317, 353);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1662,11 +1799,12 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VEC
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthanequal_nonan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthanequal_nonan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_NONAN_VECTOR),
+    };
 
 static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45670, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
@@ -1688,7 +1826,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_VECTOR: Compare64Gr
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 46036, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 46036, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1708,7 +1847,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDNOTEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 46402, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 46402, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1728,7 +1868,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_VECTOR: Compare6
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHAN_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 46768, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 46768, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1742,13 +1883,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordlessthanequal_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordlessthanequal_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDLESSTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 47134, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 47134, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1762,13 +1905,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR: 
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthan_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthan_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 47500, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 47500, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1782,13 +1927,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VEC
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfordgreaterthanequal_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfordgreaterthanequal_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFORDGREATERTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 47866, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 47866, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1808,7 +1955,8 @@ pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_VECTOR: Compare64
     programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDEQUAL_WITHNAN_VECTOR),
 };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48232, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 48232, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1822,13 +1970,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: [
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordnotequal_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordnotequal_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDNOTEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48598, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 48598, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1842,13 +1992,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR: [
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthan_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthan_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48964, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 48964, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1862,13 +2014,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECT
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordlessthanequal_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordlessthanequal_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDLESSTHANEQUAL_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 49330, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 49330, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1882,13 +2036,15 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthan_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthan_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHAN_WITHNAN_VECTOR),
+    };
 
-static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 49696, 366);
+static SPV_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 49696, 366);
 static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "frag",
@@ -1902,11 +2058,14 @@ static PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_V
     },
 ];
 
-pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase = Compare64GraphicsCase {
-    name: "64bit_compare/double/frag_opfunordgreaterthanequal_withnan_vector",
-    spec: "stage=frag",
-    programs: BinaryCollection::new(&PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR),
-};
+pub static C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR: Compare64GraphicsCase =
+    Compare64GraphicsCase {
+        name: "64bit_compare/double/frag_opfunordgreaterthanequal_withnan_vector",
+        spec: "stage=frag",
+        programs: BinaryCollection::new(
+            &PROGRAMS_C64_64BIT_COMPARE_DOUBLE_FRAG_OPFUNORDGREATERTHANEQUAL_WITHNAN_VECTOR,
+        ),
+    };
 
 static SPV_C64_64BIT_COMPARE_INT64_FRAG_OPIEQUAL_SINGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 50062, 331);
 static PROGRAMS_C64_64BIT_COMPARE_INT64_FRAG_OPIEQUAL_SINGLE: [ProgramBinary; 2] = [

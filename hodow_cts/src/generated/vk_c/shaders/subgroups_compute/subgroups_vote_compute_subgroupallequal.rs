@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_vote_compute_subgroupallequal.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_vote_compute_subgroupallequal.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_vote_compute_subgroupallequal.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_INT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 778);
 static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_INT8_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -122,11 +126,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 4300, 1191),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 4300, 1191),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_int8_t_requiredsubgroupsize",
@@ -247,11 +252,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 9798, 1198),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 9798, 1198),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_uint8_t_requiredsubgroupsize",
@@ -372,11 +378,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 15328, 1199),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 15328, 1199),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_int16_t_requiredsubgroupsize",
@@ -497,11 +504,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 20866, 1206),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 20866, 1206),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_uint16_t_requiredsubgroupsize",
@@ -872,11 +880,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 36644, 1199),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 36644, 1199),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_int64_t_requiredsubgroupsize",
@@ -997,11 +1006,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 42182, 1206),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 42182, 1206),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_uint64_t_requiredsubgroupsize",
@@ -1122,11 +1132,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 47742, 1215),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 47742, 1215),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_float16_t_requiredsubgroupsize",
@@ -1247,11 +1258,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 52956, 1121),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 52956, 1121),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_float_requiredsubgroupsize",
@@ -1372,11 +1384,12 @@ pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE),
 };
 
-static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 58104, 1128),
-}];
+static PROGRAMS_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 58104, 1128),
+    }];
 
 pub static SG_VOTE_COMPUTE_SUBGROUPALLEQUAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/vote/compute/subgroupallequal_vec8_double_requiredsubgroupsize",

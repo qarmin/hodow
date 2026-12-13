@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::pipeline::spec_constant_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("graphics_0_99999.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("graphics_0_99999.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("graphics_0_99999.glsl")
+} else {
+    ""
+};
 
 static SPV_SPEC_GRAPHICS_VERTEX_DEFAULT_VALUE_INT8_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_SPEC_GRAPHICS_VERTEX_DEFAULT_VALUE_INT8_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 280, 101);

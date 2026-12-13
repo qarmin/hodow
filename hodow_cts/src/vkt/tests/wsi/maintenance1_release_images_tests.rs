@@ -57,7 +57,7 @@ fn check_release_images_support(context: &Context<'_>, config: &ReleaseImagesCon
     maintenance1_check_support(context, false, true, false, config.prefer_ext, config.prefer_ext)
 }
 
-/// `vkAcquireNextImageKHR` followed, on success, by a wait for and a reset of `fence`; the raw result is returned so the caller can see OUT_OF_DATE
+/// `vkAcquireNextImageKHR` followed, on success, by a wait for and a reset of `fence`; the raw result is returned so the caller can see `OUT_OF_DATE`
 fn acquire_and_wait(
     device: &Device,
     swapchain: vk::SwapchainKHR,
@@ -203,8 +203,8 @@ fn release_images_test(context: &Context<'_>, config: &ReleaseImagesConfig) -> T
         // Decide on how many acquires to do, and whether a presentation is to be done.  Presentation is always done for the last iteration, to facilitate clean up (by adding a present fence).
         let max_allowed_acquires = (swapchain_images.len() as u32).saturating_sub(capabilities.min_image_count) + 1;
         let acquire_count = (rng.get_u32() % max_allowed_acquires + 1) as usize;
-        let do_present = i + 1 == iterations || rng.get_u32() % 10 != 0;
-        let do_resize = config.resize_window != ResizeWindow::No && rng.get_u32() % 10 != 0;
+        let do_present = i + 1 == iterations || !rng.get_u32().is_multiple_of(10);
+        let do_resize = config.resize_window != ResizeWindow::No && !rng.get_u32().is_multiple_of(10);
         let present_index = if do_present {
             rng.get_u32() as usize % acquire_count
         } else {
@@ -414,7 +414,7 @@ fn release_images_test(context: &Context<'_>, config: &ReleaseImagesConfig) -> T
             // Signal the present fence on the last present.
             let present_fence_info = vk::SwapchainPresentFenceInfoKHR {
                 swapchain_count: 1,
-                fences: &present_fence,
+                fences: &raw const present_fence,
                 ..Default::default()
             };
             let mut present_result = vk::Result::SUCCESS;
@@ -425,11 +425,11 @@ fn release_images_test(context: &Context<'_>, config: &ReleaseImagesConfig) -> T
                     ptr::null()
                 },
                 wait_semaphore_count: 1,
-                wait_semaphores: &present_sem,
+                wait_semaphores: &raw const present_sem,
                 swapchain_count: 1,
-                swapchains: &swapchain,
-                image_indices: &acquired_indices[present_index],
-                results: &mut present_result,
+                swapchains: &raw const swapchain,
+                image_indices: &raw const acquired_indices[present_index],
+                results: &raw mut present_result,
                 ..Default::default()
             };
             let aggregate_result = unsafe { device.queue_present_khr(dev.queue, &present_info) };

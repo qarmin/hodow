@@ -226,12 +226,12 @@ impl Context {
         // SAFETY: each query writes one integer, and a driver that does not know the
         // name writes nothing and raises GL_INVALID_ENUM instead.
         unsafe {
-            gl.get_integerv(glw::GL_MAJOR_VERSION, &mut major_version);
+            gl.get_integerv(glw::GL_MAJOR_VERSION, &raw mut major_version);
             if gl.get_error() != glw::GL_NO_ERROR {
                 major_version = 2;
             }
 
-            gl.get_integerv(glw::GL_MINOR_VERSION, &mut minor_version);
+            gl.get_integerv(glw::GL_MINOR_VERSION, &raw mut minor_version);
             if gl.get_error() != glw::GL_NO_ERROR {
                 minor_version = 0;
             }
@@ -252,7 +252,7 @@ pub trait TestCase: Send + Sync {
     fn name(&self) -> &str;
 
     /// `TestCase::checkSupport`. GLES tests upstream do this at the top of `init` or
-    /// `iterate`; splitting it out keeps NotSupported reportable without running
+    /// `iterate`; splitting it out keeps `NotSupported` reportable without running
     /// anything, exactly as on the Vulkan side.
     fn check_support(&self, context: &Context) -> Result<(), TestError> {
         let _ = context;

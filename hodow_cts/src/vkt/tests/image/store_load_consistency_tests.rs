@@ -41,13 +41,9 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 #[derive(Clone, Copy)]
 pub struct StoreLoadConsistencyPrograms {
     pub name: &'static str,
-    #[allow(dead_code)]
     pub image_qualifier: &'static str,
-    #[allow(dead_code)]
     pub image_var_type: &'static str,
-    #[allow(dead_code)]
     pub image_coord: &'static str,
-    #[allow(dead_code)]
     pub color_to_assign: &'static str,
     pub programs: BinaryCollection,
 }
@@ -124,7 +120,7 @@ impl<'a> ImageWithBuffer<'a> {
             .ok_or_else(|| TestError::NotPorted("a view type of a buffer image".to_string()))?;
         let view = make_image_view(device, image.get(), view_type, format, ssr)?;
         let pixel_size = map_vk_format(format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::NotPorted(format!("pixel size of {format:?}")))?;
         let buffer_size = vk::DeviceSize::from(extent.width * extent.height * extent.depth * pixel_size);
         let buffer = BufferWithMemory::new(
@@ -148,7 +144,7 @@ impl TestInstance for StoreLoadConsistencyInstance<'_> {
         let usage = vk::ImageUsageFlags::TRANSFER_SRC | vk::ImageUsageFlags::STORAGE;
         let image_extent = vk::Extent3D {
             width: 64,
-            height: if self.image_type != ImageType::OneD { 64 } else { 1 },
+            height: if self.image_type == ImageType::OneD { 1 } else { 64 },
             depth: if self.image_type == ImageType::ThreeD { 4 } else { 1 },
         };
         let ssr = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);

@@ -16,7 +16,11 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use super::common::*;
+use super::common::{
+    CommandBufferType, CopyType, GenericParameters, ResetType, ResultReader, StrideType, WIDTH,
+    begin_secondary_command_buffer, common_check_support, create_reset_buffer, host_reset_query_pool, make_query_pool,
+    record_query_copy, verify_unavailable,
+};
 use super::{ALL_STATISTICS_PROGRAM, StatisticsProgram};
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
@@ -60,7 +64,7 @@ pub(super) struct ComputeStatsCase {
 }
 
 impl ComputeStatsCase {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub(super) fn new(
         name: String,
         kind: CommandBufferType,
@@ -170,11 +174,11 @@ fn clear_buffer(device: &Device, buffer: &BufferWithMemory<'_>, size: vk::Device
     flush_alloc(device, allocation)
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -431,7 +435,7 @@ impl ComputeInstance<'_> {
                 device.cmd_begin_query(*secondary, *query_pool, 0, vk::QueryControlFlags::empty());
             }
 
-            let first = if inherited { 1 } else { 0 };
+            let first = usize::from(inherited);
             for ndx in first..parameters.len() {
                 device.cmd_bind_pipeline(*secondary, vk::PipelineBindPoint::COMPUTE, *pipelines[ndx]);
                 device.cmd_dispatch(
@@ -531,7 +535,11 @@ impl ComputeInstance<'_> {
         // Validate the results
         invalidate_alloc(device, resources.buffer.get_allocation())?;
         let buffer_ptr = resources.buffer.get_allocation().get_host_ptr().cast::<u32>();
-        let min_size = parameters.iter().map(|p| p.compute_execution()).min().unwrap_or(0);
+        let min_size = parameters
+            .iter()
+            .map(ParametersCompute::compute_execution)
+            .min()
+            .unwrap_or(0);
         for ndx in 0..min_size {
             if unsafe { buffer_ptr.add(ndx as usize).read() } != ndx * parameters.len() as u32 {
                 return Ok(TestStatus::fail("Compute shader didn't write data to the buffer"));

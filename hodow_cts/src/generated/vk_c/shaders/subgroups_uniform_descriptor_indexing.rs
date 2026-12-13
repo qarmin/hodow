@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::uniform_descriptor_indexing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_uniform_descriptor_indexing.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_uniform_descriptor_indexing.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_uniform_descriptor_indexing.glsl")
+} else {
+    ""
+};
 
 static SPV_UDI_STORAGE_BUFFER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 288);
 static SPV_UDI_STORAGE_BUFFER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 288, 405);

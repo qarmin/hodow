@@ -53,7 +53,7 @@ struct SmokeTestParams {
     pre_process: bool,
     /// Attempt to use a compute queue instead of a universal queue.
     compute_queue: bool,
-    /// Include the VK_INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_NV bit?
+    /// Include the `VK_INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_NV` bit?
     unordered: bool,
 }
 
@@ -81,7 +81,7 @@ impl TestCase for SmokeTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if memory_model_features.vulkan_memory_model == vk::FALSE {
@@ -287,7 +287,7 @@ impl TestInstance for SmokeTestInstance<'_> {
                     indirect_commands.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     indirect_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -425,7 +425,7 @@ impl TestInstance for SmokeTestInstance<'_> {
             preprocess_to_execute_barrier(device, cmd_buffer);
         }
         unsafe {
-            device.cmd_execute_generated_commands_nv(cmd_buffer, params.pre_process, generated_commands_info.get())
+            device.cmd_execute_generated_commands_nv(cmd_buffer, params.pre_process, generated_commands_info.get());
         };
         // Make results buffer available on the host.
         cmd_pipeline_memory_barrier(
@@ -445,7 +445,7 @@ impl TestInstance for SmokeTestInstance<'_> {
                 results_alloc.get_host_ptr().cast::<u32>(),
                 results.as_mut_ptr(),
                 results.len(),
-            )
+            );
         };
 
         // How many commands have a particular work group count. E.g. if the pseudorandom work group counts generated above are 21, 43,

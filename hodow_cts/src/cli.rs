@@ -39,6 +39,11 @@ struct Args {
     #[arg(long)]
     exclude: Vec<String>,
 
+    /// Skip the cases that measure real time and take minutes, or never finish, on a slow driver (the `flush_finish` timing
+    /// groups). Same as adding their names to --exclude.
+    #[arg(long)]
+    skip_slow: bool,
+
     /// Print the matching case names and exit without touching a driver.
     #[arg(short, long)]
     list: bool,
@@ -70,7 +75,7 @@ struct Args {
     /// GL error left pending for OpenGL ES.
     ///
     /// Off by default: the layer changes driver behaviour, so a run with it on is not
-    /// a conformance run. Use it to find API misuse in hodow_cts itself.
+    /// a conformance run. Use it to find API misuse in `hodow_cts` itself.
     #[arg(long)]
     validation: bool,
 
@@ -208,7 +213,17 @@ pub fn validate_job(args: &[String]) -> Result<(), String> {
 const OK: u8 = 0;
 const FAILED: u8 = 1;
 
+/// Timing cases that calibrate a draw-call load against the clock: on a software or slow driver they run for minutes
+/// and are killed by the worker timeout, which says nothing about conformance.
+const SLOW_CASES: [&str; 2] = [
+    "dEQP-GLES2.functional.flush_finish.*",
+    "dEQP-GLES3.functional.flush_finish.*",
+];
+
 fn run(mut args: Args) -> u8 {
+    if args.skip_slow {
+        args.exclude.extend(SLOW_CASES.map(String::from));
+    }
     if matches!(args.cmd, Some(Command::Board(_)))
         && let Some(Command::Board(board_args)) = args.cmd.take()
     {
@@ -899,8 +914,12 @@ fn run_supervised(
         stop_on_crash: args.stop_on_crash,
     };
 
-    let (results, summary) = run_isolated(names, &options, |r| {
+    let mut write_error = None;
+    let (_, summary) = run_isolated(names, &options, |r| {
         progress.print(r);
+        if let Err(error) = writer.write_case(r) {
+            write_error.get_or_insert(error);
+        }
         if args.emit_results
             && let Ok(json) = serde_json::to_string(r)
         {
@@ -908,8 +927,8 @@ fn run_supervised(
         }
     })?;
 
-    for result in &results {
-        writer.write_case(result)?;
+    if let Some(error) = write_error {
+        return Err(error.into());
     }
 
     Ok(summary)
@@ -1073,6 +1092,22 @@ mod tests {
         assert_eq!(
             selected(&corpus(CORPUS), &Args::parse_from(["hodow_cts"]), Some(&wanted)),
             list(&["dEQP-GLES2.c", "dEQP-GLES2.a"])
+        );
+    }
+
+    #[test]
+    fn skip_slow_excludes_the_flush_finish_timing_groups() {
+        assert!(Args::parse_from(["hodow_cts", "--skip-slow"]).skip_slow);
+        for name in [
+            "dEQP-GLES2.functional.flush_finish.flush_wait",
+            "dEQP-GLES3.functional.flush_finish.finish",
+        ] {
+            assert!(SLOW_CASES.iter().any(|p| matches_filter(name, p)), "{name}");
+        }
+        assert!(
+            !SLOW_CASES
+                .iter()
+                .any(|p| matches_filter("dEQP-GLES2.functional.fbo.a", p))
         );
     }
 

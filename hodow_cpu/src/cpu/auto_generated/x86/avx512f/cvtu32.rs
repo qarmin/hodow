@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_cvtu32_mask16_impl() -> Result<Verdict, String> {
@@ -31,7 +31,8 @@ pub(super) fn test_x86_avx512f_cvtu32_mask16() -> Result<Verdict, String> {
 fn test_x86_avx512f_mm_cvtu32_ss_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([1.0, 2.0, 3.0, 4.0]), 5u32));
-        check_float_array_equality(&result, &[5.0, 2.0, 3.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([1.0, 2.0, 3.0, 4.0]), 5u32)"))?;
+        check_float_array_equality(&result, &[5.0, 2.0, 3.0, 4.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([1.0, 2.0, 3.0, 4.0]), 5u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -47,8 +48,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss() -> Result<Verdict, String> {
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), 1u32));
-        check_float_array_equality(&result, &[1.0, -1.0, 2.0, -3.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), 1u32)"))?;
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, -1.0, 2.0, -3.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_ss(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -64,8 +73,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_normal2() -> Result<Verdict, String>
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), 1u32));
-        check_float_array_equality(&result, &[1.0, 200.0, 300.0, 400.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), 1u32)"))?;
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, 200.0, 300.0, 400.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_ss(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -81,8 +98,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_normal3() -> Result<Verdict, String>
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), 1u32));
-        check_float_array_equality(&result, &[1.0, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), 1u32)"))?;
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_ss(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -98,8 +123,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_boundary_min() -> Result<Verdict, St
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), 1u32));
-        check_float_array_equality(&result, &[1.0, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), 1u32)"))?;
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_ss(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -116,7 +149,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_boundary_max() -> Result<Verdict, St
 fn test_x86_avx512f_mm_cvtu32_ss_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([0.0, 0.0, 0.0, 0.0]), 1u32));
-        check_float_array_equality(&result, &[1.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([0.0, 0.0, 0.0, 0.0]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, 0.0, 0.0, 0.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([0.0, 0.0, 0.0, 0.0]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -132,8 +166,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_boundary_zero() -> Result<Verdict, S
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), 1u32));
-        check_float_array_equality(&result, &[1.0, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), 1u32)"))?;
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_ss(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_ss(create_random__m128(), rand::random::<u32>());
@@ -149,7 +191,10 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_boundary_allones() -> Result<Verdict
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_ss_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), 1u32));
+        let result = unpack__m128_to_f32_array(_mm_cvtu32_ss(
+            create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]),
+            1u32,
+        ));
         check_float_array_equality(&result, &[1.0, -f32::INFINITY, -0.0, 5.877472e-39]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_ss(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -167,7 +212,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_ss_boundary_mixed() -> Result<Verdict, 
 fn test_x86_avx512f_mm_cvtu32_sd_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([1.0, 2.0]), 3u32));
-        check_float_array_equality(&result, &[3.0, 2.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([1.0, 2.0]), 3u32)"))?;
+        check_float_array_equality(&result, &[3.0, 2.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([1.0, 2.0]), 3u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -184,7 +230,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd() -> Result<Verdict, String> {
 fn test_x86_avx512f_mm_cvtu32_sd_normal2_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([0.0f64, -1.0f64]), 1u32));
-        check_float_array_equality(&result, &[1.0, -1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([0.0f64, -1.0f64]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, -1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([0.0f64, -1.0f64]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -201,7 +248,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_normal2() -> Result<Verdict, String>
 fn test_x86_avx512f_mm_cvtu32_sd_normal3_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([100.0f64, 200.0f64]), 1u32));
-        check_float_array_equality(&result, &[1.0, 200.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([100.0f64, 200.0f64]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, 200.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([100.0f64, 200.0f64]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -218,7 +266,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_normal3() -> Result<Verdict, String>
 fn test_x86_avx512f_mm_cvtu32_sd_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([f64::MIN, f64::MIN]), 1u32));
-        check_float_array_equality(&result, &[1.0, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::MIN, f64::MIN]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, -1.7976931348623157e308])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::MIN, f64::MIN]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -235,7 +284,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_boundary_min() -> Result<Verdict, St
 fn test_x86_avx512f_mm_cvtu32_sd_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([f64::MAX, f64::MAX]), 1u32));
-        check_float_array_equality(&result, &[1.0, 1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::MAX, f64::MAX]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, 1.7976931348623157e308])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::MAX, f64::MAX]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -252,7 +302,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_boundary_max() -> Result<Verdict, St
 fn test_x86_avx512f_mm_cvtu32_sd_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([0.0, 0.0]), 1u32));
-        check_float_array_equality(&result, &[1.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([0.0, 0.0]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, 0.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([0.0, 0.0]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -269,7 +320,8 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_boundary_zero() -> Result<Verdict, S
 fn test_x86_avx512f_mm_cvtu32_sd_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([f64::NAN, f64::NAN]), 1u32));
-        check_float_array_equality(&result, &[1.0, f64::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::NAN, f64::NAN]), 1u32)"))?;
+        check_float_array_equality(&result, &[1.0, f64::NAN])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::NAN, f64::NAN]), 1u32)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());
@@ -285,8 +337,16 @@ pub(super) fn test_x86_avx512f_mm_cvtu32_sd_boundary_allones() -> Result<Verdict
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm_cvtu32_sd_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), 1u32));
-        check_float_array_equality(&result, &[1.0, -f64::INFINITY]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtu32_sd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), 1u32)"))?;
+        let result = unpack__m128d_to_f64_array(_mm_cvtu32_sd(
+            create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]),
+            1u32,
+        ));
+        check_float_array_equality(&result, &[1.0, -f64::INFINITY]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_cvtu32_sd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), 1u32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtu32_sd(create_random__m128d(), rand::random::<u32>());

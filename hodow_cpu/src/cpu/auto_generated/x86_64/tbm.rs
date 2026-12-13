@@ -34,7 +34,10 @@ impl ExtensionTest for TBM {
         &[
             (test_x86_64_tbm_bextri_u64, "test_x86_64_tbm_bextri_u64"),
             (test_x86_64_tbm_bextri_u64_imm_1, "test_x86_64_tbm_bextri_u64_imm_1"),
-            (test_x86_64_tbm_bextri_u64_imm_65535, "test_x86_64_tbm_bextri_u64_imm_65535"),
+            (
+                test_x86_64_tbm_bextri_u64_imm_65535,
+                "test_x86_64_tbm_bextri_u64_imm_65535",
+            ),
             (test_x86_64_tbm_bextri_u64_imm_31, "test_x86_64_tbm_bextri_u64_imm_31"),
             (test_x86_64_tbm_bextri_u64_imm_32, "test_x86_64_tbm_bextri_u64_imm_32"),
             (test_x86_64_tbm_blcfill_u64, "test_x86_64_tbm_blcfill_u64"),

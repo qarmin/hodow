@@ -4,17 +4,18 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_cvtepi32_pd_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128d_to_f64_array(_mm_cvtepi32_pd(create__m128i_from_i32_array([1, 2, 3, 4])));
-        check_float_array_equality(&result, &[1.0, 2.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtepi32_pd(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
+        check_float_array_equality(&result, &[1.0, 2.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtepi32_pd(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtepi32_pd(create_random__m128i());
@@ -31,7 +32,8 @@ pub(super) fn test_x86_sse2_mm_cvtepi32_pd() -> Result<Verdict, String> {
 fn test_x86_sse2_mm_cvtepi32_ps_impl() -> Result<Verdict, String> {
     unsafe {
         let result = unpack__m128_to_f32_array(_mm_cvtepi32_ps(create__m128i_from_i32_array([1, 2, 3, 4])));
-        check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm_cvtepi32_ps(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
+        check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_cvtepi32_ps(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_cvtepi32_ps(create_random__m128i());

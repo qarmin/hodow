@@ -5,11 +5,21 @@
 shaders come from `generateWriteFragSource` / `generateReadFragSource`, replayed here; the SPIR-V assembly ones (glslang cannot declare a subpass input without
 an input_attachment_index) are cut out of the upstream file so they stay byte for byte.
 """
+
 import re
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
-UPSTREAM = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "renderpass" / "vktDynamicRenderingLocalReadTests.cpp"
+UPSTREAM = (
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "renderpass"
+    / "vktDynamicRenderingLocalReadTests.cpp"
+)
 SRC = CRATE / "shaders" / "src" / "renderpass" / "local_read_basic"
 MANIFEST = CRATE / "shaders" / "manifest" / "renderpass_local_read_basic.toml"
 
@@ -29,7 +39,7 @@ LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 
 def unescape(text: str) -> str:
-    return text.replace('\\n', '\n').replace('\\"', '"').replace('\\\\', '\\')
+    return text.replace("\\n", "\n").replace('\\"', '"').replace("\\\\", "\\")
 
 
 def cxx_literals(lines: list[str], skip_first_prefix: bool = False) -> str:
@@ -58,6 +68,29 @@ BLEND_FRAG = (
     "  outColor1 = vec4(0.6, 0.4, 0.2, 0.6);\n"
     "  outColor2 = vec4(0.1, 0.3, 0.6, 0.2);\n"
     "  outColor3 = vec4(0.0, 0.6, 0.4, 0.8);\n"
+    "}\n"
+)
+
+MAPPING_SO_FRAG = (
+    "#version 450\n"
+    "layout(location = 0) out vec4 outColor0;\n"
+    "layout(location = 1) out vec4 outColor1;\n"
+    "layout(location = 2) out vec4 outColor2;\n"
+    "void main()\n{\n"
+    "  outColor0 = vec4(1.0, 0.0, 1.0, 1.0);\n"
+    "  outColor1 = vec4(1.0, 1.0, 0.0, 1.0);\n"
+    "  outColor2 = vec4(0.0, 1.0, 1.0, 1.0);\n"
+    "}\n"
+)
+
+MAPPING_GPL_FRAG = (
+    "#version 450\n"
+    "layout(input_attachment_index = 0, binding = 0) uniform subpassInput inColor0;\n"
+    "layout(input_attachment_index = 1, binding = 1) uniform subpassInput inColor1;\n"
+    "layout(input_attachment_index = 2, binding = 2) uniform subpassInput inColor2;\n"
+    "layout(location = 3) out vec4 outColor;\n"
+    "void main()\n{\n"
+    "  outColor = subpassLoad(inColor0) + subpassLoad(inColor2);\n"
     "}\n"
 )
 
@@ -142,7 +175,9 @@ def read_frag(input_count: int, use_depth: bool = True, use_stencil: bool = True
     for i in range(color_count):
         out += f"layout(input_attachment_index={i}, binding={i}) uniform usubpassInput inColor{i};\n"
     if use_depth:
-        out += f"layout(input_attachment_index = {color_count}, binding = {color_count}) uniform subpassInput inDepth;\n"
+        out += (
+            f"layout(input_attachment_index = {color_count}, binding = {color_count}) uniform subpassInput inDepth;\n"
+        )
     if use_stencil:
         out += f"layout(input_attachment_index = {color_count + 1}, binding = {color_count + 1}) uniform usubpassInput inStencil;\n"
     out += "layout(set=1, binding=0, std430) writeonly buffer Output\n{\n  uint v[];\n} outBuffer;\nvoid main()\n{\n  uint result = 0;\n"
@@ -176,7 +211,7 @@ def same_index_frag(large: bool) -> str:
 
 
 def upstream_block(lines: list[str], first: int, last: int) -> list[str]:
-    return lines[first - 1:last]
+    return lines[first - 1 : last]
 
 
 def main() -> None:
@@ -269,6 +304,8 @@ def main() -> None:
     add("large_index", "frag1", same_index_frag(True))
 
     add("blend", "frag", BLEND_FRAG)
+    add("mapping_so", "frag", MAPPING_SO_FRAG)
+    add("mapping_gpl", "frag", MAPPING_GPL_FRAG)
     add("frag_only_color", "frag0", FRAG_ONLY_COLOR_0)
     add("frag_only_color", "frag1", FRAG_ONLY_COLOR_1)
     add("feedback_loop", "frag", FEEDBACK_FRAG)
@@ -285,10 +322,18 @@ def main() -> None:
         "",
     ]
     for case, programs in cases.items():
-        out += ["[[case]]", f'name = "{case}"', f'rust_const = "LRB_{case.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{case}"',
+            f'rust_const = "LRB_{case.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         out.append('    { name = "vert", template = "renderpass/local_read_basic/vert.vert", stage = "vert" },')
         for program, file, stage in programs:
-            out.append(f'    {{ name = "{program}", template = "renderpass/local_read_basic/{file}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program}", template = "renderpass/local_read_basic/{file}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
     MANIFEST.write_text("\n".join(out))
     for case, programs in cases.items():

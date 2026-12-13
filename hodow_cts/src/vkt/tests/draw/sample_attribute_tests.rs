@@ -386,7 +386,7 @@ impl TestInstance for SampleShadingSampleAttributeTestInstance<'_> {
                 .render_area(scissor)
                 .clear_values(&clear_values);
             unsafe {
-                device.cmd_begin_render_pass(primary_cmd_buffer, &render_pass_begin_info, vk::SubpassContents::INLINE)
+                device.cmd_begin_render_pass(primary_cmd_buffer, &render_pass_begin_info, vk::SubpassContents::INLINE);
             };
             draw(primary_cmd_buffer);
             unsafe { device.cmd_end_render_pass(primary_cmd_buffer) };

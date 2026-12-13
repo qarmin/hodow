@@ -88,7 +88,7 @@ impl<T: QueryValue> Guarded<T> {
     fn is_all_guard_bytes(&self, field: &T) -> bool {
         // SAFETY: reading a `QueryValue` as bytes is sound - it is plain data of a
         // known size with no padding.
-        let bytes = unsafe { std::slice::from_raw_parts((field as *const T).cast::<u8>(), size_of::<T>()) };
+        let bytes = unsafe { std::slice::from_raw_parts(std::ptr::from_ref::<T>(field).cast::<u8>(), size_of::<T>()) };
         bytes.iter().all(|byte| *byte == WRITE_GUARD_VALUE)
     }
 
@@ -247,7 +247,7 @@ fn check_error(case: &mut ApiCase<'_>, message: &str) -> bool {
     true
 }
 
-/// `verifyBooleanValidity` - a GLboolean that is neither GL_TRUE nor GL_FALSE.
+/// `verifyBooleanValidity` - a `GLboolean` that is neither `GL_TRUE` nor `GL_FALSE`.
 fn verify_boolean_validity(case: &mut ApiCase<'_>, value: u8) -> bool {
     if value != glw::TRUE && value != glw::FALSE {
         case.fail(
@@ -331,21 +331,18 @@ pub fn query_state(case: &mut ApiCase<'_>, query_type: QueryType, target: GLenum
 /// `queryPointerState`
 pub fn query_pointer_state(case: &mut ApiCase<'_>, query_type: QueryType, pname: GLenum) -> Option<QueriedState> {
     let gl = case.gl();
-    match query_type {
-        QueryType::Pointer => {
-            let mut value = Guarded::<*mut std::ffi::c_void>::new();
-            // SAFETY: one pointer-sized output, guarded on both sides. The pointer is
-            // only ever compared, never dereferenced.
-            unsafe { gl.get_pointerv(pname, value.as_mut_ptr()) };
-            if !check_error(case, "glGetPointerv") || !value.verify_validity(case) {
-                return None;
-            }
-            Some(QueriedState::Pointer(value.value()))
+    if query_type == QueryType::Pointer {
+        let mut value = Guarded::<*mut std::ffi::c_void>::new();
+        // SAFETY: one pointer-sized output, guarded on both sides. The pointer is
+        // only ever compared, never dereferenced.
+        unsafe { gl.get_pointerv(pname, value.as_mut_ptr()) };
+        if !check_error(case, "glGetPointerv") || !value.verify_validity(case) {
+            return None;
         }
-        _ => {
-            case.fail(format!("{query_type:?} is not a pointer query"), "Invalid verifier");
-            None
-        }
+        Some(QueriedState::Pointer(value.value()))
+    } else {
+        case.fail(format!("{query_type:?} is not a pointer query"), "Invalid verifier");
+        None
     }
 }
 
@@ -493,20 +490,17 @@ pub fn query_program_state(
     target: GLenum,
 ) -> Option<QueriedState> {
     let gl = case.gl();
-    match query_type {
-        QueryType::ProgramInteger => {
-            let mut value = Guarded::<GLint>::new();
-            // SAFETY: one GLint out.
-            unsafe { gl.get_programiv(program, target, value.as_mut_ptr()) };
-            if !check_error(case, "glGetProgramiv") || !value.verify_validity(case) {
-                return None;
-            }
-            Some(QueriedState::Integer(value.value()))
+    if query_type == QueryType::ProgramInteger {
+        let mut value = Guarded::<GLint>::new();
+        // SAFETY: one GLint out.
+        unsafe { gl.get_programiv(program, target, value.as_mut_ptr()) };
+        if !check_error(case, "glGetProgramiv") || !value.verify_validity(case) {
+            return None;
         }
-        _ => {
-            case.fail(format!("{query_type:?} is not a program query"), "Invalid verifier");
-            None
-        }
+        Some(QueriedState::Integer(value.value()))
+    } else {
+        case.fail(format!("{query_type:?} is not a program query"), "Invalid verifier");
+        None
     }
 }
 
@@ -518,20 +512,17 @@ pub fn query_pipeline_state(
     target: GLenum,
 ) -> Option<QueriedState> {
     let gl = case.gl();
-    match query_type {
-        QueryType::PipelineInteger => {
-            let mut value = Guarded::<GLint>::new();
-            // SAFETY: one GLint out.
-            unsafe { gl.get_program_pipelineiv(pipeline, target, value.as_mut_ptr()) };
-            if !check_error(case, "glGetProgramPipelineiv") || !value.verify_validity(case) {
-                return None;
-            }
-            Some(QueriedState::Integer(value.value()))
+    if query_type == QueryType::PipelineInteger {
+        let mut value = Guarded::<GLint>::new();
+        // SAFETY: one GLint out.
+        unsafe { gl.get_program_pipelineiv(pipeline, target, value.as_mut_ptr()) };
+        if !check_error(case, "glGetProgramPipelineiv") || !value.verify_validity(case) {
+            return None;
         }
-        _ => {
-            case.fail(format!("{query_type:?} is not a pipeline query"), "Invalid verifier");
-            None
-        }
+        Some(QueriedState::Integer(value.value()))
+    } else {
+        case.fail(format!("{query_type:?} is not a pipeline query"), "Invalid verifier");
+        None
     }
 }
 
@@ -543,20 +534,17 @@ pub fn query_framebuffer_state(
     pname: GLenum,
 ) -> Option<QueriedState> {
     let gl = case.gl();
-    match query_type {
-        QueryType::FramebufferInteger => {
-            let mut value = Guarded::<GLint>::new();
-            // SAFETY: one GLint out.
-            unsafe { gl.get_framebuffer_parameteriv(target, pname, value.as_mut_ptr()) };
-            if !check_error(case, "glGetFramebufferParameteriv") || !value.verify_validity(case) {
-                return None;
-            }
-            Some(QueriedState::Integer(value.value()))
+    if query_type == QueryType::FramebufferInteger {
+        let mut value = Guarded::<GLint>::new();
+        // SAFETY: one GLint out.
+        unsafe { gl.get_framebuffer_parameteriv(target, pname, value.as_mut_ptr()) };
+        if !check_error(case, "glGetFramebufferParameteriv") || !value.verify_validity(case) {
+            return None;
         }
-        _ => {
-            case.fail(format!("{query_type:?} is not a framebuffer query"), "Invalid verifier");
-            None
-        }
+        Some(QueriedState::Integer(value.value()))
+    } else {
+        case.fail(format!("{query_type:?} is not a framebuffer query"), "Invalid verifier");
+        None
     }
 }
 

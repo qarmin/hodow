@@ -7,10 +7,16 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::float_controls2_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fp32_input_args_ord.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fp32_input_args_ord.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fp32_input_args_ord.glsl")
+} else {
+    ""
+};
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 380);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 380, 284);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 380);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 380, 284);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,14 +30,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 664, 233);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 897, 336);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 664, 233);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 897, 336);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -45,14 +56,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1233, 384);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1617, 284);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1233, 384);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 1617, 284);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -66,14 +82,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1901, 233);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 2134, 340);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1901, 233);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 2134, 340);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -87,14 +108,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2474, 380);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 2854, 284);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 2474, 380);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 2854, 284);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -108,14 +134,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3138, 233);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 3371, 336);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3138, 233);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 3371, 336);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -129,13 +160,17 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 3707, 384);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 3707, 384);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -149,13 +184,17 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 4091, 340);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 4091, 340);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -169,14 +208,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 4431, 380);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 4811, 284);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 4431, 380);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 4811, 284);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -190,14 +234,19 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5095, 233);
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5328, 336);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5095, 233);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5328, 336);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -211,13 +260,17 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5664, 384);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5664, 384);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -231,13 +284,17 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 6048, 340);
+static SPV_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 6048, 340);
 static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -251,13 +308,17 @@ static PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_eq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_EQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6388, 380);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6388, 380);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -271,13 +332,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 6768, 336);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 6768, 336);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -291,13 +356,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 7104, 384);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7104, 384);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -311,13 +380,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 7488, 340);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 7488, 340);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -331,13 +404,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 7828, 380);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 7828, 380);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -351,13 +428,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8208, 336);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8208, 336);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -371,13 +452,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8544, 384);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 8544, 384);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -391,13 +476,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8928, 340);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8928, 340);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -411,13 +500,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9268, 380);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9268, 380);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -431,13 +524,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZER
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 9648, 336);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 9648, 336);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -451,13 +548,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZER
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9984, 384);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9984, 384);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -471,13 +572,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZER
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 10368, 340);
+static SPV_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 10368, 340);
 static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -491,13 +596,17 @@ static PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZER
     },
 ];
 
-pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_neq_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_NEQ_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10708, 380);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10708, 380);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -511,13 +620,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 11088, 336);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 11088, 336);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -531,13 +644,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 11424, 384);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 11424, 384);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -551,13 +668,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 11808, 340);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 11808, 340);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -571,13 +692,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12148, 380);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12148, 380);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -591,13 +716,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 12528, 336);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 12528, 336);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -611,13 +740,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12864, 384);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12864, 384);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -631,13 +764,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 13248, 340);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 13248, 340);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -651,13 +788,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 13588, 380);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 13588, 380);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -671,13 +812,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 13968, 336);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 13968, 336);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -691,13 +836,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14304, 384);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14304, 384);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -711,13 +860,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 14688, 340);
+static SPV_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 14688, 340);
 static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -731,13 +884,17 @@ static PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ls_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LS_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15028, 380);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15028, 380);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -751,13 +908,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 15408, 336);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 15408, 336);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -771,13 +932,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 15744, 384);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 15744, 384);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -791,13 +956,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 16128, 340);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 16128, 340);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -811,13 +980,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16468, 380);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16468, 380);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -831,13 +1004,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 16848, 336);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 16848, 336);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -851,13 +1028,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 17184, 384);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 17184, 384);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -871,13 +1052,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 17568, 340);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 17568, 340);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -891,13 +1076,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 17908, 380);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 17908, 380);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -911,13 +1100,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 18288, 336);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 18288, 336);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -931,13 +1124,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 18624, 384);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 18624, 384);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -951,13 +1148,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 19008, 340);
+static SPV_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 19008, 340);
 static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -971,13 +1172,17 @@ static PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_gt_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GT_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 19348, 380);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 19348, 380);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -991,13 +1196,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 19728, 336);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 19728, 336);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1011,13 +1220,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20064, 384);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20064, 384);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1031,13 +1244,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 20448, 340);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 20448, 340);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1051,13 +1268,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_O
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NSZ_arg1_minusZero_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20788, 380);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20788, 380);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1071,13 +1292,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 21168, 336);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 21168, 336);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1091,13 +1316,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 21504, 384);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 21504, 384);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1111,13 +1340,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 21888, 340);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 21888, 340);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1131,13 +1364,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotInf_arg1_inf_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 22228, 380);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 22228, 380);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1151,13 +1388,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 22608, 336);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 22608, 336);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1171,13 +1412,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 22944, 384);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 22944, 384);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1191,13 +1436,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 23328, 340);
+static SPV_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 23328, 340);
 static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1211,13 +1460,17 @@ static PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_le_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_LE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 23668, 380);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 23668, 380);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1231,13 +1484,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 24048, 336);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 24048, 336);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1251,13 +1508,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 24384, 384);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 24384, 384);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1271,13 +1532,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 24768, 340);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 24768, 340);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1291,13 +1556,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_Z
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NSZ_arg1_minusZero_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=3;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NSZ_ARG1_MINUSZERO_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 25108, 380);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 25108, 380);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1311,13 +1580,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 25488, 336);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 25488, 336);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1331,13 +1604,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_exec_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 25824, 384);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 25824, 384);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1351,13 +1628,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_vert",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26208, 340);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 26208, 340);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1371,13 +1652,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
-    spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotInf_arg1_inf_arg2_one_res_one_deco_frag",
+        spec: "w=32;ow=32;a=8;b=6;r=6;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTINF_ARG1_INF_ARG2_ONE_RES_ONE_DECO_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 26548, 380);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 26548, 380);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1391,13 +1676,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26928, 336);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 26928, 336);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1411,13 +1700,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_exec_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_EXEC_FRAG,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 27264, 384);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 27264, 384);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1431,13 +1724,17 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_vert",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_VERT,
+        ),
+    };
 
-static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 27648, 340);
+static SPV_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 27648, 340);
 static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1451,8 +1748,11 @@ static PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO
     },
 ];
 
-pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase = FloatControls2GraphicsCase {
-    name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
-    spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
-    programs: BinaryCollection::new(&PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG),
-};
+pub static FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG: FloatControls2GraphicsCase =
+    FloatControls2GraphicsCase {
+        name: "fp32/input_args/ord_ge_testedWithout_NotNaN_arg1_nan_arg2_one_res_zero_deco_frag",
+        spec: "w=32;ow=32;a=15;b=6;r=4;sz=1;rte=0;f64=0;st16=0;sf16=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FC2G_FP32_ORD_GE_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_ZERO_DECO_FRAG,
+        ),
+    };

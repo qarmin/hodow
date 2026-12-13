@@ -6,6 +6,7 @@ Rust side runs it over a NaN, an infinity and a zero. Written: shaders/manifest/
 
 Run from hodow_cts/:  python3 scripts/gen_compute_isnan_isinf_amber.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,8 +40,16 @@ def main():
     ]
     for name in ("float16_isnan_isinf", "float64_isnan_isinf"):
         (SRC / f"{name}.comp").write_text(shader((AMBER / f"{name}.amber").read_text()))
-        out += ["[[case]]", f'name = "{name}"', f'rust_const = "{name.upper()}"', 'rust_type = "SharedProgram"', "programs = [",
-                f'    {{ name = "comp", template = "compute_isnan_isinf/{name}.comp", stage = "comp" }},', "]", ""]
+        out += [
+            "[[case]]",
+            f'name = "{name}"',
+            f'rust_const = "{name.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+            f'    {{ name = "comp", template = "compute_isnan_isinf/{name}.comp", stage = "comp" }},',
+            "]",
+            "",
+        ]
     MANIFEST.write_text("\n".join(out))
 
 

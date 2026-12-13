@@ -50,7 +50,7 @@ fn shader_source(case: &ApiCase<'_>, shader: GLuint, sources: &[&str]) {
     // for the duration of the call, and a null `length` means "all null-terminated".
     unsafe {
         case.gl()
-            .shader_source(shader, pointers.len() as GLsizei, pointers.as_ptr(), std::ptr::null())
+            .shader_source(shader, pointers.len() as GLsizei, pointers.as_ptr(), std::ptr::null());
     };
 }
 
@@ -121,7 +121,7 @@ fn verify_current_vertex_attribf(case: &mut ApiCase<'_>, index: GLuint, referenc
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLfloat>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -144,7 +144,7 @@ fn verify_current_vertex_attrib_conversion(case: &mut ApiCase<'_>, index: GLuint
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLint>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -183,7 +183,7 @@ fn verify_uniform_value_f<const N: usize>(
     // SAFETY: `N` matches the uniform's component count at every call site.
     unsafe {
         case.gl()
-            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>())
+            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>());
     };
     if !state.verify_validity(case) {
         return;
@@ -207,7 +207,7 @@ fn verify_uniform_value_i<const N: usize>(
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_uniformiv(program, location, state.as_mut_ptr().cast::<GLint>())
+            .get_uniformiv(program, location, state.as_mut_ptr().cast::<GLint>());
     };
     if !state.verify_validity(case) {
         return;
@@ -237,7 +237,7 @@ fn verify_uniform_matrix_values<const N: usize, const SIZE: usize>(
     // SAFETY: `SIZE` is the matrix's component count.
     unsafe {
         case.gl()
-            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>())
+            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>());
     };
     if !state.verify_validity(case) {
         return;
@@ -393,7 +393,7 @@ fn shader_info_log_length(case: &mut ApiCase<'_>) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         // check lengths are consistent
@@ -522,7 +522,7 @@ fn shader_source_length(case: &mut ApiCase<'_>) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         let reference_length = 2 * source_len;
@@ -719,7 +719,7 @@ fn program_info_log_length(case: &mut ApiCase<'_>) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         let mut log_length = Guarded::<GLint>::new();
@@ -762,7 +762,7 @@ fn program_info_log_length(case: &mut ApiCase<'_>) {
 }
 
 /// `ProgramValidateStatusCase` - once with a program that links and once with one that
-/// cannot, since VALIDATE_STATUS has to follow LINK_STATUS.
+/// cannot, since `VALIDATE_STATUS` has to follow `LINK_STATUS`.
 fn program_validate_status(case: &mut ApiCase<'_>) {
     for (frag_source, expected) in [
         (COMMON_TEST_FRAG_SOURCE, glw::GL_TRUE as GLint),

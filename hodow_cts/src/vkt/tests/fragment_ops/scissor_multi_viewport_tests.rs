@@ -175,7 +175,7 @@ impl TestInstance for ScissorMultiViewportInstance<'_> {
                 color_buffer.get_allocation().get_host_ptr(),
                 0,
                 color_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, color_buffer.get_allocation())?;
 
@@ -218,10 +218,10 @@ impl TestInstance for ScissorMultiViewportInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertex_colors.as_ptr() as *const u8,
+                vertex_colors.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

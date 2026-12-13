@@ -193,7 +193,7 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
     }
     let mut state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_LIST);
     state.viewport_count = viewports.len() as u32;
-    state.viewports = viewports.clone();
+    state.viewports = viewports;
     state.scissors = scissors.clone();
     state.rasterization.depth_bias_enable = vk::FALSE;
     state.fragment_shading_rate_state = fragment_shading_rate_state;
@@ -349,10 +349,10 @@ enum Kind {
 impl Kind {
     fn task_needed(self) -> bool {
         match self {
-            Kind::WorkGroupId { task_needed }
-            | Kind::LocalInvocation { task_needed, .. }
-            | Kind::GlobalInvocationId { task_needed }
-            | Kind::DrawIndex { task_needed } => task_needed,
+            Self::WorkGroupId { task_needed }
+            | Self::LocalInvocation { task_needed, .. }
+            | Self::GlobalInvocationId { task_needed }
+            | Self::DrawIndex { task_needed } => task_needed,
             _ => false,
         }
     }
@@ -369,13 +369,13 @@ impl Kind {
         };
 
         match self {
-            Kind::PrimitiveId { glsl_frag: true } => {
+            Self::PrimitiveId { glsl_frag: true } => {
                 // Fragment shader in GLSL means glslang will use the Geometry capability due to gl_PrimitiveID.
                 if features.geometry_shader == vk::FALSE {
                     return not_supported("geometryShader");
                 }
             }
-            Kind::PointSize => {
+            Self::PointSize => {
                 if features.large_points == vk::FALSE {
                     return not_supported("largePoints");
                 }
@@ -387,17 +387,17 @@ impl Kind {
                     ));
                 }
             }
-            Kind::ClipDistance => {
+            Self::ClipDistance => {
                 if features.shader_clip_distance == vk::FALSE {
                     return not_supported("shaderClipDistance");
                 }
             }
-            Kind::CullDistance => {
+            Self::CullDistance => {
                 if features.shader_cull_distance == vk::FALSE {
                     return not_supported("shaderCullDistance");
                 }
             }
-            Kind::Layer { .. } => {
+            Self::Layer { .. } => {
                 if context.api_version() < (1, 2, 0) {
                     context.require_device_functionality("VK_EXT_shader_viewport_index_layer")?;
                 } else if vulkan_12_features(context).shader_output_layer == vk::FALSE {
@@ -406,7 +406,7 @@ impl Kind {
                     ));
                 }
             }
-            Kind::ViewportIndex { .. } => {
+            Self::ViewportIndex { .. } => {
                 if features.multi_viewport == vk::FALSE {
                     return not_supported("multiViewport");
                 }
@@ -419,8 +419,8 @@ impl Kind {
                     ));
                 }
             }
-            Kind::PrimitiveShadingRate { .. } => {
-                context.require_device_functionality("VK_KHR_fragment_shading_rate")?
+            Self::PrimitiveShadingRate { .. } => {
+                context.require_device_functionality("VK_KHR_fragment_shading_rate")?;
             }
             _ => {}
         }
@@ -430,39 +430,39 @@ impl Kind {
 
     fn programs(self) -> BinaryCollection {
         match self {
-            Kind::Position => NV_BUILTIN_POSITION.programs,
-            Kind::PointSize => NV_BUILTIN_POINT_SIZE.programs,
-            Kind::ClipDistance => NV_BUILTIN_CLIP_DISTANCE.programs,
-            Kind::CullDistance => NV_BUILTIN_CULL_DISTANCE.programs,
-            Kind::PrimitiveId { glsl_frag: true } => NV_BUILTIN_PRIMITIVE_ID_GLSL.programs,
-            Kind::PrimitiveId { glsl_frag: false } => NV_BUILTIN_PRIMITIVE_ID_SPIRV.programs,
-            Kind::Layer { share_vertices: false } => NV_BUILTIN_LAYER.programs,
-            Kind::Layer { share_vertices: true } => NV_BUILTIN_LAYER_SHARED.programs,
-            Kind::ViewportIndex { share_vertices: false } => NV_BUILTIN_VIEWPORT_INDEX.programs,
-            Kind::ViewportIndex { share_vertices: true } => NV_BUILTIN_VIEWPORT_INDEX_SHARED.programs,
-            Kind::WorkGroupId { task_needed: false } => NV_BUILTIN_WORK_GROUP_ID_MESH.programs,
-            Kind::WorkGroupId { task_needed: true } => NV_BUILTIN_WORK_GROUP_ID_TASK.programs,
-            Kind::LocalInvocation {
+            Self::Position => NV_BUILTIN_POSITION.programs,
+            Self::PointSize => NV_BUILTIN_POINT_SIZE.programs,
+            Self::ClipDistance => NV_BUILTIN_CLIP_DISTANCE.programs,
+            Self::CullDistance => NV_BUILTIN_CULL_DISTANCE.programs,
+            Self::PrimitiveId { glsl_frag: true } => NV_BUILTIN_PRIMITIVE_ID_GLSL.programs,
+            Self::PrimitiveId { glsl_frag: false } => NV_BUILTIN_PRIMITIVE_ID_SPIRV.programs,
+            Self::Layer { share_vertices: false } => NV_BUILTIN_LAYER.programs,
+            Self::Layer { share_vertices: true } => NV_BUILTIN_LAYER_SHARED.programs,
+            Self::ViewportIndex { share_vertices: false } => NV_BUILTIN_VIEWPORT_INDEX.programs,
+            Self::ViewportIndex { share_vertices: true } => NV_BUILTIN_VIEWPORT_INDEX_SHARED.programs,
+            Self::WorkGroupId { task_needed: false } => NV_BUILTIN_WORK_GROUP_ID_MESH.programs,
+            Self::WorkGroupId { task_needed: true } => NV_BUILTIN_WORK_GROUP_ID_TASK.programs,
+            Self::LocalInvocation {
                 task_needed: false,
                 variable: LocalInvocation::Id,
             } => NV_BUILTIN_LOCAL_INVOCATION_ID_MESH.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: false,
                 variable: LocalInvocation::Index,
             } => NV_BUILTIN_LOCAL_INVOCATION_INDEX_MESH.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: true,
                 variable: LocalInvocation::Id,
             } => NV_BUILTIN_LOCAL_INVOCATION_ID_TASK.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: true,
                 variable: LocalInvocation::Index,
             } => NV_BUILTIN_LOCAL_INVOCATION_INDEX_TASK.programs,
-            Kind::GlobalInvocationId { task_needed: false } => NV_BUILTIN_GLOBAL_INVOCATION_ID_MESH.programs,
-            Kind::GlobalInvocationId { task_needed: true } => NV_BUILTIN_GLOBAL_INVOCATION_ID_TASK.programs,
-            Kind::DrawIndex { task_needed: false } => NV_BUILTIN_DRAW_INDEX_MESH.programs,
-            Kind::DrawIndex { task_needed: true } => NV_BUILTIN_DRAW_INDEX_TASK.programs,
-            Kind::PrimitiveShadingRate { top_size, bottom_size } => match (top_size, bottom_size) {
+            Self::GlobalInvocationId { task_needed: false } => NV_BUILTIN_GLOBAL_INVOCATION_ID_MESH.programs,
+            Self::GlobalInvocationId { task_needed: true } => NV_BUILTIN_GLOBAL_INVOCATION_ID_TASK.programs,
+            Self::DrawIndex { task_needed: false } => NV_BUILTIN_DRAW_INDEX_MESH.programs,
+            Self::DrawIndex { task_needed: true } => NV_BUILTIN_DRAW_INDEX_TASK.programs,
+            Self::PrimitiveShadingRate { top_size, bottom_size } => match (top_size, bottom_size) {
                 (FragmentSize::Size2x2, FragmentSize::Size2x2) => NV_BUILTIN_PRIMITIVE_SHADING_RATE_2X2_2X2.programs,
                 (FragmentSize::Size2x2, FragmentSize::Size2x1) => NV_BUILTIN_PRIMITIVE_SHADING_RATE_2X2_2X1.programs,
                 (FragmentSize::Size2x2, FragmentSize::Size1x1) => NV_BUILTIN_PRIMITIVE_SHADING_RATE_2X2_1X1.programs,
@@ -482,14 +482,14 @@ impl Kind {
         let black = CLEAR_COLOR;
 
         match self {
-            Kind::Position => (
+            Self::Position => (
                 default_params(),
                 Verifier::Pixels {
                     background: black,
                     pixels: vec![((0, 0), BLUE)],
                 },
             ),
-            Kind::PointSize | Kind::ClipDistance => (
+            Self::PointSize | Self::ClipDistance => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,
@@ -498,7 +498,7 @@ impl Kind {
                     bottom_right: black,
                 },
             ),
-            Kind::CullDistance => (
+            Self::CullDistance => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,
@@ -507,15 +507,15 @@ impl Kind {
                     bottom_right: black,
                 },
             ),
-            Kind::PrimitiveId { .. } => (default_params(), Verifier::FullScreenColor(vec![BLUE])),
-            Kind::Layer { share_vertices } => {
+            Self::PrimitiveId { .. } => (default_params(), Verifier::FullScreenColor(vec![BLUE])),
+            Self::Layer { share_vertices } => {
                 let num_work_groups = if share_vertices { 1 } else { LAYER_COUNT };
 
                 let mut params = IterationParams::new(DEFAULT_EXTENT, default_draw_commands(num_work_groups));
                 params.num_layers = LAYER_COUNT;
                 (params, Verifier::FullScreenColor(vec![BLUE, MAGENTA, CYAN, YELLOW]))
             }
-            Kind::ViewportIndex { share_vertices } => {
+            Self::ViewportIndex { share_vertices } => {
                 let half_width = DEFAULT_EXTENT.0 as f32 / 2.0;
                 let half_height = DEFAULT_EXTENT.1 as f32 / 2.0;
 
@@ -539,22 +539,22 @@ impl Kind {
                     },
                 )
             }
-            Kind::WorkGroupId { .. } => (
+            Self::WorkGroupId { .. } => (
                 IterationParams::new(LINEAR_EXTENT, default_draw_commands(LINEAR_EXTENT.0)),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::LocalInvocation { .. } => (
+            Self::LocalInvocation { .. } => (
                 IterationParams::new(LINEAR_EXTENT, default_draw_commands(1)),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::GlobalInvocationId { .. } => (
+            Self::GlobalInvocationId { .. } => (
                 IterationParams::new(
                     (LARGE_JOB_SIZE.0 * LARGE_JOB_SIZE.1, 1),
                     default_draw_commands(LARGE_JOB_SIZE.0),
                 ),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::DrawIndex { .. } => {
+            Self::DrawIndex { .. } => {
                 let commands = vec![
                     vk::DrawMeshTasksIndirectCommandNV {
                         task_count: 1,
@@ -566,7 +566,7 @@ impl Kind {
                 params.indirect = true;
                 (params, Verifier::FullScreenColor(vec![BLUE]))
             }
-            Kind::PrimitiveShadingRate { top_size, bottom_size } => {
+            Self::PrimitiveShadingRate { top_size, bottom_size } => {
                 let mut params = default_params();
                 params.fragment_size = Some(get_bad_shading_rate_size(&[top_size, bottom_size]));
                 (params, Verifier::FullScreenColor(vec![BLUE]))

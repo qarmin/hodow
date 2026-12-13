@@ -64,18 +64,18 @@ impl Spacing {
     /// `toString(Spacing)`
     fn name(self) -> &'static str {
         match self {
-            Spacing::Equal => "equal_spacing",
-            Spacing::Odd => "fractional_odd_spacing",
-            Spacing::Even => "fractional_even_spacing",
+            Self::Equal => "equal_spacing",
+            Self::Odd => "fractional_odd_spacing",
+            Self::Even => "fractional_even_spacing",
         }
     }
 
     /// The part of a manifest key.
     fn short(self) -> &'static str {
         match self {
-            Spacing::Equal => "equal",
-            Spacing::Odd => "odd",
-            Spacing::Even => "even",
+            Self::Equal => "equal",
+            Self::Odd => "odd",
+            Self::Even => "even",
         }
     }
 }
@@ -91,9 +91,9 @@ impl PrimitiveType {
     /// `toString(PrimitiveType)`
     fn name(self) -> &'static str {
         match self {
-            PrimitiveType::Triangles => "triangles",
-            PrimitiveType::Isolines => "isolines",
-            PrimitiveType::Quads => "quads",
+            Self::Triangles => "triangles",
+            Self::Isolines => "isolines",
+            Self::Quads => "quads",
         }
     }
 }
@@ -195,7 +195,7 @@ impl TestCase for TessStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if features12.shader_output_layer == vk::FALSE {
@@ -434,7 +434,7 @@ impl TestInstance for TessStateInstance<'_> {
                 (shaders1.vert.get(), no_layouts.clone()),
                 (shaders1.tesc.get(), no_layouts.clone()),
                 (shaders1.tese.get(), no_layouts.clone()),
-                (shaders1.frag.get(), no_layouts.clone()),
+                (shaders1.frag.get(), no_layouts),
             ];
             let mut manager = ExecutionSetManagerExt::new_shader(
                 device,
@@ -487,7 +487,7 @@ impl TestInstance for TessStateInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -526,7 +526,7 @@ impl TestInstance for TessStateInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[to_attachment],
-                )
+                );
             };
             begin_rendering(
                 device,
@@ -623,7 +623,7 @@ impl TestInstance for TessStateInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |preprocess| preprocess.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         // Verify color output.
@@ -805,7 +805,7 @@ impl TestCase for DynamicPcpCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if eds2_features.extended_dynamic_state2_patch_control_points == vk::FALSE {
@@ -1008,15 +1008,15 @@ impl TestInstance for DynamicPcpInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
 
-        let preprocess_pipeline = if ies_handle != vk::IndirectExecutionSetEXT::null() {
-            vk::Pipeline::null()
-        } else {
+        let preprocess_pipeline = if ies_handle == vk::IndirectExecutionSetEXT::null() {
             *res_pipelines[0]
+        } else {
+            vk::Pipeline::null()
         };
         let preprocess_buffer = PreprocessBufferExt::new(
             context,
@@ -1085,7 +1085,7 @@ impl TestInstance for DynamicPcpInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |preprocess| preprocess.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         // Reference pipelines.

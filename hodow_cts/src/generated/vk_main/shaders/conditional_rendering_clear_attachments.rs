@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::conditional_rendering::clear_attachments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("conditional_rendering_clear_attachments.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("conditional_rendering_clear_attachments.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("conditional_rendering_clear_attachments.glsl")
+} else {
+    ""
+};
 
 static SPV_CONDITIONAL_CLEAR_ATTACHMENTS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_CONDITIONAL_CLEAR_ATTACHMENTS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 161, 95);

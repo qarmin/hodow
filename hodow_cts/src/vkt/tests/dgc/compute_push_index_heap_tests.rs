@@ -120,7 +120,7 @@ impl TestInstance for PushIndexHeapInstance<'_> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
         let descriptor_stride = align_up(
@@ -159,7 +159,7 @@ impl TestInstance for PushIndexHeapInstance<'_> {
             let resource_descriptor_info = vk::ResourceDescriptorInfoEXT {
                 type_: vk::DescriptorType::STORAGE_BUFFER,
                 data: vk::ResourceDescriptorDataEXT {
-                    address_range: &address_range,
+                    address_range: &raw const address_range,
                 },
                 ..Default::default()
             };
@@ -184,7 +184,7 @@ impl TestInstance for PushIndexHeapInstance<'_> {
         };
         let mapping_info = vk::ShaderDescriptorSetAndBindingMappingInfoEXT {
             mapping_count: 1,
-            mappings: &mapping,
+            mappings: &raw const mapping,
             ..Default::default()
         };
 
@@ -200,13 +200,13 @@ impl TestInstance for PushIndexHeapInstance<'_> {
             .module(*comp_module)
             .name(b"main\0")
             .build();
-        stage.next = (&mapping_info as *const vk::ShaderDescriptorSetAndBindingMappingInfoEXT).cast();
+        stage.next = (&raw const mapping_info).cast();
         let mut pipeline_create_info = vk::ComputePipelineCreateInfo::builder()
             .stage(stage)
             .layout(vk::PipelineLayout::null())
             .base_pipeline_index(-1)
             .build();
-        pipeline_create_info.next = (&flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast();
+        pipeline_create_info.next = (&raw const flags2).cast();
         let pipeline = {
             let pipelines =
                 unsafe { device.create_compute_pipelines(vk::PipelineCache::null(), &[pipeline_create_info], None) }

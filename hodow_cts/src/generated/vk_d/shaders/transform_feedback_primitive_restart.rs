@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::transform_feedback::primitive_restart_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("transform_feedback_primitive_restart.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("transform_feedback_primitive_restart.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("transform_feedback_primitive_restart.glsl")
+} else {
+    ""
+};
 
 static SPV_PRIMITIVE_RESTART_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 259);
 static PROGRAMS_PRIMITIVE_RESTART_PROGRAMS: [ProgramBinary; 1] = [ProgramBinary {

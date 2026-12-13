@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("unreachable_switch_case_with_discards.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("unreachable_switch_case_with_discards.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("unreachable_switch_case_with_discards.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_UNREACHABLE_SWITCH_CASE_WITH_DISCARDS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_UNREACHABLE_SWITCH_CASE_WITH_DISCARDS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 420);

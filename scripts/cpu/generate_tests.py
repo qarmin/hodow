@@ -7,8 +7,8 @@ Outputs to hodow_cpu/src/cpu/auto_generated/<arch>/
 import re
 import sys
 import tomllib
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 from typing import NamedTuple
 
 OUTPUT_DIR = Path("hodow_cpu/src/cpu/auto_generated")
@@ -38,8 +38,8 @@ class Policy:
     generator can derive from stdarch itself is deliberately NOT here."""
 
     def __init__(self, raw: dict) -> None:
-        self.excluded: dict[str, tuple[str, str]] = {}          # name -> (category, reason)
-        self.categories: dict[str, str] = {}                    # category -> reason
+        self.excluded: dict[str, tuple[str, str]] = {}  # name -> (category, reason)
+        self.categories: dict[str, str] = {}  # category -> reason
         self.no_fuzz: set[str] = set()
         self.skip_result_check: set[str] = set()
         self.skip_output_check: set[str] = set()
@@ -55,8 +55,16 @@ class Policy:
             for name in block["functions"]:
                 self.excluded[name] = (category, reason)
 
-        known = {"reason", "params", "consts", "no_fuzz", "skip_result_check",
-                 "skip_output_check", "check_lanes", "no_value_scenarios"}
+        known = {
+            "reason",
+            "params",
+            "consts",
+            "no_fuzz",
+            "skip_result_check",
+            "skip_output_check",
+            "check_lanes",
+            "no_value_scenarios",
+        }
         for name, entry in raw.get("function", {}).items():
             unknown = set(entry) - known
             if unknown:
@@ -112,17 +120,18 @@ def load_detectable_features(path: Path = DETECTABLE_FEATURES_FILE) -> dict[str,
 
 DETECTABLE_FEATURES: dict[str, set[str]] = load_detectable_features()
 
-# Deprecated intrinsics — excluded entirely from test generation
+# Deprecated intrinsics - excluded entirely from test generation
 DEPRECATED_FUNCTIONS = {
-    "_mm_getcsr", "_mm_setcsr",   # deprecated: use inline assembly instead
-    "_mm_pause",                   # deprecated: use core::hint::spin_loop()
+    "_mm_getcsr",
+    "_mm_setcsr",  # deprecated: use inline assembly instead
+    "_mm_pause",  # deprecated: use core::hint::spin_loop()
 }
 
 # x86-only functions with incompatible signatures on x86_64
 # These will be skipped when x86 module is compiled for x86_64
 X86_INCOMPATIBLE_FUNCTIONS = {
-    "__readeflags",    # x86: u32, x86_64: u64
-    "__writeeflags",   # x86: u32, x86_64: u64
+    "__readeflags",  # x86: u32, x86_64: u64
+    "__writeeflags",  # x86: u32, x86_64: u64
 }
 
 # SVE/SVE2 functions whose CORRECT result is itself a function of the hardware's vector
@@ -144,58 +153,158 @@ X86_INCOMPATIBLE_FUNCTIONS = {
 #   quadword count exists (and so what the trailing one holds) depends on VL too.
 SVE_VL_DEPENDENT_RE = re.compile(r"^sv(cnt[bhwdp](_pat)?|q(inc|dec)[bhwdp]|index|addv|len|dupq_lane)")
 
-# Types without helpers in values.rs — functions using these are skipped entirely
+# Types without helpers in values.rs - functions using these are skipped entirely
 UNSTABLE_TYPES = {
-    "bf16", "f16", "bfloat16_t",
-    "__m128h", "__m256h", "__m512h",
-    "__m128bh_avx", "__m256bh_avx",  # extra aliases that may appear
+    "bf16",
+    "f16",
+    "bfloat16_t",
+    "__m128h",
+    "__m256h",
+    "__m512h",
+    "__m128bh_avx",
+    "__m256bh_avx",  # extra aliases that may appear
     # NEON f16-lane vectors: no create_/unpack_ helper without a stable `f16` scalar type
     # to build the backing array from (bare "f16" is excluded above, but that check is a
     # substring match against the *whole* type name, and "f16" is never a substring of
     # "float16x4_t" - needs its own explicit entry).
-    "float16x4_t", "float16x8_t",
+    "float16x4_t",
+    "float16x8_t",
     # NEON multi-register tuple types (vld2/vld3/vld4/vst2/vst3/vst4, "load/store N
     # registers at once") - each is just N copies of an already-supported base type
     # (int8x16x2_t is two int8x16_t), deliberately deferred rather than building tuple
     # construction/unpacking on top of the base-type helpers; see CLAUDE.md.
-    "float16x4x2_t", "float16x4x3_t", "float16x4x4_t", "float16x8x2_t", "float16x8x3_t", "float16x8x4_t",
-    "float32x2x2_t", "float32x2x3_t", "float32x2x4_t", "float32x4x2_t", "float32x4x3_t", "float32x4x4_t",
-    "float64x1x2_t", "float64x1x3_t", "float64x1x4_t", "float64x2x2_t", "float64x2x3_t", "float64x2x4_t",
-    "int16x4x2_t", "int16x4x3_t", "int16x4x4_t", "int16x8x2_t", "int16x8x3_t", "int16x8x4_t",
-    "int32x2x2_t", "int32x2x3_t", "int32x2x4_t", "int32x4x2_t", "int32x4x3_t", "int32x4x4_t",
-    "int64x1x2_t", "int64x1x3_t", "int64x1x4_t", "int64x2x2_t", "int64x2x3_t", "int64x2x4_t",
-    "int8x16x2_t", "int8x16x3_t", "int8x16x4_t", "int8x8x2_t", "int8x8x3_t", "int8x8x4_t",
-    "poly16x4x2_t", "poly16x4x3_t", "poly16x4x4_t", "poly16x8x2_t", "poly16x8x3_t", "poly16x8x4_t",
-    "poly64x1x2_t", "poly64x1x3_t", "poly64x1x4_t", "poly64x2x2_t", "poly64x2x3_t", "poly64x2x4_t",
-    "poly8x16x2_t", "poly8x16x3_t", "poly8x16x4_t", "poly8x8x2_t", "poly8x8x3_t", "poly8x8x4_t",
-    "uint16x4x2_t", "uint16x4x3_t", "uint16x4x4_t", "uint16x8x2_t", "uint16x8x3_t", "uint16x8x4_t",
-    "uint32x2x2_t", "uint32x2x3_t", "uint32x2x4_t", "uint32x4x2_t", "uint32x4x3_t", "uint32x4x4_t",
-    "uint64x1x2_t", "uint64x1x3_t", "uint64x1x4_t", "uint64x2x2_t", "uint64x2x3_t", "uint64x2x4_t",
-    "uint8x16x2_t", "uint8x16x3_t", "uint8x16x4_t", "uint8x8x2_t", "uint8x8x3_t", "uint8x8x4_t",
+    "float16x4x2_t",
+    "float16x4x3_t",
+    "float16x4x4_t",
+    "float16x8x2_t",
+    "float16x8x3_t",
+    "float16x8x4_t",
+    "float32x2x2_t",
+    "float32x2x3_t",
+    "float32x2x4_t",
+    "float32x4x2_t",
+    "float32x4x3_t",
+    "float32x4x4_t",
+    "float64x1x2_t",
+    "float64x1x3_t",
+    "float64x1x4_t",
+    "float64x2x2_t",
+    "float64x2x3_t",
+    "float64x2x4_t",
+    "int16x4x2_t",
+    "int16x4x3_t",
+    "int16x4x4_t",
+    "int16x8x2_t",
+    "int16x8x3_t",
+    "int16x8x4_t",
+    "int32x2x2_t",
+    "int32x2x3_t",
+    "int32x2x4_t",
+    "int32x4x2_t",
+    "int32x4x3_t",
+    "int32x4x4_t",
+    "int64x1x2_t",
+    "int64x1x3_t",
+    "int64x1x4_t",
+    "int64x2x2_t",
+    "int64x2x3_t",
+    "int64x2x4_t",
+    "int8x16x2_t",
+    "int8x16x3_t",
+    "int8x16x4_t",
+    "int8x8x2_t",
+    "int8x8x3_t",
+    "int8x8x4_t",
+    "poly16x4x2_t",
+    "poly16x4x3_t",
+    "poly16x4x4_t",
+    "poly16x8x2_t",
+    "poly16x8x3_t",
+    "poly16x8x4_t",
+    "poly64x1x2_t",
+    "poly64x1x3_t",
+    "poly64x1x4_t",
+    "poly64x2x2_t",
+    "poly64x2x3_t",
+    "poly64x2x4_t",
+    "poly8x16x2_t",
+    "poly8x16x3_t",
+    "poly8x16x4_t",
+    "poly8x8x2_t",
+    "poly8x8x3_t",
+    "poly8x8x4_t",
+    "uint16x4x2_t",
+    "uint16x4x3_t",
+    "uint16x4x4_t",
+    "uint16x8x2_t",
+    "uint16x8x3_t",
+    "uint16x8x4_t",
+    "uint32x2x2_t",
+    "uint32x2x3_t",
+    "uint32x2x4_t",
+    "uint32x4x2_t",
+    "uint32x4x3_t",
+    "uint32x4x4_t",
+    "uint64x1x2_t",
+    "uint64x1x3_t",
+    "uint64x1x4_t",
+    "uint64x2x2_t",
+    "uint64x2x3_t",
+    "uint64x2x4_t",
+    "uint8x16x2_t",
+    "uint8x16x3_t",
+    "uint8x16x4_t",
+    "uint8x8x2_t",
+    "uint8x8x3_t",
+    "uint8x8x4_t",
     # SVE multi-vector tuple types (svld2/svld3/svld4-style "load N vectors at once") -
     # same deferral as the NEON tuple types above: each is just N copies of an
     # already-supported base type, not built here.
-    "svfloat32x2_t", "svfloat32x3_t", "svfloat32x4_t", "svfloat64x2_t", "svfloat64x3_t",
-    "svfloat64x4_t", "svint16x2_t", "svint16x3_t", "svint16x4_t", "svint32x2_t",
-    "svint32x3_t", "svint32x4_t", "svint64x2_t", "svint64x3_t", "svint64x4_t",
-    "svint8x2_t", "svint8x3_t", "svint8x4_t", "svuint16x2_t", "svuint16x3_t",
-    "svuint16x4_t", "svuint32x2_t", "svuint32x3_t", "svuint32x4_t", "svuint64x2_t",
-    "svuint64x3_t", "svuint64x4_t", "svuint8x2_t", "svuint8x3_t", "svuint8x4_t",
+    "svfloat32x2_t",
+    "svfloat32x3_t",
+    "svfloat32x4_t",
+    "svfloat64x2_t",
+    "svfloat64x3_t",
+    "svfloat64x4_t",
+    "svint16x2_t",
+    "svint16x3_t",
+    "svint16x4_t",
+    "svint32x2_t",
+    "svint32x3_t",
+    "svint32x4_t",
+    "svint64x2_t",
+    "svint64x3_t",
+    "svint64x4_t",
+    "svint8x2_t",
+    "svint8x3_t",
+    "svint8x4_t",
+    "svuint16x2_t",
+    "svuint16x3_t",
+    "svuint16x4_t",
+    "svuint32x2_t",
+    "svuint32x3_t",
+    "svuint32x4_t",
+    "svuint64x2_t",
+    "svuint64x3_t",
+    "svuint64x4_t",
+    "svuint8x2_t",
+    "svuint8x3_t",
+    "svuint8x4_t",
 }
 
 # Extension stem → Rust target_feature string (only where they differ)
 FEATURE_FLAGS = {
     "sse41": "sse4.1",
     "sse42": "sse4.2",
-    "bmi":   "bmi1",   # x86_64/bmi.rs is bmi1 intrinsics
-    "test":  "sse2",   # x86/test.rs contains SSE2-level helpers
+    "bmi": "bmi1",  # x86_64/bmi.rs is bmi1 intrinsics
+    "test": "sse2",  # x86/test.rs contains SSE2-level helpers
     # Rebucketed NEON groups (see rebucket_neon_by_feature) whose detection string is not a
     # valid Rust module name, so the module got the underscored spelling.
-    "sve2_aes":     "sve2-aes",
+    "sve2_aes": "sve2-aes",
     "sve2_bitperm": "sve2-bitperm",
-    "sve2_sha3":    "sve2-sha3",
-    "sve2_sm4":     "sve2-sm4",
-    "fp_armv8":     "fp-armv8",
+    "sve2_sha3": "sve2-sha3",
+    "sve2_sm4": "sve2-sm4",
+    "fp_armv8": "fp-armv8",
 }
 
 # Which strings each `is_<arch>_feature_detected!` knows is no longer written down here: it is
@@ -218,30 +327,30 @@ NEON_BASELINE_FEATURES = {"neon", "v7", "v8"}
 # Features that don't have runtime detection or aren't proper target_feature
 # These will always return false for feature detection
 UNSUPPORTED_FEATURES = {
-    "abm",      # Use lzcnt/popcnt instead
-    "amx",      # Requires unstable x86_amx_intrinsics feature (nightly only)
-    "bswap",    # Not a real target feature
-    "bt",       # Not a real target feature
-    "eflags",   # Not a real target feature
-    "cpuid",    # Not a real target feature
-    "rdtsc",    # Not a real target feature
-    "test",     # Not a real target feature
-    "hints",    # ARM hints - the *intrinsics* need unstable stdarch_arm_hints (SKIP_EXTENSIONS),
-                # not just detection; revisit together if that's ever added
-    "sat",      # ARM saturation - same, needs unstable stdarch_arm_sat (SKIP_EXTENSIONS)
-    "dsp",      # ARM DSP - same, needs unstable stdarch_arm_neon_intrinsics (SKIP_EXTENSIONS)
-    "simd32",   # ARM SIMD32 - same, needs unstable stdarch_arm_neon_intrinsics (SKIP_EXTENSIONS)
-    "packed",   # NVPTX specific
-    "msa",      # MIPS MSA
+    "abm",  # Use lzcnt/popcnt instead
+    "amx",  # Requires unstable x86_amx_intrinsics feature (nightly only)
+    "bswap",  # Not a real target feature
+    "bt",  # Not a real target feature
+    "eflags",  # Not a real target feature
+    "cpuid",  # Not a real target feature
+    "rdtsc",  # Not a real target feature
+    "test",  # Not a real target feature
+    "hints",  # ARM hints - the *intrinsics* need unstable stdarch_arm_hints (SKIP_EXTENSIONS),
+    # not just detection; revisit together if that's ever added
+    "sat",  # ARM saturation - same, needs unstable stdarch_arm_sat (SKIP_EXTENSIONS)
+    "dsp",  # ARM DSP - same, needs unstable stdarch_arm_neon_intrinsics (SKIP_EXTENSIONS)
+    "simd32",  # ARM SIMD32 - same, needs unstable stdarch_arm_neon_intrinsics (SKIP_EXTENSIONS)
+    "packed",  # NVPTX specific
+    "msa",  # MIPS MSA
     "altivec",  # PowerPC
-    "vsx",      # PowerPC
-    "vector",   # s390x
-    "zb",       # RISC-V - "zb" isn't a real is_riscv_feature_detected! string (it's split into
-                # zba/zbb/zbc/zbs sub-extensions there); left unmapped rather than guessing which
+    "vsx",  # PowerPC
+    "vector",  # s390x
+    "zb",  # RISC-V - "zb" isn't a real is_riscv_feature_detected! string (it's split into
+    # zba/zbb/zbc/zbs sub-extensions there); left unmapped rather than guessing which
     "simd128",  # WASM
-    "relaxed_simd", # WASM
-    "atomic",   # WASM
-    "memory",   # WASM
+    "relaxed_simd",  # WASM
+    "atomic",  # WASM
+    "memory",  # WASM
 }
 
 # Features with no is_<arch>_feature_detected! string at all (confirmed by compile-probing
@@ -277,38 +386,38 @@ SKIP_EXTENSIONS: dict[str, str] = {
 
 # SIMD type → random creator from values.rs
 RANDOM_CREATORS: dict[str, str] = {
-    "__m128":    "create_random__m128()",
-    "__m128d":   "create_random__m128d()",
-    "__m128i":   "create_random__m128i()",
-    "__m128bh":  "create_random__m128bh()",
-    "__m256":    "create_random__m256()",
-    "__m256d":   "create_random__m256d()",
-    "__m256i":   "create_random__m256i()",
-    "__m256bh":  "create_random__m256bh()",
-    "__m512":    "create_random__m512()",
-    "__m512d":   "create_random__m512d()",
-    "__m512i":   "create_random__m512i()",
-    "__m512bh":  "create_random__m512bh()",
-    "__mmask8":  "create_random__mmask8()",
+    "__m128": "create_random__m128()",
+    "__m128d": "create_random__m128d()",
+    "__m128i": "create_random__m128i()",
+    "__m128bh": "create_random__m128bh()",
+    "__m256": "create_random__m256()",
+    "__m256d": "create_random__m256d()",
+    "__m256i": "create_random__m256i()",
+    "__m256bh": "create_random__m256bh()",
+    "__m512": "create_random__m512()",
+    "__m512d": "create_random__m512d()",
+    "__m512i": "create_random__m512i()",
+    "__m512bh": "create_random__m512bh()",
+    "__mmask8": "create_random__mmask8()",
     "__mmask16": "create_random__mmask16()",
     "__mmask32": "create_random__mmask32()",
     "__mmask64": "create_random__mmask64()",
-    "i8":    "rand::random::<i8>()",
-    "i16":   "rand::random::<i16>()",
-    "i32":   "rand::random::<i32>()",
-    "i64":   "rand::random::<i64>()",
-    "u8":    "rand::random::<u8>()",
-    "u16":   "rand::random::<u16>()",
-    "u32":   "rand::random::<u32>()",
-    "u64":   "rand::random::<u64>()",
-    "f32":   "rand::random::<f32>()",
-    "f64":   "rand::random::<f64>()",
+    "i8": "rand::random::<i8>()",
+    "i16": "rand::random::<i16>()",
+    "i32": "rand::random::<i32>()",
+    "i64": "rand::random::<i64>()",
+    "u8": "rand::random::<u8>()",
+    "u16": "rand::random::<u16>()",
+    "u32": "rand::random::<u32>()",
+    "u64": "rand::random::<u64>()",
+    "f32": "rand::random::<f32>()",
+    "f64": "rand::random::<f64>()",
     # rand 0.10's blanket `Distribution` impl deliberately excludes usize/isize (platform-
     # width-dependent, so not portable) - go through a fixed-width type instead. Fuzzing
     # only wants "some pseudorandom value", so the truncation on a 32-bit target is harmless.
     "usize": "rand::random::<u64>() as usize",
-    "bool":  "rand::random::<bool>()",
-    "u128":  "rand::random::<u128>()",
+    "bool": "rand::random::<bool>()",
+    "u128": "rand::random::<u128>()",
     "Ordering": "core::sync::atomic::Ordering::Relaxed",
     # NEON base vector types (common/arm.rs helpers) - p8/p16/p64/p128 are stdarch-internal
     # aliases (pub(crate) type p64 = u64, ...) for the polynomial-multiply scalar types, so
@@ -339,8 +448,10 @@ RANDOM_CREATORS: dict[str, str] = {
     "poly16x8_t": "create_random_poly16x8_t()",
     "poly64x1_t": "create_random_poly64x1_t()",
     "poly64x2_t": "create_random_poly64x2_t()",
-    "p8": "rand::random::<u8>()", "p16": "rand::random::<u16>()",
-    "p64": "rand::random::<u64>()", "p128": "rand::random::<u128>()",
+    "p8": "rand::random::<u8>()",
+    "p16": "rand::random::<u16>()",
+    "p64": "rand::random::<u64>()",
+    "p128": "rand::random::<u128>()",
     "svint8_t": "create_random_svint8_t()",
     "svuint8_t": "create_random_svuint8_t()",
     "svint16_t": "create_random_svint16_t()",
@@ -359,35 +470,35 @@ RANDOM_CREATORS: dict[str, str] = {
 
 # SIMD type → fixed initializer (simple, deterministic values)
 FIXED_INITS: dict[str, str] = {
-    "__m128":    "create__m128_from([1.0, 2.0, 3.0, 4.0])",
-    "__m128d":   "create__m128d_from([1.0, 2.0])",
-    "__m128i":   "create__m128i_from_i32_array([1, 2, 3, 4])",
-    "__m128bh":  "create__m128bh_from([1, 2, 3, 4, 5, 6, 7, 8])",
-    "__m256":    "create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])",
-    "__m256d":   "create__m256d_from([1.0, 2.0, 3.0, 4.0])",
-    "__m256i":   "create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])",
-    "__m256bh":  "create__m256bh_from([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])",
-    "__m512":    "create__m512_from([" + ", ".join(f"{i+1}.0" for i in range(16)) + "])",
-    "__m512d":   "create__m512d_from([" + ", ".join(f"{i+1}.0" for i in range(8)) + "])",
-    "__m512i":   "create__m512i_from_i32_array([" + ", ".join(str(i+1) for i in range(16)) + "])",
-    "__m512bh":  "create__m512bh_from([" + ", ".join(str(i % 20 + 1) for i in range(32)) + "])",
-    "__mmask8":  "create__mmask8_from(0b01010101)",
+    "__m128": "create__m128_from([1.0, 2.0, 3.0, 4.0])",
+    "__m128d": "create__m128d_from([1.0, 2.0])",
+    "__m128i": "create__m128i_from_i32_array([1, 2, 3, 4])",
+    "__m128bh": "create__m128bh_from([1, 2, 3, 4, 5, 6, 7, 8])",
+    "__m256": "create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])",
+    "__m256d": "create__m256d_from([1.0, 2.0, 3.0, 4.0])",
+    "__m256i": "create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])",
+    "__m256bh": "create__m256bh_from([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])",
+    "__m512": "create__m512_from([" + ", ".join(f"{i + 1}.0" for i in range(16)) + "])",
+    "__m512d": "create__m512d_from([" + ", ".join(f"{i + 1}.0" for i in range(8)) + "])",
+    "__m512i": "create__m512i_from_i32_array([" + ", ".join(str(i + 1) for i in range(16)) + "])",
+    "__m512bh": "create__m512bh_from([" + ", ".join(str(i % 20 + 1) for i in range(32)) + "])",
+    "__mmask8": "create__mmask8_from(0b01010101)",
     "__mmask16": "create__mmask16_from(0b0101010101010101)",
     "__mmask32": "create__mmask32_from(0x55555555u32)",
     "__mmask64": "create__mmask64_from(0x5555555555555555u64)",
-    "i8":    "1i8",
-    "i16":   "1i16",
-    "i32":   "1i32",
-    "i64":   "1i64",
-    "u8":    "1u8",
-    "u16":   "1u16",
-    "u32":   "1u32",
-    "u64":   "1u64",
-    "f32":   "1.0f32",
-    "f64":   "1.0f64",
+    "i8": "1i8",
+    "i16": "1i16",
+    "i32": "1i32",
+    "i64": "1i64",
+    "u8": "1u8",
+    "u16": "1u16",
+    "u32": "1u32",
+    "u64": "1u64",
+    "f32": "1.0f32",
+    "f64": "1.0f64",
     "usize": "0usize",
-    "bool":  "true",
-    "u128":  "1u128",
+    "bool": "true",
+    "u128": "1u128",
     "Ordering": "core::sync::atomic::Ordering::Relaxed",
     "int8x8_t": "create_int8x8_t_from([1, 2, 3, 4, 5, 6, 7, 8])",
     "int8x16_t": "create_int8x16_t_from([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])",
@@ -415,7 +526,10 @@ FIXED_INITS: dict[str, str] = {
     "poly16x8_t": "create_poly16x8_t_from([1, 2, 3, 4, 5, 6, 7, 8])",
     "poly64x1_t": "create_poly64x1_t_from([1])",
     "poly64x2_t": "create_poly64x2_t_from([1, 2])",
-    "p8": "1u8", "p16": "1u16", "p64": "1u64", "p128": "1u128",
+    "p8": "1u8",
+    "p16": "1u16",
+    "p64": "1u64",
+    "p128": "1u128",
     "svint8_t": "create_svint8_t_from(3i8)",
     "svuint8_t": "create_svuint8_t_from(3u8)",
     "svint16_t": "create_svint16_t_from(3i16)",
@@ -434,12 +548,36 @@ FIXED_INITS: dict[str, str] = {
 # 512-bit vector through a pointer to a *small* element, so a 1-element buffer is an
 # out-of-bounds read. Sizing to at least a 512-bit register (64 bytes) is always safe.
 PTR_ELEM_BYTES: dict[str, int] = {
-    "i8": 1, "u8": 1, "i16": 2, "u16": 2, "i32": 4, "u32": 4, "f32": 4,
-    "i64": 8, "u64": 8, "f64": 8, "usize": 8, "isize": 8, "u128": 16, "i128": 16,
-    "__m128": 16, "__m128d": 16, "__m128i": 16, "__m128bh": 16,
-    "__m256": 32, "__m256d": 32, "__m256i": 32, "__m256bh": 32,
-    "__m512": 64, "__m512d": 64, "__m512i": 64, "__m512bh": 64,
-    "__mmask8": 1, "__mmask16": 2, "__mmask32": 4, "__mmask64": 8,
+    "i8": 1,
+    "u8": 1,
+    "i16": 2,
+    "u16": 2,
+    "i32": 4,
+    "u32": 4,
+    "f32": 4,
+    "i64": 8,
+    "u64": 8,
+    "f64": 8,
+    "usize": 8,
+    "isize": 8,
+    "u128": 16,
+    "i128": 16,
+    "__m128": 16,
+    "__m128d": 16,
+    "__m128i": 16,
+    "__m128bh": 16,
+    "__m256": 32,
+    "__m256d": 32,
+    "__m256i": 32,
+    "__m256bh": 32,
+    "__m512": 64,
+    "__m512d": 64,
+    "__m512i": 64,
+    "__m512bh": 64,
+    "__mmask8": 1,
+    "__mmask16": 2,
+    "__mmask32": 4,
+    "__mmask64": 8,
 }
 
 # Largest SIMD register width in bytes (AVX-512).
@@ -479,29 +617,64 @@ def ptr_array_size(inner: str) -> int:
 # same way on both paths. `p8`/`p16`/`p64` are stdarch's poly aliases of the unsigned
 # integer of that width; a mask alias is the same.
 OUT_LANE_TYPE: dict[str, str] = {
-    "i8": "i8", "i16": "i16", "i32": "i32", "i64": "i64", "isize": "isize",
-    "u8": "u8", "u16": "u16", "u32": "u32", "u64": "u64", "usize": "usize",
-    "i128": "i128", "u128": "u128",
-    "f32": "f32", "f64": "f64",
-    "p8": "u8", "p16": "u16", "p64": "u64", "p128": "u128",
-    "__mmask8": "u8", "__mmask16": "u16", "__mmask32": "u32", "__mmask64": "u64",
-    "__m128i": "i32", "__m256i": "i32", "__m512i": "i32",
-    "__m128": "f32", "__m256": "f32", "__m512": "f32",
-    "__m128d": "f64", "__m256d": "f64", "__m512d": "f64",
+    "i8": "i8",
+    "i16": "i16",
+    "i32": "i32",
+    "i64": "i64",
+    "isize": "isize",
+    "u8": "u8",
+    "u16": "u16",
+    "u32": "u32",
+    "u64": "u64",
+    "usize": "usize",
+    "i128": "i128",
+    "u128": "u128",
+    "f32": "f32",
+    "f64": "f64",
+    "p8": "u8",
+    "p16": "u16",
+    "p64": "u64",
+    "p128": "u128",
+    "__mmask8": "u8",
+    "__mmask16": "u16",
+    "__mmask32": "u32",
+    "__mmask64": "u64",
+    "__m128i": "i32",
+    "__m256i": "i32",
+    "__m512i": "i32",
+    "__m128": "f32",
+    "__m256": "f32",
+    "__m512": "f32",
+    "__m128d": "f64",
+    "__m256d": "f64",
+    "__m512d": "f64",
 }
 
 LANE_BYTES: dict[str, int] = {
-    "i8": 1, "u8": 1, "i16": 2, "u16": 2, "i32": 4, "u32": 4, "f32": 4,
-    "i64": 8, "u64": 8, "f64": 8, "isize": 8, "usize": 8, "i128": 16, "u128": 16,
+    "i8": 1,
+    "u8": 1,
+    "i16": 2,
+    "u16": 2,
+    "i32": 4,
+    "u32": 4,
+    "f32": 4,
+    "i64": 8,
+    "u64": 8,
+    "f64": 8,
+    "isize": 8,
+    "usize": 8,
+    "i128": 16,
+    "u128": 16,
 }
 
 
-# Zeroed SIMD inits — used for gather/scatter offset/index params to avoid OOB reads
+# Zeroed SIMD inits - used for gather/scatter offset/index params to avoid OOB reads
 ZERO_SIMD_INITS: dict[str, str] = {
     "__m128i": "create__m128i_from_i32_array([0, 0, 0, 0])",
     "__m256i": "create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0])",
     "__m512i": "create__m512i_from_i32_array([" + ", ".join("0" for _ in range(16)) + "])",
 }
+
 
 # Sequential init table: ptype → (elem_count, formatter(vals) → str)
 # Types not listed fall back to FIXED_INITS (masks, bool, usize).
@@ -509,29 +682,30 @@ def _f(name: str, vals: list[int], float_: bool) -> str:
     elems = ", ".join(f"{v}.0" if float_ else str(v) for v in vals)
     return f"{name}([{elems}])"
 
+
 SEQ_TYPES: dict[str, tuple[int, object]] = {
-    "__m128":   (4,  lambda v: _f("create__m128_from",             v, True)),
-    "__m128d":  (2,  lambda v: _f("create__m128d_from",            v, True)),
-    "__m128i":  (4,  lambda v: _f("create__m128i_from_i32_array",  v, False)),
-    "__m128bh": (8,  lambda v: _f("create__m128bh_from",           v, False)),
-    "__m256":   (8,  lambda v: _f("create__m256_from",             v, True)),
-    "__m256d":  (4,  lambda v: _f("create__m256d_from",            v, True)),
-    "__m256i":  (8,  lambda v: _f("create__m256i_from_i32_array",  v, False)),
-    "__m256bh": (16, lambda v: _f("create__m256bh_from",           v, False)),
-    "__m512":   (16, lambda v: _f("create__m512_from",             v, True)),
-    "__m512d":  (8,  lambda v: _f("create__m512d_from",            v, True)),
-    "__m512i":  (16, lambda v: _f("create__m512i_from_i32_array",  v, False)),
-    "__m512bh": (32, lambda v: _f("create__m512bh_from",           v, False)),
-    "i8":   (1, lambda v: f"{v[0]}i8"),
-    "i16":  (1, lambda v: f"{v[0]}i16"),
-    "i32":  (1, lambda v: f"{v[0]}i32"),
-    "i64":  (1, lambda v: f"{v[0]}i64"),
-    "u8":   (1, lambda v: f"{v[0]}u8"),
-    "u16":  (1, lambda v: f"{v[0]}u16"),
-    "u32":  (1, lambda v: f"{v[0]}u32"),
-    "u64":  (1, lambda v: f"{v[0]}u64"),
-    "f32":  (1, lambda v: f"{v[0]}.0f32"),
-    "f64":  (1, lambda v: f"{v[0]}.0f64"),
+    "__m128": (4, lambda v: _f("create__m128_from", v, True)),
+    "__m128d": (2, lambda v: _f("create__m128d_from", v, True)),
+    "__m128i": (4, lambda v: _f("create__m128i_from_i32_array", v, False)),
+    "__m128bh": (8, lambda v: _f("create__m128bh_from", v, False)),
+    "__m256": (8, lambda v: _f("create__m256_from", v, True)),
+    "__m256d": (4, lambda v: _f("create__m256d_from", v, True)),
+    "__m256i": (8, lambda v: _f("create__m256i_from_i32_array", v, False)),
+    "__m256bh": (16, lambda v: _f("create__m256bh_from", v, False)),
+    "__m512": (16, lambda v: _f("create__m512_from", v, True)),
+    "__m512d": (8, lambda v: _f("create__m512d_from", v, True)),
+    "__m512i": (16, lambda v: _f("create__m512i_from_i32_array", v, False)),
+    "__m512bh": (32, lambda v: _f("create__m512bh_from", v, False)),
+    "i8": (1, lambda v: f"{v[0]}i8"),
+    "i16": (1, lambda v: f"{v[0]}i16"),
+    "i32": (1, lambda v: f"{v[0]}i32"),
+    "i64": (1, lambda v: f"{v[0]}i64"),
+    "u8": (1, lambda v: f"{v[0]}u8"),
+    "u16": (1, lambda v: f"{v[0]}u16"),
+    "u32": (1, lambda v: f"{v[0]}u32"),
+    "u64": (1, lambda v: f"{v[0]}u64"),
+    "f32": (1, lambda v: f"{v[0]}.0f32"),
+    "f64": (1, lambda v: f"{v[0]}.0f64"),
     "int8x8_t": (8, lambda v: _f("create_int8x8_t_from", v, False)),
     "int8x16_t": (16, lambda v: _f("create_int8x16_t_from", v, False)),
     "int16x4_t": (4, lambda v: _f("create_int16x4_t_from", v, False)),
@@ -558,8 +732,10 @@ SEQ_TYPES: dict[str, tuple[int, object]] = {
     "poly16x8_t": (8, lambda v: _f("create_poly16x8_t_from", v, False)),
     "poly64x1_t": (1, lambda v: _f("create_poly64x1_t_from", v, False)),
     "poly64x2_t": (2, lambda v: _f("create_poly64x2_t_from", v, False)),
-    "p8": (1, lambda v: f"{v[0]}u8"), "p16": (1, lambda v: f"{v[0]}u16"),
-    "p64": (1, lambda v: f"{v[0]}u64"), "p128": (1, lambda v: f"{v[0]}u128"),
+    "p8": (1, lambda v: f"{v[0]}u8"),
+    "p16": (1, lambda v: f"{v[0]}u16"),
+    "p64": (1, lambda v: f"{v[0]}u64"),
+    "p128": (1, lambda v: f"{v[0]}u128"),
     "svint8_t": (1, lambda v: f"create_svint8_t_from({v[0]}i8)"),
     "svuint8_t": (1, lambda v: f"create_svuint8_t_from({v[0]}u8)"),
     "svint16_t": (1, lambda v: f"create_svint16_t_from({v[0]}i16)"),
@@ -584,16 +760,17 @@ def seq_init(ptype: str, ctr: list[int]) -> str:
     ctr[0] += n
     return fmt(vals)
 
+
 # Return type → (unpack function, element count, zero literal)
 UNPACK_INFO: dict[str, tuple[str, int, str]] = {
-    "__m128":  ("unpack__m128_to_f32_array",  4,  "0.0f32"),
-    "__m128d": ("unpack__m128d_to_f64_array", 2,  "0.0f64"),
-    "__m128i": ("unpack__m128i_to_i32_array", 4,  "0i32"),
-    "__m256":  ("unpack__m256_to_f32_array",  8,  "0.0f32"),
-    "__m256d": ("unpack__m256d_to_f64_array", 4,  "0.0f64"),
-    "__m256i": ("unpack__m256i_to_i32_array", 8,  "0i32"),
-    "__m512":  ("unpack__m512_to_f32_array",  16, "0.0f32"),
-    "__m512d": ("unpack__m512d_to_f64_array", 8,  "0.0f64"),
+    "__m128": ("unpack__m128_to_f32_array", 4, "0.0f32"),
+    "__m128d": ("unpack__m128d_to_f64_array", 2, "0.0f64"),
+    "__m128i": ("unpack__m128i_to_i32_array", 4, "0i32"),
+    "__m256": ("unpack__m256_to_f32_array", 8, "0.0f32"),
+    "__m256d": ("unpack__m256d_to_f64_array", 4, "0.0f64"),
+    "__m256i": ("unpack__m256i_to_i32_array", 8, "0i32"),
+    "__m512": ("unpack__m512_to_f32_array", 16, "0.0f32"),
+    "__m512d": ("unpack__m512d_to_f64_array", 8, "0.0f64"),
     "__m512i": ("unpack__m512i_to_i32_array", 16, "0i32"),
     "int8x8_t": ("unpack_int8x8_t_to_i8_array", 8, "0i8"),
     "int8x16_t": ("unpack_int8x16_t_to_i8_array", 16, "0i8"),
@@ -648,12 +825,28 @@ UNPACK_INFO: dict[str, tuple[str, int, str]] = {
 # here has to Debug-print as something that re-parses as a Rust literal of the same type,
 # since that printed form is what capture_expected.py files as the expected value.
 INT_RETURNS = {
-    "i8", "i16", "i32", "i64", "i128", "isize",
-    "u8", "u16", "u32", "u64", "u128", "usize",
-    "__mmask8", "__mmask16", "__mmask32", "__mmask64",
+    "i8",
+    "i16",
+    "i32",
+    "i64",
+    "i128",
+    "isize",
+    "u8",
+    "u16",
+    "u32",
+    "u64",
+    "u128",
+    "usize",
+    "__mmask8",
+    "__mmask16",
+    "__mmask32",
+    "__mmask64",
     # stdarch's poly aliases of the unsigned integer of the same width. NEON's scalar lane
     # reads (`vgetq_lane_p64`, `vdupb_lane_p8`) return these and were checking nothing.
-    "p8", "p16", "p64", "p128",
+    "p8",
+    "p16",
+    "p64",
+    "p128",
     "bool",
 }
 
@@ -721,16 +914,27 @@ def in_pilot_scope(arch: str, ext: str, func_name: str) -> bool:
 # wrong for a boundary scenario: "all lanes = i8::MIN" built through an i32
 # view would produce a different, meaningless bit pattern).
 ELEM_SUFFIX_MAP: list[tuple[str, str]] = [
-    (r"epi8\b|_pi8\b", "i8"), (r"epu8\b|_pu8\b", "u8"),
-    (r"epi16\b|_pi16\b", "i16"), (r"epu16\b", "u16"),
-    (r"epi32\b|_pi32\b", "i32"), (r"epu32\b", "u32"),
-    (r"epi64\b", "i64"), (r"epu64\b", "u64"),
-    (r"_ps\b|_ss\b", "f32"), (r"_pd\b|_sd\b", "f64"),
+    (r"epi8\b|_pi8\b", "i8"),
+    (r"epu8\b|_pu8\b", "u8"),
+    (r"epi16\b|_pi16\b", "i16"),
+    (r"epu16\b", "u16"),
+    (r"epi32\b|_pi32\b", "i32"),
+    (r"epu32\b", "u32"),
+    (r"epi64\b", "i64"),
+    (r"epu64\b", "u64"),
+    (r"_ps\b|_ss\b", "f32"),
+    (r"_pd\b|_sd\b", "f64"),
 ]
 _VEC_TYPE_DEFAULT_ELEM = {
-    "__m128i": "i32", "__m256i": "i32", "__m512i": "i32",
-    "__m128": "f32", "__m256": "f32", "__m512": "f32",
-    "__m128d": "f64", "__m256d": "f64", "__m512d": "f64",
+    "__m128i": "i32",
+    "__m256i": "i32",
+    "__m512i": "i32",
+    "__m128": "f32",
+    "__m256": "f32",
+    "__m512": "f32",
+    "__m128d": "f64",
+    "__m256d": "f64",
+    "__m512d": "f64",
 }
 
 
@@ -752,37 +956,37 @@ def detect_elem_type(func_name: str, ptype: str) -> str:
 
 # (vector_type, elem_type) -> (creator_fn, creator_container_elem, unpacker_fn, lane_count)
 # `creator_container_elem` differs from `elem_type` only where values.rs has no dedicated
-# creator for that exact width/signedness (e.g. no create__m128i_from_u8_array) — in that
+# creator for that exact width/signedness (e.g. no create__m128i_from_u8_array) - in that
 # case we build the array in the nearest same-width container and reinterpret-cast each
 # literal, which is exactly what the intrinsic's own bit-reinterpretation already relies on.
 WIDTH_AWARE_VEC_INFO: dict[tuple[str, str], tuple[str, str, str, int]] = {
-    ("__m128i", "i8"):  ("create__m128i_from_i8_array",  "i8",  "unpack__m128i_to_i8_array",  16),
-    ("__m128i", "u8"):  ("create__m128i_from_i8_array",  "i8",  "unpack__m128i_to_u8_array",  16),
+    ("__m128i", "i8"): ("create__m128i_from_i8_array", "i8", "unpack__m128i_to_i8_array", 16),
+    ("__m128i", "u8"): ("create__m128i_from_i8_array", "i8", "unpack__m128i_to_u8_array", 16),
     ("__m128i", "i16"): ("create__m128i_from_i16_array", "i16", "unpack__m128i_to_i16_array", 8),
     ("__m128i", "u16"): ("create__m128i_from_u16_array", "u16", "unpack__m128i_to_u16_array", 8),
     ("__m128i", "i32"): ("create__m128i_from_i32_array", "i32", "unpack__m128i_to_i32_array", 4),
     ("__m128i", "u32"): ("create__m128i_from_u32_array", "u32", "unpack__m128i_to_u32_array", 4),
     ("__m128i", "i64"): ("create__m128i_from_i64_array", "i64", "unpack__m128i_to_i64_array", 2),
     ("__m128i", "u64"): ("create__m128i_from_i64_array", "i64", "unpack__m128i_to_u64_array", 2),
-    ("__m256i", "i8"):  ("create__m256i_from_i8_array",  "i8",  "unpack__m256i_to_i8_array",  32),
-    ("__m256i", "u8"):  ("create__m256i_from_u8_array",  "u8",  "unpack__m256i_to_u8_array",  32),
+    ("__m256i", "i8"): ("create__m256i_from_i8_array", "i8", "unpack__m256i_to_i8_array", 32),
+    ("__m256i", "u8"): ("create__m256i_from_u8_array", "u8", "unpack__m256i_to_u8_array", 32),
     ("__m256i", "i16"): ("create__m256i_from_i16_array", "i16", "unpack__m256i_to_i16_array", 16),
     ("__m256i", "u16"): ("create__m256i_from_u16_array", "u16", "unpack__m256i_to_u16_array", 16),
     ("__m256i", "i32"): ("create__m256i_from_i32_array", "i32", "unpack__m256i_to_i32_array", 8),
     ("__m256i", "u32"): ("create__m256i_from_u32_array", "u32", "unpack__m256i_to_u32_array", 8),
-    ("__m256i", "i64"): ("create__m256i_from",           "i64", "unpack__m256i_to_i64_array", 4),
-    ("__m256i", "u64"): ("create__m256i_from",           "i64", "unpack__m256i_to_u64_array", 4),
-    ("__m512i", "i8"):  ("create__m512i_from_i8_array",  "i8",  "unpack__m512i_to_i8_array",  64),
-    ("__m512i", "u8"):  ("create__m512i_from_u8_array",  "u8",  "unpack__m512i_to_u8_array",  64),
+    ("__m256i", "i64"): ("create__m256i_from", "i64", "unpack__m256i_to_i64_array", 4),
+    ("__m256i", "u64"): ("create__m256i_from", "i64", "unpack__m256i_to_u64_array", 4),
+    ("__m512i", "i8"): ("create__m512i_from_i8_array", "i8", "unpack__m512i_to_i8_array", 64),
+    ("__m512i", "u8"): ("create__m512i_from_u8_array", "u8", "unpack__m512i_to_u8_array", 64),
     ("__m512i", "i16"): ("create__m512i_from_i16_array", "i16", "unpack__m512i_to_i16_array", 32),
     ("__m512i", "u16"): ("create__m512i_from_u16_array", "u16", "unpack__m512i_to_u16_array", 32),
     ("__m512i", "i32"): ("create__m512i_from_i32_array", "i32", "unpack__m512i_to_i32_array", 16),
     ("__m512i", "u32"): ("create__m512i_from_u32_array", "u32", "unpack__m512i_to_u32_array", 16),
-    ("__m512i", "i64"): ("create__m512i_from",           "i64", "unpack__m512i_to_i64_array", 8),
-    ("__m512i", "u64"): ("create__m512i_from",           "i64", "unpack__m512i_to_u64_array", 8),
-    ("__m128",  "f32"): ("create__m128_from",  "f32", "unpack__m128_to_f32_array",  4),
-    ("__m256",  "f32"): ("create__m256_from",  "f32", "unpack__m256_to_f32_array",  8),
-    ("__m512",  "f32"): ("create__m512_from",  "f32", "unpack__m512_to_f32_array",  16),
+    ("__m512i", "i64"): ("create__m512i_from", "i64", "unpack__m512i_to_i64_array", 8),
+    ("__m512i", "u64"): ("create__m512i_from", "i64", "unpack__m512i_to_u64_array", 8),
+    ("__m128", "f32"): ("create__m128_from", "f32", "unpack__m128_to_f32_array", 4),
+    ("__m256", "f32"): ("create__m256_from", "f32", "unpack__m256_to_f32_array", 8),
+    ("__m512", "f32"): ("create__m512_from", "f32", "unpack__m512_to_f32_array", 16),
     ("__m128d", "f64"): ("create__m128d_from", "f64", "unpack__m128d_to_f64_array", 2),
     ("__m256d", "f64"): ("create__m256d_from", "f64", "unpack__m256d_to_f64_array", 4),
     ("__m512d", "f64"): ("create__m512d_from", "f64", "unpack__m512d_to_f64_array", 8),
@@ -839,9 +1043,13 @@ def _typed_lit(elem: str, kind: str) -> str:
     semantic value 'kinds' shared by every boundary/normal scenario builder below."""
     if elem in ("f32", "f64"):
         return {
-            "min": f"{elem}::MIN", "max": f"{elem}::MAX", "zero": "0.0",
-            "allones": f"{elem}::NAN", "pos_inf": f"{elem}::INFINITY",
-            "neg_inf": f"{elem}::NEG_INFINITY", "neg_zero": "-0.0",
+            "min": f"{elem}::MIN",
+            "max": f"{elem}::MAX",
+            "zero": "0.0",
+            "allones": f"{elem}::NAN",
+            "pos_inf": f"{elem}::INFINITY",
+            "neg_inf": f"{elem}::NEG_INFINITY",
+            "neg_zero": "-0.0",
             "denormal": f"{elem}::MIN_POSITIVE / 2.0",
             "min_positive": f"{elem}::MIN_POSITIVE",
         }[kind]
@@ -886,8 +1094,7 @@ _MIXED_FLOAT_CYCLE = ["pos_inf", "neg_inf", "neg_zero", "denormal"]
 _MIXED_FLOAT_CYCLE_DUAL_ARCH = ["pos_inf", "neg_inf", "neg_zero", "min_positive"]
 
 
-def boundary_lane_values(elem: str, container: str, lane_count: int, kind: str,
-                         arch: str | None = None) -> list[str]:
+def boundary_lane_values(elem: str, container: str, lane_count: int, kind: str, arch: str | None = None) -> list[str]:
     """5 uniform-per-lane boundary scenarios share this: every lane gets the same
     literal, except 'mixed' which rotates a small set of interesting values."""
     if kind != "mixed":
@@ -946,6 +1153,7 @@ def normal_lane_values(elem: str, container: str, lane_count: int, scenario: str
 # ---------------------------------------------------------------------------
 # Parsing
 # ---------------------------------------------------------------------------
+
 
 def source_to_ext(src_path: str) -> tuple[str, str]:
     """Derive (arch, module) from source path like 'x86/sse.rs' or 'arm/neon.rs'.
@@ -1013,9 +1221,14 @@ def parse_sig(raw: str) -> dict | None:
 
     # Detect incomplete multi-line signature (no closing paren on this line)
     if ")" not in line:
-        return {"name": func_name, "params": None, "return_type": None,
-                "const_generics": const_generics, "is_unsafe": is_unsafe,
-                "is_complete": False}
+        return {
+            "name": func_name,
+            "params": None,
+            "return_type": None,
+            "const_generics": const_generics,
+            "is_unsafe": is_unsafe,
+            "is_complete": False,
+        }
 
     # Extract parameter list
     paren_m = re.search(r"\(([^)]*)\)", line)
@@ -1034,12 +1247,17 @@ def parse_sig(raw: str) -> dict | None:
         if colon == -1:
             continue
         pname = part[:colon].strip().lstrip("&").strip()
-        ptype = part[colon + 1:].strip()
+        ptype = part[colon + 1 :].strip()
         params.append((pname, ptype))
 
-    return {"name": func_name, "params": params, "return_type": return_type,
-            "const_generics": const_generics, "is_unsafe": is_unsafe,
-            "is_complete": True}
+    return {
+        "name": func_name,
+        "params": params,
+        "return_type": return_type,
+        "const_generics": const_generics,
+        "is_unsafe": is_unsafe,
+        "is_complete": True,
+    }
 
 
 def parse_signatures(path: Path) -> dict[tuple[str, str], list[dict]]:
@@ -1059,8 +1277,11 @@ def parse_signatures(path: Path) -> dict[tuple[str, str], list[dict]]:
             continue
         if current_key is None:
             continue
-        m = re.match(r"^\d+(?:@(\w+))?(?:%([^:!]*))?(?:!([^:]*))?:"
-                     r"(pub\s+(?:const\s+)?(?:unsafe\s+)?fn\s+.+)", line)
+        m = re.match(
+            r"^\d+(?:@(\w+))?(?:%([^:!]*))?(?:!([^:]*))?:"
+            r"(pub\s+(?:const\s+)?(?:unsafe\s+)?fn\s+.+)",
+            line,
+        )
         if not m:
             continue
         sig = parse_sig(m.group(4))
@@ -1147,6 +1368,7 @@ def rebucket_neon_by_feature(data: dict[tuple[str, str], list[dict]]) -> dict[tu
 # Code generation
 # ---------------------------------------------------------------------------
 
+
 def has_ptr(params: list | None) -> bool:
     return bool(params and any("*" in pt or pt.startswith("&") for _, pt in params))
 
@@ -1154,10 +1376,7 @@ def has_ptr(params: list | None) -> bool:
 def has_unstable_type(params: list | None, ret: str) -> bool:
     """True if the function uses types not yet available in stable values.rs."""
     all_types = ([pt for _, pt in params] if params else []) + [ret]
-    return any(
-        any(u in t for u in UNSTABLE_TYPES)
-        for t in all_types
-    )
+    return any(any(u in t for u in UNSTABLE_TYPES) for t in all_types)
 
 
 def skip_fuzz(name: str, params: list | None) -> bool:
@@ -1183,8 +1402,8 @@ ROUNDING_PREFERRED = 8
 
 class ConstConstraint(NamedTuple):
     ranges: list[tuple[int, int]]
-    rounding: bool      # a rounding-control field, where 8 beats the smallest valid value
-    lane_index: bool    # indexes a vector lane, so the lane count bounds it too
+    rounding: bool  # a rounding-control field, where 8 beats the smallest valid value
+    lane_index: bool  # indexes a vector lane, so the lane count bounds it too
 
 
 def parse_const_marker(marker: str | None) -> dict[str, ConstConstraint]:
@@ -1213,8 +1432,7 @@ def _in_ranges(value: int, ranges: list[tuple[int, int]]) -> bool:
     return any(lo <= value <= hi for lo, hi in ranges)
 
 
-def const_val(cg_name: str, func_name: str = "", cg_type: str = "",
-              constraint: ConstConstraint | None = None) -> str:
+def const_val(cg_name: str, func_name: str = "", cg_type: str = "", constraint: ConstConstraint | None = None) -> str:
     """The literal a const generic is instantiated with in the base ('normal1') scenario."""
     if cg_type == "svpattern":
         # SVE predicate-pattern enum, not an integer - SV_ALL activates every element,
@@ -1230,7 +1448,7 @@ def const_val(cg_name: str, func_name: str = "", cg_type: str = "",
         # nothing constrains the value: 0 is in range for an unconstrained integer.
         return "0"
     ranges = constraint.ranges
-    for preferred in ((ROUNDING_PREFERRED, 0) if constraint.rounding else (0,)):
+    for preferred in (ROUNDING_PREFERRED, 0) if constraint.rounding else (0,):
         if _in_ranges(preferred, ranges):
             return str(preferred)
     return str(ranges[0][0])
@@ -1248,8 +1466,9 @@ def const_suffix(cg: list, func_name: str = "", const_ranges: dict | None = None
 MAX_IMMEDIATE_SCENARIOS = 4
 
 
-def immediate_catalog(constraint: ConstConstraint, elem_type: str, lane_count: int | None,
-                      base_value: str, width_bound: int | None = None) -> list[tuple[str, str]]:
+def immediate_catalog(
+    constraint: ConstConstraint, elem_type: str, lane_count: int | None, base_value: str, width_bound: int | None = None
+) -> list[tuple[str, str]]:
     """Immediate-axis scenarios for a const-generic parameter: (suffix, literal) pairs.
     Independent from the value axis (see gen_scenarios) - runtime args stay at 'normal1'
     while these vary the immediate, so the two axes are additive, not multiplied.
@@ -1279,8 +1498,7 @@ def immediate_catalog(constraint: ConstConstraint, elem_type: str, lane_count: i
         if not ranges:
             return []
     lo, hi = ranges[0][0], ranges[-1][1]
-    lane_bits = {"i8": 8, "u8": 8, "i16": 16, "u16": 16,
-                 "i32": 32, "u32": 32, "i64": 64, "u64": 64}.get(elem_type, 32)
+    lane_bits = {"i8": 8, "u8": 8, "i16": 16, "u16": 16, "i32": 32, "u32": 32, "i64": 64, "u64": 64}.get(elem_type, 32)
     # Lowest and highest accepted value, one step in from the bottom, the lane width and one
     # below it (a shift/rotate/lane-index immediate's real boundary is the element width,
     # which the range alone does not say - `_mm_srli_epi32`'s immediate is 0..=255 while
@@ -1553,9 +1771,16 @@ def _emit_readback(lines: list[str], pname: str, kind: str, lane: str, count: in
         lines.append(f"        let {binding} = {var};")
 
 
-def emit_check(lines: list[str], call: str, ret: str, expected: str | None = None,
-               width_override: tuple[str, str, int] | None = None, skip_check: bool = False,
-               check_lanes: int | None = None, out_reads: list[tuple[str, str, str, int]] | None = None) -> str:
+def emit_check(
+    lines: list[str],
+    call: str,
+    ret: str,
+    expected: str | None = None,
+    width_override: tuple[str, str, int] | None = None,
+    skip_check: bool = False,
+    check_lanes: int | None = None,
+    out_reads: list[tuple[str, str, str, int]] | None = None,
+) -> str:
     """Append lines that call `call` and check everything it produced; return the `Verdict`
     the test ends on.
 
@@ -1585,7 +1810,7 @@ def emit_check(lines: list[str], call: str, ret: str, expected: str | None = Non
     somewhere else, the same shape of bug `skip_result_check` fixes for a whole-value return.
 
     `width_override`, if given as (unpacker_fn, container_elem, lane_count), replaces the
-    generic UNPACK_INFO-driven unpack for a vector return — used for pilot-scope functions
+    generic UNPACK_INFO-driven unpack for a vector return - used for pilot-scope functions
     so e.g. an `_epi8`-returning `__m128i` is unpacked per real 8-bit lane instead of the
     generic (still bit-correct, but far less readable) 4-lane i32 view every other function
     still uses."""
@@ -1619,8 +1844,9 @@ def emit_check(lines: list[str], call: str, ret: str, expected: str | None = Non
         # black_box makes the claim structural instead of a property of how the intrinsics
         # that currently land here happen to be modelled. A `()` return has no value to hold
         # on to, and every intrinsic with one writes memory or is inline asm.
-        lines.append(f"        {call};" if ret in ("()", "")
-                     else f"        let _result = core::hint::black_box({call});")
+        lines.append(
+            f"        {call};" if ret in ("()", "") else f"        let _result = core::hint::black_box({call});"
+        )
     else:
         unpack, cmp_kind, elem = ret_src
         binding = "result" if single else "ret_value"
@@ -1709,15 +1935,22 @@ def extra_feature_guard_lines(arch: str | None, ext: str | None, sig: dict) -> l
     missing = "+".join(extra)
     # Skipped, not passed: the body below never runs, and counting that as a pass is how an
     # XSAVE-only CPU used to report a clean `test_x86_xsave_xsavec`.
-    return [f"        if !({checks}) {{", f'            return Ok(Verdict::Skipped("{missing} not present"));', "        }"]
+    return [
+        f"        if !({checks}) {{",
+        f'            return Ok(Verdict::Skipped("{missing} not present"));',
+        "        }",
+    ]
 
 
 # The std_detect table (data/cpu/detectable_features.txt) each architecture's own feature
 # strings live in. `arm_shared` is compiled for both arm and aarch64, so a feature it needs
 # has to be checkable on both - see gen_arm_shared_detect_helpers for how that is dispatched.
 DETECT_TABLE_FOR_ARCH: dict[str, tuple[str, ...]] = {
-    "x86": ("x86",), "x86_64": ("x86",),
-    "aarch64": ("aarch64",), "arm": ("arm",), "arm_shared": ("arm", "aarch64"),
+    "x86": ("x86",),
+    "x86_64": ("x86",),
+    "aarch64": ("aarch64",),
+    "arm": ("arm",),
+    "arm_shared": ("arm", "aarch64"),
 }
 
 
@@ -1730,23 +1963,32 @@ def extra_features(arch: str, ext: str, sig: dict) -> list[str]:
         return []
     base_feature = ext_to_feature(ext)
     detectable = set.intersection(*(DETECTABLE_FEATURES.get(t, set()) for t in tables)) if tables else set()
-    return sorted({
-        f for f in sig.get("features", [])
-        if f and f != base_feature and f not in NEON_BASELINE_FEATURES and f in detectable
-    })
+    return sorted(
+        {
+            f
+            for f in sig.get("features", [])
+            if f and f != base_feature and f not in NEON_BASELINE_FEATURES and f in detectable
+        }
+    )
 
 
-def gen_fn_body(sig: dict, expected: str | None, param_overrides: dict[str, str] | None = None,
-                 cg_override: str | None = None, elem_type: str | None = None,
-                 arch: str | None = None, ext: str | None = None) -> list[str]:
+def gen_fn_body(
+    sig: dict,
+    expected: str | None,
+    param_overrides: dict[str, str] | None = None,
+    cg_override: str | None = None,
+    elem_type: str | None = None,
+    arch: str | None = None,
+    ext: str | None = None,
+) -> list[str]:
     """Core per-scenario body (everything between the fn signature and its closing brace).
     With no overrides and no `elem_type` this reproduces exactly the single deterministic
-    scenario every function got before scenario expansion existed — byte-identical output,
+    scenario every function got before scenario expansion existed - byte-identical output,
     so functions outside the pilot scope are completely unaffected by this refactor.
 
     `elem_type`, when given (pilot-scope functions only), also makes the RETURN value
     unpack per its real lane width (e.g. `_epi8` -> 16 `i8` lanes) instead of the generic
-    4-lane `i32`/`f32`/`f64` view every function used before — the same fix in spirit as
+    4-lane `i32`/`f32`/`f64` view every function used before - the same fix in spirit as
     the width-aware INPUT construction, so captured expected values stay readable."""
     name = sig["name"]
     params: list = sig["params"] or []
@@ -1779,7 +2021,7 @@ def gen_fn_body(sig: dict, expected: str | None, param_overrides: dict[str, str]
 
     verdict = UNVERIFIED_NOTHING
     if not complete:
-        lines.append(f"        todo!(\"{name}\")")
+        lines.append(f'        todo!("{name}")')
     elif has_ptr(params):
         # Build local buffers for pointer and reference arguments.
         # Gather/scatter: large array (safe for any valid offset) + zeroed SIMD offsets.
@@ -1801,7 +2043,7 @@ def gen_fn_body(sig: dict, expected: str | None, param_overrides: dict[str, str]
                 lines.append(f"        let mut ptr_{pname} = crate::cpu::common::Aligned64([{init}; {array_size}]);")
                 call_args.append(f"ptr_{pname}.0.as_mut_ptr()")
             elif ref_inner is not None:
-                # &T or &mut T — create a local variable
+                # &T or &mut T - create a local variable
                 init = overrides[pname] if pname in overrides else seq_init(ref_inner, ctr)
                 is_mut = ptype.strip().startswith("&mut")
                 mut_kw = "mut " if is_mut else ""
@@ -1823,24 +2065,31 @@ def gen_fn_body(sig: dict, expected: str | None, param_overrides: dict[str, str]
         call = f"{name}{cs}({', '.join(call_args)})"
         if HW_RNG_STEP_RE.fullmatch(name):
             call = hw_rng_retry(name, call)
-        verdict = emit_check(lines, call, ret, expected, width_override, name in POLICY.skip_result_check,
-                             POLICY.check_lanes.get(name), out_readbacks(name, params, state_save))
+        verdict = emit_check(
+            lines,
+            call,
+            ret,
+            expected,
+            width_override,
+            name in POLICY.skip_result_check,
+            POLICY.check_lanes.get(name),
+            out_readbacks(name, params, state_save),
+        )
     else:
         call_args = [
-            overrides[pname] if pname in overrides
-            else POLICY.param_overrides.get((name, pname)) or seq_init(pt, ctr)
+            overrides[pname] if pname in overrides else POLICY.param_overrides.get((name, pname)) or seq_init(pt, ctr)
             for pname, pt in params
         ]
         call = f"{name}{cs}({', '.join(call_args)})"
-        verdict = emit_check(lines, call, ret, expected, width_override, name in POLICY.skip_result_check,
-                             POLICY.check_lanes.get(name))
+        verdict = emit_check(
+            lines, call, ret, expected, width_override, name in POLICY.skip_result_check, POLICY.check_lanes.get(name)
+        )
 
     # Fuzzing block (still inside the single unsafe {})
     if not no_fuzz and complete:
         lines.append("")
         lines.append("        crate::cpu::fuzz(&mut || {")
-        fuzz_args = [arg_expr(pt, random=True) for _, pt in params
-                     if "*" not in pt and not pt.startswith("&")]
+        fuzz_args = [arg_expr(pt, random=True) for _, pt in params if "*" not in pt and not pt.startswith("&")]
         fuzz_call = f"{name}{cs}({', '.join(fuzz_args)})"
         if ret in ("()", ""):
             lines.append(f"            {fuzz_call};")
@@ -1903,25 +2152,42 @@ def emit_test_fn(cfg_lines: list[str], test: str, body: list[str], tf_attr: str 
 def gen_fn(sig: dict, arch: str, ext: str, expected_values: dict[str, str] | None = None) -> str:
     test = test_name(sig["name"], arch, ext)
     expected = (expected_values or {}).get(test)
-    return emit_test_fn(arch_only_cfg_line(sig), test, gen_fn_body(sig, expected, arch=arch, ext=ext),
-                        target_feature_attr(arch, ext, ext_to_feature(ext)))
+    return emit_test_fn(
+        arch_only_cfg_line(sig),
+        test,
+        gen_fn_body(sig, expected, arch=arch, ext=ext),
+        target_feature_attr(arch, ext, ext_to_feature(ext)),
+    )
 
 
-# Vector types with a WIDTH_AWARE_VEC_INFO entry (any element type) — used to find the
+# Vector types with a WIDTH_AWARE_VEC_INFO entry (any element type) - used to find the
 # value-axis-eligible parameters of a pilot-scope function.
-_WIDTHED_VEC_TYPES = {"__m128i", "__m256i", "__m512i", "__m128", "__m256", "__m512", "__m128d", "__m256d", "__m512d"} | NEON_VEC_TYPES
+_WIDTHED_VEC_TYPES = {
+    "__m128i",
+    "__m256i",
+    "__m512i",
+    "__m128",
+    "__m256",
+    "__m512",
+    "__m128d",
+    "__m256d",
+    "__m512d",
+} | NEON_VEC_TYPES
 
 
 def _value_params(sig: dict) -> list[tuple[int, str, str]]:
     """(index, name, type) of non-pointer/non-reference parameters, in declaration order."""
     params = sig["params"] or []
-    return [(i, pname, ptype.strip()) for i, (pname, ptype) in enumerate(params)
-            if "*" not in ptype and not ptype.strip().startswith("&")]
+    return [
+        (i, pname, ptype.strip())
+        for i, (pname, ptype) in enumerate(params)
+        if "*" not in ptype and not ptype.strip().startswith("&")
+    ]
 
 
 def sig_elem_type(sig: dict) -> str:
     """The per-lane element type used consistently across EVERY scenario (including
-    normal1) of a pilot-scope function — detected from its first vector value-parameter,
+    normal1) of a pilot-scope function - detected from its first vector value-parameter,
     or its return type for functions that take no vector param (e.g. pure predicates)."""
     widthed = [(i, pname, ptype) for i, pname, ptype in _value_params(sig) if ptype in _WIDTHED_VEC_TYPES]
     if widthed:
@@ -1937,7 +2203,9 @@ def sig_lane_count(sig: dict, elem: str) -> int | None:
     parameter's, or the return type's for the `vget_lane`-style ones that take a vector and
     return a scalar. None when nothing in the signature is a vector this generator sizes."""
     for _i, _pname, ptype in _value_params(sig):
-        entry = WIDTH_AWARE_VEC_INFO.get((ptype, elem)) or WIDTH_AWARE_VEC_INFO.get((ptype, _NEON_ELEM_BY_TYPE.get(ptype, "")))
+        entry = WIDTH_AWARE_VEC_INFO.get((ptype, elem)) or WIDTH_AWARE_VEC_INFO.get(
+            (ptype, _NEON_ELEM_BY_TYPE.get(ptype, ""))
+        )
         if entry is not None:
             return entry[3]
     ret = (sig["return_type"] or "()").strip()
@@ -1973,11 +2241,37 @@ def _build_value_scenarios(sig: dict, arch: str | None = None) -> list[tuple[str
             ov[pname] = f"{creator}([{', '.join(lane_fn(pos, lanes, container))}])"
         return ov
 
-    scenarios.append(("normal2", overrides_for(lambda pos, lanes, container: normal_lane_values(elem, container, lanes, "normal2", pos * 10))))
-    scenarios.append(("normal3", overrides_for(lambda pos, lanes, container: normal_lane_values(elem, container, lanes, "normal3", pos * 10))))
-    for kind, suffix in (("min", "boundary_min"), ("max", "boundary_max"), ("zero", "boundary_zero"),
-                         ("allones", "boundary_allones"), ("mixed", "boundary_mixed")):
-        scenarios.append((suffix, overrides_for(lambda pos, lanes, container, kind=kind: boundary_lane_values(elem, container, lanes, kind, arch))))
+    scenarios.append(
+        (
+            "normal2",
+            overrides_for(
+                lambda pos, lanes, container: normal_lane_values(elem, container, lanes, "normal2", pos * 10)
+            ),
+        )
+    )
+    scenarios.append(
+        (
+            "normal3",
+            overrides_for(
+                lambda pos, lanes, container: normal_lane_values(elem, container, lanes, "normal3", pos * 10)
+            ),
+        )
+    )
+    for kind, suffix in (
+        ("min", "boundary_min"),
+        ("max", "boundary_max"),
+        ("zero", "boundary_zero"),
+        ("allones", "boundary_allones"),
+        ("mixed", "boundary_mixed"),
+    ):
+        scenarios.append(
+            (
+                suffix,
+                overrides_for(
+                    lambda pos, lanes, container, kind=kind: boundary_lane_values(elem, container, lanes, kind, arch)
+                ),
+            )
+        )
 
     if len(widthed) >= 2:
         _idx0, pname0, ptype0 = widthed[0]
@@ -2009,8 +2303,21 @@ def immediate_axis_applies(arch: str, func_name: str) -> bool:
     return arch in IMMEDIATE_AXIS_ARCHS and "gather" not in lowered and "scatter" not in lowered
 
 
-_SCALAR_BITS = {"i8": 8, "u8": 8, "p8": 8, "i16": 16, "u16": 16, "p16": 16,
-                "i32": 32, "u32": 32, "f32": 32, "i64": 64, "u64": 64, "p64": 64, "f64": 64}
+_SCALAR_BITS = {
+    "i8": 8,
+    "u8": 8,
+    "p8": 8,
+    "i16": 16,
+    "u16": 16,
+    "p16": 16,
+    "i32": 32,
+    "u32": 32,
+    "f32": 32,
+    "i64": 64,
+    "u64": 64,
+    "p64": 64,
+    "f64": 64,
+}
 
 
 def scalar_immediate_bound(sig: dict, arch: str) -> int | None:
@@ -2037,7 +2344,7 @@ def scalar_immediate_bound(sig: dict, arch: str) -> int | None:
 
 def _build_immediate_scenarios(sig: dict, arch: str) -> list[tuple[str, str]]:
     """(suffix, literal) pairs for the immediate axis. Runtime values stay at 'normal1'
-    (empty param_overrides) here — this axis is additive with the value axis, not a
+    (empty param_overrides) here - this axis is additive with the value axis, not a
     cartesian product with it (see expand_scenarios)."""
     cg: list = sig["const_generics"]
     if not immediate_axis_applies(arch, sig["name"]) or len(cg) != 1:
@@ -2052,8 +2359,7 @@ def _build_immediate_scenarios(sig: dict, arch: str) -> list[tuple[str, str]]:
         return []
     base = const_val(cg_name, sig["name"], cg_type, constraint)
     elem = sig_elem_type(sig)
-    return immediate_catalog(constraint, elem, sig_lane_count(sig, elem), base,
-                             scalar_immediate_bound(sig, arch))
+    return immediate_catalog(constraint, elem, sig_lane_count(sig, elem), base, scalar_immediate_bound(sig, arch))
 
 
 def expand_scenarios(sig: dict, arch: str, ext: str) -> list[tuple[str, dict[str, str], str | None]]:
@@ -2099,16 +2405,25 @@ def expand_scenarios(sig: dict, arch: str, ext: str) -> list[tuple[str, dict[str
 # x86/x86_64 only for now - the shapes (`__mmaskN`, `_mm256_`/`_mm512_` prefixes) are x86's.
 # ---------------------------------------------------------------------------
 
-PROPERTY_SUFFIXES = ("vs_unmasked", "vs_narrow", "prop_commutative", "prop_self_zero",
-                     "prop_idempotent", "prop_identity")
+PROPERTY_SUFFIXES = (
+    "vs_unmasked",
+    "vs_narrow",
+    "prop_commutative",
+    "prop_self_zero",
+    "prop_idempotent",
+    "prop_identity",
+)
 
 _MASK_TYPE_RE = re.compile(r"^__mmask(\d+)$")
 
 # Wide vector type -> the type one register width down.
 _NARROWER_VEC = {
-    "__m512i": "__m256i", "__m256i": "__m128i",
-    "__m512": "__m256", "__m256": "__m128",
-    "__m512d": "__m256d", "__m256d": "__m128d",
+    "__m512i": "__m256i",
+    "__m256i": "__m128i",
+    "__m512": "__m256",
+    "__m256": "__m128",
+    "__m512d": "__m256d",
+    "__m256d": "__m128d",
 }
 
 # Families whose 256/512-bit form is defined lane-by-lane (or per 128-bit lane), so its low
@@ -2119,7 +2434,8 @@ _LANEWISE_FAMILY_RE = re.compile(
     r"_(add|adds|sub|subs|mul|mullo|mulhi|mulhrs|madd|maddubs|and|andnot|or|xor|min|max|abs|avg"
     r"|sqrt|rcp|rsqrt|sign|cmpeq|cmpgt|cmplt|unpacklo|unpackhi|packs|packus|alignr|hadd|hsub"
     r"|hadds|hsubs|sad|blend|fmadd|fmsub|fnmadd|fnmsub|fmaddsub|fmsubadd|addsub"
-    r"|slli|srli|srai|sll|srl|sra|sllv|srlv|srav)_")
+    r"|slli|srli|srai|sll|srl|sra|sllv|srlv|srav)_"
+)
 
 # Two-operand lanewise op -> the identities that hold for it. Float min/max are commutative
 # only because every input built here is an ordinary positive value: on x86 they return the
@@ -2143,6 +2459,7 @@ _ALGEBRAIC_NAME_RE = re.compile(r"_(" + "|".join(_ALGEBRAIC_PROPERTIES) + r")_")
 class Property(NamedTuple):
     """One generated property test: what to call it, its body, and the extra CPU feature it
     needs because the intrinsic it compares against belongs to another extension."""
+
     suffix: str
     lines: list[str]
     extra_feature: str | None
@@ -2211,8 +2528,10 @@ _SCALAR_FORM_RE = re.compile(r"_(ss|sd|sh)$")
 # *result*, and a name-derived lane count is simply wrong for them. `_mm_mul_epi32` reads four
 # 32-bit lanes and writes two 64-bit ones, `madd` adds pairs, `packs`/`packus` halve the width,
 # and every `cvt` is a conversion. `mullo`/`mulhi` keep their width and are not in this.
-_WIDTH_CHANGING_RE = re.compile(r"cvt|_(madd|maddubs|packs|packus|sad|dpbusds?|dpwssds?)_"
-                                r"|_mul_ep[iu]32\b")
+_WIDTH_CHANGING_RE = re.compile(
+    r"cvt|_(madd|maddubs|packs|packus|sad|dpbusds?|dpwssds?)_"
+    r"|_mul_ep[iu]32\b"
+)
 
 
 def _same_const_suffix(sig: dict, other: dict) -> str | None:
@@ -2329,10 +2648,11 @@ def _mask_property(sig: dict, arch: str, ext: str) -> Property | None:
         fallback = "src_lanes[i]"
     else:
         fallback = _typed_lit(lane_type, "zero")
-    lines.append(f"        let expected: [{lane_type}; {lanes}] = core::array::from_fn(|i| "
-                 f"if ({mask_name} >> i) & 1 == 1 {{ plain[i] }} else {{ {fallback} }});")
-    lines += _compare_lines(f"{masked_call} vs {plain_call}", "masked", "expected",
-                            elem in ("f32", "f64"))
+    lines.append(
+        f"        let expected: [{lane_type}; {lanes}] = core::array::from_fn(|i| "
+        f"if ({mask_name} >> i) & 1 == 1 {{ plain[i] }} else {{ {fallback} }});"
+    )
+    lines += _compare_lines(f"{masked_call} vs {plain_call}", "masked", "expected", elem in ("f32", "f64"))
     lines.append("        Ok(Verdict::Checked)")
     lines.append("    }")
     return Property("vs_unmasked", lines, extra_feature)
@@ -2372,8 +2692,9 @@ def _mask_compare_property(sig: dict, arch: str, ext: str) -> Property | None:
     plain_call = f"{plain['name']}{cs}({', '.join(names[1:])})"
     lines.append(f"        let masked = {masked_call};")
     lines.append(f"        let plain = {plain_call};")
-    lines.append("        " + _checked(f"check_int_equality(masked, {names[0]} & plain)",
-                                       f"{masked_call} vs {plain_call}"))
+    lines.append(
+        "        " + _checked(f"check_int_equality(masked, {names[0]} & plain)", f"{masked_call} vs {plain_call}")
+    )
     lines.append("        Ok(Verdict::Checked)")
     lines.append("    }")
     return Property("vs_unmasked", lines, extra_feature)
@@ -2431,8 +2752,7 @@ def _narrow_property(sig: dict, arch: str, ext: str) -> Property | None:
     narrow_call = f"{narrow['name']}{cs}({', '.join(narrow_args)})"
     lines.append(f"        let wide = {w_unpack}({wide_call});")
     lines.append(f"        let narrow = {n_unpack}({narrow_call});")
-    lines += _compare_lines(f"{wide_call} vs {narrow_call}", f"wide[..{n_lanes}]", "narrow",
-                            elem in ("f32", "f64"))
+    lines += _compare_lines(f"{wide_call} vs {narrow_call}", f"wide[..{n_lanes}]", "narrow", elem in ("f32", "f64"))
     lines.append("        Ok(Verdict::Checked)")
     lines.append("    }")
     return Property("vs_narrow", lines, extra_feature)
@@ -2505,9 +2825,15 @@ def property_tests(sig: dict, arch: str, ext: str) -> list[Property]:
         return []
     if has_unstable_type(sig["params"], sig["return_type"] or "()"):
         return []
-    out = [p for p in (_mask_property(sig, arch, ext),
-                       _mask_compare_property(sig, arch, ext),
-                       _narrow_property(sig, arch, ext)) if p is not None]
+    out = [
+        p
+        for p in (
+            _mask_property(sig, arch, ext),
+            _mask_compare_property(sig, arch, ext),
+            _narrow_property(sig, arch, ext),
+        )
+        if p is not None
+    ]
     return out + _algebraic_properties(sig, arch, ext)
 
 
@@ -2534,9 +2860,14 @@ def gen_scenarios(sig: dict, arch: str, ext: str, expected_values: dict[str, str
         body = gen_fn_body(sig, expected, overrides or None, cg_override, elem, arch=arch, ext=ext)
         bodies.append(emit_test_fn(arch_only_cfg_line(sig), tname, body, tf_attr))
     for prop in property_tests(sig, arch, ext):
-        bodies.append(emit_test_fn(arch_only_cfg_line(sig), f"{base}_{prop.suffix}",
-                                   property_body(prop, arch, own_feature),
-                                   property_target_feature(arch, ext, own_feature, prop)))
+        bodies.append(
+            emit_test_fn(
+                arch_only_cfg_line(sig),
+                f"{base}_{prop.suffix}",
+                property_body(prop, arch, own_feature),
+                property_target_feature(arch, ext, own_feature, prop),
+            )
+        )
     return "\n\n".join(bodies)
 
 
@@ -2577,9 +2908,9 @@ def get_arch_import(arch: str) -> str:
     if arch == "x86":
         return (
             '#[cfg(target_arch = "x86")]\n'
-            'use std::arch::x86::*;\n'
+            "use std::arch::x86::*;\n"
             '#[cfg(target_arch = "x86_64")]\n'
-            'use std::arch::x86_64::*;'
+            "use std::arch::x86_64::*;"
         )
 
     # arm_shared is compiled unconditionally for both arm and aarch64 (see
@@ -2589,9 +2920,9 @@ def get_arch_import(arch: str) -> str:
     if arch == "arm_shared":
         return (
             '#[cfg(target_arch = "arm")]\n'
-            'use std::arch::arm::*;\n'
+            "use std::arch::arm::*;\n"
             '#[cfg(target_arch = "aarch64")]\n'
-            'use std::arch::aarch64::*;'
+            "use std::arch::aarch64::*;"
         )
 
     # Map architecture names to their std::arch module names
@@ -2625,9 +2956,9 @@ def get_common_helpers(arch: str) -> list[str]:
     place). `aarch64` gets both `arm` (shared NEON helpers) and `sve`."""
     if arch in ("x86", "x86_64"):
         return ["crate::cpu::common::x86"]
-    elif arch in ("arm", "arm_shared"):
+    if arch in ("arm", "arm_shared"):
         return ["crate::cpu::common::arm"]
-    elif arch == "aarch64":
+    if arch == "aarch64":
         return ["crate::cpu::common::arm", "crate::cpu::common::sve"]
     return []
 
@@ -2640,11 +2971,58 @@ _MODULE_NOISE_SEGMENTS = {"mm", "mm256", "mm512", "mask", "maskz", "mask3", "vec
 
 # Module names cannot be raw Rust keywords (`_mm_move_ss` -> `move`).
 _RUST_KEYWORDS = {
-    "as", "async", "await", "break", "const", "continue", "crate", "do", "dyn", "else", "enum",
-    "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro",
-    "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "return", "self", "static",
-    "struct", "super", "trait", "true", "try", "type", "typeof", "union", "unsafe", "unsized",
-    "use", "virtual", "where", "while", "yield", "box", "abstract", "become",
+    "as",
+    "async",
+    "await",
+    "break",
+    "const",
+    "continue",
+    "crate",
+    "do",
+    "dyn",
+    "else",
+    "enum",
+    "extern",
+    "false",
+    "final",
+    "fn",
+    "for",
+    "gen",
+    "if",
+    "impl",
+    "in",
+    "let",
+    "loop",
+    "macro",
+    "match",
+    "mod",
+    "move",
+    "mut",
+    "override",
+    "priv",
+    "pub",
+    "ref",
+    "return",
+    "self",
+    "static",
+    "struct",
+    "super",
+    "trait",
+    "true",
+    "try",
+    "type",
+    "typeof",
+    "union",
+    "unsafe",
+    "unsized",
+    "use",
+    "virtual",
+    "where",
+    "while",
+    "yield",
+    "box",
+    "abstract",
+    "become",
 }
 
 
@@ -2687,15 +3065,11 @@ def gen_module_header(arch: str) -> list[str]:
 
 
 def gen_part(funcs: list[dict], arch: str, ext: str, expected_values: dict[str, str] | None = None) -> str:
-    bodies = [
-        gen_scenarios(sig, arch, ext, expected_values)
-        for sig in funcs
-    ]
+    bodies = [gen_scenarios(sig, arch, ext, expected_values) for sig in funcs]
     return "\n".join(gen_module_header(arch)) + "\n" + "\n\n".join(bodies) + "\n"
 
 
-def gen_ext_rs(arch: str, ext: str, funcs: list[dict], modules: list[str],
-               inline_bodies: str | None = None) -> str:
+def gen_ext_rs(arch: str, ext: str, funcs: list[dict], modules: list[str], inline_bodies: str | None = None) -> str:
     """`<arch>/<ext>.rs`: the registry entry for the extension, over either a list of
     submodules or - when the extension has only one operation family, so a directory holding
     a single file would be pure ceremony - the test bodies themselves."""
@@ -2724,7 +3098,7 @@ def gen_ext_rs(arch: str, ext: str, funcs: list[dict], modules: list[str],
         "",
         f"impl ExtensionTest for {struct} {{",
         "    fn get_name() -> &'static str {",
-        f"        \"{arch}::{struct}\"",
+        f'        "{arch}::{struct}"',
         "    }",
         "",
         "    fn get_tests() -> &'static [(TestFunction, &'static str)] {",
@@ -2734,7 +3108,7 @@ def gen_ext_rs(arch: str, ext: str, funcs: list[dict], modules: list[str],
         cfg = arch_only_cfg_line(sig)
         for tname in list_scenario_names(sig, arch, ext):
             lines += [f"            {c}" for c in cfg]
-            lines.append(f"            ({tname}, \"{tname}\"),")
+            lines.append(f'            ({tname}, "{tname}"),')
     lines += ["        ]", "    }", "}"]
     return "\n".join(lines) + "\n"
 
@@ -2745,19 +3119,19 @@ def get_target_arch_cfg(arch: str) -> str | None:
     if arch == "x86":
         # x86 intrinsics work on both x86 and x86_64 (backward compatibility)
         return 'any(target_arch = "x86", target_arch = "x86_64")'
-    elif arch == "riscv_shared":
+    if arch == "riscv_shared":
         # riscv_shared works for both riscv32 and riscv64
         return 'any(target_arch = "riscv32", target_arch = "riscv64")'
-    elif arch == "loongarch_shared":
+    if arch == "loongarch_shared":
         # loongarch_shared works for both 32 and 64 bit variants
         return 'any(target_arch = "loongarch32", target_arch = "loongarch64")'
-    elif arch == "arm_shared":
+    if arch == "arm_shared":
         # arm_shared works for both arm and aarch64
         return 'any(target_arch = "arm", target_arch = "aarch64")'
-    elif arch == "nvptx":
+    if arch == "nvptx":
         # nvptx is not a standard rust target_arch, so there is nothing to gate on
         return None
-    return f"target_arch = \"{arch}\""
+    return f'target_arch = "{arch}"'
 
 
 def emit_arch_cfg(lines: list[str], arch_cfg: str | None, indent: str = "") -> None:
@@ -2803,6 +3177,7 @@ def gen_root_mod_rs(archs: list[str]) -> str:
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+
 
 def get_feature_detect_fn(arch: str, feature: str) -> str:
     """Return the runtime feature detection code for the given architecture and feature."""
@@ -2857,29 +3232,37 @@ def gen_arm_shared_detect_helpers(all_data: dict[str, dict[str, list[dict]]]) ->
     Covers both the per-group features and any extra one a single function needs on top of its
     group's (extra_feature_guard_lines calls the same dispatch), or that guard would reference
     a helper that was never emitted."""
-    features = sorted({
-        ext_to_feature(ext)
-        for ext, funcs in all_data.get("arm_shared", {}).items()
-        if ext not in SKIP_EXTENSIONS and funcs
-    } | {
-        f
-        for ext, funcs in all_data.get("arm_shared", {}).items() if ext not in SKIP_EXTENSIONS
-        for sig in funcs
-        for f in extra_features("arm_shared", ext, sig)
-    })
+    features = sorted(
+        {
+            ext_to_feature(ext)
+            for ext, funcs in all_data.get("arm_shared", {}).items()
+            if ext not in SKIP_EXTENSIONS and funcs
+        }
+        | {
+            f
+            for ext, funcs in all_data.get("arm_shared", {}).items()
+            if ext not in SKIP_EXTENSIONS
+            for sig in funcs
+            for f in extra_features("arm_shared", ext, sig)
+        }
+    )
     lines: list[str] = []
     for feature in features:
         lines += [
-            "#[cfg(any(target_arch = \"arm\", target_arch = \"aarch64\"))]",
+            '#[cfg(any(target_arch = "arm", target_arch = "aarch64"))]',
             f"fn {arm_shared_detect_name(feature)}() -> bool {{",
-            "    #[cfg(target_arch = \"arm\")]",
-            (f"    {{ return std::arch::is_arm_feature_detected!(\"{feature}\"); }}"
-             if feature in DETECTABLE_FEATURES.get("arm", set())
-             else f"    {{ return false; /* no is_arm_feature_detected! string for \"{feature}\" */ }}"),
-            "    #[cfg(target_arch = \"aarch64\")]",
-            (f"    {{ return std::arch::is_aarch64_feature_detected!(\"neon\"); /* plain NEON here; \"{feature}\" is a 32-bit ARM requirement */ }}"
-             if feature in NEON_AARCH64_PLAIN_FEATURES
-             else f"    {{ return std::arch::is_aarch64_feature_detected!(\"{feature}\"); }}"),
+            '    #[cfg(target_arch = "arm")]',
+            (
+                f'    {{ return std::arch::is_arm_feature_detected!("{feature}"); }}'
+                if feature in DETECTABLE_FEATURES.get("arm", set())
+                else f'    {{ return false; /* no is_arm_feature_detected! string for "{feature}" */ }}'
+            ),
+            '    #[cfg(target_arch = "aarch64")]',
+            (
+                f'    {{ return std::arch::is_aarch64_feature_detected!("neon"); /* plain NEON here; "{feature}" is a 32-bit ARM requirement */ }}'
+                if feature in NEON_AARCH64_PLAIN_FEATURES
+                else f'    {{ return std::arch::is_aarch64_feature_detected!("{feature}"); }}'
+            ),
             "}",
             "",
         ]
@@ -2997,11 +3380,13 @@ def gen_registry_rs(all_data: dict[str, dict[str, list[dict]]]) -> str:
 
             detect_fn = get_feature_detect_fn(arch, feature)
             lines += ext_gate(arch, ext, "            ")
-            lines.append(f"            if {detect_fn} && !should_skip_feature(\"{ext}\") {{")
+            lines.append(f'            if {detect_fn} && !should_skip_feature("{ext}") {{')
             lines.append("                    if should_stop() {")
             lines.append("                        return Ok(TestStatistics { features, was_cancelled: true });")
             lines.append("                    }")
-            lines.append(f"                    features.push(crate::cpu::auto_generated::{arch}::{ext}::{struct}::test_with_progress(")
+            lines.append(
+                f"                    features.push(crate::cpu::auto_generated::{arch}::{ext}::{struct}::test_with_progress("
+            )
             lines.append("                    total_features,")
             lines.append("                    completed_features,")
             lines.append(f"                    crate::cpu::auto_generated::{arch}::{ext}::{struct}::get_tests().len(),")
@@ -3045,7 +3430,9 @@ def gen_registry_rs(all_data: dict[str, dict[str, list[dict]]]) -> str:
 
             lines += ext_gate(arch, ext, "        ")
             lines.append("        {")
-            lines.append(f"            for (_, name) in crate::cpu::auto_generated::{arch}::{ext}::{struct}::get_tests() {{")
+            lines.append(
+                f"            for (_, name) in crate::cpu::auto_generated::{arch}::{ext}::{struct}::get_tests() {{"
+            )
             lines.append("                functions.push(name.to_string());")
             lines.append("            }")
             lines.append("        }")
@@ -3080,13 +3467,15 @@ def gen_registry_rs(all_data: dict[str, dict[str, list[dict]]]) -> str:
             detectable = "false" if detect_fn.startswith("false") else "true"
             path = f"crate::cpu::auto_generated::{arch}::{ext}::{struct}"
             lines += ext_gate(arch, ext, "        ")
-            lines.append(f"        exts.push(ExtensionStatus {{ arch: \"{arch}\", ext: \"{ext}\",")
+            lines.append(f'        exts.push(ExtensionStatus {{ arch: "{arch}", ext: "{ext}",')
             lines.append(f"            test_count: {path}::get_tests().len(),")
             lines.append(f"            supported: {detect_fn}, detectable: {detectable}, compiled_out: false }});")
             if ext_cargo_feature(arch, ext):
                 lines.append(f'        #[cfg(not(feature = "{ext_cargo_feature(arch, ext)}"))]')
-                lines.append(f"        exts.push(ExtensionStatus {{ arch: \"{arch}\", ext: \"{ext}\",")
-                lines.append(f"            test_count: 0, supported: {detect_fn}, detectable: {detectable}, compiled_out: true }});")
+                lines.append(f'        exts.push(ExtensionStatus {{ arch: "{arch}", ext: "{ext}",')
+                lines.append(
+                    f"            test_count: 0, supported: {detect_fn}, detectable: {detectable}, compiled_out: true }});"
+                )
         lines.append("    }")
         lines.append("")
 
@@ -3098,7 +3487,7 @@ def gen_registry_rs(all_data: dict[str, dict[str, list[dict]]]) -> str:
         "/// on this machine, in the canonical execution order. Used by the isolated subprocess",
         "/// runner (so a crashing/hanging test can be attributed and skipped instead of",
         "/// aborting the run) and by the stress runner. `feature` is the extension name (e.g.",
-        "/// \"sse2\", \"avx2\") a caller can filter on without re-detecting it per test.",
+        '/// "sse2", "avx2") a caller can filter on without re-detecting it per test.',
         "pub fn all_tests() -> Vec<(&'static str, &'static str, TestFunction)> {",
         "    let mut tests: Vec<(&'static str, &'static str, TestFunction)> = Vec::new();",
         "",
@@ -3121,8 +3510,10 @@ def gen_registry_rs(all_data: dict[str, dict[str, list[dict]]]) -> str:
             detect_fn = get_feature_detect_fn(arch, feature)
             lines += ext_gate(arch, ext, "        ")
             lines.append(f"        if {detect_fn} {{")
-            lines.append(f"            for &(f, n) in crate::cpu::auto_generated::{arch}::{ext}::{struct}::get_tests() {{")
-            lines.append(f"                tests.push((n, \"{ext}\", f));")
+            lines.append(
+                f"            for &(f, n) in crate::cpu::auto_generated::{arch}::{ext}::{struct}::get_tests() {{"
+            )
+            lines.append(f'                tests.push((n, "{ext}", f));')
             lines.append("            }")
             lines.append("        }")
             lines.append("")
@@ -3200,8 +3591,10 @@ def warn_stale_policy_entries(all_sigs: dict[tuple[str, str], list[dict]]) -> No
     known = {sig["name"] for funcs in all_sigs.values() for sig in funcs}
     stale = sorted(POLICY.all_named_functions() - known)
     if stale:
-        print(f"warning: {len(stale)} entry(ies) in {POLICY_FILE} match no function in "
-              f"{SIGNATURES_FILE} and do nothing:", file=sys.stderr)
+        print(
+            f"warning: {len(stale)} entry(ies) in {POLICY_FILE} match no function in {SIGNATURES_FILE} and do nothing:",
+            file=sys.stderr,
+        )
         for name in stale:
             print(f"  {name}", file=sys.stderr)
 
@@ -3214,7 +3607,11 @@ def warn_unconstrained_const_generics(stable: list[dict], arch: str, ext: str) -
     for sig in stable:
         ranges = sig.get("const_ranges", {})
         for cg_name, cg_type in sig["const_generics"]:
-            if cg_type != "svpattern" and cg_name not in ranges and (sig["name"], cg_name) not in POLICY.const_overrides:
+            if (
+                cg_type != "svpattern"
+                and cg_name not in ranges
+                and (sig["name"], cg_name) not in POLICY.const_overrides
+            ):
                 out.append(f"{arch}::{ext} {sig['name']}<{cg_name}>")
     return out
 
@@ -3234,16 +3631,16 @@ def report_orphan_expected(expected_values: dict[str, str], generated_tests: set
     nothing else ever revisits a line in data/cpu/expected/."""
     orphans = sorted(set(expected_values) - generated_tests)
     group_map = test_group_map()
-    misfiled = {
-        name for name in expected_values
-        if name in generated_tests and group_map.get(name) is not None
-    }
+    misfiled = {name for name in expected_values if name in generated_tests and group_map.get(name) is not None}
     unmatched_path = EXPECTED_DIR / "_unmatched.txt"
-    already_unmatched = {name for name, _ in (
-        line.partition(" - ")[::2] for line in
-        (unmatched_path.read_text().splitlines() if unmatched_path.exists() else [])
-        if " - " in line and not line.startswith("#")
-    )}
+    already_unmatched = {
+        name
+        for name, _ in (
+            line.partition(" - ")[::2]
+            for line in (unmatched_path.read_text().splitlines() if unmatched_path.exists() else [])
+            if " - " in line and not line.startswith("#")
+        )
+    }
     # Orphans already sitting in _unmatched.txt are where they belong; only the ones still
     # filed under an extension, and values that match a test again, need re-filing.
     stray = [name for name in orphans if name not in already_unmatched]
@@ -3251,9 +3648,12 @@ def report_orphan_expected(expected_values: dict[str, str], generated_tests: set
     if not stray and not recovered:
         return
     if not prune:
-        print(f"note: {len(stray)} captured expected value(s) match no generated test "
-              f"(e.g. {', '.join(stray[:3]) or 'none'}) and {len(recovered)} in _unmatched.txt "
-              f"match one again. Re-run with --prune-expected to re-file them.", file=sys.stderr)
+        print(
+            f"note: {len(stray)} captured expected value(s) match no generated test "
+            f"(e.g. {', '.join(stray[:3]) or 'none'}) and {len(recovered)} in _unmatched.txt "
+            f"match one again. Re-run with --prune-expected to re-file them.",
+            file=sys.stderr,
+        )
         return
 
     groups: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
@@ -3268,8 +3668,10 @@ def report_orphan_expected(expected_values: dict[str, str], generated_tests: set
     write_expected_values(groups)
     body = "".join(f"{name} - {expected_values[name]}\n" for name in orphans)
     unmatched_path.write_text(UNMATCHED_HEADER + "\n" + body)
-    print(f"Re-filed expected values: {len(stray)} moved to _unmatched.txt, "
-          f"{len(recovered)} recovered from it.", file=sys.stderr)
+    print(
+        f"Re-filed expected values: {len(stray)} moved to _unmatched.txt, {len(recovered)} recovered from it.",
+        file=sys.stderr,
+    )
 
 
 def remove_stale_modules(arch_out: Path, generated: set[str]) -> None:
@@ -3292,10 +3694,10 @@ def remove_stale_modules(arch_out: Path, generated: set[str]) -> None:
 class ExtCoverage(NamedTuple):
     arch: str
     ext: str
-    discovered: int                         # functions stdarch declares in this group
-    generated: int                          # of those, ones a test was emitted for
-    tests: int                              # test functions emitted (scenarios included)
-    dropped: list[tuple[str, str, str]]     # (function, reason slug, detail)
+    discovered: int  # functions stdarch declares in this group
+    generated: int  # of those, ones a test was emitted for
+    tests: int  # test functions emitted (scenarios included)
+    dropped: list[tuple[str, str, str]]  # (function, reason slug, detail)
 
 
 def rust_str(s: str) -> str:
@@ -3329,33 +3731,34 @@ def gen_coverage_rs(coverage: list[ExtCoverage]) -> str:
     `hodow coverage` is the reader. It has to be compiled in rather than read from
     data/cpu/ at run time: the whole point is to answer the question on the machine under
     test - a board with the binary scp'd onto it and no checkout anywhere near it."""
-    lines = [
-        "//! What stdarch declares versus what this binary can test, per extension.",
-        "//!",
-        "//! Generated by scripts/cpu/generate_tests.py - do not edit. Every architecture is",
-        "//! included, not just the one being compiled for: the interesting question is often",
-        "//! about a target you are not on (\"how much of ARM32 NEON would this cover?\").",
-        "",
-        "use crate::cpu::{DroppedFunction, ExtensionCoverage};",
-        "",
-        "/// Which compiler's stdarch these counts were taken from.",
-        "pub fn coverage_source() -> &'static str {",
-        f"    {rust_str(signatures_source())}",
-        "}",
-        "",
-        "/// What each `DroppedFunction::reason` slug means, for a summary that groups by it.",
-        "pub fn drop_reasons() -> &'static [(&'static str, &'static str)] {",
-        "    &[",
-    ] + [
-        f"        ({rust_str(slug)}, {rust_str(text)}),"
-        for slug, text in reason_descriptions(coverage)
-    ] + [
-        "    ]",
-        "}",
-        "",
-        "pub fn coverage() -> &'static [ExtensionCoverage] {",
-        "    &[",
-    ]
+    lines = (
+        [
+            "//! What stdarch declares versus what this binary can test, per extension.",
+            "//!",
+            "//! Generated by scripts/cpu/generate_tests.py - do not edit. Every architecture is",
+            "//! included, not just the one being compiled for: the interesting question is often",
+            '//! about a target you are not on ("how much of ARM32 NEON would this cover?").',
+            "",
+            "use crate::cpu::{DroppedFunction, ExtensionCoverage};",
+            "",
+            "/// Which compiler's stdarch these counts were taken from.",
+            "pub fn coverage_source() -> &'static str {",
+            f"    {rust_str(signatures_source())}",
+            "}",
+            "",
+            "/// What each `DroppedFunction::reason` slug means, for a summary that groups by it.",
+            "pub fn drop_reasons() -> &'static [(&'static str, &'static str)] {",
+            "    &[",
+        ]
+        + [f"        ({rust_str(slug)}, {rust_str(text)})," for slug, text in reason_descriptions(coverage)]
+        + [
+            "    ]",
+            "}",
+            "",
+            "pub fn coverage() -> &'static [ExtensionCoverage] {",
+            "    &[",
+        ]
+    )
     for c in sorted(coverage, key=lambda c: (c.arch, c.ext)):
         lines.append("        ExtensionCoverage {")
         lines.append(f"            arch: {rust_str(c.arch)}, ext: {rust_str(c.ext)},")
@@ -3365,8 +3768,10 @@ def gen_coverage_rs(coverage: list[ExtCoverage]) -> str:
         else:
             lines.append("            dropped: &[")
             for name, reason, detail in sorted(c.dropped):
-                lines.append(f"                DroppedFunction {{ name: {rust_str(name)}, "
-                             f"reason: {rust_str(reason)}, detail: {rust_str(detail)} }},")
+                lines.append(
+                    f"                DroppedFunction {{ name: {rust_str(name)}, "
+                    f"reason: {rust_str(reason)}, detail: {rust_str(detail)} }},"
+                )
             lines.append("            ],")
         lines.append("        },")
     lines += ["    ]", "}", ""]
@@ -3382,7 +3787,6 @@ def main() -> None:
         with open(MIRI_ONLY_FILE) as f:
             MIRI_SKIP_FUNCTIONS = {line.strip() for line in f if line.strip() and not line.startswith("#")}
 
-
     # Parse signatures grouped by (arch, ext)
     sigs_file = base / SIGNATURES_FILE
     if not sigs_file.exists():
@@ -3394,8 +3798,10 @@ def main() -> None:
     warn_stale_policy_entries(all_sigs)
     reshaped = drop_shape_mismatched_expected(all_sigs, expected_values)
     if reshaped:
-        print(f"Note: {len(reshaped)} captured value(s) no longer match the shape their test now "
-              f"compares, and are ignored until recaptured (e.g. {', '.join(sorted(reshaped)[:3])})")
+        print(
+            f"Note: {len(reshaped)} captured value(s) no longer match the shape their test now "
+            f"compares, and are ignored until recaptured (e.g. {', '.join(sorted(reshaped)[:3])})"
+        )
 
     out = base / OUTPUT_DIR
     out.mkdir(parents=True, exist_ok=True)
@@ -3425,7 +3831,7 @@ def main() -> None:
                 continue
 
             stable: list[dict] = []
-            dropped: list[tuple[str, str, str]] = []   # (function, reason slug, detail)
+            dropped: list[tuple[str, str, str]] = []  # (function, reason slug, detail)
             for sig in all_funcs:
                 reason = drop_reason(sig, arch, ext)
                 if reason is None:
@@ -3433,10 +3839,7 @@ def main() -> None:
                 else:
                     dropped.append((sig["name"], reason[0], reason[1]))
 
-            test_names = [
-                name for sig in stable
-                for name in list_scenario_names(sig, arch, ext)
-            ]
+            test_names = [name for sig in stable for name in list_scenario_names(sig, arch, ext)]
             generated_tests.update(test_names)
             coverage.append(ExtCoverage(arch, ext, len(all_funcs), len(stable), len(test_names), dropped))
 
@@ -3486,12 +3889,12 @@ def main() -> None:
                     parts_dir.mkdir(exist_ok=True)
                     for name, chunk in by_module.items():
                         (parts_dir / f"{name}.rs").write_text(gen_part(chunk, arch, ext, expected_values))
-                    (arch_out / f"{ext}.rs").write_text(
-                        gen_ext_rs(arch, ext, stable, sorted(by_module)))
+                    (arch_out / f"{ext}.rs").write_text(gen_ext_rs(arch, ext, stable, sorted(by_module)))
 
                 no_fuzz_count = sum(1 for s in stable if skip_fuzz(s["name"], s["params"]))
-                rows.append((full_name, len(all_funcs), len(stable), max(1, len(by_module)),
-                             no_fuzz_count, skipped_count))
+                rows.append(
+                    (full_name, len(all_funcs), len(stable), max(1, len(by_module)), no_fuzz_count, skipped_count)
+                )
 
         # Generate arch-specific mod.rs
         (arch_out / "mod.rs").write_text(gen_mod_rs_for_arch(arch, generated_exts))
@@ -3509,44 +3912,58 @@ def main() -> None:
 
     report_orphan_expected(expected_values, generated_tests, prune_expected)
     if unconstrained:
-        print(f"note: {len(unconstrained)} const generic(s) have no range stated upstream, so the "
-              f"generated call passes 0 - only `cargo build` can confirm that is valid:", file=sys.stderr)
+        print(
+            f"note: {len(unconstrained)} const generic(s) have no range stated upstream, so the "
+            f"generated call passes 0 - only `cargo build` can confirm that is valid:",
+            file=sys.stderr,
+        )
         for entry in unconstrained[:20]:
             print(f"  {entry}", file=sys.stderr)
 
     # Pretty table
     col = dict(ext=30, total=6, gen=5, parts=7, nofuzz=7, skipped=7)
     sep = "  "
-    header = (f"{'arch::extension':<{col['ext']}}{sep}"
-              f"{'total':>{col['total']}}{sep}"
-              f"{'gen':>{col['gen']}}{sep}"
-              f"{'modules':>{col['parts']}}{sep}"
-              f"{'no-fuzz':>{col['nofuzz']}}{sep}"
-              f"{'skipped':>{col['skipped']}}")
+    header = (
+        f"{'arch::extension':<{col['ext']}}{sep}"
+        f"{'total':>{col['total']}}{sep}"
+        f"{'gen':>{col['gen']}}{sep}"
+        f"{'modules':>{col['parts']}}{sep}"
+        f"{'no-fuzz':>{col['nofuzz']}}{sep}"
+        f"{'skipped':>{col['skipped']}}"
+    )
     rule = "-" * len(header)
     print(rule)
     print(header)
     print(rule)
     for ext, total, gen, parts, nofuzz, unstable in sorted(rows, key=lambda r: r[1], reverse=True):
-        print(f"{ext:<{col['ext']}}{sep}"
-              f"{total:>{col['total']}}{sep}"
-              f"{gen:>{col['gen']}}{sep}"
-              f"{parts:>{col['parts']}}{sep}"
-              f"{nofuzz:>{col['nofuzz']}}{sep}"
-              f"{unstable:>{col['skipped']}}")
+        print(
+            f"{ext:<{col['ext']}}{sep}"
+            f"{total:>{col['total']}}{sep}"
+            f"{gen:>{col['gen']}}{sep}"
+            f"{parts:>{col['parts']}}{sep}"
+            f"{nofuzz:>{col['nofuzz']}}{sep}"
+            f"{unstable:>{col['skipped']}}"
+        )
     print(rule)
-    totals = (sum(r[1] for r in rows), sum(r[2] for r in rows),
-              sum(r[3] for r in rows), sum(r[4] for r in rows),
-              sum(r[5] for r in rows))
-    print(f"{'TOTAL':<{col['ext']}}{sep}"
-          f"{totals[0]:>{col['total']}}{sep}"
-          f"{totals[1]:>{col['gen']}}{sep}"
-          f"{totals[2]:>{col['parts']}}{sep}"
-          f"{totals[3]:>{col['nofuzz']}}{sep}"
-          f"{totals[4]:>{col['skipped']}}")
+    totals = (
+        sum(r[1] for r in rows),
+        sum(r[2] for r in rows),
+        sum(r[3] for r in rows),
+        sum(r[4] for r in rows),
+        sum(r[5] for r in rows),
+    )
+    print(
+        f"{'TOTAL':<{col['ext']}}{sep}"
+        f"{totals[0]:>{col['total']}}{sep}"
+        f"{totals[1]:>{col['gen']}}{sep}"
+        f"{totals[2]:>{col['parts']}}{sep}"
+        f"{totals[3]:>{col['nofuzz']}}{sep}"
+        f"{totals[4]:>{col['skipped']}}"
+    )
     print(rule)
-    print(f"\nDone → {out}  ({len(generated_archs)} architectures, {len(rows)} extensions, "
-          f"{len(generated_tests)} tests)")
+    print(
+        f"\nDone → {out}  ({len(generated_archs)} architectures, {len(rows)} extensions, {len(generated_tests)} tests)"
+    )
 
     by_reason: dict[str, int] = defaultdict(int)
     for c in coverage:
@@ -3554,8 +3971,9 @@ def main() -> None:
             by_reason[reason] += 1
     if by_reason:
         total_dropped = sum(by_reason.values())
-        print(f"\nNot generated: {total_dropped} function(s) "
-              f"(`hodow coverage -v` lists them on the machine under test)")
+        print(
+            f"\nNot generated: {total_dropped} function(s) (`hodow coverage -v` lists them on the machine under test)"
+        )
         for reason, count in sorted(by_reason.items(), key=lambda kv: -kv[1]):
             print(f"  {reason:<34} {count:>6}")
 

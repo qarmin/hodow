@@ -182,7 +182,7 @@ impl<'gl> SrgbTestSampler<'gl> {
         let mut handle = 0;
         // SAFETY: one sampler name of output, parameters are plain enums.
         unsafe {
-            gl.gen_samplers(1, &mut handle);
+            gl.gen_samplers(1, &raw mut handle);
 
             gl.sampler_parameteri(handle, glw::GL_TEXTURE_WRAP_S, wrap_s as i32);
             gl.sampler_parameteri(handle, glw::GL_TEXTURE_WRAP_T, wrap_t as i32);
@@ -209,7 +209,7 @@ impl<'gl> SrgbTestSampler<'gl> {
                         self.handle,
                         glw::GL_TEXTURE_SRGB_DECODE_EXT,
                         glw::GL_SKIP_DECODE_EXT as i32,
-                    )
+                    );
                 };
                 glu::expect_no_error(
                     self.gl,
@@ -220,7 +220,7 @@ impl<'gl> SrgbTestSampler<'gl> {
                 // SAFETY: as above.
                 unsafe {
                     self.gl
-                        .sampler_parameteri(self.handle, glw::GL_TEXTURE_SRGB_DECODE_EXT, glw::GL_DECODE_EXT as i32)
+                        .sampler_parameteri(self.handle, glw::GL_TEXTURE_SRGB_DECODE_EXT, glw::GL_DECODE_EXT as i32);
                 };
                 glu::expect_no_error(
                     self.gl,
@@ -242,7 +242,7 @@ impl<'gl> SrgbTestSampler<'gl> {
 impl Drop for SrgbTestSampler<'_> {
     fn drop(&mut self) {
         // SAFETY: the sampler is this object's own and is deleted exactly once.
-        unsafe { self.gl.delete_samplers(1, &self.handle) };
+        unsafe { self.gl.delete_samplers(1, &raw const self.handle) };
     }
 }
 
@@ -258,7 +258,7 @@ struct SrgbTestTexture<'gl> {
 }
 
 impl<'gl> SrgbTestTexture<'gl> {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         context: &'gl Context,
         internal_format: GLenum,
@@ -325,7 +325,7 @@ impl<'gl> SrgbTestTexture<'gl> {
                         self.target(),
                         glw::GL_TEXTURE_SRGB_DECODE_EXT,
                         glw::GL_SKIP_DECODE_EXT as i32,
-                    )
+                    );
                 };
                 glu::expect_no_error(
                     self.gl,
@@ -339,7 +339,7 @@ impl<'gl> SrgbTestTexture<'gl> {
                         self.target(),
                         glw::GL_TEXTURE_SRGB_DECODE_EXT,
                         glw::GL_DECODE_EXT as i32,
-                    )
+                    );
                 };
                 glu::expect_no_error(
                     self.gl,
@@ -420,8 +420,8 @@ impl<'gl> SrgbTestProgram<'gl> {
         let mut max_len = 0;
         // SAFETY: plain queries against the program just linked.
         unsafe {
-            gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_MAX_LENGTH, &mut max_len);
-            gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut active_uniforms);
+            gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_MAX_LENGTH, &raw mut max_len);
+            gl.get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut active_uniforms);
         }
 
         let mut uniform_data_list = Vec::new();
@@ -436,8 +436,8 @@ impl<'gl> SrgbTestProgram<'gl> {
                     idx as GLuint,
                     max_len,
                     std::ptr::null_mut(),
-                    &mut size,
-                    &mut type_,
+                    &raw mut size,
+                    &raw mut type_,
                     uniform_name.as_mut_ptr().cast(),
                 );
                 gl.get_uniform_location(program.program(), uniform_name.as_ptr().cast())
@@ -492,7 +492,7 @@ impl<'gl> SrgbTestProgram<'gl> {
         match sampling_type {
             SamplingType::Texture => call.push_str(&format!("texture(uTexture{uniform_idx}, vs_aTexCoord); \n")),
             SamplingType::TextureLod => {
-                call.push_str(&format!("textureLod(uTexture{uniform_idx}, vs_aTexCoord, 0.0); \n"))
+                call.push_str(&format!("textureLod(uTexture{uniform_idx}, vs_aTexCoord, 0.0); \n"));
             }
             SamplingType::TextureGrad => call.push_str(&format!(
                 "textureGrad(uTexture{uniform_idx}, vs_aTexCoord, vec2(0.0, 0.0), vec2(0.0, 0.0)); \n"
@@ -726,7 +726,7 @@ impl<'a> Fixture<'a> {
             // SAFETY: a colour attachment this fixture created.
             unsafe {
                 self.gl
-                    .read_buffer(glw::GL_COLOR_ATTACHMENT0 + render_buffer_idx as GLenum)
+                    .read_buffer(glw::GL_COLOR_ATTACHMENT0 + render_buffer_idx as GLenum);
             };
             let mut level = TextureLevel::new(self.result_texture_format, width, height, 1)?;
             glu::read_pixels(&self.context.render_context, 0, 0, &mut level.get_access())?;
@@ -942,7 +942,7 @@ impl<'a> Fixture<'a> {
             let mut render_buffer = 0;
             // SAFETY: one renderbuffer name of output; storage and attachment on it.
             unsafe {
-                gl.gen_renderbuffers(1, &mut render_buffer);
+                gl.gen_renderbuffers(1, &raw mut render_buffer);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, render_buffer);
                 gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_SRGB8_ALPHA8, width, height);
                 gl.framebuffer_renderbuffer(
@@ -1271,12 +1271,12 @@ impl<'a> Fixture<'a> {
                 Self::log_color("Expected color: ", RESULT_COLOR_IDX as i32 + 1, pixel_expected1);
 
                 //    check if the two textures have different values i.e. uTexture0 = sRGB and uTexture1 = linear
-                if pixel_result_list[RESULT_COLOR_IDX] != pixel_result_list[RESULT_COLOR_IDX + 1] {
-                    log::info!("texel values are different");
-                    Ok(true)
-                } else {
+                if pixel_result_list[RESULT_COLOR_IDX] == pixel_result_list[RESULT_COLOR_IDX + 1] {
                     log::info!("texel values are equal");
                     Ok(false)
+                } else {
+                    log::info!("texel values are different");
+                    Ok(true)
                 }
             }
             Kind::DecodeSampler => {

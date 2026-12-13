@@ -108,7 +108,7 @@ impl TestInstance for PointCoordInstance<'_> {
                 return Err(TestError::Fail("minPointSize <= maxPointSize".to_string()));
             }
 
-            for coord in coords.iter_mut() {
+            for coord in &mut coords {
                 coord[0] = rnd.get_float_range(-0.9, 0.9);
                 coord[1] = rnd.get_float_range(-0.9, 0.9);
                 coord[2] = max_point_size.min(
@@ -154,7 +154,7 @@ impl TestInstance for PointCoordInstance<'_> {
                 scale.as_ptr().cast::<u8>(),
                 uniform_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of::<[f32; 3]>(),
-            )
+            );
         };
         flush_alloc(device, uniform_buffer.get_allocation())?;
         let descriptor_set = match (&descriptor_pool, &descriptor_set_layout) {

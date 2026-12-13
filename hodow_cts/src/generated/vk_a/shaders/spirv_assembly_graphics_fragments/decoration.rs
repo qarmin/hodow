@@ -9,8 +9,10 @@ use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("decoration.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("decoration.glsl") } else { "" };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 598);
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 598, 408);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 598);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 598, 408);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,15 +26,19 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VER
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_on_multiple_types_vert",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_on_multiple_types_vert",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_VERT),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1006, 449);
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 1455, 748);
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2203, 695);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1006, 449);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1455, 748);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2203, 695);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +62,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TES
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_on_multiple_types_tessc",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_on_multiple_types_tessc",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSC),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 2898, 599);
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3497, 844);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2898, 599);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3497, 844);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +96,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TES
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_on_multiple_types_tesse",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_on_multiple_types_tesse",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_TESSE),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4341, 726);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4341, 726);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -112,13 +123,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEO
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_on_multiple_types_geom",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_on_multiple_types_geom",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_GEOM),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5067, 557);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5067, 557);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -132,11 +145,12 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRA
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_on_multiple_types_frag",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_on_multiple_types_frag",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_ON_MULTIPLE_TYPES_FRAG),
+    };
 
 static SPV_GFX_DECORATION_GROUP_EMPTY_DECORATION_GROUP_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5624, 598);
 static PROGRAMS_GFX_DECORATION_GROUP_EMPTY_DECORATION_GROUP_VERT: [ProgramBinary; 2] = [
@@ -388,7 +402,8 @@ pub static GFX_DECORATION_GROUP_ONE_ELEMENT_DECORATION_GROUP_FRAG: GraphicsFragm
     programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_ONE_ELEMENT_DECORATION_GROUP_FRAG),
 };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 12555, 595);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 12555, 595);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -402,13 +417,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT: [P
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_elements_decoration_group_vert",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_elements_decoration_group_vert",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_VERT),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 13150, 745);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 13150, 745);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -432,13 +449,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC: [
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_elements_decoration_group_tessc",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_elements_decoration_group_tessc",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSC),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 13895, 841);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 13895, 841);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -462,13 +481,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE: [
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_elements_decoration_group_tesse",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_elements_decoration_group_tesse",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_TESSE),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 14736, 723);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 14736, 723);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -487,13 +508,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM: [P
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_elements_decoration_group_geom",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_elements_decoration_group_geom",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_GEOM),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 15459, 554);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 15459, 554);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -507,13 +530,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG: [P
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_elements_decoration_group_frag",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_elements_decoration_group_frag",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_ELEMENTS_DECORATION_GROUP_FRAG),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16013, 601);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16013, 601);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -527,13 +552,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_decoration_groups_on_same_variable_vert",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_decoration_groups_on_same_variable_vert",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_VERT,
+        ),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 16614, 751);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 16614, 751);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -557,13 +586,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_decoration_groups_on_same_variable_tessc",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_decoration_groups_on_same_variable_tessc",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSC,
+        ),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 17365, 847);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17365, 847);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -587,13 +620,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_decoration_groups_on_same_variable_tesse",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_decoration_groups_on_same_variable_tesse",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_TESSE,
+        ),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 18212, 729);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 18212, 729);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -612,13 +649,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_decoration_groups_on_same_variable_geom",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_decoration_groups_on_same_variable_geom",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_GEOM,
+        ),
+    };
 
-static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 18941, 560);
+static SPV_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 18941, 560);
 static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -632,13 +673,17 @@ static PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE
     },
 ];
 
-pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/multiple_decoration_groups_on_same_variable_frag",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG),
-};
+pub static GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/multiple_decoration_groups_on_same_variable_frag",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_DECORATION_GROUP_MULTIPLE_DECORATION_GROUPS_ON_SAME_VARIABLE_FRAG,
+        ),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 19501, 601);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 19501, 601);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -652,13 +697,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT: 
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_multiple_times_vert",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_multiple_times_vert",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_VERT),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 20102, 751);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 20102, 751);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -682,13 +729,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC:
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_multiple_times_tessc",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_multiple_times_tessc",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSC),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 20853, 847);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20853, 847);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -712,13 +761,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE:
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_multiple_times_tesse",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_multiple_times_tesse",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_TESSE),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 21700, 729);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 21700, 729);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -737,13 +788,15 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM: 
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_multiple_times_geom",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_multiple_times_geom",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_GEOM),
+    };
 
-static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 22429, 560);
+static SPV_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 22429, 560);
 static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -757,8 +810,9 @@ static PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG: 
     },
 ];
 
-pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "decoration_group/same_decoration_group_multiple_times_frag",
-    spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG),
-};
+pub static GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "decoration_group/same_decoration_group_multiple_times_frag",
+        spec: "inc=7f7f7fff7f0000ff007f00ff00007fff;outc=7f7f7fff7f0000ff007f00ff00007fff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_DECORATION_GROUP_SAME_DECORATION_GROUP_MULTIPLE_TIMES_FRAG),
+    };

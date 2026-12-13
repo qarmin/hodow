@@ -193,10 +193,10 @@ fn reverify_with_flush_relaxations(
         } else {
             evaluate(x + 0.5, y + 2.0)
         };
-        let backward = if !is_x {
-            evaluate(x - 1.0, y + 0.5)
-        } else {
+        let backward = if is_x {
             evaluate(x + 0.5, y - 1.0)
+        } else {
+            evaluate(x - 1.0, y + 0.5)
         };
         (0..num_comps).all(|c| {
             let result_derivative = derivative[c];
@@ -280,7 +280,7 @@ fn linear_case(
     // `LinearDerivateUniformSetup::setup`: UB_TRUE and UI_ONE are 1, UI_TWO is 2, at binding 2
     match case_name {
         "uniform_if" | "uniform_switch" | "dynamic_if" | "dynamic_loop" | "dynamic_switch" => {
-            uniforms.push((2, UniformValue::Int(1)))
+            uniforms.push((2, UniformValue::Int(1)));
         }
         "uniform_loop" => uniforms.push((2, UniformValue::Int(2))),
         _ => {}
@@ -310,14 +310,14 @@ fn linear_case(
             [
                 geometry_min[0],
                 geometry_max[1],
-                (geometry_min[2] + geometry_max[2]) * 0.5,
-                (geometry_min[3] + geometry_max[3]) * 0.5,
+                f32::midpoint(geometry_min[2], geometry_max[2]),
+                f32::midpoint(geometry_min[3], geometry_max[3]),
             ],
             [
                 geometry_max[0],
                 geometry_min[1],
-                (geometry_min[2] + geometry_max[2]) * 0.5,
-                (geometry_min[3] + geometry_max[3]) * 0.5,
+                f32::midpoint(geometry_min[2], geometry_max[2]),
+                f32::midpoint(geometry_min[3], geometry_max[3]),
             ],
             [geometry_max[0], geometry_max[1], geometry_max[2], geometry_min[3]],
         ],
@@ -406,12 +406,12 @@ fn linear_case(
             [
                 ramp[2] / w / 2.0,
                 ramp[2] / h / 2.0,
-                (coord_min[2] + coord_min[2]) / 2.0,
+                f32::midpoint(coord_min[2], coord_min[2]),
             ],
             [
                 -ramp[3] / w / 2.0,
                 -ramp[3] / h / 2.0,
-                (coord_max[3] + coord_max[3]) / 2.0,
+                f32::midpoint(coord_max[3], coord_max[3]),
             ],
         ];
         reverify_with_flush_relaxations(
@@ -444,10 +444,10 @@ fn linear_case(
     } else {
         case
     };
-    let case = if samples != vk::SampleCountFlags::_1 {
-        case.with_sample_count(samples)
-    } else {
+    let case = if samples == vk::SampleCountFlags::_1 {
         case
+    } else {
+        case.with_sample_count(samples)
     };
     let case = if demote { case.requires_demote() } else { case };
     if case_name.starts_with("dynamic_") || func.ends_with("subgroup") {
@@ -466,7 +466,7 @@ fn derivate_texture(precision: &str, value_min: Vec4, value_max: Vec4) -> Textur
         for x in 0..width {
             let xf = (x as f32 + 0.5) / width as f32;
             let yf = (y as f32 + 0.5) / height as f32;
-            let s = [xf, yf, (xf + yf) / 2.0, 1.0 - (xf + yf) / 2.0];
+            let s = [xf, yf, f32::midpoint(xf, yf), 1.0 - f32::midpoint(xf, yf)];
             for c in 0..4 {
                 let value = value_min[c] + (value_max[c] - value_min[c]) * s[c];
                 if half {

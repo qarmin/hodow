@@ -306,7 +306,7 @@ fn shader_source(case: &ApiCase<'_>, shader: GLuint, source: &str) {
     // `length` means "null-terminated".
     unsafe {
         case.gl()
-            .shader_source(shader, 1 as GLsizei, &raw const pointer, std::ptr::null())
+            .shader_source(shader, 1 as GLsizei, &raw const pointer, std::ptr::null());
     };
 }
 
@@ -317,7 +317,7 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
 
     let mut transform_feedback = 0;
     // SAFETY: the name is this case's own and is deleted below.
-    unsafe { gl.gen_transform_feedbacks(1, &mut transform_feedback) };
+    unsafe { gl.gen_transform_feedbacks(1, &raw mut transform_feedback) };
     case.expect_error(glw::GL_NO_ERROR);
 
     // SAFETY: a fresh shader name.
@@ -328,7 +328,7 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
     case.expect_error(glw::GL_NO_ERROR);
     let mut compile_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_vert, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     // SAFETY: as above.
@@ -338,7 +338,7 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
     unsafe { gl.compile_shader(shader_frag) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &mut compile_status) };
+    unsafe { gl.get_shaderiv(shader_frag, glw::GL_COMPILE_STATUS, &raw mut compile_status) };
     case.check_booleans(compile_status, glw::TRUE);
 
     // SAFETY: a fresh program name, and both shaders are live.
@@ -355,7 +355,7 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
     case.expect_error(glw::GL_NO_ERROR);
     let mut link_status = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &mut link_status) };
+    unsafe { gl.get_programiv(shader_prog, glw::GL_LINK_STATUS, &raw mut link_status) };
     case.check_booleans(link_status, glw::TRUE);
 
     // SAFETY: the transform feedback object was just generated.
@@ -365,7 +365,7 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
     let mut feedback_buffer = 0;
     // SAFETY: a fresh buffer name bound to the feedback binding point at index 0.
     unsafe {
-        gl.gen_buffers(1, &mut feedback_buffer);
+        gl.gen_buffers(1, &raw mut feedback_buffer);
         gl.bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, feedback_buffer);
         gl.buffer_data(
             glw::GL_TRANSFORM_FEEDBACK_BUFFER,
@@ -386,8 +386,8 @@ fn with_transform_feedback(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCas
     unsafe {
         gl.use_program(0);
         gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, 0);
-        gl.delete_transform_feedbacks(1, &transform_feedback);
-        gl.delete_buffers(1, &feedback_buffer);
+        gl.delete_transform_feedbacks(1, &raw const transform_feedback);
+        gl.delete_buffers(1, &raw const feedback_buffer);
         gl.delete_shader(shader_vert);
         gl.delete_shader(shader_frag);
         gl.delete_program(shader_prog);

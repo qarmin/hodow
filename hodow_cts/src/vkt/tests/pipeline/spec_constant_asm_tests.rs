@@ -54,7 +54,7 @@ impl SpecConstantAsmCase {
 }
 
 impl TestCase for SpecConstantAsmCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "test"
     }
 
@@ -71,7 +71,7 @@ impl TestCase for SpecConstantAsmCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if float16_int8.shader_int8 == vk::FALSE {
@@ -122,7 +122,7 @@ fn run_compute<'a>(
                 initial_data.as_ptr(),
                 buffer.get_allocation().get_host_ptr(),
                 initial_data.len(),
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
     }

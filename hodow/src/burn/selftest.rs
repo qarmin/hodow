@@ -122,7 +122,7 @@ pub fn run() -> i32 {
             cores: cores.clone(),
             inject: case.inject,
         };
-        let outcome = supervise::run_parts(vec![spec], HANG_TIMEOUT, || Control::Continue).remove(0);
+        let outcome = supervise::run_parts(&[spec], HANG_TIMEOUT, || Control::Continue).remove(0);
         let line = format!(
             "{} - expected {:?}, got {:?}: {}",
             case.label, case.expect, outcome.status, outcome.detail

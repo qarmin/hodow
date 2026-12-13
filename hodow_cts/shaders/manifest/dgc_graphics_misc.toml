@@ -36,6 +36,12 @@ rust_type = "SharedProgram"
 programs = [ { name = "vert", template = "dgc/misc_mix_vert.vert", stage = "vert" }, { name = "frag", template = "dgc/misc_mix_frag.frag", stage = "frag" } ]
 
 [[case]]
+name = "mix_normal_dgc_mesh"
+rust_const = "MIX_NORMAL_DGC_MESH"
+rust_type = "SharedProgram"
+programs = [ { name = "mesh-points", template = "dgc/misc_mix_points.mesh", stage = "mesh", spirv_version = "spirv1.4" }, { name = "mesh-strip", template = "dgc/misc_mix_strip.mesh", stage = "mesh", spirv_version = "spirv1.4" }, { name = "frag", template = "dgc/misc_mix_frag.frag", stage = "frag" } ]
+
+[[case]]
 name = "dyn_vtx_input"
 rust_const = "DYN_VTX_INPUT"
 rust_type = "SharedProgram"

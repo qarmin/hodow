@@ -46,7 +46,7 @@ pub struct BoardArgs {
     #[arg(long, allow_hyphen_values = true)]
     pub ssh_opts: Option<String>,
 
-    /// hodow_cts built for the board, deployed when the board's copy differs.
+    /// `hodow_cts` built for the board, deployed when the board's copy differs.
     #[arg(long, value_name = "FILE")]
     pub binary: Option<PathBuf>,
 
@@ -169,15 +169,14 @@ fn run(args: BoardArgs) -> std::io::Result<u8> {
         info!("The kernel log already shows a GPU hang from before this run - rebooting first");
         target::Board::reboot(&mut board);
     }
-    let driver = match board.driver() {
-        Some(driver) => driver,
-        None => {
-            warn!("No driver answered - rebooting once before giving up");
-            target::Board::reboot(&mut board);
-            board
-                .driver()
-                .ok_or_else(|| std::io::Error::other("no GL driver answered on the board, even after a reboot"))?
-        }
+    let driver = if let Some(driver) = board.driver() {
+        driver
+    } else {
+        warn!("No driver answered - rebooting once before giving up");
+        target::Board::reboot(&mut board);
+        board
+            .driver()
+            .ok_or_else(|| std::io::Error::other("no GL driver answered on the board, even after a reboot"))?
     };
     let driver_dir = board_dir.join(place::sanitize(&driver));
     std::fs::create_dir_all(&driver_dir)?;

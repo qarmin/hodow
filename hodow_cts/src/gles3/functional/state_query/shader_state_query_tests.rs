@@ -59,7 +59,7 @@ fn shader_source(case: &ApiCase<'_>, shader: GLuint, sources: &[&str]) {
     // for the duration of the call, and a null `length` means "all null-terminated".
     unsafe {
         case.gl()
-            .shader_source(shader, pointers.len() as GLsizei, pointers.as_ptr(), std::ptr::null())
+            .shader_source(shader, pointers.len() as GLsizei, pointers.as_ptr(), std::ptr::null());
     };
 }
 
@@ -129,7 +129,7 @@ fn verify_current_vertex_attribf(case: &mut ApiCase<'_>, index: GLuint, referenc
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLfloat>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -151,7 +151,7 @@ fn verify_current_vertex_attrib_ii(case: &mut ApiCase<'_>, index: GLuint, refere
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLint>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -173,7 +173,7 @@ fn verify_current_vertex_attrib_iui(case: &mut ApiCase<'_>, index: GLuint, refer
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLuint>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -196,7 +196,7 @@ fn verify_current_vertex_attrib_conversion(case: &mut ApiCase<'_>, index: GLuint
             index,
             glw::GL_CURRENT_VERTEX_ATTRIB,
             attrib_value.as_mut_ptr().cast::<GLint>(),
-        )
+        );
     };
 
     attrib_value.verify_validity(case);
@@ -234,7 +234,7 @@ fn verify_uniform_value_f<const N: usize>(
     // SAFETY: `N` matches the uniform's component count at every call site.
     unsafe {
         case.gl()
-            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>())
+            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>());
     };
     if !state.verify_validity(case) {
         return;
@@ -258,7 +258,7 @@ fn verify_uniform_value_i<const N: usize>(
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_uniformiv(program, location, state.as_mut_ptr().cast::<GLint>())
+            .get_uniformiv(program, location, state.as_mut_ptr().cast::<GLint>());
     };
     if !state.verify_validity(case) {
         return;
@@ -282,7 +282,7 @@ fn verify_uniform_value_ui<const N: usize>(
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_uniformuiv(program, location, state.as_mut_ptr().cast::<GLuint>())
+            .get_uniformuiv(program, location, state.as_mut_ptr().cast::<GLuint>());
     };
     if !state.verify_validity(case) {
         return;
@@ -312,7 +312,7 @@ fn verify_uniform_matrix_values<const N: usize, const SIZE: usize>(
     // SAFETY: `SIZE` is the matrix's component count.
     unsafe {
         case.gl()
-            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>())
+            .get_uniformfv(program, location, state.as_mut_ptr().cast::<GLfloat>());
     };
     if !state.verify_validity(case) {
         return;
@@ -468,7 +468,7 @@ fn shader_info_log_length(case: &mut ApiCase<'_>) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         if log_length <= buffer_len as GLint && written != log_length - 1 {
@@ -593,7 +593,7 @@ fn shader_source_length(case: &mut ApiCase<'_>) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         let reference_length = 2 * source_len;
@@ -830,7 +830,7 @@ fn program_info_log_length(case: &mut ApiCase<'_>, link_error: bool) {
                 buffer_len as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         if log_length != 0 && written + 1 != log_length {
@@ -869,7 +869,7 @@ fn program_info_log_length(case: &mut ApiCase<'_>, link_error: bool) {
                 log_length,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
 
         if log_length != 0 && written + 1 != log_length {
@@ -921,7 +921,7 @@ fn program_info_log_length(case: &mut ApiCase<'_>, link_error: bool) {
 }
 
 /// `ProgramValidateStatusCase` - once with a program that links and once with one that
-/// cannot, since VALIDATE_STATUS has to follow LINK_STATUS.
+/// cannot, since `VALIDATE_STATUS` has to follow `LINK_STATUS`.
 fn program_validate_status(case: &mut ApiCase<'_>) {
     for (frag_source, expected) in [
         (COMMON_TEST_FRAG_SOURCE, glw::GL_TRUE as GLint),
@@ -1190,7 +1190,7 @@ impl PointerData {
     }
 }
 
-/// Upstream's "DefaultVAO" pass: one `glVertexAttribPointer` per row, then one state
+/// Upstream's "`DefaultVAO`" pass: one `glVertexAttribPointer` per row, then one state
 /// check. `integer` selects `glVertexAttribIPointer` instead, which upstream uses for
 /// its second block in the type/stride/normalized/integer cases.
 fn pointer_pass(
@@ -1227,7 +1227,7 @@ fn pointer_pass(
     }
 }
 
-/// Upstream's "WithVAO" pass: the state is per vertex-array object, so two of them get
+/// Upstream's "`WithVAO`" pass: the state is per vertex-array object, so two of them get
 /// different values and each is read back.
 fn vao_pair_pass(
     case: &mut ApiCase<'_>,
@@ -1264,7 +1264,7 @@ fn vao_pair_pass(
             first.normalized,
             first.stride,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -1279,7 +1279,7 @@ fn vao_pair_pass(
             second.normalized,
             second.stride,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -1493,7 +1493,7 @@ fn vertex_attrib_normalized(case: &mut ApiCase<'_>) {
     );
 }
 
-/// `VertexAttributeIntegerCase` - VERTEX_ATTRIB_ARRAY_INTEGER is false for every
+/// `VertexAttributeIntegerCase` - `VERTEX_ATTRIB_ARRAY_INTEGER` is false for every
 /// `glVertexAttribPointer` type and true for every `glVertexAttribIPointer` one.
 fn vertex_attrib_integer(case: &mut ApiCase<'_>) {
     case.section("Test with default VAO");
@@ -2242,7 +2242,7 @@ fn verify_active_uniform_param(
     // SAFETY: one index in, one GLint out, guarded on both sides.
     unsafe {
         case.gl()
-            .get_active_uniformsiv(program, 1, &raw const index, pname, state.as_mut_ptr())
+            .get_active_uniformsiv(program, 1, &raw const index, pname, state.as_mut_ptr());
     };
     case.expect_error(glw::GL_NO_ERROR);
     if state.verify_validity(case) {
@@ -2759,7 +2759,7 @@ fn verify_active_uniform_block_param(
     // SAFETY: one GLint out, guarded on both sides.
     unsafe {
         case.gl()
-            .get_active_uniform_blockiv(program, block, pname, state.as_mut_ptr())
+            .get_active_uniform_blockiv(program, block, pname, state.as_mut_ptr());
     };
     case.expect_error(glw::GL_NO_ERROR);
     if state.verify_validity(case) {
@@ -2833,7 +2833,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
             3,
             pointers.as_ptr(),
             uniform_indices.as_mut_ptr().cast::<GLuint>(),
-        )
+        );
     };
     let indices_ok = uniform_indices.verify_validity(case);
     case.expect_error(glw::GL_NO_ERROR);
@@ -2846,7 +2846,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
             uniform_indices.value().as_ptr(),
             glw::GL_UNIFORM_BLOCK_INDEX,
             uniforms_block_indices.as_mut_ptr().cast::<GLint>(),
-        )
+        );
     };
     if uniforms_block_indices.verify_validity(case) {
         case.expect_error(glw::GL_NO_ERROR);
@@ -2935,7 +2935,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
                 long_block_index,
                 glw::GL_UNIFORM_BLOCK_ACTIVE_UNIFORMS,
                 block_uniforms.as_mut_ptr(),
-            )
+            );
         };
         block_uniforms.verify_validity(case);
 
@@ -2950,7 +2950,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
                     long_block_index,
                     glw::GL_UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES,
                     block_uniform_indices.as_mut_ptr().cast::<GLint>(),
-                )
+                );
             };
             if block_uniform_indices.verify_validity(case) {
                 let got = block_uniform_indices.value();
@@ -2981,7 +2981,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
                 buffer.len() as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
         check_int_equals(case, written, LONG_BLOCK.len() as GLint);
 
@@ -2994,7 +2994,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
                 buffer.len() as GLsizei,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
         check_int_equals(case, written, SHORT_BLOCK.len() as GLint);
 
@@ -3008,7 +3008,7 @@ fn program_active_uniform_blocks(case: &mut ApiCase<'_>) {
                 1,
                 &raw mut written,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
         check_int_equals(case, written, 0);
     }
@@ -3151,7 +3151,7 @@ fn transform_feedback(case: &mut ApiCase<'_>) {
                 shader_prog,
                 glw::GL_TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH,
                 max_output_len.as_mut_ptr(),
-            )
+            );
         };
         if max_output_len.verify_validity(case) {
             // Does include the null terminator.
@@ -3180,7 +3180,7 @@ fn transform_feedback(case: &mut ApiCase<'_>) {
                         &raw mut size,
                         &raw mut var_type,
                         buffer.as_mut_ptr().cast::<glw::GLchar>(),
-                    )
+                    );
                 };
 
                 if (written as usize) < buffer.len() && buffer[written as usize] != 0 {
@@ -3199,7 +3199,7 @@ fn transform_feedback(case: &mut ApiCase<'_>) {
                         &raw mut size,
                         &raw mut var_type,
                         buffer.as_mut_ptr().cast::<glw::GLchar>(),
-                    )
+                    );
                 };
                 if written != 0 {
                     case.fail(format!("Expected 0; got {written}"), "got invalid write length");
@@ -3259,7 +3259,7 @@ fn active_attributes(case: &mut ApiCase<'_>) {
                 &raw mut size,
                 &raw mut attr_type,
                 buffer.as_mut_ptr().cast::<glw::GLchar>(),
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -3339,10 +3339,10 @@ pub fn create_tests() -> TestCaseGroup {
 
     // The two program info log cases differ only in how the build is made to fail.
     add_api_case(&mut group, "program_info_log_length", |case| {
-        program_info_log_length(case, false)
+        program_info_log_length(case, false);
     });
     add_api_case(&mut group, "program_info_log_length_link_error", |case| {
-        program_info_log_length(case, true)
+        program_info_log_length(case, true);
     });
 
     // precision format query

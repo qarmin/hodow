@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("stable_colorgrid_modulo_injected_conditional_true.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("stable_colorgrid_modulo_injected_conditional_true.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("stable_colorgrid_modulo_injected_conditional_true.glsl")
 } else {

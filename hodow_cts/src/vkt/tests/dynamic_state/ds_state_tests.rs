@@ -162,7 +162,7 @@ fn depth_bounds_run<'a>(context: &'a Context<'a>) -> TestOutcome {
             depth_data.data_mut().as_ptr(),
             stage_buffer.get_allocation().get_host_ptr(),
             data_size,
-        )
+        );
     };
     flush_alloc(device, stage_buffer.get_allocation())?;
 
@@ -193,7 +193,7 @@ fn depth_bounds_run<'a>(context: &'a Context<'a>) -> TestOutcome {
             depth_image.get(),
             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
             &[buffer_image_copy],
-        )
+        );
     };
 
     transition_2d_image(

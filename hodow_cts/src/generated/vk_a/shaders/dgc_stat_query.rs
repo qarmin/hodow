@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::stat_query_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_stat_query.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_stat_query.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_stat_query.glsl")
+} else {
+    ""
+};
 
 static SPV_STAT_QUERY_COMP_COMP0: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_STAT_QUERY_COMP_COMP1: &[u32] = spirv_words(SPIRV_BLOB, 280, 284);

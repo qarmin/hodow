@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::zero_initialize_workgroup_memory_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_zero_initialize.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_zero_initialize.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_zero_initialize.glsl")
+} else {
+    ""
+};
 
 static SPV_SPECIALIZE_WORKGROUP_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 369);
 static PROGRAMS_SPECIALIZE_WORKGROUP: [ProgramBinary; 1] = [ProgramBinary {

@@ -156,7 +156,7 @@ mod tests {
 
     // The digits are exactly what upstream's `%.9g` printed; trimming them to what an
     // f32 can hold would lose the provenance of the captured values.
-    #[allow(clippy::excessive_precision)]
+    #[expect(clippy::excessive_precision)]
     const UPSTREAM_F32: &[(u32, [f32; 4])] = &[
         (0x124fef, [0.925399482, 0.373666972, 0.663617015, 0.310961545]),
         (0x111223f, [0.789672911, 0.124310061, 0.921261609, 0.212644175]),

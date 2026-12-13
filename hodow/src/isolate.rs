@@ -192,7 +192,7 @@ pub fn run_isolated(args: &CpuArgs) {
 /// Core orchestration loop, reusable by both the plain CLI path above and the server's job
 /// executor. `on_event` is called once per test as soon as its outcome is finalized (in
 /// execution order, which may skip indices when a crash/timeout forces a respawn past the
-/// culprit — the respawn logic below still eventually finalizes every index). Returns
+/// culprit - the respawn logic below still eventually finalizes every index). Returns
 /// `None` if there are no tests to run for this target/filter, else `(names, outcomes)`.
 pub(crate) fn run_isolated_core(
     args: &CpuArgs,

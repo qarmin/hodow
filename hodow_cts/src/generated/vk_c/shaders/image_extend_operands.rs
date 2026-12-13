@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::extend_operands_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_extend_operands.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_extend_operands.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_extend_operands.glsl")
+} else {
+    ""
+};
 
 static SPV_EXT_READ_R32G32B32A32_UINT_R32G32B32A32_UINT_0_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 170);
 static PROGRAMS_EXT_READ_R32G32B32A32_UINT_R32G32B32A32_UINT_0_0: [ProgramBinary; 1] = [ProgramBinary {
@@ -503,7 +507,8 @@ pub static EXT_WRITE_R32G32B32A32_UINT_A2B10G10R10_UINT_PACK32_0_0: SharedProgra
     programs: BinaryCollection::new(&PROGRAMS_EXT_WRITE_R32G32B32A32_UINT_A2B10G10R10_UINT_PACK32_0_0),
 };
 
-static SPV_EXT_NONTEMPORAL_A2B10G10R10_UINT_PACK32_R32G32B32A32_UINT_0_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 7446, 183);
+static SPV_EXT_NONTEMPORAL_A2B10G10R10_UINT_PACK32_R32G32B32A32_UINT_0_0_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 7446, 183);
 static PROGRAMS_EXT_NONTEMPORAL_A2B10G10R10_UINT_PACK32_R32G32B32A32_UINT_0_0: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_EXT_NONTEMPORAL_A2B10G10R10_UINT_PACK32_R32G32B32A32_UINT_0_0_COMP,

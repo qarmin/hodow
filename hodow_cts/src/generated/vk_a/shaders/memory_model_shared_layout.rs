@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory_model::shared_layout_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_model_shared_layout.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_model_shared_layout.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_model_shared_layout.glsl")
+} else {
+    ""
+};
 
 static SPV_SHARED_SCALAR_TYPES_0_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 832);
 static PROGRAMS_SHARED_SCALAR_TYPES_0: [ProgramBinary; 1] = [ProgramBinary {

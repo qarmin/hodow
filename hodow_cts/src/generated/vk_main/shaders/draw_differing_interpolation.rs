@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::differing_interpolation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_differing_interpolation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_differing_interpolation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_differing_interpolation.glsl")
+} else {
+    ""
+};
 
 static SPV_DIFFERING_INTERPOLATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 194);
 static SPV_DIFFERING_INTERPOLATION_VERTFLATCOLOR: &[u32] = spirv_words(SPIRV_BLOB, 194, 197);

@@ -127,7 +127,7 @@ fn add_image_type_groups(parent: &mut TestCaseGroup, image_parameters: &[TestIma
 }
 
 /// `createDeviceGroupImageSparseBindingTests` - three bind types over seven image types, with the two 256-bit formats and without
-/// the A8_UNORM one that only the plain group has.
+/// the `A8_UNORM` one that only the plain group has.
 pub fn create_device_group_image_sparse_binding_tests() -> TestCaseGroup {
     let mut test_group = TestCaseGroup::new("device_group_image_sparse_binding");
 

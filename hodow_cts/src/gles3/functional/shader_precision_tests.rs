@@ -180,10 +180,10 @@ fn create_int_uint_precision_eval_program(
 
 /// The framebuffer half of every case's `init`, which differs only in the renderbuffer's
 /// internal format.
-fn create_framebuffer<'gl>(
-    gl: &'gl glw::Functions,
+fn create_framebuffer(
+    gl: &glw::Functions,
     internal_format: GLenum,
-) -> Result<(glu::Framebuffer<'gl>, glu::Renderbuffer<'gl>), TestError> {
+) -> Result<(glu::Framebuffer<'_>, glu::Renderbuffer<'_>), TestError> {
     let framebuffer = glu::Framebuffer::new(gl);
     let renderbuffer = glu::Renderbuffer::new(gl);
 

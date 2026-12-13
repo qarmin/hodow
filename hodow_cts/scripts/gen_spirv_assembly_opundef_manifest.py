@@ -67,7 +67,12 @@ SPIRV_TEMPLATE = """
                  OpFunctionEnd
     """
 
-CASES = [("storage", "StorageBuffer"), ("uniform", "Uniform"), ("storage_dynamic", "StorageBuffer"), ("uniform_dynamic", "Uniform")]
+CASES = [
+    ("storage", "StorageBuffer"),
+    ("uniform", "Uniform"),
+    ("storage_dynamic", "StorageBuffer"),
+    ("uniform_dynamic", "Uniform"),
+]
 
 
 def assembly(storage_class, is_array, in_live_code):

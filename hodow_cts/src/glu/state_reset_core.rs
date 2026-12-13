@@ -44,7 +44,7 @@ struct TextureTarget {
     wrap_t: bool,
     wrap_r: bool,
     /// `GL_TEXTURE_MIN_LOD`/`MAX_LOD` and `GL_TEXTURE_LOD_BIAS`. Rectangle textures take neither (upstream's
-    /// "Drivers don't accept GL_MIN_LOD, GL_MAX_LOD for rectangle textures"), cube arrays no bias.
+    /// "Drivers don't accept `GL_MIN_LOD`, `GL_MAX_LOD` for rectangle textures"), cube arrays no bias.
     min_max_lod: bool,
     lod_bias: bool,
     swizzle: Swizzle,
@@ -144,7 +144,7 @@ pub fn reset_state_gl_core(context: &Context) {
 
         // Transformation state.
         let mut num_user_clip_planes = 0;
-        gl.get_integerv(glw::GL_MAX_CLIP_DISTANCES, &mut num_user_clip_planes);
+        gl.get_integerv(glw::GL_MAX_CLIP_DISTANCES, &raw mut num_user_clip_planes);
         gl.viewport(0, 0, target.width, target.height);
         gl.depth_range(0.0, 1.0);
         for ndx in 0..num_user_clip_planes as u32 {
@@ -183,7 +183,7 @@ pub fn reset_state_gl_core(context: &Context) {
 
         // Vertex shader state.
         let mut num_vertex_attrib_arrays = 0;
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut num_vertex_attrib_arrays);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut num_vertex_attrib_arrays);
         for ndx in 0..num_vertex_attrib_arrays as u32 {
             gl.vertex_attrib_4f(ndx, 0.0, 0.0, 0.0, 1.0);
         }
@@ -207,7 +207,7 @@ pub fn reset_state_gl_core(context: &Context) {
         // Images.
         if context_type.supports_core(4, 4) {
             let mut num_image_units = 0;
-            gl.get_integerv(glw::GL_MAX_IMAGE_UNITS, &mut num_image_units);
+            gl.get_integerv(glw::GL_MAX_IMAGE_UNITS, &raw mut num_image_units);
             for ndx in 0..num_image_units as u32 {
                 gl.bind_image_texture(ndx, 0, 0, glw::FALSE, 0, glw::GL_READ_ONLY, glw::GL_R8);
             }
@@ -281,7 +281,7 @@ unsafe fn multisampling_state(gl: &glw::Functions, context_type: ContextType) {
 
         if context_type.supports_core(3, 2) {
             let mut num_sample_mask_words = 0;
-            gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut num_sample_mask_words);
+            gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut num_sample_mask_words);
             gl.disable(glw::GL_SAMPLE_MASK);
             for ndx in 0..num_sample_mask_words as u32 {
                 gl.sample_maski(ndx, !0u32);
@@ -300,7 +300,7 @@ unsafe fn texture_state(gl: &glw::Functions, context_type: ContextType, context:
 
     unsafe {
         let mut num_tex_units = 0;
-        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut num_tex_units);
+        gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut num_tex_units);
 
         gl.bind_buffer(glw::GL_TEXTURE_BUFFER, 0);
 
@@ -542,7 +542,10 @@ unsafe fn program_object_state(gl: &glw::Functions, context_type: ContextType) {
 
         if context_type.supports_core(3, 1) {
             let mut max_uniform_buffer_bindings = 0;
-            gl.get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
+            gl.get_integerv(
+                glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+                &raw mut max_uniform_buffer_bindings,
+            );
 
             gl.bind_buffer(glw::GL_UNIFORM_BUFFER, 0);
             for ndx in 0..max_uniform_buffer_bindings as u32 {
@@ -557,12 +560,12 @@ unsafe fn transform_feedback_state(gl: &glw::Functions, context_type: ContextTyp
         let mut num_separate_attribs = 0;
         gl.get_integerv(
             glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS,
-            &mut num_separate_attribs,
+            &raw mut num_separate_attribs,
         );
 
         if context_type.supports_core(4, 0) {
             let mut transform_feedback_active: glw::GLboolean = 0;
-            gl.get_booleanv(glw::GL_TRANSFORM_FEEDBACK_ACTIVE, &mut transform_feedback_active);
+            gl.get_booleanv(glw::GL_TRANSFORM_FEEDBACK_ACTIVE, &raw mut transform_feedback_active);
             if transform_feedback_active != 0 {
                 gl.end_transform_feedback();
             }
@@ -583,7 +586,7 @@ unsafe fn asynchronous_query_state(gl: &glw::Functions) {
             glw::GL_SAMPLES_PASSED,
         ] {
             let mut query_active = 0;
-            gl.get_queryiv(query_target, glw::GL_CURRENT_QUERY, &mut query_active);
+            gl.get_queryiv(query_target, glw::GL_CURRENT_QUERY, &raw mut query_active);
             if query_active != 0 {
                 gl.end_query(query_target);
             }

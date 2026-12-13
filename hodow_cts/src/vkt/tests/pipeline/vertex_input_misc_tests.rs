@@ -612,7 +612,7 @@ fn unbound_input(context: &Context<'_>, dynamic_inputs: bool) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     let alpha = if maintenance9.default_vertex_attribute_value == vk::DefaultVertexAttributeValueKHR::ZERO_ZERO_ZERO_ONE
     {

@@ -66,7 +66,7 @@ impl TestCase for SubgroupMeshTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if mesh_features.task_shader == vk::FALSE {
                 return Err(TestError::NotSupported("Task shaders not supported".to_string()));

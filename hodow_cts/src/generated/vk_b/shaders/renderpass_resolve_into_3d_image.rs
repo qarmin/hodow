@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::resolve_into_3d_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_resolve_into_3d_image.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_resolve_into_3d_image.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_resolve_into_3d_image.glsl")
+} else {
+    ""
+};
 
 static SPV_RESOLVE_INTO_3D_IMAGE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_RESOLVE_INTO_3D_IMAGE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 280, 84);

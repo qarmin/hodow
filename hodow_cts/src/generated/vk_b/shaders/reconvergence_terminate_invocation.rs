@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::reconvergence::terminate_invocation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("reconvergence_terminate_invocation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("reconvergence_terminate_invocation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("reconvergence_terminate_invocation.glsl")
+} else {
+    ""
+};
 
 static SPV_TERMINATE_INVOCATION_BIT_COUNT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 267);
 static SPV_TERMINATE_INVOCATION_BIT_COUNT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 267, 845);

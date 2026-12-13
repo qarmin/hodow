@@ -62,7 +62,7 @@ impl ConditionalData {
     }
 
     /// `operator<<(std::ostream &, ConditionalData const &)`
-    #[allow(clippy::wrong_self_convention)]
+    #[expect(clippy::wrong_self_convention)]
     pub fn to_name(&self) -> String {
         let condition_enabled = self.condition_in_primary_command_buffer || self.condition_in_secondary_command_buffer;
         let mut s = String::new();
@@ -223,7 +223,7 @@ pub fn check_conditional_rendering_capabilities(
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if conditional_features.conditional_rendering == vk::FALSE {
@@ -245,7 +245,7 @@ pub fn check_conditional_rendering_capabilities(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if nested_features.nested_command_buffer == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -270,7 +270,7 @@ pub fn check_nested_render_pass_capabilities(context: &Context<'_>) -> Result<()
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if nested_features.nested_command_buffer == vk::FALSE {
@@ -403,7 +403,7 @@ pub fn create_conditional_rendering_buffer<'a>(
             host_buffer.object(),
             device_local_buffer.object(),
             &[copy_info],
-        )
+        );
     };
     end_command_buffer(device, *cmd_buffer)?;
     submit_commands_and_wait(device, queue, *cmd_buffer)?;

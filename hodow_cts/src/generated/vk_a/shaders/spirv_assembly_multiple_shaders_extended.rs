@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::multiple_shaders_extended_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_multiple_shaders_extended.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_multiple_shaders_extended.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_multiple_shaders_extended.glsl")
+} else {
+    ""
+};
 
 static SPV_MSE_TWO_ENTRY_POINTS_EXECUTION_MODE_ID_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 272);
 static PROGRAMS_MSE_TWO_ENTRY_POINTS_EXECUTION_MODE_ID: [ProgramBinary; 1] = [ProgramBinary {
@@ -35,4 +39,7 @@ pub static MSE_TWO_ENTRY_POINTS_DIFFERENT_INTERFACES: SharedProgram = SharedProg
     programs: BinaryCollection::new(&PROGRAMS_MSE_TWO_ENTRY_POINTS_DIFFERENT_INTERFACES),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 2] = [&MSE_TWO_ENTRY_POINTS_EXECUTION_MODE_ID, &MSE_TWO_ENTRY_POINTS_DIFFERENT_INTERFACES];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 2] = [
+    &MSE_TWO_ENTRY_POINTS_EXECUTION_MODE_ID,
+    &MSE_TWO_ENTRY_POINTS_DIFFERENT_INTERFACES,
+];

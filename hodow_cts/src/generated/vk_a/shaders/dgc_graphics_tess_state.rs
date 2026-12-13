@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_tess_state_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_graphics_tess_state.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_graphics_tess_state.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_graphics_tess_state.glsl")
+} else {
+    ""
+};
 
 static SPV_TESS_STATE_TRIANGLES_EQUAL_3__TRIANGLES_EQUAL_4_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 304);
 static SPV_TESS_STATE_TRIANGLES_EQUAL_3__TRIANGLES_EQUAL_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 304, 88);

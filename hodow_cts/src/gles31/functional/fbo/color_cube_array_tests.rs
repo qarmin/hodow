@@ -248,7 +248,7 @@ impl FragmentShader for TextureCubeArrayShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(color),
-                    )
+                    );
                 };
             }
         }

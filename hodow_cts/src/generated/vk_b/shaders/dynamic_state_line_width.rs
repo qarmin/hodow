@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::line_width_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_line_width.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_line_width.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_line_width.glsl")
+} else {
+    ""
+};
 
 static SPV_LINE_WIDTH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 211);
 static SPV_LINE_WIDTH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 211, 162);

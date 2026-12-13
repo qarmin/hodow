@@ -168,7 +168,7 @@ impl TestCase for GraphicsFuzzCase {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                     };
                     if float_controls.shader_signed_zero_inf_nan_preserve_float32 == vk::FALSE {
                         return Err(TestError::NotSupported(
@@ -271,7 +271,7 @@ fn render(context: &Context<'_>, pass: &Pass, vert_name: &str, frag_name: &str) 
                 binding.data.as_ptr(),
                 buffer.get_allocation().get_host_ptr(),
                 binding.data.len(),
-            )
+            );
         };
         flush_alloc(vk, buffer.get_allocation())?;
         buffers.push(Some(buffer));
@@ -302,7 +302,7 @@ fn render(context: &Context<'_>, pass: &Pass, vert_name: &str, frag_name: &str) 
             MemoryRequirement::HOST_VISIBLE,
         )?;
         unsafe {
-            std::ptr::copy_nonoverlapping(texels.as_ptr(), staging.get_allocation().get_host_ptr(), texels.len())
+            std::ptr::copy_nonoverlapping(texels.as_ptr(), staging.get_allocation().get_host_ptr(), texels.len());
         };
         flush_alloc(vk, staging.get_allocation())?;
 
@@ -543,7 +543,7 @@ fn render(context: &Context<'_>, pass: &Pass, vert_name: &str, frag_name: &str) 
                 grid_vertices.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 byte_size,
-            )
+            );
         };
         flush_alloc(vk, buffer.get_allocation())?;
         Some(buffer)
@@ -804,7 +804,7 @@ impl TestInstance for GraphicsFuzzInstance<'_> {
 /// The cases of the manifest as the `graphicsfuzz` group, in the order of upstream's list.
 pub fn create_graphicsfuzz_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("graphicsfuzz");
-    for case in ALL_GRAPHICS_FUZZ_CASE.iter() {
+    for case in &ALL_GRAPHICS_FUZZ_CASE {
         group.add_child(Box::new(**case) as Box<dyn TestCase>);
     }
     // The compute scripts go through the compute case of the assembly groups, which is what converts them.

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::swizzle_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_swizzle.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_swizzle.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_swizzle.glsl")
+} else {
+    ""
+};
 
 static SPV_TSW_2D_FLOAT_NONE_VERTEX_2D_FLOAT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_TSW_2D_FLOAT_NONE_FRAGMENT_2D_FLOAT: &[u32] = spirv_words(SPIRV_BLOB, 173, 284);

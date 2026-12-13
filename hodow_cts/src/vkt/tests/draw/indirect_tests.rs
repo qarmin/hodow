@@ -114,7 +114,7 @@ impl TestCase for IndirectDrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.multiview == vk::FALSE {
                 return Err(TestError::NotSupported("multiview not supported".to_string()));
@@ -243,7 +243,7 @@ impl IndirectDraw<'_> {
         };
         for color in [BLUE, RED] {
             for (group_ndx, group) in positions.chunks(group_size).enumerate() {
-                let ref_instance_index = if group_ndx % 2 == 0 { 1 } else { 0 };
+                let ref_instance_index = i32::from(group_ndx % 2 == 0);
                 for &(x, y) in group {
                     data.push(vertex(x, y, color, ref_instance_index));
                 }
@@ -273,8 +273,9 @@ impl IndirectDraw<'_> {
         let mut contents = Vec::new();
 
         fn push<T: Copy>(contents: &mut Vec<u8>, command: &T) {
-            let bytes =
-                unsafe { std::slice::from_raw_parts((command as *const T).cast::<u8>(), std::mem::size_of::<T>()) };
+            let bytes = unsafe {
+                std::slice::from_raw_parts(std::ptr::from_ref::<T>(command).cast::<u8>(), std::mem::size_of::<T>())
+            };
             contents.extend_from_slice(bytes);
         }
 
@@ -436,7 +437,7 @@ impl IndirectDraw<'_> {
     }
 
     /// `IndirectDraw::draw`, with the vertex buffer and pipeline already bound.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn draw(
         &self,
         cmd_buffer: vk::CommandBuffer,
@@ -462,7 +463,26 @@ impl IndirectDraw<'_> {
             }
 
             if spec.use_multi_draw {
-                if spec.test_indirect_count_ext != IndirectCountType::None {
+                if spec.test_indirect_count_ext == IndirectCountType::None {
+                    let draw_count = if spec.draw_count_is_zero { 0 } else { DRAW_COUNT };
+                    if indexed {
+                        device.cmd_draw_indexed_indirect(
+                            cmd_buffer,
+                            indirect_buffer,
+                            offset_in_buffer,
+                            draw_count,
+                            stride_in_buffer,
+                        );
+                    } else {
+                        device.cmd_draw_indirect(
+                            cmd_buffer,
+                            indirect_buffer,
+                            offset_in_buffer,
+                            draw_count,
+                            stride_in_buffer,
+                        );
+                    }
+                } else {
                     let max_draw_count = if spec.test_indirect_count_ext == IndirectCountType::BufferLimit {
                         DRAW_COUNT + INDIRECT_COUNT_EXT_DRAW_PADDING
                     } else if spec.draw_count_is_zero {
@@ -492,36 +512,22 @@ impl IndirectDraw<'_> {
                             stride_in_buffer,
                         );
                     }
-                } else {
-                    let draw_count = if spec.draw_count_is_zero { 0 } else { DRAW_COUNT };
-                    if indexed {
-                        device.cmd_draw_indexed_indirect(
-                            cmd_buffer,
-                            indirect_buffer,
-                            offset_in_buffer,
-                            draw_count,
-                            stride_in_buffer,
-                        );
-                    } else {
-                        device.cmd_draw_indirect(
-                            cmd_buffer,
-                            indirect_buffer,
-                            offset_in_buffer,
-                            draw_count,
-                            stride_in_buffer,
-                        );
-                    }
                 }
             } else {
                 for draw_ndx in 0..DRAW_COUNT {
                     let offset = offset_in_buffer + (draw_ndx * stride_in_buffer) as vk::DeviceSize;
-                    if spec.test_indirect_count_ext != IndirectCountType::None {
+                    if spec.test_indirect_count_ext == IndirectCountType::None {
+                        let draw_count = u32::from(!spec.draw_count_is_zero);
+                        if indexed {
+                            device.cmd_draw_indexed_indirect(cmd_buffer, indirect_buffer, offset, draw_count, 0);
+                        } else {
+                            device.cmd_draw_indirect(cmd_buffer, indirect_buffer, offset, draw_count, 0);
+                        }
+                    } else {
                         let max_draw_count = if spec.test_indirect_count_ext == IndirectCountType::BufferLimit {
                             DRAW_COUNT + INDIRECT_COUNT_EXT_DRAW_PADDING
-                        } else if spec.draw_count_is_zero {
-                            0
                         } else {
-                            1
+                            u32::from(!spec.draw_count_is_zero)
                         };
                         let count_buffer = count_buffer.expect("count buffer");
                         if indexed {
@@ -544,13 +550,6 @@ impl IndirectDraw<'_> {
                                 max_draw_count,
                                 stride_in_buffer,
                             );
-                        }
-                    } else {
-                        let draw_count = if spec.draw_count_is_zero { 0 } else { 1 };
-                        if indexed {
-                            device.cmd_draw_indexed_indirect(cmd_buffer, indirect_buffer, offset, draw_count, 0);
-                        } else {
-                            device.cmd_draw_indirect(cmd_buffer, indirect_buffer, offset, draw_count, 0);
                         }
                     }
                 }
@@ -671,7 +670,7 @@ impl IndirectDraw<'_> {
         for ndx in sequence {
             let bytes = unsafe {
                 std::slice::from_raw_parts(
-                    (&draw_commands[ndx] as *const vk::DrawIndexedIndirectCommand).cast::<u8>(),
+                    (&raw const draw_commands[ndx]).cast::<u8>(),
                     std::mem::size_of::<vk::DrawIndexedIndirectCommand>(),
                 )
             };
@@ -904,7 +903,9 @@ impl TestInstance for IndirectDraw<'_> {
         let offset_in_count_buffer = (3 * std::mem::size_of::<f32>()) as vk::DeviceSize;
         let count_buffer_size = offset_in_count_buffer + std::mem::size_of::<u32>() as vk::DeviceSize;
 
-        let indirect_count_buffer = if spec.test_indirect_count_ext != IndirectCountType::None {
+        let indirect_count_buffer = if spec.test_indirect_count_ext == IndirectCountType::None {
+            None
+        } else {
             let buffer = BufferWithMemory::new(
                 device,
                 alloc,
@@ -933,7 +934,7 @@ impl TestInstance for IndirectDraw<'_> {
                         DRAW_COUNT + INDIRECT_COUNT_EXT_DRAW_PADDING
                     }
                 } else if spec.test_indirect_count_ext == IndirectCountType::BufferLimit {
-                    if spec.draw_count_is_zero { 0 } else { 1 }
+                    u32::from(!spec.draw_count_is_zero)
                 } else {
                     DRAW_COUNT + INDIRECT_COUNT_EXT_DRAW_PADDING
                 };
@@ -952,8 +953,6 @@ impl TestInstance for IndirectDraw<'_> {
             }
             flush_alloc(device, buffer.get_allocation())?;
             Some(buffer)
-        } else {
-            None
         };
 
         // `negateDataUsingCompute`'s objects
@@ -1067,8 +1066,12 @@ impl TestInstance for IndirectDraw<'_> {
         };
 
         let indirect_handle = indirect_buffer.get();
-        let index_handle = index_buffer.as_ref().map(|buffer| buffer.get());
-        let count_handle = indirect_count_buffer.as_ref().map(|buffer| buffer.get());
+        let index_handle = index_buffer
+            .as_ref()
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get);
+        let count_handle = indirect_count_buffer
+            .as_ref()
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get);
 
         base.record_commands_hooked(
             |cmd_buffer| {

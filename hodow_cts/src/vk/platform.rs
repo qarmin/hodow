@@ -17,7 +17,7 @@ use vulkanalia::loader::{LIBRARY, LibloadingLoader};
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::{EntryV1_1, ExtDebugUtilsExtensionInstanceCommands};
 
-/// The minimum instance API version hodow_cts needs at all.
+/// The minimum instance API version `hodow_cts` needs at all.
 pub const MINIMUM_API_VERSION: u32 = vk::make_version(1, 1, 0);
 
 /// The highest version these bindings know about. Asking for more than the loader
@@ -63,7 +63,7 @@ pub struct Platform {
 impl Platform {
     /// Brings up the loader and creates the instance.
     ///
-    /// `validation` turns on VK_LAYER_KHRONOS_validation and VK_EXT_debug_utils. It is
+    /// `validation` turns on `VK_LAYER_KHRONOS_validation` and `VK_EXT_debug_utils`. It is
     /// off by default because the layer changes driver behaviour, so a run with it on
     /// is not a conformance run - it is a tool for finding misuse in this port.
     pub fn new(validation: bool) -> Result<Self, PlatformError> {

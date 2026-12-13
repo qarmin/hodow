@@ -115,7 +115,7 @@ impl ImageSparseRebindInstance<'_> {
         let start_u = [53u32, 61];
         let start_f = [1.0f32, 0.5];
 
-        match map_vk_format(self.format).map(|format| format.channel_class()) {
+        match map_vk_format(self.format).map(hodow_cts_base::tcu::TextureFormat::channel_class) {
             Some(TextureChannelClass::SignedInteger) => {
                 let mut int32 = [0i32; 4];
                 for (channel_ndx, value) in int32.iter_mut().enumerate() {
@@ -251,7 +251,7 @@ impl TestInstance for ImageSparseRebindInstance<'_> {
             ));
         }
 
-        assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+        assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
         let memory_type = find_matching_memory_type(
             instance,
@@ -350,7 +350,7 @@ impl TestInstance for ImageSparseRebindInstance<'_> {
                         flags: vk::SparseMemoryBindFlags::empty(),
                     };
 
-                    for binds in image_full_binds.iter_mut() {
+                    for binds in &mut image_full_binds {
                         binds.push(sparse_block_bind);
                     }
 
@@ -500,7 +500,7 @@ impl TestInstance for ImageSparseRebindInstance<'_> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_value,
                         &[range],
-                    )
+                    );
                 };
 
                 let image_memory_barrier_after = make_image_memory_barrier(
@@ -613,7 +613,7 @@ impl TestInstance for ImageSparseRebindInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     output_buffer.get(),
                     &buffer_image_copy,
-                )
+                );
             };
 
             // Make the changes visible to the host

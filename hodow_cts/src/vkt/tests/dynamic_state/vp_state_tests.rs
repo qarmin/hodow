@@ -220,7 +220,7 @@ fn viewport_array_run<'a>(context: &'a Context<'a>) -> TestOutcome {
 
     base.bind_pipeline(0);
 
-    debug_assert!(base.data.len() % NUM_VIEWPORTS == 0);
+    debug_assert_eq!(base.data.len() % NUM_VIEWPORTS, 0);
     let verts_per_viewport = (base.data.len() / NUM_VIEWPORTS) as u32;
 
     base.bind_vertex_buffer();

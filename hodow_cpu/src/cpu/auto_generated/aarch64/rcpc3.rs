@@ -21,28 +21,64 @@ impl ExtensionTest for RCPC3 {
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
         &[
             (test_aarch64_rcpc3_vldap1_lane_s64, "test_aarch64_rcpc3_vldap1_lane_s64"),
-            (test_aarch64_rcpc3_vldap1q_lane_s64, "test_aarch64_rcpc3_vldap1q_lane_s64"),
-            (test_aarch64_rcpc3_vldap1q_lane_s64_imm_1, "test_aarch64_rcpc3_vldap1q_lane_s64_imm_1"),
-            (test_aarch64_rcpc3_vldap1q_lane_f64, "test_aarch64_rcpc3_vldap1q_lane_f64"),
-            (test_aarch64_rcpc3_vldap1q_lane_f64_imm_1, "test_aarch64_rcpc3_vldap1q_lane_f64_imm_1"),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_s64,
+                "test_aarch64_rcpc3_vldap1q_lane_s64",
+            ),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_s64_imm_1,
+                "test_aarch64_rcpc3_vldap1q_lane_s64_imm_1",
+            ),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_f64,
+                "test_aarch64_rcpc3_vldap1q_lane_f64",
+            ),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_f64_imm_1,
+                "test_aarch64_rcpc3_vldap1q_lane_f64_imm_1",
+            ),
             (test_aarch64_rcpc3_vldap1_lane_u64, "test_aarch64_rcpc3_vldap1_lane_u64"),
-            (test_aarch64_rcpc3_vldap1q_lane_u64, "test_aarch64_rcpc3_vldap1q_lane_u64"),
-            (test_aarch64_rcpc3_vldap1q_lane_u64_imm_1, "test_aarch64_rcpc3_vldap1q_lane_u64_imm_1"),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_u64,
+                "test_aarch64_rcpc3_vldap1q_lane_u64",
+            ),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_u64_imm_1,
+                "test_aarch64_rcpc3_vldap1q_lane_u64_imm_1",
+            ),
             (test_aarch64_rcpc3_vldap1_lane_p64, "test_aarch64_rcpc3_vldap1_lane_p64"),
-            (test_aarch64_rcpc3_vldap1q_lane_p64, "test_aarch64_rcpc3_vldap1q_lane_p64"),
-            (test_aarch64_rcpc3_vldap1q_lane_p64_imm_1, "test_aarch64_rcpc3_vldap1q_lane_p64_imm_1"),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_p64,
+                "test_aarch64_rcpc3_vldap1q_lane_p64",
+            ),
+            (
+                test_aarch64_rcpc3_vldap1q_lane_p64_imm_1,
+                "test_aarch64_rcpc3_vldap1q_lane_p64_imm_1",
+            ),
             (test_aarch64_rcpc3_vstl1_lane_f64, "test_aarch64_rcpc3_vstl1_lane_f64"),
             (test_aarch64_rcpc3_vstl1q_lane_f64, "test_aarch64_rcpc3_vstl1q_lane_f64"),
-            (test_aarch64_rcpc3_vstl1q_lane_f64_imm_1, "test_aarch64_rcpc3_vstl1q_lane_f64_imm_1"),
+            (
+                test_aarch64_rcpc3_vstl1q_lane_f64_imm_1,
+                "test_aarch64_rcpc3_vstl1q_lane_f64_imm_1",
+            ),
             (test_aarch64_rcpc3_vstl1_lane_u64, "test_aarch64_rcpc3_vstl1_lane_u64"),
             (test_aarch64_rcpc3_vstl1q_lane_u64, "test_aarch64_rcpc3_vstl1q_lane_u64"),
-            (test_aarch64_rcpc3_vstl1q_lane_u64_imm_1, "test_aarch64_rcpc3_vstl1q_lane_u64_imm_1"),
+            (
+                test_aarch64_rcpc3_vstl1q_lane_u64_imm_1,
+                "test_aarch64_rcpc3_vstl1q_lane_u64_imm_1",
+            ),
             (test_aarch64_rcpc3_vstl1_lane_p64, "test_aarch64_rcpc3_vstl1_lane_p64"),
             (test_aarch64_rcpc3_vstl1q_lane_p64, "test_aarch64_rcpc3_vstl1q_lane_p64"),
-            (test_aarch64_rcpc3_vstl1q_lane_p64_imm_1, "test_aarch64_rcpc3_vstl1q_lane_p64_imm_1"),
+            (
+                test_aarch64_rcpc3_vstl1q_lane_p64_imm_1,
+                "test_aarch64_rcpc3_vstl1q_lane_p64_imm_1",
+            ),
             (test_aarch64_rcpc3_vstl1_lane_s64, "test_aarch64_rcpc3_vstl1_lane_s64"),
             (test_aarch64_rcpc3_vstl1q_lane_s64, "test_aarch64_rcpc3_vstl1q_lane_s64"),
-            (test_aarch64_rcpc3_vstl1q_lane_s64_imm_1, "test_aarch64_rcpc3_vstl1q_lane_s64_imm_1"),
+            (
+                test_aarch64_rcpc3_vstl1q_lane_s64_imm_1,
+                "test_aarch64_rcpc3_vstl1q_lane_s64_imm_1",
+            ),
         ]
     }
 }

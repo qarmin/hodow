@@ -33,7 +33,7 @@ use crate::tcu::vector::Vec2;
 use crate::tcu::{TestError, TestOutcome, TestStatus, de_string_hash};
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 /// The threshold both cases share: the coarser of the texture's and the target's bit

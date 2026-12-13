@@ -49,7 +49,7 @@ impl TestCase for QueryStringCase {
 struct QueryExtensionsCase;
 
 impl TestCase for QueryExtensionsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "extensions"
     }
 
@@ -65,7 +65,7 @@ impl TestCase for QueryExtensionsCase {
 struct RenderTargetInfoCase;
 
 impl TestCase for RenderTargetInfoCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "render_target"
     }
 

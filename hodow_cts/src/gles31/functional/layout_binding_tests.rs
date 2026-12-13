@@ -356,7 +356,7 @@ struct LayoutBindingNegativeCase {
 fn get_integer(gl: &glw::Functions, pname: GLenum) -> GLint {
     let mut v = 0;
     // SAFETY: every pname used here is single-valued.
-    unsafe { gl.get_integerv(pname, &mut v) };
+    unsafe { gl.get_integerv(pname, &raw mut v) };
     v
 }
 
@@ -1408,10 +1408,10 @@ impl TestCase for LayoutBindingRenderCase {
                             interface,
                             index,
                             1,
-                            &prop,
+                            &raw const prop,
                             1,
                             std::ptr::null_mut(),
-                            &mut val,
+                            &raw mut val,
                         );
                     }
                 }
@@ -1419,7 +1419,7 @@ impl TestCase for LayoutBindingRenderCase {
                     // SAFETY: a sampler or image uniform holds one GLint.
                     unsafe {
                         let loc = gl.get_uniform_location(program.program(), c_name.as_ptr());
-                        gl.get_uniformiv(program.program(), loc, &mut val);
+                        gl.get_uniformiv(program.program(), loc, &raw mut val);
                     }
                 }
             }

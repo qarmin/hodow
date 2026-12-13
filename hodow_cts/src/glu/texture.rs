@@ -165,7 +165,6 @@ impl<'gl> Texture2D<'gl> {
 
     /// `new_compressed` with the `glCompressedTexImage2D` enum given instead of derived from `vk_format`:
     /// `GL_ETC1_RGB8_OES` has no `vk::Format` of its own and is decoded as ETC2 RGB8 (see `glu::etc1`).
-    #[allow(clippy::too_many_arguments)]
     pub fn new_compressed_with_gl_format(
         context: &'gl RenderContext,
         info: &ContextInfo,

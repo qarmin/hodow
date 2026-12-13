@@ -206,11 +206,11 @@ impl Fl {
         if self.has(NO_NAN) {
             return false;
         }
-        if !self.has(NO_INFINITY) {
-            self.exponent_bits() == (1u64 << self.fmt.exp_bits) - 1 && self.mantissa_bits() != 0
-        } else {
+        if self.has(NO_INFINITY) {
             let mask = (1u64 << (self.fmt.exp_bits + self.fmt.man_bits)) - 1;
             self.bits & mask == mask
+        } else {
+            self.exponent_bits() == (1u64 << self.fmt.exp_bits) - 1 && self.mantissa_bits() != 0
         }
     }
 
@@ -416,7 +416,7 @@ pub(super) fn shader_float8_supported(context: &Context<'_>) -> bool {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     float8.shader_float8 != vk::FALSE
@@ -994,7 +994,7 @@ impl TestCase for FConvertCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if float8.shader_float8 == vk::FALSE {
@@ -1012,7 +1012,7 @@ impl TestCase for FConvertCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             match params.from {

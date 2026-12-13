@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_multiple_fragcoord_conditions_never_return_color_uninitialized.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_multiple_fragcoord_conditions_never_return_color_uninitialized.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_multiple_fragcoord_conditions_never_return_color_uninitialized.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 478);
+static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 478);
 static PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITI
     },
 ];
 
-pub static GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-multiple-fragcoord-conditions-never-return-color-uninitialized",
-    passes: "256,256,0,0,0,255/0:u:0000803f000000000000000000000000;1:u:0a00000000000000000000000000000000000000000000000000000000000000;2:u:0000803f/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED),
-};
+pub static GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-multiple-fragcoord-conditions-never-return-color-uninitialized",
+        passes: "256,256,0,0,0,255/0:u:0000803f000000000000000000000000;1:u:0a00000000000000000000000000000000000000000000000000000000000000;2:u:0000803f/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_MULTIPLE_FRAGCOORD_CONDITIONS_NEVER_RETURN_COLOR_UNINITIALIZED,
+        ),
+    };

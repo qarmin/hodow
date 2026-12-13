@@ -72,7 +72,7 @@ fn tri_quad_interpolate(x: f32, y: f32, quad: [f32; 4]) -> f32 {
 fn depth_range_transform(zd: f32, z_near: f32, z_far: f32) -> f32 {
     let c_near = z_near.clamp(0.0, 1.0);
     let c_far = z_far.clamp(0.0, 1.0);
-    ((c_far - c_near) / 2.0) * zd + (c_near + c_far) / 2.0
+    ((c_far - c_near) / 2.0) * zd + f32::midpoint(c_near, c_far)
 }
 
 /// One entry of upstream's `cases[]` table, shared by both case classes.
@@ -171,7 +171,7 @@ const CASES: &[Spec] = &[
     },
 ];
 
-fn build_program<'gl>(gl: &'gl glw::Functions) -> Result<ShaderProgram<'gl>, TestError> {
+fn build_program(gl: &glw::Functions) -> Result<ShaderProgram<'_>, TestError> {
     let program = ShaderProgram::new(gl, &ProgramSources::vtx_frag(VERTEX_SOURCE, FRAGMENT_SOURCE));
     if !program.is_ok() {
         return Err(TestError::Fail("Compile failed".to_string()));
@@ -380,7 +380,7 @@ impl TestCase for DepthRangeCompareCase {
             for x in half..viewport_w {
                 let xf = (x as f32 + 0.5) / viewport_w as f32;
                 let xh = ((x - half) as f32 + 0.5) / (viewport_w - half) as f32;
-                let rd = 1.0 - (xh + yf) * 0.5;
+                let rd = 1.0 - f32::midpoint(xh, yf);
                 let d = depth_range_transform(
                     tri_quad_interpolate(xf, yf, self.spec.depth_coord),
                     self.spec.z_near,

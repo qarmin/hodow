@@ -1,16 +1,35 @@
 use std::arch::wasm32::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_wasm32_simd128_i8x16() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(i8x16(1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8));
+        let _result = core::hint::black_box(i8x16(
+            1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8,
+        ));
 
         crate::cpu::fuzz(&mut || {
-            let _ = i8x16(rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>(), rand::random::<i8>());
+            let _ = i8x16(
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+                rand::random::<i8>(),
+            );
         });
         Ok(Verdict::Unverified(None))
     }
@@ -18,10 +37,14 @@ pub(super) fn test_wasm32_simd128_i8x16() -> Result<Verdict, String> {
 
 pub(super) fn test_wasm32_simd128_i8x16_shuffle() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(i8x16_shuffle::<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>(0 /* v128 */, 0 /* v128 */));
+        let _result = core::hint::black_box(i8x16_shuffle::<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>(
+            0, /* v128 */
+            0, /* v128 */
+        ));
 
         crate::cpu::fuzz(&mut || {
-            let _ = i8x16_shuffle::<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>(0 /* v128 */, 0 /* v128 */);
+            let _ =
+                i8x16_shuffle::<0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0>(0 /* v128 */, 0 /* v128 */);
         });
         Ok(Verdict::Unverified(None))
     }

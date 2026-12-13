@@ -67,7 +67,7 @@ fn sorted_dir(dir: &str, prefix: &str) -> Vec<PathBuf> {
     });
     paths.sort_by_key(|p| {
         let name = p.file_name().map_or_default(|n| n.to_string_lossy().into_owned());
-        let digits: String = name.chars().filter(|c| c.is_ascii_digit()).collect();
+        let digits: String = name.chars().filter(char::is_ascii_digit).collect();
         (digits.parse::<u64>().unwrap_or(0), name)
     });
     paths

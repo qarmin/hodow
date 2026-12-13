@@ -270,7 +270,7 @@ struct AttachmentRateInstance<'a> {
     params: TestParams,
 }
 
-impl<'a> TestInstance for AttachmentRateInstance<'a> {
+impl TestInstance for AttachmentRateInstance<'_> {
     /// `AttachmentRateInstance::iterate`
     fn iterate(&mut self) -> TestOutcome {
         let context = self.context;
@@ -383,7 +383,7 @@ fn pipeline_barrier(
             memory_barriers,
             &[] as &[vk::BufferMemoryBarrier],
             image_barriers,
-        )
+        );
     };
 }
 
@@ -470,13 +470,13 @@ impl<'d, 'c> Fixture<'d, 'c> {
     fn cb_image_handle(&self, index: usize) -> vk::Image {
         self.cb_image[index]
             .as_ref()
-            .map_or_else(vk::Image::null, |image| image.get())
+            .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get)
     }
 
     fn sr_image_handle(&self, index: usize) -> vk::Image {
         self.sr_image[index]
             .as_ref()
-            .map_or_else(vk::Image::null, |image| image.get())
+            .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get)
     }
 
     /// `buildImageWithMemory`
@@ -625,7 +625,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
     fn counter_set(&self) -> vk::DescriptorSet {
         self.counter_buffer_descriptor_set
             .as_ref()
-            .map_or_else(vk::DescriptorSet::null, |set| set.get())
+            .map_or_else(vk::DescriptorSet::null, hodow_cts_base::vk::UniqueDescriptorSet::get)
     }
 
     /// `buildRenderPass` - none for dynamic rendering.
@@ -752,7 +752,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
 
         let shading_rate_attachment_infos: Vec<vk::FragmentShadingRateAttachmentInfoKHR> = (0..subpass_count)
             .map(|subpass| vk::FragmentShadingRateAttachmentInfoKHR {
-                fragment_shading_rate_attachment: &fragment_shading_rate_attachments[subpass],
+                fragment_shading_rate_attachment: &raw const fragment_shading_rate_attachments[subpass],
                 shading_rate_attachment_texel_size: texel_sizes[subpass],
                 ..Default::default()
             })
@@ -762,8 +762,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                 let uses_shading_rate = (subpass == 0 && use_shading_rate0) || (subpass == 1 && use_shading_rate1);
                 vk::SubpassDescription2 {
                     next: if uses_shading_rate {
-                        (&shading_rate_attachment_infos[subpass] as *const vk::FragmentShadingRateAttachmentInfoKHR)
-                            .cast::<c_void>()
+                        (&raw const shading_rate_attachment_infos[subpass]).cast::<c_void>()
                     } else {
                         std::ptr::null()
                     },
@@ -773,10 +772,10 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     input_attachment_count: 0,
                     input_attachments: std::ptr::null(),
                     color_attachment_count: 1,
-                    color_attachments: &color_attachment_references[subpass],
+                    color_attachments: &raw const color_attachment_references[subpass],
                     resolve_attachments: std::ptr::null(),
                     depth_stencil_attachment: ds_attachment_references.last().map_or(std::ptr::null(), |reference| {
-                        reference as *const vk::AttachmentReference2
+                        std::ptr::from_ref::<vk::AttachmentReference2>(reference)
                     }),
                     preserve_attachment_count: 0,
                     preserve_attachments: std::ptr::null(),
@@ -822,7 +821,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                 height: attachment.height,
                 layer_count: 1,
                 view_format_count: 1,
-                view_formats: &attachment.format,
+                view_formats: &raw const attachment.format,
                 ..Default::default()
             })
             .collect();
@@ -835,7 +834,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
         let imageless = self.params.use_imageless_framebuffer;
         let framebuffer_params = vk::FramebufferCreateInfo {
             next: if imageless {
-                (&framebuffer_attachments_create_info as *const vk::FramebufferAttachmentsCreateInfo).cast::<c_void>()
+                (&raw const framebuffer_attachments_create_info).cast::<c_void>()
             } else {
                 std::ptr::null()
             },
@@ -875,7 +874,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
     }
 
     /// `buildGraphicsPipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn build_graphics_pipeline(
         &self,
         subpass: u32,
@@ -1032,7 +1031,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                 layer_count: 1,
                 view_mask: 0,
                 color_attachment_count: 1,
-                color_attachments: &color_attachment,
+                color_attachments: &raw const color_attachment,
                 depth_attachment: std::ptr::null(),
                 stencil_attachment: std::ptr::null(),
                 ..Default::default()
@@ -1051,9 +1050,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     width: sr_tile.0,
                     height: sr_tile.1,
                 };
-                rendering_info.next = (&shading_rate_attachment_info
-                    as *const vk::RenderingFragmentShadingRateAttachmentInfoKHR)
-                    .cast::<c_void>();
+                rendering_info.next = (&raw const shading_rate_attachment_info).cast::<c_void>();
             }
 
             unsafe { device.cmd_begin_rendering(cmd, &rendering_info) };
@@ -1069,7 +1066,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
         let clear_values = vec![clear_color; attachment_info.len()];
         let begin_info = vk::RenderPassBeginInfo {
             next: if self.params.use_imageless_framebuffer {
-                (&render_pass_attachment_begin_info as *const vk::RenderPassAttachmentBeginInfo).cast::<c_void>()
+                (&raw const render_pass_attachment_begin_info).cast::<c_void>()
             } else {
                 std::ptr::null()
             },
@@ -1240,7 +1237,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
 
     /// The commands every mode records once the shading rate attachment is ready: the color buffer layout change, the triangle drawn with
     /// the counter buffer bound and the copy of the color buffer to its read back buffer.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_triangle_and_read_back(
         &self,
         cmd: vk::CommandBuffer,
@@ -1317,7 +1314,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     vk::ImageLayout::GENERAL,
                     buffer.get(),
                     &[default_buffer_image_copy()],
-                )
+                );
             };
         }
     }
@@ -1645,7 +1642,9 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_READ,
                     vk::ImageLayout::UNDEFINED,
                     self.params.ds_layout(),
-                    self.ds_image.as_ref().map_or_else(vk::Image::null, |image| image.get()),
+                    self.ds_image
+                        .as_ref()
+                        .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get),
                     ds_subresource_range,
                 );
                 pipeline_barrier(
@@ -1794,7 +1793,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                         vk::ImageLayout::GENERAL,
                         buffer.get(),
                         &[default_buffer_image_copy()],
-                    )
+                    );
                 };
             }
             end_command_buffer(device, cmd)?;
@@ -1922,7 +1921,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     vk::ImageLayout::GENERAL,
                     &clear_value,
                     &[default_range()],
-                )
+                );
             };
 
             // wait till sr source image is ready
@@ -1956,7 +1955,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     self.sr_image_handle(0),
                     vk::ImageLayout::GENERAL,
                     &[image_copy_region],
-                )
+                );
             };
 
             // wait till sr image is ready and change sr images layout
@@ -2083,7 +2082,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     sr_src_buffer.get_allocation().get_host_ptr(),
                     value,
                     sr_write_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, sr_src_buffer.get_allocation())?;
 
@@ -2182,7 +2181,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     sr_src_image.get(),
                     vk::ImageLayout::GENERAL,
                     &[sr_copy_buffer],
-                )
+                );
             };
 
             // wait till sr source image is ready
@@ -2216,7 +2215,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                     self.sr_image_handle(0),
                     vk::ImageLayout::GENERAL,
                     &[image_copy_region],
-                )
+                );
             };
 
             // release exclusive ownership from the transfer queue family
@@ -2744,7 +2743,7 @@ impl<'d, 'c> Fixture<'d, 'c> {
                         vk::ImageLayout::GENERAL,
                         buffer.get(),
                         &[default_buffer_image_copy()],
-                    )
+                    );
                 };
             }
         }
@@ -2882,7 +2881,16 @@ pub fn create_attachment_rate_tests(parent_group: &mut TestCaseGroup, group_para
     }
 
     let mut misc_group = TestCaseGroup::new("misc");
-    if !group_params.use_dynamic_rendering {
+    if group_params.use_dynamic_rendering {
+        misc_group.add_child(case(
+            "maintenance5",
+            base_params(
+                TestMode::Maintenance5,
+                vk::Format::R8_UINT,
+                vk::Extent2D { width: 1, height: 1 },
+            ),
+        ));
+    } else {
         misc_group.add_child(case(
             "two_subpass",
             base_params(
@@ -2925,15 +2933,6 @@ pub fn create_attachment_rate_tests(parent_group: &mut TestCaseGroup, group_para
             };
             misc_group.add_child(case(&format!("ro_ds_{layout_name}"), params));
         }
-    } else {
-        misc_group.add_child(case(
-            "maintenance5",
-            base_params(
-                TestMode::Maintenance5,
-                vk::Format::R8_UINT,
-                vk::Extent2D { width: 1, height: 1 },
-            ),
-        ));
     }
     main_group.add_child(misc_group);
 

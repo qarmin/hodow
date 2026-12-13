@@ -836,7 +836,7 @@ impl UnusedClearAttachmentTestInstance<'_> {
             },
             resolve_attachments: std::ptr::null(),
             depth_stencil_attachment: if p.depth_stencil_type.has_depth_stencil() {
-                &depth_reference2
+                &raw const depth_reference2
             } else {
                 std::ptr::null()
             },
@@ -855,7 +855,7 @@ impl UnusedClearAttachmentTestInstance<'_> {
                 attachments2.as_ptr()
             },
             subpass_count: 1,
-            subpasses: &subpass,
+            subpasses: &raw const subpass,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,
@@ -867,7 +867,7 @@ impl UnusedClearAttachmentTestInstance<'_> {
 
     /// The dynamic-rendering half of `createCommandBuffer`. Returns the secondary
     /// command buffer, which has to outlive the primary's submission.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_dynamic_rendering(
         &self,
         command_pool: vk::CommandPool,
@@ -1005,7 +1005,7 @@ impl UnusedClearAttachmentTestInstance<'_> {
 
             if completely_contains {
                 unsafe {
-                    device.cmd_begin_rendering(*sec_command_buffer, &make_rendering_info(vk::RenderingFlags::empty()))
+                    device.cmd_begin_rendering(*sec_command_buffer, &make_rendering_info(vk::RenderingFlags::empty()));
                 };
             }
 
@@ -1028,7 +1028,7 @@ impl UnusedClearAttachmentTestInstance<'_> {
                     device.cmd_begin_rendering(
                         command_buffer,
                         &make_rendering_info(vk::RenderingFlags::CONTENTS_SECONDARY_COMMAND_BUFFERS),
-                    )
+                    );
                 };
             }
             unsafe { device.cmd_execute_commands(command_buffer, &[*sec_command_buffer]) };

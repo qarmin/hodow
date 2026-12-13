@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::dynamic_offset_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_dynamic_offset.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_dynamic_offset.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_dynamic_offset.glsl")
+} else {
+    ""
+};
 
 static SPV_TWO_PIPELINES_COMP0: &[u32] = spirv_words(SPIRV_BLOB, 0, 209);
 static SPV_TWO_PIPELINES_COMP1: &[u32] = spirv_words(SPIRV_BLOB, 209, 451);

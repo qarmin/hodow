@@ -43,10 +43,24 @@ def main() -> None:
     frag = '{ name = "frag", template = "image/host_image_copy_format/hic.frag", stage = "frag" }'
     comp = '{ name = "comp", template = "image/host_image_copy_format/hic.comp", stage = "comp" }'
     out = [HEADER]
-    out.append(case("hic_draw_color", f"{vert}, {frag}", f"output = {py('    out_color = texture(combinedSampler, texCoord);' + chr(10))}"))
-    out.append(case("hic_draw_depth", f"{vert}, {frag}", f"output = {py('    out_color = vec4(texture(combinedSampler, texCoord).r, 0, 0, 0);' + chr(10))}"))
+    out.append(
+        case(
+            "hic_draw_color",
+            f"{vert}, {frag}",
+            f"output = {py('    out_color = texture(combinedSampler, texCoord);' + chr(10))}",
+        )
+    )
+    out.append(
+        case(
+            "hic_draw_depth",
+            f"{vert}, {frag}",
+            f"output = {py('    out_color = vec4(texture(combinedSampler, texCoord).r, 0, 0, 0);' + chr(10))}",
+        )
+    )
     float_output = "texture(combinedSampler, vec2(pixelCoord) / (textureSize(combinedSampler, 0) - vec2(0.001f)))"
-    uint_output = "uvec4(texture(combinedSampler, vec2(pixelCoord) / (textureSize(combinedSampler, 0) - vec2(0.001f))) * 255)"
+    uint_output = (
+        "uvec4(texture(combinedSampler, vec2(pixelCoord) / (textureSize(combinedSampler, 0) - vec2(0.001f))) * 255)"
+    )
     out.append(case("hic_dispatch_float", comp, f"image = {py('image2D')}, output = {py(float_output)}"))
     out.append(case("hic_dispatch_uint", comp, f"image = {py('uimage2D')}, output = {py(uint_output)}"))
     MANIFEST.write_text("".join(out))

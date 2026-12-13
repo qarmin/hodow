@@ -4,16 +4,19 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        ));
         check_array_equality(&result, &[67141633, 100712450, 134283267, 167854084]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -30,7 +33,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32() -> Result<Verdict, String> {
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([0, 4294967295, 2, 4294967293]), create__m128i_from_u32_array([10, 9, 12, 7])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([0, 4294967295, 2, 4294967293]),
+            create__m128i_from_u32_array([10, 9, 12, 7]),
+        ));
         check_array_equality(&result, &[536870911, 67141631, 469729281, 335708158]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([0, 4294967295, 2, 4294967293]), create__m128i_from_u32_array([10, 9, 12, 7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +53,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_normal2() -> Result<Verdict, Stri
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([100, 200, 300, 400]), create__m128i_from_u32_array([110, 210, 310, 410])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([100, 200, 300, 400]),
+            create__m128i_from_u32_array([110, 210, 310, 410]),
+        ));
         check_array_equality(&result, &[2419196028, 1481310447, 543424861, 3692790173]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([100, 200, 300, 400]), create__m128i_from_u32_array([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +73,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_normal3() -> Result<Verdict, Stri
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]), create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]),
+            create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]), create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +93,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_boundary_min() -> Result<Verdict,
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+        ));
         check_array_equality(&result, &[536870910, 536870910, 536870910, 536870910]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +113,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_boundary_max() -> Result<Verdict,
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([0, 0, 0, 0]), create__m128i_from_u32_array([0, 0, 0, 0])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([0, 0, 0, 0]),
+            create__m128i_from_u32_array([0, 0, 0, 0]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([0, 0, 0, 0]), create__m128i_from_u32_array([0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +133,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_boundary_zero() -> Result<Verdict
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+        ));
         check_array_equality(&result, &[536870910, 536870910, 536870910, 536870910]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +153,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_boundary_allones() -> Result<Verd
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX]), create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX]),
+            create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX]),
+        ));
         check_array_equality(&result, &[536870911, 4294967295, 536870911, 4294967295]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX]), create__m128i_from_u32_array([u32::MIN, u32::MAX, 0, u32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +173,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_boundary_mixed() -> Result<Verdic
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]),
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 536870911]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]), create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -166,7 +193,10 @@ pub(super) fn test_x86_sha_mm_sha256msg1_epu32_asym_min_max() -> Result<Verdict,
 #[target_feature(enable = "sha")]
 fn test_x86_sha_mm_sha256msg1_epu32_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN])));
+        let result = unpack__m128i_to_u32_array(_mm_sha256msg1_epu32(
+            create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]),
+            create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]),
+        ));
         check_array_equality(&result, &[536870910, 536870910, 536870910, 4294967295]).map_err(|e| crate::cpu::with_call(e, "_mm_sha256msg1_epu32(create__m128i_from_u32_array([u32::MAX, u32::MAX, u32::MAX, u32::MAX]), create__m128i_from_u32_array([u32::MIN, u32::MIN, u32::MIN, u32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {

@@ -248,7 +248,7 @@ fn get_host_native_timestamp(host_domain: vk::TimeDomainKHR) -> Result<u64, Test
         CLOCK_MONOTONIC_RAW
     };
     let mut ts = Timespec { tv_sec: 0, tv_nsec: 0 };
-    if unsafe { clock_gettime(id, &mut ts) } != 0 {
+    if unsafe { clock_gettime(id, &raw mut ts) } != 0 {
         return Err(TestError::ResourceError(
             "Unable to obtain host native timestamp for POSIX".to_string(),
         ));
@@ -401,7 +401,7 @@ impl<'a> Fixture<'a> {
         Ok(self.get_calibrated_timestamps(&[domain])?.remove(0))
     }
 
-    /// `CalibratedTimestampDevDomainTestInstance::runTest`: test device domain makes sense and is consistent with vkCmdWriteTimestamp().
+    /// `CalibratedTimestampDevDomainTestInstance::runTest`: test device domain makes sense and is consistent with `vkCmdWriteTimestamp()`.
     fn run_dev_domain_test(&mut self) -> TestOutcome {
         let context = self.context;
         let device = context.get_device();

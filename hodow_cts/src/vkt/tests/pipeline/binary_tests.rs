@@ -103,7 +103,7 @@ fn get_binary_data_raw(
         pipeline_binary: binary,
         ..Default::default()
     };
-    unsafe { (device.commands().get_pipeline_binary_data_khr)(device.handle(), &info, key, size, data) }
+    unsafe { (device.commands().get_pipeline_binary_data_khr)(device.handle(), &raw const info, key, size, data) }
 }
 
 fn key_bytes(key: &vk::PipelineBinaryKeyKHR) -> &[u8] {
@@ -142,7 +142,7 @@ impl<'a> PipelineBinaryWrapper<'a> {
             ..Default::default()
         };
         let info = vk::PipelineBinaryCreateInfoKHR {
-            pipeline_create_info: &wrapped,
+            pipeline_create_info: &raw const wrapped,
             ..Default::default()
         };
         self.create_from_create_info(&info)
@@ -222,7 +222,7 @@ impl<'a> PipelineBinaryWrapper<'a> {
             pipeline_binary_data: data_infos.as_ptr(),
         };
         let info = vk::PipelineBinaryCreateInfoKHR {
-            keys_and_data_info: &keys_and_data,
+            keys_and_data_info: &raw const keys_and_data,
             ..Default::default()
         };
         self.create_from_create_info(&info)
@@ -244,7 +244,9 @@ impl<'a> PipelineBinaryWrapper<'a> {
         };
         let mut key = vk::PipelineBinaryKeyKHR::default();
         check(
-            unsafe { (self.device.commands().get_pipeline_key_khr)(self.device.handle(), &wrapped, &mut key) },
+            unsafe {
+                (self.device.commands().get_pipeline_key_khr)(self.device.handle(), &raw const wrapped, &raw mut key)
+            },
             "vkGetPipelineKeyKHR",
         )?;
         Ok(key)
@@ -604,7 +606,8 @@ fn iterate_compute_internal_cache(context: &Context<'_>) -> TestOutcome {
     // create pipeline binaries from internal cache
     let mut binaries_status = BinariesStatus::Valid;
     let result = with_compute_create_info(*pipeline_layout, module_handle, None, None, |info| {
-        pipeline_binary_wrapper.create_from_internal_cache((info as *const vk::ComputePipelineCreateInfo).cast())
+        pipeline_binary_wrapper
+            .create_from_internal_cache(std::ptr::from_ref::<vk::ComputePipelineCreateInfo>(info).cast())
     });
     if result != vk::Result::SUCCESS {
         binaries_status = BinariesStatus::NotFound;
@@ -744,7 +747,7 @@ fn iterate_graphics_internal_cache(context: &Context<'_>, ty: TestType) -> TestO
             }
 
             if pipeline_binary_wrapper
-                .create_from_internal_cache((info as *const vk::GraphicsPipelineCreateInfo).cast())
+                .create_from_internal_cache(std::ptr::from_ref::<vk::GraphicsPipelineCreateInfo>(info).cast())
                 != vk::Result::SUCCESS
             {
                 binaries_status = BinariesStatus::NotFound;
@@ -1114,7 +1117,7 @@ impl TestCase for BinaryCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if binary_properties.pipeline_binary_internal_cache == vk::FALSE {

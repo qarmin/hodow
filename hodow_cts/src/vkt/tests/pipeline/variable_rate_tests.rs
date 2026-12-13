@@ -564,7 +564,7 @@ fn iterate_variable_rate<'a>(context: &'a Context<'a>, params: &VariableRatePara
                 cmd,
                 &begin_info(*render_pass_single_subpass, *framebuffer_single_subpass),
                 vk::SubpassContents::INLINE,
-            )
+            );
         };
         for i in 0..output_buffers.len() {
             push_constants.samples = params.subpass_counts[i].bits() as i32;
@@ -590,7 +590,7 @@ fn iterate_variable_rate<'a>(context: &'a Context<'a>, params: &VariableRatePara
                 cmd,
                 &begin_info(*render_pass_multiple_passes, *framebuffer_multiple_passes),
                 vk::SubpassContents::INLINE,
-            )
+            );
         };
         for i in 0..reference_buffers.len() {
             if i > 0 {

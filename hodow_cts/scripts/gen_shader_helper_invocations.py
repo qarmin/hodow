@@ -6,6 +6,7 @@ One manifest case per test type, each with the shared vertex shader, `frag_write
 
 Run from hodow_cts/:  python3 scripts/gen_shader_helper_invocations.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

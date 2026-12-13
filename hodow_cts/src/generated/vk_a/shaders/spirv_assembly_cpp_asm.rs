@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_cpp_asm.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_cpp_asm.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_cpp_asm.glsl")
+} else {
+    ""
+};
 
 static SPV_CPPASM_POINTER_PARAMETER_PARAM_TO_PARAM_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 237);
 static PROGRAMS_CPPASM_POINTER_PARAMETER_PARAM_TO_PARAM: [ProgramBinary; 1] = [ProgramBinary {
@@ -95,7 +99,8 @@ pub static CPPASM_POINTER_PARAMETER_BUFFER_MEMORY_VARIABLE_POINTERS: AmberCase =
     programs: BinaryCollection::new(&PROGRAMS_CPPASM_POINTER_PARAMETER_BUFFER_MEMORY_VARIABLE_POINTERS),
 };
 
-static SPV_CPPASM_POINTER_PARAMETER_WORKGROUP_MEMORY_VARIABLE_POINTERS_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1120, 426);
+static SPV_CPPASM_POINTER_PARAMETER_WORKGROUP_MEMORY_VARIABLE_POINTERS_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1120, 426);
 static PROGRAMS_CPPASM_POINTER_PARAMETER_WORKGROUP_MEMORY_VARIABLE_POINTERS: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_CPPASM_POINTER_PARAMETER_WORKGROUP_MEMORY_VARIABLE_POINTERS_COMPUTE,

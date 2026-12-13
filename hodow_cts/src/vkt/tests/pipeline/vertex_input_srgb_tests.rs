@@ -224,7 +224,7 @@ impl SrgbVertexInputInstance<'_> {
             cmd,
             shader_objects.as_ref(),
             &state,
-            pipeline.as_ref().map(|pipeline| pipeline.get()),
+            pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
             *render_pass,
             *framebuffer,
             rect_2d(EXTENT, EXTENT),

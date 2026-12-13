@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::descriptor_set_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_descriptor_set.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_descriptor_set.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_descriptor_set.glsl")
+} else {
+    ""
+};
 
 static SPV_DESCRIPTOR_SET_LIFETIME_GRAPHICS_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 132);
 static PROGRAMS_DESCRIPTOR_SET_LIFETIME_GRAPHICS: [ProgramBinary; 1] = [ProgramBinary {

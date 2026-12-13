@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::dynamic_offset_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_dynamic_offset.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_dynamic_offset.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_dynamic_offset.glsl")
+} else {
+    ""
+};
 
 static SPV_DYNAMIC_OFFSET_GFX_SINGLE_SET_UNIFORM_BUFFER_D1_N0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 313);
 static SPV_DYNAMIC_OFFSET_GFX_SINGLE_SET_UNIFORM_BUFFER_D1_N0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 313, 95);

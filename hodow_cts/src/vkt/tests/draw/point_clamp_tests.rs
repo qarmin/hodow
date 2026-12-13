@@ -44,7 +44,7 @@ struct Vertex {
 struct PointSizeClampCase;
 
 impl TestCase for PointSizeClampCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "point_size_clamp_max"
     }
 

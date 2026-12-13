@@ -6,6 +6,7 @@ Both are extracted from glcNegativeTextureLookupFunctionsBiasTests.cpp of the pi
 
 Usage: gen_khr_negative_texture_lookup_bias.py [--src tmp/glcts-src] > ops.rs.txt
 """
+
 import argparse
 import re
 import sys
@@ -19,39 +20,45 @@ cpp = (args.src / "external/openglcts/modules/common/glcNegativeTextureLookupFun
 
 consts = {}
 for m in re.finditer(r'const std::string (\w+)\s*=\s*((?:"(?:[^"\\]|\\.)*"\s*)+);', cpp):
-    consts[m.group(1)] = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
+    consts[m.group(1)] = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
 
-body = cpp[cpp.index('void NegativeTextureLookupFunctionsBiasTests::init'):]
+body = cpp[cpp.index("void NegativeTextureLookupFunctionsBiasTests::init") :]
 ops = []
-tok = re.compile(r'(addTest|addChild\(new NegativeTextureLookupFunctionsBiasTest)\(\s*(?:m_context,\s*)?"([^"]+)",\s*"[^"]*",\s*(\w+)((?:,\s*(?:true|false))*)\s*\)|GL_GLSL_VER = "([^"]+)"|GLES_GLSL_VER')
+tok = re.compile(
+    r'(addTest|addChild\(new NegativeTextureLookupFunctionsBiasTest)\(\s*(?:m_context,\s*)?"([^"]+)",\s*"[^"]*",\s*(\w+)((?:,\s*(?:true|false))*)\s*\)|GL_GLSL_VER = "([^"]+)"|GLES_GLSL_VER'
+)
 for m in tok.finditer(body):
     if m.group(5):
-        ops.append(('ver', m.group(5)))
+        ops.append(("ver", m.group(5)))
     elif m.group(1):
-        flags = [f.strip() == 'true' for f in re.findall(r'true|false', m.group(4))]
+        flags = [f.strip() == "true" for f in re.findall(r"true|false", m.group(4))]
         flags += [False] * (3 - len(flags))
-        ops.append(('add' if m.group(1) == 'addTest' else 'direct', m.group(2), m.group(3), flags))
+        ops.append(("add" if m.group(1) == "addTest" else "direct", m.group(2), m.group(3), flags))
 
 # desktop-only: the C++ `if (!is_gles)` block runs, ES version assignments do not matter
 used = []
 for op in ops:
-    if op[0] in ('add', 'direct') and op[2] not in used:
+    if op[0] in ("add", "direct") and op[2] not in used:
         used.append(op[2])
 
+
 def rs_name(n):
-    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', n).upper()
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", n).upper()
+
 
 out = []
 for n in used:
     out.append(f'const {rs_name(n)}: &str = "{consts[n]}";\n')
-out.append('\n')
-out.append('const OPS: &[Op] = &[\n')
+out.append("\n")
+out.append("const OPS: &[Op] = &[\n")
 for op in ops:
-    if op[0] == 'ver':
+    if op[0] == "ver":
         out.append(f'    Op::GlVersion("{op[1]}"),\n')
     else:
-        kind = 'AddGeneric' if op[0] == 'add' else 'AddDirect'
+        kind = "AddGeneric" if op[0] == "add" else "AddDirect"
         f = op[3]
-        out.append(f'    Op::{kind} {{ name: "{op[1]}", source: {rs_name(op[2])}, shadow_lod: {str(f[0]).lower()}, cube_map_array: {str(f[1]).lower()}, sparse_texture2: {str(f[2]).lower()} }},\n')
-out.append('];\n')
-sys.stdout.write(''.join(out))
+        out.append(
+            f'    Op::{kind} {{ name: "{op[1]}", source: {rs_name(op[2])}, shadow_lod: {str(f[0]).lower()}, cube_map_array: {str(f[1]).lower()}, sparse_texture2: {str(f[2]).lower()} }},\n'
+        )
+out.append("];\n")
+sys.stdout.write("".join(out))

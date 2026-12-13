@@ -63,11 +63,11 @@ pub fn get_program_resource_int(
             program_interface,
             index,
             1,
-            &query,
+            &raw const query,
             1,
             std::ptr::null_mut(),
-            &mut value,
-        )
+            &raw mut value,
+        );
     };
     expect_no_error(gl, "glGetProgramResourceiv()")?;
     Ok(value)
@@ -108,7 +108,7 @@ pub fn get_program_resource_name(
             buffer.len() as i32,
             std::ptr::null_mut(),
             buffer.as_mut_ptr().cast::<glw::GLchar>(),
-        )
+        );
     };
     expect_no_error(gl, "glGetProgramResourceName()")?;
 
@@ -138,11 +138,11 @@ fn get_active_variables(
             program_interface,
             index,
             1,
-            &query,
+            &raw const query,
             variables.len() as i32,
             std::ptr::null_mut(),
             variables.as_mut_ptr(),
-        )
+        );
     };
     expect_no_error(gl, "glGetProgramResourceiv(GL_PROGRAM_ACTIVE_VARIABLES)")?;
     Ok(variables)

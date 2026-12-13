@@ -5,9 +5,14 @@
 //
 // Modifications: rewritten in Rust for hodow_cts.
 
-use super::*;
+use super::{
+    DeviceV1_0, Frame, Handle, ImageAttachment, PipelineOptions, RenderPassOptions, Run, SQUARE_COUNT, TestError,
+    TestOutcome, TestStatus, TestType, allocate_command_buffer, begin_command_buffer, clear_value_color,
+    create_host_buffer, create_vertex_data, end_command_buffer, make_command_pool, make_framebuffer,
+    make_pipeline_layout, stage_infos, submit_commands_and_wait, vk,
+};
 
-impl<'a> Run<'a> {
+impl Run<'_> {
     /// `MultiViewMultisampleTestInstance::iterate`
     pub(super) fn iterate_multisample(&self) -> TestOutcome {
         let context = self.context;
@@ -79,7 +84,7 @@ impl<'a> Run<'a> {
             resolve_view: *resolve_attachment.view,
             ds_image: vk::Image::null(),
             ds_view: vk::ImageView::null(),
-            pipelines: pipelines.iter().map(|pipeline| pipeline.get()).collect(),
+            pipelines: pipelines.iter().map(hodow_cts_base::vk::Unique::get).collect(),
             pipeline_layout: *pipeline_layout,
             vertex_buffers: [vertex_coord_buffer.get(), vertex_color_buffer.get()],
             index_buffer: None,
@@ -172,7 +177,7 @@ impl<'a> Run<'a> {
                         1,
                         (draw_ndx + subpass_ndx % SQUARE_COUNT) * vertex_per_primitive,
                         0,
-                    )
+                    );
                 };
             }
 
@@ -224,7 +229,7 @@ impl<'a> Run<'a> {
                     f.resolve_image,
                     vk::ImageLayout::GENERAL,
                     &[image_resolve_region],
-                )
+                );
             };
         }
 

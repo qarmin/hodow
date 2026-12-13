@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import DeRandom, de_string_hash  # noqa: E402
+from de_random import DeRandom, de_string_hash
 
 SPIRV_SOURCES = Path(__file__).resolve().parent.parent / "shaders" / "src" / "spirv_assembly"
 OUT = Path(__file__).resolve().parent.parent / "shaders" / "manifest" / "spirv_assembly_compute.toml"
@@ -100,13 +100,28 @@ ID_AND_ZERO = "%id        = OpVariable %uvec3ptr Input\n%zero      = OpConstant 
 
 
 def make_long_utf8_string(count):
-    return "\U0001F30D" * count
+    return "\U0001f30d" * count
 
 
 CASES = []
 
 
-def add(path, assembly, seed, lo=1, hi=100, elements=100, kind="negate", entry="main", spirv13=False, extensions="", skip=0, workgroups=None, spirv=None, spec_constants=""):
+def add(
+    path,
+    assembly,
+    seed,
+    lo=1,
+    hi=100,
+    elements=100,
+    kind="negate",
+    entry="main",
+    spirv13=False,
+    extensions="",
+    skip=0,
+    workgroups=None,
+    spirv=None,
+    spec_constants="",
+):
     CASES.append(
         dict(
             name="/".join(path),
@@ -235,8 +250,7 @@ add(
 # opline
 add(
     ("opline", "all"),
-    preamble()
-    + '%fname1 = OpString "negateInputs.comp"\n'
+    preamble() + '%fname1 = OpString "negateInputs.comp"\n'
     '%fname2 = OpString "negateInputs"\n'
     "OpSource GLSL 430\n"
     + NAMES
@@ -247,9 +261,7 @@ add(
     + input_output_buffer()
     + "OpLine %fname1 0 1\n"
     "OpLine %fname2 1 0\n"
-    "OpLine %fname1 1000 100000\n"
-    + ID_AND_ZERO
-    + "OpLine %fname1 1 1\n"
+    "OpLine %fname1 1000 100000\n" + ID_AND_ZERO + "OpLine %fname1 1 1\n"
     "%main      = OpFunction %void None %voidf\n"
     "%label     = OpLabel\n"
     "OpLine %fname1 1 1\n"
@@ -268,11 +280,8 @@ add(
 # opmoduleprocessed
 add(
     ("opmoduleprocessed", "all"),
-    preamble()
-    + '%fname = OpString "negateInputs.comp"\n'
-    "OpSource GLSL 430\n"
-    + NAMES
-    + 'OpModuleProcessed "VULKAN CTS"\n'
+    preamble() + '%fname = OpString "negateInputs.comp"\n'
+    "OpSource GLSL 430\n" + NAMES + 'OpModuleProcessed "VULKAN CTS"\n'
     'OpModuleProcessed "Negative values"\n'
     'OpModuleProcessed "Date: 2017/09/21"\n'
     + DECORATE_ID
@@ -303,8 +312,7 @@ add(
 # opnoline
 add(
     ("opnoline", "all"),
-    preamble()
-    + '%fname = OpString "negateInputs.comp"\n'
+    preamble() + '%fname = OpString "negateInputs.comp"\n'
     "OpSource GLSL 430\n"
     + NAMES
     + DECORATE_ID
@@ -314,9 +322,7 @@ add(
     + input_output_buffer()
     + "OpLine %fname 0 1\n"
     "OpNoLine\n"
-    "OpLine %fname 1000 1\n"
-    + ID_AND_ZERO
-    + "OpNoLine\n"
+    "OpLine %fname 1000 1\n" + ID_AND_ZERO + "OpNoLine\n"
     "%main      = OpFunction %void None %voidf\n"
     "%label     = OpLabel\n"
     "%idval     = OpLoad %uvec3 %id\n"
@@ -356,20 +362,53 @@ source_cases = [
     ("empty_filename", '%fname = OpString ""\nOpSource GLSL 430 %fname'),
     ("normal_source_code", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"'),
     ("empty_source_code", '%fname = OpString "filename"\nOpSource GLSL 430 %fname ""'),
-    ("long_source_code", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "' + make_long_utf8_string(65530) + 'ccc"'),
+    (
+        "long_source_code",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "' + make_long_utf8_string(65530) + 'ccc"',
+    ),
     ("utf8_source_code", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "☂★"'),
-    ("normal_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvo"\nOpSourceContinued "id main() {}"'),
-    ("empty_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued ""'),
-    ("long_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued "' + make_long_utf8_string(65533) + 'ccc"'),
-    ("utf8_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued "☎⚑"'),
-    ("multi_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\n"\nOpSourceContinued "void"\nOpSourceContinued "main()"\nOpSourceContinued "{}"'),
-    ("empty_source_before_sourcecontinued", '%fname = OpString "filename"\nOpSource GLSL 430 %fname ""\nOpSourceContinued "#version 430\nvoid main() {}"'),
+    (
+        "normal_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvo"\nOpSourceContinued "id main() {}"',
+    ),
+    (
+        "empty_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued ""',
+    ),
+    (
+        "long_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued "'
+        + make_long_utf8_string(65533)
+        + 'ccc"',
+    ),
+    (
+        "utf8_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\nvoid main() {}"\nOpSourceContinued "☎⚑"',
+    ),
+    (
+        "multi_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname "#version 430\n"\nOpSourceContinued "void"\nOpSourceContinued "main()"\nOpSourceContinued "{}"',
+    ),
+    (
+        "empty_source_before_sourcecontinued",
+        '%fname = OpString "filename"\nOpSource GLSL 430 %fname ""\nOpSourceContinued "#version 430\nvoid main() {}"',
+    ),
 ]
 for name, param in source_cases:
     add(("opsource", name), SOURCE_TEMPLATE.replace("{SOURCE}", param), "opsource")
 
 # opsourceextension
-EXTENSION_TEMPLATE = preamble() + 'OpSourceExtension "{EXTENSION}"\n' + NAMES + DECORATE_ID + input_output_buffer_traits() + common_types() + input_output_buffer() + ID_AND_ZERO + BODY
+EXTENSION_TEMPLATE = (
+    preamble()
+    + 'OpSourceExtension "{EXTENSION}"\n'
+    + NAMES
+    + DECORATE_ID
+    + input_output_buffer_traits()
+    + common_types()
+    + input_output_buffer()
+    + ID_AND_ZERO
+    + BODY
+)
 for name, param in [
     ("empty_extension", ""),
     ("real_extension", "GL_ARB_texture_rectangle"),
@@ -377,7 +416,13 @@ for name, param in [
     ("utf8_extension", "GL_ARB_☂★"),
     ("long_extension", make_long_utf8_string(65533) + "ccc"),
 ]:
-    add(("opsourceextension", name), EXTENSION_TEMPLATE.replace("{EXTENSION}", param), "opsourceextension", lo=-200, hi=200)
+    add(
+        ("opsourceextension", name),
+        EXTENSION_TEMPLATE.replace("{EXTENSION}", param),
+        "opsourceextension",
+        lo=-200,
+        hi=200,
+    )
 
 # opconstantnull
 NULL_TEMPLATE = (
@@ -427,7 +472,10 @@ COMPOSITE_TEMPLATE = (
     + BODY
 )
 for name, param in [
-    ("vector", "%five = OpConstant %i32 5\n%ivec3 = OpTypeVector %i32 3\n%const = OpConstantComposite %ivec3 %five %zero %five"),
+    (
+        "vector",
+        "%five = OpConstant %i32 5\n%ivec3 = OpTypeVector %i32 3\n%const = OpConstantComposite %ivec3 %five %zero %five",
+    ),
     (
         "matrix",
         "%m3fvec3 = OpTypeMatrix %fvec3 3\n%ten = OpConstant %f32 10.\n%fzero = OpConstant %f32 0.\n%vec = OpConstantComposite %fvec3 %ten %fzero %ten\n%mat = OpConstantComposite %m3fvec3 %vec %vec %vec",
@@ -461,10 +509,7 @@ add(
     + "%fmat      = OpTypeMatrix %fvec3 3\n"
     "%ten       = OpConstant %u32 10\n"
     "%f32arr10  = OpTypeArray %f32 %ten\n"
-    "%fst       = OpTypeStruct %f32 %f32\n"
-    + input_output_buffer()
-    + ID_AND_ZERO
-    + "%unull     = OpConstantNull %u32\n"
+    "%fst       = OpTypeStruct %f32 %f32\n" + input_output_buffer() + ID_AND_ZERO + "%unull     = OpConstantNull %u32\n"
     "%fnull     = OpConstantNull %f32\n"
     "%vnull     = OpConstantNull %fvec3\n"
     "%mnull     = OpConstantNull %fmat\n"
@@ -504,7 +549,7 @@ add(
 # opundef
 UNDEF_TEMPLATE = (
     "{PREAMBLE}"
-    + "OpSource GLSL 430\n"
+     "OpSource GLSL 430\n"
     + NAMES
     + DECORATE_ID
     + input_output_buffer_traits()
@@ -552,15 +597,19 @@ for name, param in [
 ]:
     if name == "pointer":
         pre = preamble("OpCapability VariablePointers\n", 'OpExtension "SPV_KHR_variable_pointers"\n')
-        add(("opundef", name), UNDEF_TEMPLATE.replace("{PREAMBLE}", pre).replace("{TYPE}", param), "opundef", extensions="VK_KHR_variable_pointers")
+        add(
+            ("opundef", name),
+            UNDEF_TEMPLATE.replace("{PREAMBLE}", pre).replace("{TYPE}", param),
+            "opundef",
+            extensions="VK_KHR_variable_pointers",
+        )
     else:
         add(("opundef", name), UNDEF_TEMPLATE.replace("{PREAMBLE}", preamble()).replace("{TYPE}", param), "opundef")
 
 # opunreachable
 add(
     ("opunreachable", "all"),
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main            "main"\n'
     'OpName %func_not_called_func "not_called_func("\n'
     'OpName %func_modulo4         "modulo4(u1;"\n'
@@ -580,9 +629,7 @@ add(
     "%four      = OpConstant %u32 4\n"
     "%five      = OpConstant %u32 5\n"
     "%hundred   = OpConstant %u32 100\n"
-    "%thousand  = OpConstant %u32 1000\n"
-    + input_output_buffer()
-    + "%main   = OpFunction %void None %voidf\n"
+    "%thousand  = OpConstant %u32 1000\n" + input_output_buffer() + "%main   = OpFunction %void None %voidf\n"
     "%main_entry  = OpLabel\n"
     "%v_thousand  = OpVariable %u32ptr Function %thousand\n"
     "%idval       = OpLoad %uvec3 %id\n"
@@ -640,17 +687,14 @@ add(
 # block_order
 add(
     ("block_order", "all"),
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %id "gl_GlobalInvocationID"\n'
     + DECORATE_ID
     + input_output_buffer_traits()
     + common_types()
     + "%u32ptr       = OpTypePointer Function %u32\n"
-    "%u32ptr_input = OpTypePointer Input %u32\n"
-    + input_output_buffer()
-    + "%id        = OpVariable %uvec3ptr Input\n"
+    "%u32ptr_input = OpTypePointer Input %u32\n" + input_output_buffer() + "%id        = OpVariable %uvec3ptr Input\n"
     "%zero      = OpConstant %i32 0\n"
     "%const3    = OpConstant %u32 3\n"
     "%const50   = OpConstant %u32 50\n"
@@ -788,8 +832,24 @@ MULTIPLE_SHADERS = (
     "               OpReturn\n"
     "               OpFunctionEnd\n"
 )
-add(("multiple_shaders", "shader1"), MULTIPLE_SHADERS, "multiple_shaders", lo=-500, hi=500, kind="double", entry="entrypoint1")
-add(("multiple_shaders", "shader2"), MULTIPLE_SHADERS, "multiple_shaders", lo=-500, hi=500, kind="negate", entry="entrypoint2")
+add(
+    ("multiple_shaders", "shader1"),
+    MULTIPLE_SHADERS,
+    "multiple_shaders",
+    lo=-500,
+    hi=500,
+    kind="double",
+    entry="entrypoint1",
+)
+add(
+    ("multiple_shaders", "shader2"),
+    MULTIPLE_SHADERS,
+    "multiple_shaders",
+    lo=-500,
+    hi=500,
+    kind="negate",
+    entry="entrypoint2",
+)
 
 # opname / opmembername
 LONG_NAME = "k" * 65535
@@ -846,25 +906,37 @@ NAME_FOOTER = (
 
 
 def name_template(entry, ident, name):
-    return f'OpCapability Shader\nOpMemoryModel Logical GLSL450\nOpEntryPoint GLCompute %main "{entry}" %id\nOpExecutionMode %main LocalSize 1 1 1\nOpName %{ident} "{name}"\n' + NAME_FOOTER
+    return (
+        f'OpCapability Shader\nOpMemoryModel Logical GLSL450\nOpEntryPoint GLCompute %main "{entry}" %id\nOpExecutionMode %main LocalSize 1 1 1\nOpName %{ident} "{name}"\n'
+        + NAME_FOOTER
+    )
 
 
 NAME_KW = dict(lo=-100, hi=100, elements=128)
 
 add(
     ("opname", "abuse", "main_has_multiple_names"),
-    NAME_HEADER + 'OpName %main "to_be"\nOpName %id   "or_not"\nOpName %main "to_be"\nOpName %main "makes_no"\nOpName %func "difference"\nOpName %5    "to_me"\n' + NAME_FOOTER,
+    NAME_HEADER
+    + 'OpName %main "to_be"\nOpName %id   "or_not"\nOpName %main "to_be"\nOpName %main "makes_no"\nOpName %func "difference"\nOpName %5    "to_me"\n'
+    + NAME_FOOTER,
     "opname",
     **NAME_KW,
 )
 everything = ["main", "id", "zero", "entry", "func", "5", "7", "idval", "inloc", "inval", "neg", "outloc"]
 add(
     ("opname", "abuse", "everything_named"),
-    NAME_HEADER + "".join(f'OpName %{ident:<6} "name{ndx + 1}"\n' for ndx, ident in enumerate(everything)) + NAME_FOOTER,
+    NAME_HEADER
+    + "".join(f'OpName %{ident:<6} "name{ndx + 1}"\n' for ndx, ident in enumerate(everything))
+    + NAME_FOOTER,
     "opname",
     **NAME_KW,
 )
-add(("opname", "abuse", "everything_named_the_same"), NAME_HEADER + "".join(f'OpName %{ident:<6} "the_same"\n' for ident in everything) + NAME_FOOTER, "opname", **NAME_KW)
+add(
+    ("opname", "abuse", "everything_named_the_same"),
+    NAME_HEADER + "".join(f'OpName %{ident:<6} "the_same"\n' for ident in everything) + NAME_FOOTER,
+    "opname",
+    **NAME_KW,
+)
 for case_name, param in ABUSE_CASES:
     add(("opname", "abuse", "main" + case_name), name_template("main", "main", param), "opname", **NAME_KW)
 for case_name, param in ABUSE_CASES:
@@ -876,7 +948,13 @@ for func in ("main", "func"):
 cases.append(("_is_entry", "rdc"))
 for func in ("main", "func"):
     for case_name, param in cases:
-        add(("opname", "entry_rdc", func + case_name), name_template("rdc", func, param), "opname", entry="rdc", **NAME_KW)
+        add(
+            ("opname", "entry_rdc", func + case_name),
+            name_template("rdc", func, param),
+            "opname",
+            entry="rdc",
+            **NAME_KW,
+        )
 
 MEMBER_FOOTER = (
     "OpDecorate %id BuiltIn GlobalInvocationId\n"
@@ -902,23 +980,31 @@ MEMBER_FOOTER = (
 )
 add(
     ("opmembername", "abuse", "u3str_x_has_multiple_names"),
-    NAME_HEADER + 'OpMemberName %u3str 0 "to_be"\nOpMemberName %u3str 1 "or_not"\nOpMemberName %u3str 0 "to_be"\nOpMemberName %u3str 2 "makes_no"\nOpMemberName %u3str 0 "difference"\nOpMemberName %u3str 0 "to_me"\n' + MEMBER_FOOTER,
+    NAME_HEADER
+    + 'OpMemberName %u3str 0 "to_be"\nOpMemberName %u3str 1 "or_not"\nOpMemberName %u3str 0 "to_be"\nOpMemberName %u3str 2 "makes_no"\nOpMemberName %u3str 0 "difference"\nOpMemberName %u3str 0 "to_me"\n'
+    + MEMBER_FOOTER,
     "opmembername",
     **NAME_KW,
 )
 add(
     ("opmembername", "abuse", "everything_named_the_same"),
-    NAME_HEADER + 'OpMemberName %u3str 0 "the_same"\nOpMemberName %u3str 1 "the_same"\nOpMemberName %u3str 2 "the_same"\n' + MEMBER_FOOTER,
+    NAME_HEADER
+    + 'OpMemberName %u3str 0 "the_same"\nOpMemberName %u3str 1 "the_same"\nOpMemberName %u3str 2 "the_same"\n'
+    + MEMBER_FOOTER,
     "opmembername",
     **NAME_KW,
 )
 for case_name, param in ABUSE_CASES:
-    add(("opmembername", "abuse", "u3str_x" + case_name), NAME_HEADER + f'OpMemberName %u3str 0 "{param}"\n' + MEMBER_FOOTER, "opmembername", **NAME_KW)
+    add(
+        ("opmembername", "abuse", "u3str_x" + case_name),
+        NAME_HEADER + f'OpMemberName %u3str 0 "{param}"\n' + MEMBER_FOOTER,
+        "opmembername",
+        **NAME_KW,
+    )
 
 # loop_control
 LOOP_TEMPLATE = (
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %id "gl_GlobalInvocationID"\n'
     + DECORATE_ID
@@ -960,12 +1046,13 @@ LOOP_TEMPLATE = (
     "               OpFunctionEnd\n"
 )
 for name, param in [("none", "None"), ("unroll", "Unroll"), ("dont_unroll", "DontUnroll")]:
-    add(("loop_control", name), LOOP_TEMPLATE.replace("{CONTROL}", param), "loop_control", lo=-100, hi=100, kind="add_4")
+    add(
+        ("loop_control", name), LOOP_TEMPLATE.replace("{CONTROL}", param), "loop_control", lo=-100, hi=100, kind="add_4"
+    )
 
 # selection_control
 SELECTION_TEMPLATE = (
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %id "gl_GlobalInvocationID"\n'
     + DECORATE_ID
@@ -998,13 +1085,24 @@ SELECTION_TEMPLATE = (
     "            OpReturn\n"
     "            OpFunctionEnd\n"
 )
-for name, param in [("none", "None"), ("flatten", "Flatten"), ("dont_flatten", "DontFlatten"), ("flatten_dont_flatten", "DontFlatten|Flatten")]:
-    add(("selection_control", name), SELECTION_TEMPLATE.replace("{CONTROL}", param), "selection_control", lo=-100, hi=100, kind="selection")
+for name, param in [
+    ("none", "None"),
+    ("flatten", "Flatten"),
+    ("dont_flatten", "DontFlatten"),
+    ("flatten_dont_flatten", "DontFlatten|Flatten"),
+]:
+    add(
+        ("selection_control", name),
+        SELECTION_TEMPLATE.replace("{CONTROL}", param),
+        "selection_control",
+        lo=-100,
+        hi=100,
+        kind="selection",
+    )
 
 # function_control
 FUNCTION_TEMPLATE = (
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %func_const10 "const10("\n'
     'OpName %id "gl_GlobalInvocationID"\n'
@@ -1044,7 +1142,14 @@ for name, param in [
     ("inline_dont_inline", "Inline|DontInline"),
     ("pure_inline_dont_inline", "Pure|Inline|DontInline"),
 ]:
-    add(("function_control", name), FUNCTION_TEMPLATE.replace("{CONTROL}", param), "function_control", lo=-100, hi=100, kind="add_10")
+    add(
+        ("function_control", name),
+        FUNCTION_TEMPLATE.replace("{CONTROL}", param),
+        "function_control",
+        lo=-100,
+        hi=100,
+        kind="add_10",
+    )
 
 # memory_access
 ACCESS_TEMPLATE = (
@@ -1083,14 +1188,19 @@ for name, param in [
     ("aligned_nontemporal", "Aligned|Nontemporal 4"),
     ("aligned_volatile", "Volatile|Aligned 4"),
 ]:
-    add(("memory_access", name), ACCESS_TEMPLATE.replace("{ACCESS}", param), "memory_access", lo=-100, hi=100, kind="double")
+    add(
+        ("memory_access", name),
+        ACCESS_TEMPLATE.replace("{ACCESS}", param),
+        "memory_access",
+        lo=-100,
+        hi=100,
+        kind="double",
+    )
 
 # opcopymemory (the four cases draw from one generator, one after the other)
 add(
     ("opcopymemory", "vector"),
-    preamble()
-    + NAMES
-    + "OpDecorate %id BuiltIn GlobalInvocationId\n"
+    preamble() + NAMES + "OpDecorate %id BuiltIn GlobalInvocationId\n"
     "OpDecorate %vec4arr ArrayStride 16\n"
     + input_output_buffer_traits()
     + common_types()
@@ -1131,9 +1241,7 @@ add(
 )
 add(
     ("opcopymemory", "array"),
-    preamble()
-    + NAMES
-    + "OpDecorate %id BuiltIn GlobalInvocationId\n"
+    preamble() + NAMES + "OpDecorate %id BuiltIn GlobalInvocationId\n"
     "OpDecorate %f32arr100 ArrayStride 4\n"
     + input_output_buffer_traits()
     + common_types()
@@ -1166,9 +1274,7 @@ add(
 )
 add(
     ("opcopymemory", "struct"),
-    preamble()
-    + NAMES
-    + "OpDecorate %id BuiltIn GlobalInvocationId\n"
+    preamble() + NAMES + "OpDecorate %id BuiltIn GlobalInvocationId\n"
     "OpMemberDecorate %buf 1 Offset 16\n"
     "OpMemberDecorate %buf 2 Offset 32\n"
     "OpMemberDecorate %buf 3 Offset 48\n"
@@ -1276,9 +1382,7 @@ add(
     + "%fmat     = OpTypeMatrix %fvec3 3\n"
     "%three    = OpConstant %u32 3\n"
     "%farr     = OpTypeArray %f32 %three\n"
-    "%fst      = OpTypeStruct %f32 %f32\n"
-    + input_output_buffer()
-    + "%id            = OpVariable %uvec3ptr Input\n"
+    "%fst      = OpTypeStruct %f32 %f32\n" + input_output_buffer() + "%id            = OpVariable %uvec3ptr Input\n"
     "%zero          = OpConstant %i32 0\n"
     "%c_f           = OpConstant %f32 1.5\n"
     "%c_fvec3       = OpConstantComposite %fvec3 %c_f %c_f %c_f\n"
@@ -1315,11 +1419,18 @@ add(
     kind="add_7_5",
 )
 
+
 # opfrem, opnmin, opnmax, opnclamp: two or three float inputs and a custom comparison
 def multi_input_assembly(header, inputs, op_line, out_elem="f32"):
-    decorations = "".join(f"OpDecorate %indata{ndx + 1} DescriptorSet 0\nOpDecorate %indata{ndx + 1} Binding {ndx}\n" for ndx in range(inputs))
+    decorations = "".join(
+        f"OpDecorate %indata{ndx + 1} DescriptorSet 0\nOpDecorate %indata{ndx + 1} Binding {ndx}\n"
+        for ndx in range(inputs)
+    )
     decorations += f"OpDecorate %outdata DescriptorSet 0\nOpDecorate %outdata Binding {inputs}\n"
-    variables = "".join(f"%indata{ndx + 1}    = OpVariable %bufptr Uniform\n" for ndx in range(inputs)) + "%outdata    = OpVariable %bufptr Uniform\n"
+    variables = (
+        "".join(f"%indata{ndx + 1}    = OpVariable %bufptr Uniform\n" for ndx in range(inputs))
+        + "%outdata    = OpVariable %bufptr Uniform\n"
+    )
     loads = ""
     for ndx in range(inputs):
         loads += f"%inloc{ndx + 1}    = OpAccessChain %f32ptr %indata{ndx + 1} %zero %x\n%inval{ndx + 1}    = OpLoad %f32 %inloc{ndx + 1}\n"
@@ -1354,17 +1465,38 @@ STD450_HEADER = (
     'OpEntryPoint GLCompute %main "main" %id\n'
     "OpExecutionMode %main LocalSize 1 1 1\n"
 )
-add(("opfrem", "all"), multi_input_assembly(preamble(), 2, "%rem       = OpFRem %f32 %inval1 %inval2\n"), "opfrem", elements=200, kind="frem")
-add(("opnmin", "all"), multi_input_assembly(STD450_HEADER, 2, "%rem       = OpExtInst %f32 %std450 NMin %inval1 %inval2\n"), "opnmin", elements=200, kind="nmin")
-add(("opnmax", "all"), multi_input_assembly(STD450_HEADER, 2, "%rem       = OpExtInst %f32 %std450 NMax %inval1 %inval2\n"), "opnmax", elements=200, kind="nmax")
-add(("opnclamp", "all"), multi_input_assembly(STD450_HEADER, 3, "%rem       = OpExtInst %f32 %std450 NClamp %inval1 %inval2 %inval3\n"), "opnclamp", elements=200, kind="nclamp")
+add(
+    ("opfrem", "all"),
+    multi_input_assembly(preamble(), 2, "%rem       = OpFRem %f32 %inval1 %inval2\n"),
+    "opfrem",
+    elements=200,
+    kind="frem",
+)
+add(
+    ("opnmin", "all"),
+    multi_input_assembly(STD450_HEADER, 2, "%rem       = OpExtInst %f32 %std450 NMin %inval1 %inval2\n"),
+    "opnmin",
+    elements=200,
+    kind="nmin",
+)
+add(
+    ("opnmax", "all"),
+    multi_input_assembly(STD450_HEADER, 2, "%rem       = OpExtInst %f32 %std450 NMax %inval1 %inval2\n"),
+    "opnmax",
+    elements=200,
+    kind="nmax",
+)
+add(
+    ("opnclamp", "all"),
+    multi_input_assembly(STD450_HEADER, 3, "%rem       = OpExtInst %f32 %std450 NClamp %inval1 %inval2 %inval3\n"),
+    "opnclamp",
+    elements=200,
+    kind="nclamp",
+)
 
 # nocontraction: the multiplication and the addition that a fused multiply-add would round differently
 NO_CONTRACTION_TEMPLATE = (
-    preamble()
-    + NAMES.replace("%main           ", "%main           ")
-    + DECORATE_ID
-    + "{DECORATION}\n"
+    preamble() + NAMES.replace("%main           ", "%main           ") + DECORATE_ID + "{DECORATION}\n"
     "OpDecorate %buf BufferBlock\n"
     "OpDecorate %indata1 DescriptorSet 0\n"
     "OpDecorate %indata1 Binding 0\n"
@@ -1373,9 +1505,7 @@ NO_CONTRACTION_TEMPLATE = (
     "OpDecorate %outdata DescriptorSet 0\n"
     "OpDecorate %outdata Binding 2\n"
     "OpDecorate %f32arr ArrayStride 4\n"
-    "OpMemberDecorate %buf 0 Offset 0\n"
-    + common_types()
-    + "%buf        = OpTypeStruct %f32arr\n"
+    "OpMemberDecorate %buf 0 Offset 0\n" + common_types() + "%buf        = OpTypeStruct %f32arr\n"
     "%bufptr     = OpTypePointer Uniform %buf\n"
     "%indata1    = OpVariable %bufptr Uniform\n"
     "%indata2    = OpVariable %bufptr Uniform\n"
@@ -1403,16 +1533,18 @@ for name, param in [
     ("addition", "OpDecorate %add NoContraction"),
     ("both", "OpDecorate %mul NoContraction\nOpDecorate %add NoContraction"),
 ]:
-    add(("nocontraction", name), NO_CONTRACTION_TEMPLATE.replace("{DECORATION}", param), "nocontraction", kind="nocontraction")
+    add(
+        ("nocontraction", name),
+        NO_CONTRACTION_TEMPLATE.replace("{DECORATION}", param),
+        "nocontraction",
+        kind="nocontraction",
+    )
 
 
 # opfunord, opfunord_nan: float comparison that is true when either operand is NaN, written to an i32 buffer
 FUNORD_TEMPLATE = (
     "{PREAMBLE}"
-    "OpSource GLSL 430\n"
-    + NAMES
-    + DECORATE_ID
-    + "OpDecorate %buf BufferBlock\n"
+    "OpSource GLSL 430\n" + NAMES + DECORATE_ID + "OpDecorate %buf BufferBlock\n"
     "OpDecorate %buf2 BufferBlock\n"
     "OpDecorate %indata1 DescriptorSet 0\n"
     "OpDecorate %indata1 Binding 0\n"
@@ -1423,9 +1555,7 @@ FUNORD_TEMPLATE = (
     "OpDecorate %f32arr ArrayStride 4\n"
     "OpDecorate %i32arr ArrayStride 4\n"
     "OpMemberDecorate %buf 0 Offset 0\n"
-    "OpMemberDecorate %buf2 0 Offset 0\n"
-    + common_types()
-    + "%buf        = OpTypeStruct %f32arr\n"
+    "OpMemberDecorate %buf2 0 Offset 0\n" + common_types() + "%buf        = OpTypeStruct %f32arr\n"
     "%bufptr     = OpTypePointer Uniform %buf\n"
     "%indata1    = OpVariable %bufptr Uniform\n"
     "%indata2    = OpVariable %bufptr Uniform\n"
@@ -1461,12 +1591,10 @@ FUNORD_CASES = [
 ]
 for with_nan in (False, True):
     group = "opfunord_nan" if with_nan else "opfunord"
-    header = (
-        preamble(
-            "OpCapability SignedZeroInfNanPreserve\n" if with_nan else "",
-            'OpExtension "SPV_KHR_float_controls"\n' if with_nan else "",
-            "OpExecutionMode %main SignedZeroInfNanPreserve 32\n" if with_nan else "",
-        )
+    header = preamble(
+        "OpCapability SignedZeroInfNanPreserve\n" if with_nan else "",
+        'OpExtension "SPV_KHR_float_controls"\n' if with_nan else "",
+        "OpExecutionMode %main SignedZeroInfNanPreserve 32\n" if with_nan else "",
     )
     for index, (name, opcode) in enumerate(FUNORD_CASES):
         add(
@@ -1481,16 +1609,13 @@ for with_nan in (False, True):
             skip=index * 100,
         )
 
+
 # opsrem, opsmod (32 and 64 bit): the integer remainders; skip is the index of the case in its group, which draws from one generator
 def int_remainder_assembly(opcode, wide):
     elem = "i64" if wide else "i32"
     stride = 8 if wide else 4
     return (
-        ("OpCapability Int64\n" if wide else "")
-        + preamble()
-        + NAMES
-        + DECORATE_ID
-        + "OpDecorate %buf BufferBlock\n"
+        ("OpCapability Int64\n" if wide else "") + preamble() + NAMES + DECORATE_ID + "OpDecorate %buf BufferBlock\n"
         "OpDecorate %indata1 DescriptorSet 0\n"
         "OpDecorate %indata1 Binding 0\n"
         "OpDecorate %indata2 DescriptorSet 0\n"
@@ -1500,7 +1625,11 @@ def int_remainder_assembly(opcode, wide):
         f"OpDecorate %{elem}arr ArrayStride {stride}\n"
         "OpMemberDecorate %buf 0 Offset 0\n"
         + common_types()
-        + ("%i64       = OpTypeInt 64 1\n%i64ptr    = OpTypePointer Uniform %i64\n%i64arr    = OpTypeRuntimeArray %i64\n" if wide else "")
+        + (
+            "%i64       = OpTypeInt 64 1\n%i64ptr    = OpTypePointer Uniform %i64\n%i64arr    = OpTypeRuntimeArray %i64\n"
+            if wide
+            else ""
+        )
         + f"%buf        = OpTypeStruct %{elem}arr\n"
         "%bufptr     = OpTypePointer Uniform %buf\n"
         "%indata1    = OpVariable %bufptr Uniform\n"
@@ -1541,10 +1670,7 @@ for prefix in ((), ("android",), ("maintenance8",)):
 
 # expression_rearrangement: the denorm execution modes apply after a rearrangement, which NoContraction prevents
 REARRANGEMENT_TEMPLATE = (
-    "{PREAMBLE}"
-    + NAMES
-    + DECORATE_ID
-    + "{DECORATION}\n"
+    "{PREAMBLE}" + NAMES + DECORATE_ID + "{DECORATION}\n"
     "OpDecorate %buf BufferBlock\n"
     "OpDecorate %indata1 DescriptorSet 0\n"
     "OpDecorate %indata1 Binding 0\n"
@@ -1553,9 +1679,7 @@ REARRANGEMENT_TEMPLATE = (
     "OpDecorate %outdata DescriptorSet 0\n"
     "OpDecorate %outdata Binding 2\n"
     "OpDecorate %f32arr ArrayStride 4\n"
-    "OpMemberDecorate %buf 0 Offset 0\n"
-    + common_types()
-    + "%buf        = OpTypeStruct %f32arr\n"
+    "OpMemberDecorate %buf 0 Offset 0\n" + common_types() + "%buf        = OpTypeStruct %f32arr\n"
     "%bufptr     = OpTypePointer Uniform %buf\n"
     "%indata1    = OpVariable %bufptr Uniform\n"
     "%indata2    = OpVariable %bufptr Uniform\n"
@@ -1582,13 +1706,30 @@ REARRANGEMENT_MUL_ADD = "%tmpval     = OpFMul %f32 %inval1 %inval1\n%outval     
 REARRANGEMENT_NO_CONTRACTION = "OpDecorate %tmpval NoContraction\nOpDecorate %outval NoContraction"
 for name, kind, operation, mode, decoration in [
     ("preserve_add", "rearrangement_add", REARRANGEMENT_ADD, "DenormPreserve", ""),
-    ("preserve_add_no_contraction", "rearrangement_add", REARRANGEMENT_ADD, "DenormPreserve", REARRANGEMENT_NO_CONTRACTION),
+    (
+        "preserve_add_no_contraction",
+        "rearrangement_add",
+        REARRANGEMENT_ADD,
+        "DenormPreserve",
+        REARRANGEMENT_NO_CONTRACTION,
+    ),
     ("ftz_mul_add", "rearrangement_mul_add", REARRANGEMENT_MUL_ADD, "DenormFlushToZero", ""),
-    ("ftz_mul_add_no_contraction", "rearrangement_mul_add", REARRANGEMENT_MUL_ADD, "DenormFlushToZero", REARRANGEMENT_NO_CONTRACTION),
+    (
+        "ftz_mul_add_no_contraction",
+        "rearrangement_mul_add",
+        REARRANGEMENT_MUL_ADD,
+        "DenormFlushToZero",
+        REARRANGEMENT_NO_CONTRACTION,
+    ),
 ]:
     add(
         ("expression_rearrangement", name),
-        REARRANGEMENT_TEMPLATE.replace("{PREAMBLE}", preamble(f"OpCapability {mode}\n", 'OpExtension "SPV_KHR_float_controls"\n', f"OpExecutionMode %main {mode} 32\n"))
+        REARRANGEMENT_TEMPLATE.replace(
+            "{PREAMBLE}",
+            preamble(
+                f"OpCapability {mode}\n", 'OpExtension "SPV_KHR_float_controls"\n', f"OpExecutionMode %main {mode} 32\n"
+            ),
+        )
         .replace("{DECORATION}", decoration)
         .replace("{OPERATION}", operation),
         "expression_rearrangement",
@@ -1680,8 +1821,7 @@ for _ in range(9):
 
 add(
     ("opphi", "block"),
-    OPHI_HEADER
-    + "%id = OpVariable %uvec3ptr Input\n"
+    OPHI_HEADER + "%id = OpVariable %uvec3ptr Input\n"
     "%zero       = OpConstant %i32 0\n"
     "%three      = OpConstant %u32 3\n"
     "%constf5p5  = OpConstant %f32 5.5\n"
@@ -1720,8 +1860,7 @@ add(
 )
 add(
     ("opphi", "induction"),
-    OPHI_HEADER
-    + "%id         = OpVariable %uvec3ptr Input\n"
+    OPHI_HEADER + "%id         = OpVariable %uvec3ptr Input\n"
     "%zero       = OpConstant %i32 0\n"
     "%one        = OpConstant %i32 1\n"
     "%three      = OpConstant %i32 3\n"
@@ -1753,8 +1892,7 @@ add(
 )
 add(
     ("opphi", "swap"),
-    OPHI_HEADER
-    + "%f32ptr_f   = OpTypePointer Function %f32\n"
+    OPHI_HEADER + "%f32ptr_f   = OpTypePointer Function %f32\n"
     "%id         = OpVariable %uvec3ptr Input\n"
     "%true       = OpConstantTrue %bool\n"
     "%false      = OpConstantFalse %bool\n"
@@ -1812,17 +1950,13 @@ add(
     "%xi       = OpConvertFToU %u32 %xa\n"
     "%selector = OpUMod %u32 %xi %cimod\n"
     "            OpSelectionMerge %phi None\n"
-    "            OpSwitch %selector %default "
-    + "".join(f" {i} %case{i}" for i in range(OPHI_WIDTH))
-    + "\n"
+    "            OpSwitch %selector %default " + "".join(f" {i} %case{i}" for i in range(OPHI_WIDTH)) + "\n"
     "%default  = OpLabel\n"
     "            OpUnreachable\n"
     + "".join(f"%case{i} = OpLabel\n            OpBranch %phi\n" for i in range(OPHI_WIDTH))
     + "\n"
     "%phi      = OpLabel\n"
-    "%result   = OpPhi %f32"
-    + "".join(f" %cf{i * 10 + 5} %case{i}" for i in range(OPHI_WIDTH))
-    + "\n"
+    "%result   = OpPhi %f32" + "".join(f" %cf{i * 10 + 5} %case{i}" for i in range(OPHI_WIDTH)) + "\n"
     "%outloc   = OpAccessChain %f32ptr %outdata %zero %x\n"
     "            OpStore %outloc %result\n"
     "            OpReturn\n"
@@ -1834,8 +1968,7 @@ add(
 )
 add(
     ("opphi", "nested"),
-    OPHI_STD450_HEADER
-    + f'%code     = OpString "{OPHI_CODE}"\n'
+    OPHI_STD450_HEADER + f'%code     = OpString "{OPHI_CODE}"\n'
     "OpSource GLSL 430\n"
     + NAMES.replace("%main           ", "%main ").replace("%id             ", "%id ")
     + DECORATE_ID
@@ -1900,7 +2033,11 @@ add(
 # localsize, localsize_id: the local size from an execution mode, the WorkgroupSize builtin, or both (spec constants keep their defaults)
 def local_size_assembly(use_id, exec_type, wg_type, work_group_size, ndx):
     out = "OpCapability Shader\nOpMemoryModel Logical GLSL450\n"
-    out += 'OpEntryPoint GLCompute %main "main" %id %indata %outdata\n' if use_id else 'OpEntryPoint GLCompute %main "main" %id\n'
+    out += (
+        'OpEntryPoint GLCompute %main "main" %id %indata %outdata\n'
+        if use_id
+        else 'OpEntryPoint GLCompute %main "main" %id\n'
+    )
     exec_value = (9, 13, 106) if wg_type != "none" else work_group_size
     if exec_type != "none":
         if use_id:
@@ -1971,10 +2108,34 @@ for use_id in (False, True):
 
 # opatomic, opatomic_storage_buffer, opatomic_return_values, opatomic_storage_buffer_volatile
 ATOMIC_CASES = [
-    ("iadd", "%retv      = OpAtomicIAdd %i32 %outloc {SCOPE} {SEMANTICS} %inval\n", "             OpStore %retloc %retv\n", 1, False),
-    ("isub", "%retv      = OpAtomicISub %i32 %outloc {SCOPE} {SEMANTICS} %inval\n", "             OpStore %retloc %retv\n", 1, False),
-    ("iinc", "%retv      = OpAtomicIIncrement %i32 %outloc {SCOPE} {SEMANTICS}\n", "             OpStore %retloc %retv\n", 1, False),
-    ("idec", "%retv      = OpAtomicIDecrement %i32 %outloc {SCOPE} {SEMANTICS}\n", "             OpStore %retloc %retv\n", 1, False),
+    (
+        "iadd",
+        "%retv      = OpAtomicIAdd %i32 %outloc {SCOPE} {SEMANTICS} %inval\n",
+        "             OpStore %retloc %retv\n",
+        1,
+        False,
+    ),
+    (
+        "isub",
+        "%retv      = OpAtomicISub %i32 %outloc {SCOPE} {SEMANTICS} %inval\n",
+        "             OpStore %retloc %retv\n",
+        1,
+        False,
+    ),
+    (
+        "iinc",
+        "%retv      = OpAtomicIIncrement %i32 %outloc {SCOPE} {SEMANTICS}\n",
+        "             OpStore %retloc %retv\n",
+        1,
+        False,
+    ),
+    (
+        "idec",
+        "%retv      = OpAtomicIDecrement %i32 %outloc {SCOPE} {SEMANTICS}\n",
+        "             OpStore %retloc %retv\n",
+        1,
+        False,
+    ),
     (
         "load",
         "%inval2    = OpAtomicLoad %i32 %inloc {SCOPE} {SEMANTICS}\n             OpStore %outloc %inval2\n",
@@ -2013,10 +2174,7 @@ def atomic_assembly(use_storage_buffer, volatile, verify_return_values, instruct
         + ("OpMemoryModel Logical VulkanKHR\n" if volatile else "OpMemoryModel Logical GLSL450\n")
         + 'OpEntryPoint GLCompute %main "main" %id\n'
         "OpExecutionMode %main LocalSize 1 1 1\n"
-        "OpSource GLSL 430\n"
-        + NAMES
-        + DECORATE_ID
-        + f"OpDecorate %buf {block_decoration}\n"
+        "OpSource GLSL 430\n" + NAMES + DECORATE_ID + f"OpDecorate %buf {block_decoration}\n"
         "OpDecorate %indata DescriptorSet 0\n"
         "OpDecorate %indata Binding 0\n"
         "OpDecorate %i32arr ArrayStride 4\n"
@@ -2032,9 +2190,7 @@ def atomic_assembly(use_storage_buffer, volatile, verify_return_values, instruct
         f"%indata    = OpVariable %bufptr {block_pointer}\n"
         "%sumbuf    = OpTypeStruct %i32arr\n"
         f"%sumbufptr = OpTypePointer {block_pointer} %sumbuf\n"
-        f"%sum       = OpVariable %sumbufptr {block_pointer}\n"
-        + ret_decl
-        + "%id        = OpVariable %uvec3ptr Input\n"
+        f"%sum       = OpVariable %sumbufptr {block_pointer}\n" + ret_decl + "%id        = OpVariable %uvec3ptr Input\n"
         "%minusone  = OpConstant %i32 -1\n"
         "%zero      = OpConstant %i32 0\n"
         "%one       = OpConstant %u32 1\n"
@@ -2077,7 +2233,12 @@ for group, use_sb, elements, ret, volatile in [
             kind=kind_prefix + name,
             spirv13=volatile,
             extensions=",".join(
-                ext for ext in ("VK_KHR_storage_buffer_storage_class" if use_sb else "", "VK_KHR_vulkan_memory_model" if volatile else "") if ext
+                ext
+                for ext in (
+                    "VK_KHR_storage_buffer_storage_class" if use_sb else "",
+                    "VK_KHR_vulkan_memory_model" if volatile else "",
+                )
+                if ext
             ),
         )
 
@@ -2085,8 +2246,7 @@ for group, use_sb, elements, ret, volatile in [
 # decoration_group: five inputs summed, with the decorations of the buffers coming through decoration groups
 add(
     ("decoration_group", "all"),
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %id "gl_GlobalInvocationID"\n'
     "OpDecorate %id BuiltIn GlobalInvocationId\n"
@@ -2120,9 +2280,7 @@ add(
     "OpGroupDecorate %group0 %indata4\n"
     "OpGroupDecorate %group1 %indata4\n"
     "OpGroupDecorate %group3 %indata4\n"
-    "OpDecorate %indata4 Binding 4\n"
-    + common_types()
-    + "%id   = OpVariable %uvec3ptr Input\n"
+    "OpDecorate %indata4 Binding 4\n" + common_types() + "%id   = OpVariable %uvec3ptr Input\n"
     "%zero = OpConstant %i32 0\n"
     "%outbuf    = OpTypeStruct %f32arr\n"
     "%outbufptr = OpTypePointer Uniform %outbuf\n"
@@ -2219,7 +2377,14 @@ for vec4 in (False, True):
         ("exact", "quantize_exact", 200),
         ("rounded", "quantize_rounded", 4),
     ]:
-        add((group, name), assembly, group, elements=elements, kind=kind, workgroups=(1 if vec4 else 4) if name == "rounded" else elements // 4 if vec4 else elements)
+        add(
+            (group, name),
+            assembly,
+            group,
+            elements=elements,
+            kind=kind,
+            workgroups=(1 if vec4 else 4) if name == "rounded" else elements // 4 if vec4 else elements,
+        )
 
 
 # conditional_branch: a branch whose two labels are the same, writing only an output buffer
@@ -2288,8 +2453,7 @@ for condition in ("true", "false"):
 
 # loop_control dependency_length and dependency_infinite: loop-carried dependencies through a function-local array
 LOOP_DEPENDENCY_HEAD = (
-    preamble()
-    + "OpSource GLSL 430\n"
+    preamble() + "OpSource GLSL 430\n"
     'OpName %main "main"\n'
     'OpName %id "gl_GlobalInvocationID"\n'
     + DECORATE_ID
@@ -2338,7 +2502,9 @@ LOOP_DEPENDENCY_HEAD = (
     "%loop1_merge   = OpLabel\n"
 )
 LOOP_DEPENDENCY_INFINITE = (
-    LOOP_DEPENDENCY_HEAD.replace("{I2_INIT}", "                 OpStore %i2 %uzero\n").replace("{LOOP1_BOUND}", "%twelve").replace("{LOOP1_CONTROL}", "DependencyInfinite")
+    LOOP_DEPENDENCY_HEAD.replace("{I2_INIT}", "                 OpStore %i2 %uzero\n")
+    .replace("{LOOP1_BOUND}", "%twelve")
+    .replace("{LOOP1_CONTROL}", "DependencyInfinite")
     + "%outloc        = OpAccessChain %f32ptr %outdata %zero %x\n"
     "                 OpStore %outloc %fzero\n"
     "                 OpBranch %loop2_entry\n"
@@ -2361,7 +2527,9 @@ LOOP_DEPENDENCY_INFINITE = (
     "                 OpFunctionEnd\n"
 )
 LOOP_DEPENDENCY_LENGTH = (
-    LOOP_DEPENDENCY_HEAD.replace("{I2_INIT}", "                 OpStore %i2 %six\n").replace("{LOOP1_BOUND}", "%six").replace("{LOOP1_CONTROL}", "None")
+    LOOP_DEPENDENCY_HEAD.replace("{I2_INIT}", "                 OpStore %i2 %six\n")
+    .replace("{LOOP1_BOUND}", "%six")
+    .replace("{LOOP1_CONTROL}", "None")
     + "                 OpBranch %loop2_entry\n"
     "%loop2_entry   = OpLabel\n"
     "%i2_val        = OpLoad %u32 %i2\n"
@@ -2393,8 +2561,20 @@ LOOP_DEPENDENCY_LENGTH = (
     "                 OpReturn\n"
     "                 OpFunctionEnd\n"
 )
-add(("loop_control", "dependency_length"), LOOP_DEPENDENCY_LENGTH, "loop_control", kind="loop_dependency_length", spirv13=True)
-add(("loop_control", "dependency_infinite"), LOOP_DEPENDENCY_INFINITE, "loop_control", kind="loop_dependency_infinite", spirv13=True)
+add(
+    ("loop_control", "dependency_length"),
+    LOOP_DEPENDENCY_LENGTH,
+    "loop_control",
+    kind="loop_dependency_length",
+    spirv13=True,
+)
+add(
+    ("loop_control", "dependency_infinite"),
+    LOOP_DEPENDENCY_INFINITE,
+    "loop_control",
+    kind="loop_dependency_infinite",
+    spirv13=True,
+)
 
 
 # composite_insert: vectors, matrices and a nested struct built with OpCompositeInsert, from an undefined or a loaded value
@@ -2406,7 +2586,9 @@ def insert_matrix_declarations(cols, rows):
 
 def insert_identity_vectors(cols, rows):
     return "".join(
-        f"            %identity{c} = OpConstantComposite %v{rows}f32 " + "".join("%c_f32_" + ("1" if c == r else "0") + " " for r in range(rows)) + "\n"
+        f"            %identity{c} = OpConstantComposite %v{rows}f32 "
+        + "".join("%c_f32_" + ("1" if c == r else "0") + " " for r in range(rows))
+        + "\n"
         for c in range(cols)
     )
 
@@ -2425,12 +2607,15 @@ def insert_header():
 for use_undef in (True, False):
     for elements in (2, 3, 4):
         vec = f"%v{elements}f32"
-        inserts = ("                 %tmp0 = OpUndef " + vec + "\n") if use_undef else ("                 %tmp0 = OpLoad " + vec + " %vec\n")
+        inserts = (
+            ("                 %tmp0 = OpUndef " + vec + "\n")
+            if use_undef
+            else ("                 %tmp0 = OpLoad " + vec + " %vec\n")
+        )
         for e in range(elements):
             inserts += f"                 %tmp{e + 1} = OpCompositeInsert {vec} %c_f32_{e} %tmp{e} {e}\n"
         assembly = (
-            insert_header()
-            + "                         OpMemberDecorate %Output 0 Offset 0\n"
+            insert_header() + "                         OpMemberDecorate %Output 0 Offset 0\n"
             "                         OpDecorate %Output BufferBlock\n"
             "                         OpDecorate %dataOutput DescriptorSet 0\n"
             "                         OpDecorate %dataOutput Binding 0\n"
@@ -2460,19 +2645,29 @@ for use_undef in (True, False):
             "                         OpReturn\n"
             "                         OpFunctionEnd\n"
         )
-        add(("composite_insert", ("undef_" if use_undef else "") + f"vec{elements}"), assembly, "composite_insert", elements=elements, workgroups=1, kind="composite_insert_vec")
+        add(
+            ("composite_insert", ("undef_" if use_undef else "") + f"vec{elements}"),
+            assembly,
+            "composite_insert",
+            elements=elements,
+            workgroups=1,
+            kind="composite_insert_vec",
+        )
 
 for use_undef in (True, False):
     for rows in (2, 3, 4):
         matrix_stride = 16 if rows == 3 else rows * 4
         for cols in (2, 3, 4):
             mat = f"%mat{cols}v{rows}f"
-            inserts = ("                 %tmp0 = OpUndef " + mat + "\n") if use_undef else ("                 %tmp0 = OpLoad " + mat + " %mat\n")
+            inserts = (
+                ("                 %tmp0 = OpUndef " + mat + "\n")
+                if use_undef
+                else ("                 %tmp0 = OpLoad " + mat + " %mat\n")
+            )
             for c in range(cols):
                 inserts += f"                 %tmp{c + 1} = OpCompositeInsert {mat} %identity{c} %tmp{c} {c}\n"
             assembly = (
-                insert_header()
-                + "                         OpMemberDecorate %Output 0 Offset 0\n"
+                insert_header() + "                         OpMemberDecorate %Output 0 Offset 0\n"
                 "                         OpMemberDecorate %Output 0 ColMajor\n"
                 f"                         OpMemberDecorate %Output 0 MatrixStride {matrix_stride}\n"
                 "                         OpDecorate %Output BufferBlock\n"
@@ -2511,13 +2706,16 @@ for use_undef in (True, False):
 
 for use_undef in (True, False):
     array_size = 8
-    inserts = "                 %tmp0 = OpUndef %Output\n" if use_undef else "                 %tmp0 = OpLoad %Output %nestedstruct\n"
+    inserts = (
+        "                 %tmp0 = OpUndef %Output\n"
+        if use_undef
+        else "                 %tmp0 = OpLoad %Output %nestedstruct\n"
+    )
     for array_idx in range(array_size):
         for vector_idx in range(4):
             inserts += f"%tmp{array_idx * 4 + vector_idx + 1} = OpCompositeInsert %Output %identity{vector_idx} %tmp{array_idx * 4 + vector_idx} 0 0 {array_idx} {vector_idx}\n"
     assembly = (
-        insert_header()
-        + "                         OpDecorate %_arr_mat4v4f32_uint_8 ArrayStride 64\n"
+        insert_header() + "                         OpDecorate %_arr_mat4v4f32_uint_8 ArrayStride 64\n"
         "                         OpMemberDecorate %S 0 ColMajor\n"
         "                         OpMemberDecorate %S 0 Offset 0\n"
         "                         OpMemberDecorate %S 0 MatrixStride 16\n"
@@ -2551,7 +2749,14 @@ for use_undef in (True, False):
         "                         OpReturn\n"
         "                         OpFunctionEnd\n"
     )
-    add(("composite_insert", ("undef_" if use_undef else "") + "nested_struct"), assembly, "composite_insert", elements=array_size, workgroups=1, kind="composite_insert_nested")
+    add(
+        ("composite_insert", ("undef_" if use_undef else "") + "nested_struct"),
+        assembly,
+        "composite_insert",
+        elements=array_size,
+        workgroups=1,
+        kind="composite_insert_nested",
+    )
 
 
 # ubo_padding: an array of mat2x2 read from a uniform buffer, whose columns are padded to 16 bytes
@@ -2652,9 +2857,7 @@ EMPTY_STRUCT_COPY_TEMPLATE = (
     "OpMemberDecorate %type_container_struct 1 Offset {OFFSET_1}\n"
     "OpMemberDecorate %type_container_struct 2 Offset {OFFSET_2}\n"
     "OpMemberDecorate %type_container_struct 3 Offset {OFFSET_3}\n"
-    "OpDecorate %type_container_struct Block\n"
-    + common_types()
-    + "%type_empty_struct = OpTypeStruct\n"
+    "OpDecorate %type_container_struct Block\n" + common_types() + "%type_empty_struct = OpTypeStruct\n"
     "%type_container_struct = OpTypeStruct %i32 %type_empty_struct %type_empty_struct %i32\n"
     "%type_container_struct_ubo_ptr = OpTypePointer Uniform %type_container_struct\n"
     "%type_container_struct_ssbo_ptr = OpTypePointer StorageBuffer %type_container_struct\n"
@@ -2717,9 +2920,7 @@ add(
     "OpMemberDecorate %type_container_struct 3 Offset 12\n"
     "OpDecorate %type_container_struct Block\n"
     "OpMemberDecorate %type_i32_struct 0 Offset 0\n"
-    "OpDecorate %type_i32_struct Block\n"
-    + common_types("StorageBuffer")
-    + "%type_empty_struct = OpTypeStruct\n"
+    "OpDecorate %type_i32_struct Block\n" + common_types("StorageBuffer") + "%type_empty_struct = OpTypeStruct\n"
     "%type_container_struct = OpTypeStruct %i32 %type_empty_struct %type_empty_struct %i32\n"
     "%type_i32_struct = OpTypeStruct %i32\n"
     "%c_i32_0 = OpConstant %i32 0\n"
@@ -3009,7 +3210,11 @@ for name, vtype, components, from_global in VARIABLE_INIT_PARAMS:
         "              %c_u32_0 = OpConstant %u32 0\n"
         "                %v4f32 = OpTypeVector %f32 4\n"
         + VARIABLE_INIT_COMMON.replace("{COUNT}", str(count)).replace("{TYPE}", vtype)
-        + (VARIABLE_INIT_GLOBALS.replace("{TYPE}", vtype).replace("{WORKGROUP_VAR_DECL}", workgroup_var_decl) if from_global else "")
+        + (
+            VARIABLE_INIT_GLOBALS.replace("{TYPE}", vtype).replace("{WORKGROUP_VAR_DECL}", workgroup_var_decl)
+            if from_global
+            else ""
+        )
         + f"              %dataPtr = OpTypePointer Private %{vtype}\n"
         "   %_ptr_Function_uint = OpTypePointer Function %u32\n"
         "               %v3uint = OpTypeVector %u32 3\n"
@@ -3024,7 +3229,7 @@ for name, vtype, components, from_global in VARIABLE_INIT_PARAMS:
         "        %invocationPtr = OpAccessChain %_ptr_Input_uint %gl_GlobalInvocationID %c_u32_0\n"
         "           %invocation = OpLoad %u32 %invocationPtr\n"
         + data_load
-        + f"            %outputPtr = OpAccessChain %sbPtr %dataOutput %int_0 %invocation\n"
+        + "            %outputPtr = OpAccessChain %sbPtr %dataOutput %int_0 %invocation\n"
         "                         OpStore %outputPtr %outputData\n"
         "                         OpReturn\n"
         "                         OpFunctionEnd\n"
@@ -3173,7 +3378,15 @@ CAPS8 = "OpCapability UniformAndStorageBuffer8BitAccess\nOpCapability Int8\n"
 for name, size, decl, dtype, capabilities, extension_ops, extensions in [
     ("float64", 8, "%f64 = OpTypeFloat 64", "f64", "OpCapability Float64\n", "", ""),
     ("float32", 4, "%f32 = OpTypeFloat 32", "f32", "", "", ""),
-    ("float16", 2, "%f16 = OpTypeFloat 16", "f16", CAPS16 + "OpCapability Float16\n", EXT16, "VK_KHR_16bit_storage,VK_KHR_shader_float16_int8"),
+    (
+        "float16",
+        2,
+        "%f16 = OpTypeFloat 16",
+        "f16",
+        CAPS16 + "OpCapability Float16\n",
+        EXT16,
+        "VK_KHR_16bit_storage,VK_KHR_shader_float16_int8",
+    ),
     ("int64", 8, "%i64 = OpTypeInt 64 1", "i64", "OpCapability Int64\n", "", ""),
     ("int32", 4, "", "i32", "", "", ""),
     ("int16", 2, "%i16 = OpTypeInt 16 1", "i16", "OpCapability Int16\n", EXT16, "VK_KHR_16bit_storage"),
@@ -3195,14 +3408,31 @@ for name, size, decl, dtype, capabilities, extension_ops, extensions in [
         workgroups=1,
         kind="workgroup_memory",
         extensions=extensions,
-        skip=[n for n in ("float64", "float32", "float16", "int64", "int32", "int16", "int8", "uint64", "uint32", "uint16", "uint8")].index(name),
+        skip=[
+            n
+            for n in (
+                "float64",
+                "float32",
+                "float16",
+                "int64",
+                "int32",
+                "int16",
+                "int8",
+                "uint64",
+                "uint32",
+                "uint16",
+                "uint8",
+            )
+        ].index(name),
     )
 
 
 # relaxed_with_forward_reference: DXC output using SPV_KHR_relaxed_extended_instruction, kept verbatim from upstream
 add(
     ("relaxed_with_forward_reference", "static_method_shader"),
-    (Path(__file__).resolve().parent.parent / "shaders" / "src" / "spirv_assembly" / "relaxed_static_method.spvasm").read_text(encoding="utf-8"),
+    (
+        Path(__file__).resolve().parent.parent / "shaders" / "src" / "spirv_assembly" / "relaxed_static_method.spvasm"
+    ).read_text(encoding="utf-8"),
     "relaxed_with_forward_reference",
     elements=10,
     workgroups=1,
@@ -3313,9 +3543,27 @@ INDEXING_STRUCT_TEMPLATE = (
     "                             OpFunctionEnd\n"
 )
 INDEXING_CHAIN_OPS = [
-    ("opaccesschain", "OpAccessChain %_ptr_Uniform_float %inputFirstElement %idx_0 %i0 %i1 %i2 %i3\n", "BufferBlock", "Uniform", False),
-    ("opinboundsaccesschain", "OpInBoundsAccessChain %_ptr_Uniform_float %inputFirstElement %idx_0 %i0 %i1 %i2 %i3\n", "BufferBlock", "Uniform", False),
-    ("opptraccesschain", "OpPtrAccessChain %_ptr_StorageBuffer_float %inputFirstElement %idx_1 %idx_0 %i0 %i1 %i2 %i3\n", "Block", "StorageBuffer", True),
+    (
+        "opaccesschain",
+        "OpAccessChain %_ptr_Uniform_float %inputFirstElement %idx_0 %i0 %i1 %i2 %i3\n",
+        "BufferBlock",
+        "Uniform",
+        False,
+    ),
+    (
+        "opinboundsaccesschain",
+        "OpInBoundsAccessChain %_ptr_Uniform_float %inputFirstElement %idx_0 %i0 %i1 %i2 %i3\n",
+        "BufferBlock",
+        "Uniform",
+        False,
+    ),
+    (
+        "opptraccesschain",
+        "OpPtrAccessChain %_ptr_StorageBuffer_float %inputFirstElement %idx_1 %idx_0 %i0 %i1 %i2 %i3\n",
+        "Block",
+        "StorageBuffer",
+        True,
+    ),
 ]
 VARIABLE_POINTER_EXTENSIONS = 'OpExtension "SPV_KHR_variable_pointers"\n                             OpExtension "SPV_KHR_storage_buffer_storage_class"'
 for chain_name, access_chain, decoration, storage_class, pointers in INDEXING_CHAIN_OPS:
@@ -3336,7 +3584,10 @@ for chain_name, access_chain, decoration, storage_class, pointers in INDEXING_CH
                 .replace("{INTDECL}", int_decl)
                 .replace("{IDX_INT}", ("%i" if sign else "%u") + str(idx_size))
                 .replace("{INPUTSTORAGECLASS}", storage_class)
-                .replace("{PTR_BUFFER_FLOAT}", "%_ptr_StorageBuffer_float = OpTypePointer StorageBuffer %float" if pointers else "")
+                .replace(
+                    "{PTR_BUFFER_FLOAT}",
+                    "%_ptr_StorageBuffer_float = OpTypePointer StorageBuffer %float" if pointers else "",
+                )
                 .replace("{CONVERT}", convert)
                 .replace("{ACCESSCHAIN}", access_chain)
             )
@@ -3353,7 +3604,10 @@ for chain_name, access_chain, decoration, storage_class, pointers in INDEXING_CH
 # indexing.input.non16basealignment: sums of 18 floats per struct, whose 72 byte stride is not a multiple of 16
 NON16_FLOAT_ARRAY_SIZE = 18
 NON16_FLOAT_ARRAYS = 32
-for chain_name, chain_op in [("opaccesschain", "OpAccessChain %_ptr_float_sb %dataInput %uint_0"), ("opptraccesschain", "OpPtrAccessChain %_ptr_float_sb %base")]:
+for chain_name, chain_op in [
+    ("opaccesschain", "OpAccessChain %_ptr_float_sb %dataInput %uint_0"),
+    ("opptraccesschain", "OpPtrAccessChain %_ptr_float_sb %base"),
+]:
     assembly = (
         "                             OpCapability Shader\n"
         "                             OpCapability VariablePointersStorageBuffer\n"
@@ -3408,7 +3662,11 @@ for chain_name, chain_op in [("opaccesschain", "OpAccessChain %_ptr_float_sb %da
         "                    %invid = OpLoad %u32 %invid_ptr\n"
         + "".join(
             f"%dataPtr{i} = {chain_op} %invid %uint_0 %uint_{i}\n"
-            + ("%acc0 = OpLoad %float %dataPtr0\n" if i == 0 else f"%tmp{i} = OpLoad %float %dataPtr{i}\n%acc{i} = OpFAdd %float %tmp{i} %acc{i - 1}\n")
+            + (
+                "%acc0 = OpLoad %float %dataPtr0\n"
+                if i == 0
+                else f"%tmp{i} = OpLoad %float %dataPtr{i}\n%acc{i} = OpFAdd %float %tmp{i} %acc{i - 1}\n"
+            )
             for i in range(NON16_FLOAT_ARRAY_SIZE)
         )
         + "                   %outPtr = OpAccessChain %_ptr_float_sb %dataOutput %uint_0 %invid\n"
@@ -3439,7 +3697,13 @@ for version_group, spirv14 in (("spirv1p4", True), ("vulkan1_2", False)):
             full_name = f"fp{width}_{test_name}"
             add(
                 ("float_controls_extensionless", version_group, full_name),
-                preamble(f"OpCapability {feature}\n", "", f"OpExecutionMode %main {feature} {width}\n", "", "%indata %outdata")
+                preamble(
+                    f"OpCapability {feature}\n",
+                    "",
+                    f"OpExecutionMode %main {feature} {width}\n",
+                    "",
+                    "%indata %outdata",
+                )
                 + "OpSource GLSL 430\n"
                 + NAMES.replace("%main           ", "%main ").replace("%id             ", "%id ")
                 + DECORATE_ID
@@ -3463,7 +3727,14 @@ for version_group, spirv14 in (("spirv1p4", True), ("vulkan1_2", False)):
                 elements=64,
                 kind=f"float_controls_extensionless_{width}_{feature}_{'spirv14' if spirv14 else 'vulkan12'}",
                 spirv="spirv1.4",
-                extensions=",".join(ext for ext in ("VK_KHR_spirv_1_4" if spirv14 else "", "VK_KHR_shader_float16_int8" if width == 16 else "") if ext),
+                extensions=",".join(
+                    ext
+                    for ext in (
+                        "VK_KHR_spirv_1_4" if spirv14 else "",
+                        "VK_KHR_shader_float16_int8" if width == 16 else "",
+                    )
+                    if ext
+                ),
             )
 
 
@@ -3490,7 +3761,11 @@ def compare64_assembly(data_type, op_name, optype, opcapability, nan_preserve, i
 
 FLOAT_COMPARES = ["Equal", "NotEqual", "LessThan", "LessThanEqual", "GreaterThan", "GreaterThanEqual"]
 INT_COMPARES = ["IEqual", "INotEqual", "{S}LessThan", "{S}LessThanEqual", "{S}GreaterThan", "{S}GreaterThanEqual"]
-for group, optype, opcapability in [("double", "OpTypeFloat 64", "OpCapability Float64"), ("int64", "OpTypeInt 64 1", "OpCapability Int64"), ("uint64", "OpTypeInt 64 0", "OpCapability Int64")]:
+for group, optype, opcapability in [
+    ("double", "OpTypeFloat 64", "OpCapability Float64"),
+    ("int64", "OpTypeInt 64 1", "OpCapability Int64"),
+    ("uint64", "OpTypeInt 64 0", "OpCapability Int64"),
+]:
     if group == "double":
         op_names = [f"OpF{kind}{name}" for kind in ("Ord", "Unord") for name in FLOAT_COMPARES]
     else:
@@ -3503,7 +3778,14 @@ for group, optype, opcapability in [("double", "OpTypeFloat 64", "OpCapability F
                 nan_part = ("withnan_" if nan_preserve else "nonan_") if group == "double" else ""
                 add(
                     ("64bit_compare", group, f"comp_{op_name.lower()}_{nan_part}{data_type}"),
-                    compare64_assembly(data_type, op_name, optype, opcapability, nan_preserve, operands if data_type == "single" else operands // 4),
+                    compare64_assembly(
+                        data_type,
+                        op_name,
+                        optype,
+                        opcapability,
+                        nan_preserve,
+                        operands if data_type == "single" else operands // 4,
+                    ),
                     "64bit_compare",
                     elements=operands,
                     workgroups=1,
@@ -3553,7 +3835,9 @@ def composite_cases(rnd, number_type, custom):
                 compositeDecl=f"{composite_type} = OpTypeVector {custom} {width}\n",
                 compositeType=composite_type,
                 filler=filler,
-                compositeConstruct=f"%instance  = OpCompositeConstruct {composite_type}" + repeat(" %filler", width) + "\n",
+                compositeConstruct=f"%instance  = OpCompositeConstruct {composite_type}"
+                + repeat(" %filler", width)
+                + "\n",
                 indexes=str(index),
             )
         )
@@ -3594,7 +3878,7 @@ def composite_cases(rnd, number_type, custom):
                 index_1 = rnd.get_int(0, width - 1)
                 filler = (
                     f"%filler    = OpConstant {custom} {number_to_string(draw_number(rnd, number_type), number_type)}\n"
-                    + "%fillerVec = OpConstantComposite %vectype"
+                     "%fillerVec = OpConstantComposite %vectype"
                     + repeat(" %filler", width)
                     + "\n"
                 )
@@ -3605,7 +3889,9 @@ def composite_cases(rnd, number_type, custom):
                         compositeDecl=f"%vectype   = OpTypeVector {custom} {width}\n%composite = OpTypeMatrix %vectype {column}\n",
                         compositeType="%composite",
                         filler=filler,
-                        compositeConstruct="%instance  = OpCompositeConstruct %composite" + repeat(" %fillerVec", column) + "\n",
+                        compositeConstruct="%instance  = OpCompositeConstruct %composite"
+                        + repeat(" %fillerVec", column)
+                        + "\n",
                         indexes=f"{index_0} {index_1}",
                     )
                 )
@@ -3630,14 +3916,11 @@ def composite_shader(custom, case, inbounds_struct=None):
         "OpDecorate %indata Binding 0\n"
         "OpDecorate %outdata DescriptorSet 0\n"
         "OpDecorate %outdata Binding 1\n"
-        "OpDecorate %customarr ArrayStride 4\n"
-        + decorator
-        + "OpMemberDecorate %buf 0 Offset 0\n"
+        "OpDecorate %customarr ArrayStride 4\n" + decorator + "OpMemberDecorate %buf 0 Offset 0\n"
     )
     if inbounds_struct is None:
         return (
-            head
-            + "%void      = OpTypeVoid\n"
+            head + "%void      = OpTypeVoid\n"
             "%voidf     = OpTypeFunction %void\n"
             "%u32       = OpTypeInt 32 0\n"
             "%i32       = OpTypeInt 32 1\n"
@@ -3677,8 +3960,7 @@ def composite_shader(custom, case, inbounds_struct=None):
     access_decl = "".join(f"%index_{n}   = OpConstant %u32 {index}\n" for n, index in enumerate(access_indexes))
     access_chain = "".join(f" %index_{n}" for n in range(len(access_indexes)))
     return (
-        head
-        + "%void      = OpTypeVoid\n"
+        head + "%void      = OpTypeVoid\n"
         "%voidf     = OpTypeFunction %void\n"
         "%i32       = OpTypeInt 32 1\n"
         "%u32       = OpTypeInt 32 0\n"
@@ -3708,7 +3990,9 @@ def composite_shader(custom, case, inbounds_struct=None):
         "%outloc    = OpInBoundsAccessChain %customptr %outdata %zero %x\n"
         f"%inval     = OpLoad {custom} %inloc\n"
         + case["compositeConstruct"]
-        + "%struct    = OpCompositeConstruct %struct_t" + repeat(" %instance", components) + "\n"
+        + "%struct    = OpCompositeConstruct %struct_t"
+        + repeat(" %instance", components)
+        + "\n"
         f"%comp_obj  = OpCompositeInsert %struct_t %inval %struct {full_index}\n"
         "             OpStore %struct_v %comp_obj\n"
         f"%inner_ptr = OpInBoundsAccessChain %composite_p %struct_v{access_chain}\n"
@@ -3767,7 +4051,11 @@ def default_output_shader(custom, const_value):
         "%f32        = OpTypeFloat 32\n"
         "%uvec3      = OpTypeVector %u32 3\n"
         "%uvec3ptr   = OpTypePointer Input %uvec3\n"
-        + (f"%const      = OpConstant {custom} {const_value}\n" if const_value is not None else f";%const      = OpConstant {custom} \n")
+        + (
+            f"%const      = OpConstant {custom} {const_value}\n"
+            if const_value is not None
+            else f";%const      = OpConstant {custom} \n"
+        )
         + f"%in_ptr     = OpTypePointer Uniform {custom}\n"
         f"%in_arr     = OpTypeRuntimeArray {custom}\n"
         "%in_buf     = OpTypeStruct %in_arr\n"
@@ -3816,11 +4104,17 @@ for number_type, custom in NUMBER_TYPES:
 
 
 # bool.mixed_bitsize: four booleans, each produced by a comparison of a different native bit size
-for widths in [(w0, w1, w2, w3) for w0 in (32, 16, 8) for w1 in (32, 16, 8) for w2 in (32, 16, 8) for w3 in (32, 16, 8)]:
+for widths in [
+    (w0, w1, w2, w3) for w0 in (32, 16, 8) for w1 in (32, 16, 8) for w2 in (32, 16, 8) for w3 in (32, 16, 8)
+]:
     if len(set(widths)) == 1:
         continue
     has_float32, has_float16, has_int8 = 32 in widths, 16 in widths, 8 in widths
-    caps = "OpCapability Shader\n" + ("OpCapability Float16\n" if has_float16 else "") + ("OpCapability Int8\n" if has_int8 else "")
+    caps = (
+        "OpCapability Shader\n"
+        + ("OpCapability Float16\n" if has_float16 else "")
+        + ("OpCapability Int8\n" if has_int8 else "")
+    )
     consts = "%c0i32     = OpConstant %i32 0\n%c1f32     = OpConstant %f32 1.0\n%c0f32     = OpConstant %f32 0.0\n"
     if has_float32:
         consts += "%c10f32    = OpConstant %f32 10.0\n%c25f32    = OpConstant %f32 25.0\n%c50f32    = OpConstant %f32 50.0\n%c90f32    = OpConstant %f32 90.0\n"
@@ -3834,7 +4128,12 @@ for widths in [(w0, w1, w2, w3) for w0 in (32, 16, 8) for w1 in (32, 16, 8) for 
     if has_int8:
         test += "%inval8    = OpConvertFToS %i8 %inval32\n"
     for number, (width, float_op, int_op, constant) in enumerate(
-        [(widths[0], "OpFOrdGreaterThanEqual", "OpSGreaterThanEqual", "25"), (widths[1], "OpFOrdLessThan", "OpSLessThan", "50"), (widths[2], "OpFOrdLessThan", "OpSLessThan", "10"), (widths[3], "OpFOrdGreaterThanEqual", "OpSGreaterThanEqual", "90")],
+        [
+            (widths[0], "OpFOrdGreaterThanEqual", "OpSGreaterThanEqual", "25"),
+            (widths[1], "OpFOrdLessThan", "OpSLessThan", "50"),
+            (widths[2], "OpFOrdLessThan", "OpSLessThan", "10"),
+            (widths[3], "OpFOrdGreaterThanEqual", "OpSGreaterThanEqual", "90"),
+        ],
         start=1,
     ):
         if width == 32:
@@ -3845,8 +4144,7 @@ for widths in [(w0, w1, w2, w3) for w0 in (32, 16, 8) for w1 in (32, 16, 8) for 
             test += f"%cmp{number}      = {int_op} %bool %inval8 %c{constant}i8\n"
     test += "%and1      = OpLogicalAnd %bool %cmp1 %cmp2\n%or1       = OpLogicalOr %bool %cmp3 %cmp4\n%or2       = OpLogicalOr %bool %and1 %or1\n%not1      = OpLogicalNot %bool %or2\n%res       = OpSelect %f32 %not1 %c1f32 %c0f32\n"
     assembly = (
-        caps
-        + "\n"
+        caps + "\n"
         "OpMemoryModel Logical GLSL450\n"
         'OpEntryPoint GLCompute %main "main" %id\n'
         "OpExecutionMode %main LocalSize 1 1 1\n"
@@ -3864,9 +4162,7 @@ for widths in [(w0, w1, w2, w3) for w0 in (32, 16, 8) for w1 in (32, 16, 8) for 
         "%label     = OpLabel\n"
         "%idval     = OpLoad %uvec3 %id\n"
         "%x         = OpCompositeExtract %u32 %idval 0\n"
-        "%inloc     = OpAccessChain %f32ptr %indata %c0i32 %x\n"
-        + test
-        + "\n"
+        "%inloc     = OpAccessChain %f32ptr %indata %c0i32 %x\n" + test + "\n"
         "%outloc    = OpAccessChain %f32ptr %outdata %c0i32 %x\n"
         "             OpStore %outloc %res\n"
         "             OpReturn\n"
@@ -3932,9 +4228,7 @@ for name, constant in FLOAT16_COMPOSITE_CONSTANTS:
         "%c_f16_1   = OpConstant %f16 1.0\n"
         "%v2f16     = OpTypeVector %f16 2\n"
         "%v3f16     = OpTypeVector %f16 3\n"
-        "%v4f16     = OpTypeVector %f16 4\n"
-        + constant
-        + "\n"
+        "%v4f16     = OpTypeVector %f16 4\n" + constant + "\n"
         "%main      = OpFunction %void None %voidf\n"
         "%label     = OpLabel\n"
         "%idval     = OpLoad %uvec3 %id\n"
@@ -3968,59 +4262,642 @@ for key in ("int", "float", "float16", "vec3", "mat4", "array", "struct"):
 
 # opspecconstantop: OpSpecConstantOp over two specialization constants whose values the case passes as the specialization data
 SPEC_CONSTANT_OP_CASES = [
-    ('iadd', ' %i32 0', ' %i32 0', '%i32', 'IAdd                 %sc_0 %sc_1', ('i32', 62), ('i32', -20), 'addScToInput', 1, ()),
-    ('isub', ' %i32 0', ' %i32 0', '%i32', 'ISub                 %sc_0 %sc_1', ('i32', 100), ('i32', 58), 'addScToInput', 1, ()),
-    ('imul', ' %i32 0', ' %i32 0', '%i32', 'IMul                 %sc_0 %sc_1', ('i32', -2), ('i32', -21), 'addScToInput', 1, ()),
-    ('sdiv', ' %i32 0', ' %i32 0', '%i32', 'SDiv                 %sc_0 %sc_1', ('i32', -126), ('i32', -3), 'addScToInput', 1, ()),
-    ('udiv', ' %u32 0', ' %u32 0', '%u32', 'UDiv                 %sc_0 %sc_1', ('i32', 126), ('i32', 3), 'addScToInput', 1, ()),
-    ('srem', ' %i32 0', ' %i32 0', '%i32', 'SRem                 %sc_0 %sc_1', ('i32', 7), ('i32', 3), 'addScToInput', 4, ()),
-    ('smod', ' %i32 0', ' %i32 0', '%i32', 'SMod                 %sc_0 %sc_1', ('i32', 7), ('i32', 3), 'addScToInput', 4, ()),
-    ('umod', ' %u32 0', ' %u32 0', '%u32', 'UMod                 %sc_0 %sc_1', ('i32', 342), ('i32', 50), 'addScToInput', 1, ()),
-    ('bitwiseand', ' %i32 0', ' %i32 0', '%i32', 'BitwiseAnd           %sc_0 %sc_1', ('i32', 42), ('i32', 63), 'addScToInput', 1, ()),
-    ('bitwiseor', ' %i32 0', ' %i32 0', '%i32', 'BitwiseOr            %sc_0 %sc_1', ('i32', 34), ('i32', 8), 'addScToInput', 1, ()),
-    ('bitwisexor', ' %i32 0', ' %i32 0', '%i32', 'BitwiseXor           %sc_0 %sc_1', ('i32', 18), ('i32', 56), 'addScToInput', 1, ()),
-    ('shiftrightlogical', ' %i32 0', ' %i32 0', '%i32', 'ShiftRightLogical    %sc_0 %sc_1', ('i32', 168), ('i32', 2), 'addScToInput', 1, ()),
-    ('shiftrightarithmetic', ' %i32 0', ' %i32 0', '%i32', 'ShiftRightArithmetic %sc_0 %sc_1', ('i32', -168), ('i32', 2), 'addScToInput', 5, ()),
-    ('shiftleftlogical', ' %i32 0', ' %i32 0', '%i32', 'ShiftLeftLogical     %sc_0 %sc_1', ('i32', 21), ('i32', 1), 'addScToInput', 1, ()),
-    ('shiftrightlogical_i64', ' %i64 0', ' %i64 0', '%i64', 'ShiftRightLogical    %sc_0 %sc_1', ('i64', 168), ('i64', 2), 'addSc32ToInput', 1, ('CONVERT', 'I64')),
-    ('shiftrightarithmetic_i64', ' %i64 0', ' %i64 0', '%i64', 'ShiftRightArithmetic %sc_0 %sc_1', ('i64', -168), ('i64', 2), 'addSc32ToInput', 5, ('CONVERT', 'I64')),
-    ('shiftleftlogical_i64', ' %i64 0', ' %i64 0', '%i64', 'ShiftLeftLogical     %sc_0 %sc_1', ('i64', 21), ('i64', 1), 'addSc32ToInput', 1, ('CONVERT', 'I64')),
-    ('shiftrightlogical_i16', ' %i16 0', ' %i16 0', '%i16', 'ShiftRightLogical    %sc_0 %sc_1', ('i16', 168), ('i16', 2), 'addSc32ToInput', 1, ('CONVERT', 'I16')),
-    ('shiftrightarithmetic_i16', ' %i16 0', ' %i16 0', '%i16', 'ShiftRightArithmetic %sc_0 %sc_1', ('i16', -168), ('i16', 2), 'addSc32ToInput', 5, ('CONVERT', 'I16')),
-    ('shiftleftlogical_i16', ' %i16 0', ' %i16 0', '%i16', 'ShiftLeftLogical     %sc_0 %sc_1', ('i16', 21), ('i16', 1), 'addSc32ToInput', 1, ('CONVERT', 'I16')),
-    ('shiftrightlogical_i8', ' %i8 0', ' %i8 0', '%i8', 'ShiftRightLogical    %sc_0 %sc_1', ('i8', 84), ('i8', 1), 'addSc32ToInput', 1, ('CONVERT', 'I8')),
-    ('shiftrightarithmetic_i8', ' %i8 0', ' %i8 0', '%i8', 'ShiftRightArithmetic %sc_0 %sc_1', ('i8', -84), ('i8', 1), 'addSc32ToInput', 5, ('CONVERT', 'I8')),
-    ('shiftleftlogical_i8', ' %i8 0', ' %i8 0', '%i8', 'ShiftLeftLogical     %sc_0 %sc_1', ('i8', 21), ('i8', 1), 'addSc32ToInput', 1, ('CONVERT', 'I8')),
-    ('shiftrightlogical_s_i64', ' %i32 0', ' %i64 0', '%i32', 'ShiftRightLogical    %sc_0 %sc_1', ('i32', 168), ('i64', 2), 'addScToInput', 1, ('I64',)),
-    ('shiftrightarithmetic_s_i64', ' %i32 0', ' %i64 0', '%i32', 'ShiftRightArithmetic %sc_0 %sc_1', ('i32', -168), ('i64', 2), 'addScToInput', 5, ('I64',)),
-    ('shiftleftlogical_s_i64', ' %i32 0', ' %i64 0', '%i32', 'ShiftLeftLogical     %sc_0 %sc_1', ('i32', 21), ('i64', 1), 'addScToInput', 1, ('I64',)),
-    ('shiftrightlogical_s_i16', ' %i32 0', ' %i16 0', '%i32', 'ShiftRightLogical    %sc_0 %sc_1', ('i32', 168), ('i16', 2), 'addScToInput', 1, ('I16',)),
-    ('shiftrightarithmetic_s_i16', ' %i32 0', ' %i16 0', '%i32', 'ShiftRightArithmetic %sc_0 %sc_1', ('i32', -168), ('i16', 2), 'addScToInput', 5, ('I16',)),
-    ('shiftleftlogical_s_i16', ' %i32 0', ' %i16 0', '%i32', 'ShiftLeftLogical     %sc_0 %sc_1', ('i32', 21), ('i16', 1), 'addScToInput', 1, ('I16',)),
-    ('shiftrightlogical_s_i8', ' %i32 0', ' %i8 0', '%i32', 'ShiftRightLogical    %sc_0 %sc_1', ('i32', 84), ('i8', 1), 'addScToInput', 1, ('I8',)),
-    ('shiftrightarithmetic_s_i8', ' %i32 0', ' %i8 0', '%i32', 'ShiftRightArithmetic %sc_0 %sc_1', ('i32', -84), ('i8', 1), 'addScToInput', 5, ('I8',)),
-    ('shiftleftlogical_s_i8', ' %i32 0', ' %i8 0', '%i32', 'ShiftLeftLogical     %sc_0 %sc_1', ('i32', 21), ('i8', 1), 'addScToInput', 1, ('I8',)),
-    ('slessthan', ' %i32 0', ' %i32 0', '%bool', 'SLessThan            %sc_0 %sc_1', ('i32', -20), ('i32', -10), 'selectTrueUsingSc', 2, ()),
-    ('ulessthan', ' %i32 0', ' %i32 0', '%bool', 'ULessThan            %sc_0 %sc_1', ('i32', 10), ('i32', 20), 'selectTrueUsingSc', 2, ()),
-    ('sgreaterthan', ' %i32 0', ' %i32 0', '%bool', 'SGreaterThan         %sc_0 %sc_1', ('i32', -1000), ('i32', 50), 'selectFalseUsingSc', 2, ()),
-    ('ugreaterthan', ' %i32 0', ' %i32 0', '%bool', 'UGreaterThan         %sc_0 %sc_1', ('i32', 10), ('i32', 5), 'selectTrueUsingSc', 2, ()),
-    ('slessthanequal', ' %i32 0', ' %i32 0', '%bool', 'SLessThanEqual       %sc_0 %sc_1', ('i32', -10), ('i32', -10), 'selectTrueUsingSc', 2, ()),
-    ('ulessthanequal', ' %i32 0', ' %i32 0', '%bool', 'ULessThanEqual       %sc_0 %sc_1', ('i32', 50), ('i32', 100), 'selectTrueUsingSc', 2, ()),
-    ('sgreaterthanequal', ' %i32 0', ' %i32 0', '%bool', 'SGreaterThanEqual    %sc_0 %sc_1', ('i32', -1000), ('i32', 50), 'selectFalseUsingSc', 2, ()),
-    ('ugreaterthanequal', ' %i32 0', ' %i32 0', '%bool', 'UGreaterThanEqual    %sc_0 %sc_1', ('i32', 10), ('i32', 10), 'selectTrueUsingSc', 2, ()),
-    ('iequal', ' %i32 0', ' %i32 0', '%bool', 'IEqual               %sc_0 %sc_1', ('i32', 42), ('i32', 24), 'selectFalseUsingSc', 2, ()),
-    ('inotequal', ' %i32 0', ' %i32 0', '%bool', 'INotEqual            %sc_0 %sc_1', ('i32', 42), ('i32', 24), 'selectTrueUsingSc', 2, ()),
-    ('logicaland', 'True %bool', 'True %bool', '%bool', 'LogicalAnd           %sc_0 %sc_1', ('i32', 0), ('i32', 1), 'selectFalseUsingSc', 2, ()),
-    ('logicalor', 'False %bool', 'False %bool', '%bool', 'LogicalOr            %sc_0 %sc_1', ('i32', 1), ('i32', 0), 'selectTrueUsingSc', 2, ()),
-    ('logicalequal', 'True %bool', 'True %bool', '%bool', 'LogicalEqual         %sc_0 %sc_1', ('i32', 0), ('i32', 1), 'selectFalseUsingSc', 2, ()),
-    ('logicalnotequal', 'False %bool', 'False %bool', '%bool', 'LogicalNotEqual      %sc_0 %sc_1', ('i32', 1), ('i32', 0), 'selectTrueUsingSc', 2, ()),
-    ('snegate', ' %i32 0', ' %i32 0', '%i32', 'SNegate              %sc_0', ('i32', -42), ('i32', 0), 'addScToInput', 1, ()),
-    ('not', ' %i32 0', ' %i32 0', '%i32', 'Not                  %sc_0', ('i32', -43), ('i32', 0), 'addScToInput', 1, ()),
-    ('logicalnot', 'False %bool', 'False %bool', '%bool', 'LogicalNot           %sc_0', ('i32', 1), ('i32', 0), 'selectFalseUsingSc', 2, ()),
-    ('select', 'False %bool', ' %i32 0', '%i32', 'Select               %sc_0 %sc_1 %zero', ('i32', 1), ('i32', 42), 'addScToInput', 1, ()),
-    ('sconvert', ' %i32 0', ' %i32 0', '%i16', 'SConvert             %sc_0', ('i32', -11200), ('i32', 0), 'addSc32ToInput', 3, ('CONVERT', 'I16')),
-    ('fconvert', ' %f32 0', ' %f32 0', '%f64', 'FConvert             %sc_0', ('f32', -11200.0), ('f32', 0.0), 'addSc32ToInput', 3, ('CONVERT', 'F64')),
-    ('fconvert16', ' %f16 0', ' %f16 0', '%f32', 'FConvert             %sc_0', ('f16', 1.0), ('f16', 0.0), 'addSc32ToInput', 4, ('CONVERT', 'F16')),
+    (
+        "iadd",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "IAdd                 %sc_0 %sc_1",
+        ("i32", 62),
+        ("i32", -20),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "isub",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "ISub                 %sc_0 %sc_1",
+        ("i32", 100),
+        ("i32", 58),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "imul",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "IMul                 %sc_0 %sc_1",
+        ("i32", -2),
+        ("i32", -21),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "sdiv",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "SDiv                 %sc_0 %sc_1",
+        ("i32", -126),
+        ("i32", -3),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "udiv",
+        " %u32 0",
+        " %u32 0",
+        "%u32",
+        "UDiv                 %sc_0 %sc_1",
+        ("i32", 126),
+        ("i32", 3),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "srem",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "SRem                 %sc_0 %sc_1",
+        ("i32", 7),
+        ("i32", 3),
+        "addScToInput",
+        4,
+        (),
+    ),
+    (
+        "smod",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "SMod                 %sc_0 %sc_1",
+        ("i32", 7),
+        ("i32", 3),
+        "addScToInput",
+        4,
+        (),
+    ),
+    (
+        "umod",
+        " %u32 0",
+        " %u32 0",
+        "%u32",
+        "UMod                 %sc_0 %sc_1",
+        ("i32", 342),
+        ("i32", 50),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "bitwiseand",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "BitwiseAnd           %sc_0 %sc_1",
+        ("i32", 42),
+        ("i32", 63),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "bitwiseor",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "BitwiseOr            %sc_0 %sc_1",
+        ("i32", 34),
+        ("i32", 8),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "bitwisexor",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "BitwiseXor           %sc_0 %sc_1",
+        ("i32", 18),
+        ("i32", 56),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "shiftrightlogical",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i32", 168),
+        ("i32", 2),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "shiftrightarithmetic",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i32", -168),
+        ("i32", 2),
+        "addScToInput",
+        5,
+        (),
+    ),
+    (
+        "shiftleftlogical",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i32", 21),
+        ("i32", 1),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "shiftrightlogical_i64",
+        " %i64 0",
+        " %i64 0",
+        "%i64",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i64", 168),
+        ("i64", 2),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I64"),
+    ),
+    (
+        "shiftrightarithmetic_i64",
+        " %i64 0",
+        " %i64 0",
+        "%i64",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i64", -168),
+        ("i64", 2),
+        "addSc32ToInput",
+        5,
+        ("CONVERT", "I64"),
+    ),
+    (
+        "shiftleftlogical_i64",
+        " %i64 0",
+        " %i64 0",
+        "%i64",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i64", 21),
+        ("i64", 1),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I64"),
+    ),
+    (
+        "shiftrightlogical_i16",
+        " %i16 0",
+        " %i16 0",
+        "%i16",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i16", 168),
+        ("i16", 2),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I16"),
+    ),
+    (
+        "shiftrightarithmetic_i16",
+        " %i16 0",
+        " %i16 0",
+        "%i16",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i16", -168),
+        ("i16", 2),
+        "addSc32ToInput",
+        5,
+        ("CONVERT", "I16"),
+    ),
+    (
+        "shiftleftlogical_i16",
+        " %i16 0",
+        " %i16 0",
+        "%i16",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i16", 21),
+        ("i16", 1),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I16"),
+    ),
+    (
+        "shiftrightlogical_i8",
+        " %i8 0",
+        " %i8 0",
+        "%i8",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i8", 84),
+        ("i8", 1),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I8"),
+    ),
+    (
+        "shiftrightarithmetic_i8",
+        " %i8 0",
+        " %i8 0",
+        "%i8",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i8", -84),
+        ("i8", 1),
+        "addSc32ToInput",
+        5,
+        ("CONVERT", "I8"),
+    ),
+    (
+        "shiftleftlogical_i8",
+        " %i8 0",
+        " %i8 0",
+        "%i8",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i8", 21),
+        ("i8", 1),
+        "addSc32ToInput",
+        1,
+        ("CONVERT", "I8"),
+    ),
+    (
+        "shiftrightlogical_s_i64",
+        " %i32 0",
+        " %i64 0",
+        "%i32",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i32", 168),
+        ("i64", 2),
+        "addScToInput",
+        1,
+        ("I64",),
+    ),
+    (
+        "shiftrightarithmetic_s_i64",
+        " %i32 0",
+        " %i64 0",
+        "%i32",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i32", -168),
+        ("i64", 2),
+        "addScToInput",
+        5,
+        ("I64",),
+    ),
+    (
+        "shiftleftlogical_s_i64",
+        " %i32 0",
+        " %i64 0",
+        "%i32",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i32", 21),
+        ("i64", 1),
+        "addScToInput",
+        1,
+        ("I64",),
+    ),
+    (
+        "shiftrightlogical_s_i16",
+        " %i32 0",
+        " %i16 0",
+        "%i32",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i32", 168),
+        ("i16", 2),
+        "addScToInput",
+        1,
+        ("I16",),
+    ),
+    (
+        "shiftrightarithmetic_s_i16",
+        " %i32 0",
+        " %i16 0",
+        "%i32",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i32", -168),
+        ("i16", 2),
+        "addScToInput",
+        5,
+        ("I16",),
+    ),
+    (
+        "shiftleftlogical_s_i16",
+        " %i32 0",
+        " %i16 0",
+        "%i32",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i32", 21),
+        ("i16", 1),
+        "addScToInput",
+        1,
+        ("I16",),
+    ),
+    (
+        "shiftrightlogical_s_i8",
+        " %i32 0",
+        " %i8 0",
+        "%i32",
+        "ShiftRightLogical    %sc_0 %sc_1",
+        ("i32", 84),
+        ("i8", 1),
+        "addScToInput",
+        1,
+        ("I8",),
+    ),
+    (
+        "shiftrightarithmetic_s_i8",
+        " %i32 0",
+        " %i8 0",
+        "%i32",
+        "ShiftRightArithmetic %sc_0 %sc_1",
+        ("i32", -84),
+        ("i8", 1),
+        "addScToInput",
+        5,
+        ("I8",),
+    ),
+    (
+        "shiftleftlogical_s_i8",
+        " %i32 0",
+        " %i8 0",
+        "%i32",
+        "ShiftLeftLogical     %sc_0 %sc_1",
+        ("i32", 21),
+        ("i8", 1),
+        "addScToInput",
+        1,
+        ("I8",),
+    ),
+    (
+        "slessthan",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "SLessThan            %sc_0 %sc_1",
+        ("i32", -20),
+        ("i32", -10),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "ulessthan",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "ULessThan            %sc_0 %sc_1",
+        ("i32", 10),
+        ("i32", 20),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "sgreaterthan",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "SGreaterThan         %sc_0 %sc_1",
+        ("i32", -1000),
+        ("i32", 50),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "ugreaterthan",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "UGreaterThan         %sc_0 %sc_1",
+        ("i32", 10),
+        ("i32", 5),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "slessthanequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "SLessThanEqual       %sc_0 %sc_1",
+        ("i32", -10),
+        ("i32", -10),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "ulessthanequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "ULessThanEqual       %sc_0 %sc_1",
+        ("i32", 50),
+        ("i32", 100),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "sgreaterthanequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "SGreaterThanEqual    %sc_0 %sc_1",
+        ("i32", -1000),
+        ("i32", 50),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "ugreaterthanequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "UGreaterThanEqual    %sc_0 %sc_1",
+        ("i32", 10),
+        ("i32", 10),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "iequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "IEqual               %sc_0 %sc_1",
+        ("i32", 42),
+        ("i32", 24),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "inotequal",
+        " %i32 0",
+        " %i32 0",
+        "%bool",
+        "INotEqual            %sc_0 %sc_1",
+        ("i32", 42),
+        ("i32", 24),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "logicaland",
+        "True %bool",
+        "True %bool",
+        "%bool",
+        "LogicalAnd           %sc_0 %sc_1",
+        ("i32", 0),
+        ("i32", 1),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "logicalor",
+        "False %bool",
+        "False %bool",
+        "%bool",
+        "LogicalOr            %sc_0 %sc_1",
+        ("i32", 1),
+        ("i32", 0),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "logicalequal",
+        "True %bool",
+        "True %bool",
+        "%bool",
+        "LogicalEqual         %sc_0 %sc_1",
+        ("i32", 0),
+        ("i32", 1),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "logicalnotequal",
+        "False %bool",
+        "False %bool",
+        "%bool",
+        "LogicalNotEqual      %sc_0 %sc_1",
+        ("i32", 1),
+        ("i32", 0),
+        "selectTrueUsingSc",
+        2,
+        (),
+    ),
+    (
+        "snegate",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "SNegate              %sc_0",
+        ("i32", -42),
+        ("i32", 0),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "not",
+        " %i32 0",
+        " %i32 0",
+        "%i32",
+        "Not                  %sc_0",
+        ("i32", -43),
+        ("i32", 0),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "logicalnot",
+        "False %bool",
+        "False %bool",
+        "%bool",
+        "LogicalNot           %sc_0",
+        ("i32", 1),
+        ("i32", 0),
+        "selectFalseUsingSc",
+        2,
+        (),
+    ),
+    (
+        "select",
+        "False %bool",
+        " %i32 0",
+        "%i32",
+        "Select               %sc_0 %sc_1 %zero",
+        ("i32", 1),
+        ("i32", 42),
+        "addScToInput",
+        1,
+        (),
+    ),
+    (
+        "sconvert",
+        " %i32 0",
+        " %i32 0",
+        "%i16",
+        "SConvert             %sc_0",
+        ("i32", -11200),
+        ("i32", 0),
+        "addSc32ToInput",
+        3,
+        ("CONVERT", "I16"),
+    ),
+    (
+        "fconvert",
+        " %f32 0",
+        " %f32 0",
+        "%f64",
+        "FConvert             %sc_0",
+        ("f32", -11200.0),
+        ("f32", 0.0),
+        "addSc32ToInput",
+        3,
+        ("CONVERT", "F64"),
+    ),
+    (
+        "fconvert16",
+        " %f16 0",
+        " %f16 0",
+        "%f32",
+        "FConvert             %sc_0",
+        ("f16", 1.0),
+        ("f16", 0.0),
+        "addSc32ToInput",
+        4,
+        ("CONVERT", "F16"),
+    ),
 ]
 SPEC_CONSTANT_ADD_TO_INPUT = "OpIAdd %i32 %inval %sc_final"
 SPEC_CONSTANT_RESULTS = {
@@ -4055,11 +4932,7 @@ def spec_constant_op_assembly(definition0, definition1, result_type, operation, 
             if "CONVERT" in flags:
                 type_convert += SPEC_CONSTANT_FLAG_CODE[flag][2]
     return (
-        capabilities
-        + preamble()
-        + NAMES
-        + DECORATE_ID
-        + "OpDecorate %sc_0  SpecId 0\n"
+        capabilities + preamble() + NAMES + DECORATE_ID + "OpDecorate %sc_0  SpecId 0\n"
         "OpDecorate %sc_1  SpecId 1\n"
         "OpDecorate %i32arr ArrayStride 4\n"
         + input_output_buffer_traits()
@@ -4075,9 +4948,7 @@ def spec_constant_op_assembly(definition0, definition1, result_type, operation, 
         f"%sc_1      = OpSpecConstant{definition1}\n"
         f"%sc_final  = OpSpecConstantOp {result_type} {operation}\n"
         "%main      = OpFunction %void None %voidf\n"
-        "%label     = OpLabel\n"
-        + type_convert
-        + "%idval     = OpLoad %uvec3 %id\n"
+        "%label     = OpLabel\n" + type_convert + "%idval     = OpLoad %uvec3 %id\n"
         "%x         = OpCompositeExtract %u32 %idval 0\n"
         "%inloc     = OpAccessChain %i32ptr %indata %zero %x\n"
         "%inval     = OpLoad %i32 %inloc\n"
@@ -4089,11 +4960,24 @@ def spec_constant_op_assembly(definition0, definition1, result_type, operation, 
     )
 
 
-for name, definition0, definition1, result_type, operation, value0, value1, result_key, output_key, flags in SPEC_CONSTANT_OP_CASES:
+for (
+    name,
+    definition0,
+    definition1,
+    result_type,
+    operation,
+    value0,
+    value1,
+    result_key,
+    output_key,
+    flags,
+) in SPEC_CONSTANT_OP_CASES:
     extensions = "VK_KHR_shader_float16_int8" if ("F16" in flags or "I8" in flags) else ""
     add(
         ("opspecconstantop", name),
-        spec_constant_op_assembly(definition0, definition1, result_type, operation, SPEC_CONSTANT_RESULTS[result_key], flags),
+        spec_constant_op_assembly(
+            definition0, definition1, result_type, operation, SPEC_CONSTANT_RESULTS[result_key], flags
+        ),
         "opspecconstantop",
         lo=-65536,
         hi=65536,
@@ -4131,10 +5015,7 @@ SPEC_CONSTANT_STRUCT_BLOCK = (
 )
 add(
     ("opspecconstantop", "vector_related"),
-    preamble()
-    + NAMES
-    + DECORATE_ID
-    + "OpDecorate %sc_0  SpecId 0\n"
+    preamble() + NAMES + DECORATE_ID + "OpDecorate %sc_0  SpecId 0\n"
     "OpDecorate %sc_1  SpecId 1\n"
     "OpDecorate %sc_2  SpecId 2\n"
     "OpDecorate %i32arr ArrayStride 4\n"
@@ -4239,7 +5120,8 @@ SPEC_QUANTIZE_ASSEMBLY = (
     "            OpSelectionMerge %exit None\n"
     "            OpSwitch %selector %exit 0 %case0 1 %case1 2 %case2 3 %case3 4 %case4 5 %case5\n"
     + "".join(
-        f"%case{i}     = OpLabel\n             OpStore %outloc %sc_{i}_quant\n             OpBranch %exit\n" for i in range(6)
+        f"%case{i}     = OpLabel\n             OpStore %outloc %sc_{i}_quant\n             OpBranch %exit\n"
+        for i in range(6)
     )
     + "%exit      = OpLabel\n"
     "             OpReturn\n"
@@ -4247,13 +5129,25 @@ SPEC_QUANTIZE_ASSEMBLY = (
 )
 
 SPEC_QUANTIZE_CASES = [
-    ("infinities", "specquant_infinities", 4, [f32_bits_hex(0x7F800000), f32_bits_hex(0xFF800000), f32_hex(2.0**16), f32_hex(-(2.0**32))]),
+    (
+        "infinities",
+        "specquant_infinities",
+        4,
+        [f32_bits_hex(0x7F800000), f32_bits_hex(0xFF800000), f32_hex(2.0**16), f32_hex(-(2.0**32))],
+    ),
     ("propagated_nans", "specquant_nans", 2, [f32_bits_hex(0x7FC00000), f32_bits_hex(0xFFC00000)]),
     (
         "flush_to_zero",
         "specquant_ftz",
         6,
-        [f32_bits_hex(0), f32_bits_hex(0x80000000), f32_hex(2.0**-16), f32_hex(-(2.0**-32)), f32_hex(2.0**-127), f32_hex(-(2.0**-128))],
+        [
+            f32_bits_hex(0),
+            f32_bits_hex(0x80000000),
+            f32_hex(2.0**-16),
+            f32_hex(-(2.0**-32)),
+            f32_hex(2.0**-127),
+            f32_hex(-(2.0**-128)),
+        ],
     ),
     ("exact", "specquant_exact", 6, [f32_hex((idx * 10 - 30) / 4.0) for idx in range(6)]),
     (
@@ -4270,7 +5164,14 @@ SPEC_QUANTIZE_CASES = [
 ]
 
 for name, kind, count, constants in SPEC_QUANTIZE_CASES:
-    add(("opspecconstantop_opquantize", name), SPEC_QUANTIZE_ASSEMBLY, "opspecconstantop_opquantize", elements=count, kind=kind, spec_constants=";".join(constants))
+    add(
+        ("opspecconstantop_opquantize", name),
+        SPEC_QUANTIZE_ASSEMBLY,
+        "opspecconstantop_opquantize",
+        elements=count,
+        kind=kind,
+        spec_constants=";".join(constants),
+    )
 
 
 def toml_string(text):
@@ -4294,7 +5195,13 @@ def main():
             unique = f"{const}_{counter}"
             counter += 1
         used.add(unique)
-        spirv = f', spirv_version = "{case["spirv"]}"' if case["spirv"] else ', spirv_version = "spirv1.3"' if case["spirv13"] else ""
+        spirv = (
+            f', spirv_version = "{case["spirv"]}"'
+            if case["spirv"]
+            else ', spirv_version = "spirv1.3"'
+            if case["spirv13"]
+            else ""
+        )
         params = (
             f'seed = {{ type = "str", value = {toml_string(case["seed"])} }}, min = {{ type = "i32", value = {case["lo"]} }}, max = {{ type = "i32", value = {case["hi"]} }}, '
             f'elements = {{ type = "u32", value = {case["elements"]} }}, kind = {{ type = "str", value = {toml_string(case["kind"])} }}, '

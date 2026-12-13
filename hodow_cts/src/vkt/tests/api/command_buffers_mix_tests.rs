@@ -30,7 +30,7 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 struct MixSecondariesCase;
 
 impl TestCase for MixSecondariesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "pipeline_shader_object_mix_with_secondaries"
     }
 
@@ -90,9 +90,9 @@ impl TestInstance for MixSecondariesInstance<'_> {
         let comp_module = create_shader_module(device, comp_binary)?;
         let pipeline_specialization = vk::SpecializationInfo {
             map_entry_count: 1,
-            map_entries: &specialization_map_entry,
+            map_entries: &raw const specialization_map_entry,
             data_size: std::mem::size_of::<u32>(),
-            data: (&k_one as *const u32).cast(),
+            data: (&raw const k_one).cast(),
         };
         let stage = vk::PipelineShaderStageCreateInfo::builder()
             .stage(vk::ShaderStageFlags::COMPUTE)
@@ -113,9 +113,9 @@ impl TestInstance for MixSecondariesInstance<'_> {
 
         let shader_object_specialization = vk::SpecializationInfo {
             map_entry_count: 1,
-            map_entries: &specialization_map_entry,
+            map_entries: &raw const specialization_map_entry,
             data_size: std::mem::size_of::<u32>(),
-            data: (&k_two as *const u32).cast(),
+            data: (&raw const k_two).cast(),
         };
         let mut shader_object_info = shader_create_info(
             vk::ShaderCreateFlagsEXT::empty(),
@@ -127,7 +127,7 @@ impl TestInstance for MixSecondariesInstance<'_> {
             &set_layouts,
             &pc_ranges,
         );
-        shader_object_info.specialization_info = &shader_object_specialization;
+        shader_object_info.specialization_info = &raw const shader_object_specialization;
         let comp_shader = create_shader(device, &shader_object_info)?;
 
         let descriptor_pool = DescriptorPoolBuilder::new().add_type(desc_type, 1).build(
@@ -148,10 +148,10 @@ impl TestInstance for MixSecondariesInstance<'_> {
         let allocation = ssbo.get_allocation();
         unsafe {
             std::ptr::copy_nonoverlapping(
-                buffer_values.as_ptr() as *const u8,
+                buffer_values.as_ptr().cast::<u8>(),
                 allocation.get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, allocation)?;
 
@@ -161,7 +161,7 @@ impl TestInstance for MixSecondariesInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: desc_type,
-            buffer_info: &buffer_desc_info,
+            buffer_info: &raw const buffer_desc_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -203,10 +203,10 @@ impl TestInstance for MixSecondariesInstance<'_> {
         let mut values = [0u32; 3];
         unsafe {
             std::ptr::copy_nonoverlapping(
-                allocation.get_host_ptr() as *const u8,
-                values.as_mut_ptr() as *mut u8,
+                allocation.get_host_ptr().cast_const(),
+                values.as_mut_ptr().cast::<u8>(),
                 buffer_size as usize,
-            )
+            );
         };
 
         let reference_values = [k_one, k_two, k_one];

@@ -242,7 +242,7 @@ fn drlr_vulkan14_properties(context: &Context<'_>) -> vk::PhysicalDeviceVulkan14
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties14
@@ -364,7 +364,7 @@ fn write_floats(buffer: &BufferWithMemory<'_>, device: &Device, values: &[f32]) 
             values.as_ptr().cast::<u8>(),
             alloc.get_host_ptr(),
             std::mem::size_of_val(values),
-        )
+        );
     };
     flush_alloc(device, alloc)
 }
@@ -415,7 +415,7 @@ fn fb_writes_barrier(device: &Device, cmd: vk::CommandBuffer) {
             &[barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 
@@ -435,7 +435,7 @@ fn image_barriers(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -454,7 +454,7 @@ fn write_buffer_descriptor(device: &Device, set: vk::DescriptorSet, binding: u32
         descriptor_count: 1,
         descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
         image_info: std::ptr::null(),
-        buffer_info: &info,
+        buffer_info: &raw const info,
         texel_buffer_view: std::ptr::null(),
     };
     unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -482,7 +482,7 @@ fn write_image_descriptor(
         dst_array_element: 0,
         descriptor_count: 1,
         descriptor_type,
-        image_info: &info,
+        image_info: &raw const info,
         buffer_info: std::ptr::null(),
         texel_buffer_view: std::ptr::null(),
     };
@@ -851,7 +851,7 @@ fn run_feedback_loop(context: &Context<'_>, params: &TestParams) -> TestOutcome 
         };
         let pixel_size_of = |format: Option<crate::tcu::TextureFormat>| -> Result<u32, TestError> {
             format
-                .and_then(|format| format.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .ok_or_else(|| TestError::InternalError("no copy format".to_string()))
         };
         if aspects.color {
@@ -910,12 +910,12 @@ fn run_feedback_loop(context: &Context<'_>, params: &TestParams) -> TestOutcome 
             color_attachment_count: 0,
             color_attachment_input_indices: std::ptr::null(),
             depth_input_attachment_index: if aspects.depth {
-                &depth_input_attachment_index
+                &raw const depth_input_attachment_index
             } else {
                 std::ptr::null()
             },
             stencil_input_attachment_index: if aspects.stencil {
-                &stencil_input_attachment_index
+                &raw const stencil_input_attachment_index
             } else {
                 std::ptr::null()
             },
@@ -1546,7 +1546,7 @@ fn run_feedback_loop(context: &Context<'_>, params: &TestParams) -> TestOutcome 
                 &[host_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     }
 
@@ -1567,7 +1567,7 @@ fn run_feedback_loop(context: &Context<'_>, params: &TestParams) -> TestOutcome 
         let y_coord = y as f32;
         let normalized_x = x_coord / extent.width as f32;
         let normalized_y = y_coord / extent.height as f32;
-        (normalized_x + normalized_y) / 2.0
+        f32::midpoint(normalized_x, normalized_y)
     };
 
     let mut fail = false;

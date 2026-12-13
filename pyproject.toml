@@ -1,0 +1,142 @@
+[project]
+name = "hodow-tools"
+version = "0.0.0"
+description = "Python helper scripts of hodow"
+requires-python = ">=3.13"
+dependencies = []
+
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["vendor", "references", "targets", "tmp", "target", ".venv"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D",       # docstrings: only where the project wants them
+    "COM812",  # conflicts with the formatter
+    "ISC001",  # conflicts with the formatter
+    "T201",    # print is fine in scripts; use logging in libraries
+    "ANN001",  # 2650 sites at adoption, fix gradually (unannotated-parameter)
+    "E501",  # 2212 sites at adoption, fix gradually (line-too-long)
+    "ANN201",  # 1301 sites at adoption, fix gradually (missing-return-annotation-for-public-function)
+    "PLR2004",  # 403 sites at adoption, fix gradually (magic-value-comparison)
+    "FBT003",  # 398 sites at adoption, fix gradually (boolean-positional-value-in-call)
+    "UP031",  # 371 sites at adoption, fix gradually (printf-string-formatting)
+    "EXE001",  # 255 sites at adoption, fix gradually (non-executable-file-with-shebang)
+    "CPY001",  # 252 sites at adoption, fix gradually (missing-copyright-notice)
+    "C901",  # 188 sites at adoption, fix gradually (complex-structure)
+    "PERF401",  # 170 sites at adoption, fix gradually (manual-list-comprehension)
+    "FBT001",  # 162 sites at adoption, fix gradually (boolean-annotated-positional-parameter)
+    "ANN202",  # 135 sites at adoption, fix gradually (missing-return-annotation-for-private-function)
+    "PLR0912",  # 127 sites at adoption, fix gradually (too-many-branches)
+    "PLR0913",  # 125 sites at adoption, fix gradually (too-many-parameters)
+    "PLR0917",  # 125 sites at adoption, fix gradually (too-many-positional-parameters)
+    "TRY003",  # 117 sites at adoption, fix gradually (raise-exception-with-message)
+    "RUF005",  # 114 sites at adoption, fix gradually (collection-literal-concatenation)
+    "S101",  # 94 sites at adoption, fix gradually (assert)
+    "S105",  # 90 sites at adoption, fix gradually (hardcoded-password-string)
+    "ISC004",  # 83 sites at adoption, fix gradually (implicit-string-concatenation-in-collection-literal)
+    "PLR0915",  # 80 sites at adoption, fix gradually (too-many-statements)
+    "ANN204",  # 75 sites at adoption, fix gradually (missing-return-annotation-for-special-method)
+    "EM102",  # 68 sites at adoption, fix gradually (f-string-in-exception)
+    "E731",  # 55 sites at adoption, fix gradually (lambda-assignment)
+    "EM101",  # 51 sites at adoption, fix gradually (string-literal-in-exception)
+    "FBT002",  # 43 sites at adoption, fix gradually (boolean-positional-parameter-default)
+    "B023",  # 42 sites at adoption, fix gradually (function-uses-loop-variable)
+    "PLW2901",  # 40 sites at adoption, fix gradually (redefined-for-or-with-target)
+    "ARG001",  # 36 sites at adoption, fix gradually (unused-function-parameter)
+    "B007",  # 35 sites at adoption, fix gradually (unused-loop-control-variable)
+    "PTH123",  # 33 sites at adoption, fix gradually (builtin-open)
+    "N806",  # 33 sites at adoption, fix gradually (non-lowercase-variable-in-function)
+    "C408",  # 33 sites at adoption, fix gradually (unnecessary-collection-call)
+    "S603",  # 31 sites at adoption, fix gradually (subprocess-without-shell-equals-true)
+    "PLR1714",  # 22 sites at adoption, fix gradually (repeated-equality-comparison)
+    "PLR0911",  # 20 sites at adoption, fix gradually (too-many-return-statements)
+    "S324",  # 19 sites at adoption, fix gradually (hashlib-insecure-hash-function)
+    "S607",  # 18 sites at adoption, fix gradually (start-process-with-partial-path)
+    "E741",  # 17 sites at adoption, fix gradually (ambiguous-variable-name)
+    "SIM115",  # 17 sites at adoption, fix gradually (open-file-without-context-manager)
+    "RUF059",  # 17 sites at adoption, fix gradually (unused-unpacked-variable)
+    "PLC0415",  # 16 sites at adoption, fix gradually (import-outside-top-level)
+    "N816",  # 16 sites at adoption, fix gradually (mixed-case-variable-in-global-scope)
+    "PLW1510",  # 16 sites at adoption, fix gradually (subprocess-run-without-check)
+    "SIM102",  # 15 sites at adoption, fix gradually (collapsible-if)
+    "F841",  # 14 sites at adoption, fix gradually (unused-variable)
+    "B905",  # 14 sites at adoption, fix gradually (zip-without-explicit-strict)
+    "RET504",  # 13 sites at adoption, fix gradually (unnecessary-assign)
+    "BLE001",  # 11 sites at adoption, fix gradually (catch-exception-or-base-exception)
+    "PLW0603",  # 11 sites at adoption, fix gradually (global-statement)
+    "ANN002",  # 11 sites at adoption, fix gradually (unannotated-args)
+    "SIM108",  # 9 sites at adoption, fix gradually (if-else-assignment-to-same-variable)
+    "INP001",  # 9 sites at adoption, fix gradually (implicit-namespace-package)
+    "PLW3301",  # 9 sites at adoption, fix gradually (nested-min-max)
+    "PTH118",  # 7 sites at adoption, fix gradually (os-path-join)
+    "PT018",  # 6 sites at adoption, fix gradually (pytest-composite-assertion)
+    "C416",  # 6 sites at adoption, fix gradually (unnecessary-comprehension)
+    "FLY002",  # 6 sites at adoption, fix gradually (unnecessary-str-join)
+    "ERA001",  # 5 sites at adoption, fix gradually (commented-out-code)
+    "PTH120",  # 5 sites at adoption, fix gradually (os-path-dirname)
+    "S314",  # 5 sites at adoption, fix gradually (suspicious-xml-element-tree-usage)
+    "RUF015",  # 5 sites at adoption, fix gradually (unnecessary-iterable-allocation-for-first-element)
+    "S307",  # 4 sites at adoption, fix gradually (eval)
+    "N818",  # 4 sites at adoption, fix gradually (exception-class-without-error-suffix)
+    "PTH207",  # 4 sites at adoption, fix gradually (glob)
+    "N802",  # 4 sites at adoption, fix gradually (non-lowercase-function-name)
+    "PTH103",  # 4 sites at adoption, fix gradually (os-makedirs)
+    "PTH110",  # 4 sites at adoption, fix gradually (os-path-exists)
+    "TRY300",  # 4 sites at adoption, fix gradually (try-consider-else)
+    "ARG005",  # 4 sites at adoption, fix gradually (unused-lambda-parameter)
+    "RUF034",  # 3 sites at adoption, fix gradually (if-expr-with-identical-branches)
+    "TRY301",  # 3 sites at adoption, fix gradually (raise-within-try)
+    "A001",  # 2 sites at adoption, fix gradually (builtin-variable-shadowing)
+    "PLC0206",  # 2 sites at adoption, fix gradually (dict-index-missing-items)
+    "SIM223",  # 2 sites at adoption, fix gradually (expr-and-false)
+    "ANN205",  # 2 sites at adoption, fix gradually (missing-return-annotation-for-static-method)
+    "E402",  # 2 sites at adoption, fix gradually (module-import-not-at-top-of-file)
+    "PIE810",  # 2 sites at adoption, fix gradually (multiple-starts-ends-with)
+    "PTH107",  # 2 sites at adoption, fix gradually (os-remove)
+    "PTH105",  # 2 sites at adoption, fix gradually (os-replace)
+    "B904",  # 2 sites at adoption, fix gradually (raise-without-from-inside-except)
+    "SIM105",  # 2 sites at adoption, fix gradually (suppressible-exception)
+    "S110",  # 2 sites at adoption, fix gradually (try-except-pass)
+    "ANN003",  # 2 sites at adoption, fix gradually (unannotated-kwargs)
+    "C401",  # 2 sites at adoption, fix gradually (unnecessary-generator-set)
+    "RUF100",  # 2 sites at adoption, fix gradually (unused-suppression-comment)
+    "SIM109",  # 1 sites at adoption, fix gradually (compare-with-tuple)
+    "FURB122",  # 1 sites at adoption, fix gradually (for-loop-writes)
+    "SIM401",  # 1 sites at adoption, fix gradually (if-else-block-instead-of-dict-get)
+    "PERF102",  # 1 sites at adoption, fix gradually (incorrect-dict-iterator)
+    "SIM113",  # 1 sites at adoption, fix gradually (manual-loop-counter)
+    "RUF012",  # 1 sites at adoption, fix gradually (mutable-class-default)
+    "SIM103",  # 1 sites at adoption, fix gradually (needless-bool)
+    "SLOT000",  # 1 sites at adoption, fix gradually (no-slots-in-str-subclass)
+    "PTH109",  # 1 sites at adoption, fix gradually (os-getcwd)
+    "PTH100",  # 1 sites at adoption, fix gradually (os-path-abspath)
+    "PT028",  # 1 sites at adoption, fix gradually (pytest-parameter-with-default-value)
+    "FURB171",  # 1 sites at adoption, fix gradually (single-item-membership-test)
+    "FURB192",  # 1 sites at adoption, fix gradually (sorted-min-max)
+    "S301",  # 1 sites at adoption, fix gradually (suspicious-pickle-usage)
+    "S310",  # 1 sites at adoption, fix gradually (suspicious-url-open-usage)
+    "PLR1722",  # 1 sites at adoption, fix gradually (sys-exit-alias)
+    "S112",  # 1 sites at adoption, fix gradually (try-except-continue)
+    "PLC3002",  # 1 sites at adoption, fix gradually (unnecessary-direct-lambda-call)
+    "ARG002",  # 1 sites at adoption, fix gradually (unused-method-parameter)
+    "B018",  # 1 sites at adoption, fix gradually (useless-expression)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+
+[tool.pyrefly]
+python-version = "3.13"
+project-includes = ["."]
+project-excludes = ["**/.venv", "**/target", "**/tmp", "**/vendor", "**/references", "**/targets"]
+replace-imports-with-any = ["*"]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=1.5.3",
+    "ruff>=0.17.7",
+]

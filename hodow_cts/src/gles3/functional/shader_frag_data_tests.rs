@@ -29,7 +29,7 @@ use crate::tcu::{Surface, TestError, TestOutcome, TestResult, TestStatus};
 struct FragDataDrawBuffersCase;
 
 impl TestCase for FragDataDrawBuffersCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "draw_buffers"
     }
 

@@ -51,7 +51,7 @@ fn boxed(case: impl TestCase + 'static) -> Box<dyn TestCase> {
 fn get_integer(gl: &glw::Functions, pname: u32) -> Result<i32, TestError> {
     let mut value = -1;
     // SAFETY: every pname passed here is a single-integer query.
-    unsafe { gl.get_integerv(pname, &mut value) };
+    unsafe { gl.get_integerv(pname, &raw mut value) };
     glu::expect_no_error(gl, "glGetIntegerv()")?;
     Ok(value)
 }
@@ -293,7 +293,7 @@ fn vertex_id_colors() -> Vec<Vec4> {
 struct VertexIdCase;
 
 impl TestCase for VertexIdCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "vertex_id"
     }
 
@@ -350,8 +350,8 @@ impl TestCase for VertexIdCase {
         let mut element_buffer: GLuint = 0;
         // SAFETY: one name each is generated into a live `GLuint`.
         unsafe {
-            gl.gen_buffers(1, &mut position_buffer);
-            gl.gen_buffers(1, &mut element_buffer);
+            gl.gen_buffers(1, &raw mut position_buffer);
+            gl.gen_buffers(1, &raw mut element_buffer);
         }
 
         let result = run_iterations(
@@ -368,14 +368,14 @@ impl TestCase for VertexIdCase {
 
         // SAFETY: both names were generated above and are deleted once.
         unsafe {
-            gl.delete_buffers(1, &position_buffer);
-            gl.delete_buffers(1, &element_buffer);
+            gl.delete_buffers(1, &raw const position_buffer);
+            gl.delete_buffers(1, &raw const element_buffer);
         }
         result
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn run_iterations(
     context: &Context,
     program: &ShaderProgram<'_>,
@@ -449,7 +449,7 @@ fn run_iterations(
             gl.clear_color(clear_color.x(), clear_color.y(), clear_color.z(), clear_color.w());
             gl.clear(glw::GL_COLOR_BUFFER_BIT);
 
-            gl.get_integerv(glw::GL_SUBPIXEL_BITS, &mut subpixel_bits);
+            gl.get_integerv(glw::GL_SUBPIXEL_BITS, &raw mut subpixel_bits);
             (pos_loc, colors_loc)
         };
         let _ = (pos_loc, colors_loc);

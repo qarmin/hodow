@@ -70,7 +70,7 @@ fn generate_discard_rectangles(render_size: (u32, u32), num_rect: u32) -> Vec<vk
 }
 
 /// `generateReferenceImage` - renders a colorful grid of rectangles.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn generate_reference_image(
     format: TextureFormat,
     render_size: (u32, u32),
@@ -95,21 +95,7 @@ fn generate_reference_image(
         }
     };
 
-    if !enable_scissor {
-        // Clear the image with clearColor
-        fill(0, 0, render_size.0, render_size.1, clear_color);
-
-        // Now draw the discard rectangles taking into account the selected mode.
-        for rectangle in rectangles.iter().take(num_rectangles as usize) {
-            fill(
-                rectangle.offset.x as u32,
-                rectangle.offset.y as u32,
-                rectangle.extent.width,
-                rectangle.extent.height,
-                rect_color,
-            );
-        }
-    } else {
+    if enable_scissor {
         // Clear the image with the original clear color
         fill(0, 0, render_size.0, render_size.1, color);
         // Clear the scissor are with the clearColor which depends on the selected mode
@@ -135,6 +121,20 @@ fn generate_reference_image(
                     }
                 }
             }
+        }
+    } else {
+        // Clear the image with clearColor
+        fill(0, 0, render_size.0, render_size.1, clear_color);
+
+        // Now draw the discard rectangles taking into account the selected mode.
+        for rectangle in rectangles.iter().take(num_rectangles as usize) {
+            fill(
+                rectangle.offset.x as u32,
+                rectangle.offset.y as u32,
+                rectangle.extent.width,
+                rectangle.extent.height,
+                rect_color,
+            );
         }
     }
     Ok(image)
@@ -164,7 +164,7 @@ impl TestCase for DiscardRectanglesTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut physical_device_properties)
+                .get_physical_device_properties2(context.get_physical_device(), &mut physical_device_properties);
         };
 
         if discard_rectangle_properties.max_discard_rectangles == 0 {
@@ -376,7 +376,7 @@ impl TestInstance for DiscardRectanglesTestInstance<'_> {
                     color_target.buffer.get(),
                     render_size.0,
                     render_size.1,
-                )
+                );
             },
         )?;
 

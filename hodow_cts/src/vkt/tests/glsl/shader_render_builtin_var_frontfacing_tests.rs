@@ -100,7 +100,7 @@ impl FragmentShader for FrontFacingFragmentShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(color),
-                    )
+                    );
                 };
             }
         }
@@ -129,7 +129,7 @@ impl TestCase for FrontFacingCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.triangle_fans == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -314,14 +314,7 @@ pub fn create_front_facing_tests() -> TestCaseGroup {
         let mut type_group = TestCaseGroup::new(if add_ubo_load { "add_ubo_load" } else { "none" });
         for (primitive_name, topology) in PRIMITIVES {
             let mut primitive_group = TestCaseGroup::new(primitive_name);
-            if !add_ubo_load {
-                primitive_group.add_child(Box::new(FrontFacingCase {
-                    name: "simple",
-                    topology,
-                    add_ubo_load: false,
-                    cull_mode: vk::CullModeFlags::NONE,
-                }) as Box<dyn TestCase>);
-            } else {
+            if add_ubo_load {
                 for (cull_name, cull_mode) in CULL_MODES {
                     primitive_group.add_child(Box::new(FrontFacingCase {
                         name: cull_name,
@@ -330,6 +323,13 @@ pub fn create_front_facing_tests() -> TestCaseGroup {
                         cull_mode,
                     }) as Box<dyn TestCase>);
                 }
+            } else {
+                primitive_group.add_child(Box::new(FrontFacingCase {
+                    name: "simple",
+                    topology,
+                    add_ubo_load: false,
+                    cull_mode: vk::CullModeFlags::NONE,
+                }) as Box<dyn TestCase>);
             }
             type_group.add_child(primitive_group);
         }

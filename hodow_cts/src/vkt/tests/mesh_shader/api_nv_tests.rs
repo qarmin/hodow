@@ -50,9 +50,9 @@ enum DrawType {
 impl DrawType {
     fn name(self) -> &'static str {
         match self {
-            DrawType::Draw => "draw",
-            DrawType::DrawIndirect => "draw_indirect",
-            DrawType::DrawIndirectCount => "draw_indirect_count",
+            Self::Draw => "draw",
+            Self::DrawIndirect => "draw_indirect",
+            Self::DrawIndirectCount => "draw_indirect_count",
         }
     }
 }
@@ -106,7 +106,7 @@ impl PushConstantData {
     fn get_ranges(include_task: bool) -> Vec<vk::PushConstantRange> {
         let offset_mesh = 0u32;
         let size_mesh = OFFSET_TASK;
-        let size_task = std::mem::size_of::<PushConstantData>() as u32 - OFFSET_TASK;
+        let size_task = std::mem::size_of::<Self>() as u32 - OFFSET_TASK;
 
         let mut ranges = vec![vk::PushConstantRange {
             stage_flags: vk::ShaderStageFlags::MESH_EXT,
@@ -423,7 +423,7 @@ impl TestInstance for MeshApiInstance<'_> {
                         vk::DeviceSize::from(indirect_args.offset),
                         params.draw_count,
                         indirect_args.stride,
-                    )
+                    );
                 };
             }
             DrawType::DrawIndirectCount => {
@@ -606,7 +606,7 @@ pub fn create_mesh_shader_api_tests() -> TestCaseGroup {
             let draw_count_name = format!("draw_count_{draw_count_case}");
             let mut draw_count_group = TestCaseGroup::new(&draw_count_name);
 
-            for (indirect_args, indirect_args_name) in indirect_args_cases.iter() {
+            for (indirect_args, indirect_args_name) in &indirect_args_cases {
                 let has_indirect_args = indirect_args.is_some();
                 let stride_zero = indirect_args.is_some_and(|args| args.stride == 0);
 

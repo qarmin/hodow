@@ -28,10 +28,38 @@ rust_module = "sparse_resources/image_memory_aliasing_tests"
 """
 
 FORMATS = [
-    "R64_SINT", "R32_SINT", "R16_SINT", "R8_SINT", "R64_UINT", "R32_UINT", "R16_UINT", "R8_UINT", "R16_UNORM", "R8_UNORM", "R16_SNORM",
-    "R8_SNORM", "R32G32_SINT", "R16G16_SINT", "R8G8_SINT", "R32G32_UINT", "R16G16_UINT", "R8G8_UINT", "R16G16_UNORM", "R8G8_UNORM",
-    "R16G16_SNORM", "R8G8_SNORM", "R32G32B32A32_SINT", "R16G16B16A16_SINT", "R8G8B8A8_SINT", "R32G32B32A32_UINT", "R16G16B16A16_UINT",
-    "R8G8B8A8_UINT", "R16G16B16A16_UNORM", "R8G8B8A8_UNORM", "R16G16B16A16_SNORM", "R8G8B8A8_SNORM",
+    "R64_SINT",
+    "R32_SINT",
+    "R16_SINT",
+    "R8_SINT",
+    "R64_UINT",
+    "R32_UINT",
+    "R16_UINT",
+    "R8_UINT",
+    "R16_UNORM",
+    "R8_UNORM",
+    "R16_SNORM",
+    "R8_SNORM",
+    "R32G32_SINT",
+    "R16G16_SINT",
+    "R8G8_SINT",
+    "R32G32_UINT",
+    "R16G16_UINT",
+    "R8G8_UINT",
+    "R16G16_UNORM",
+    "R8G8_UNORM",
+    "R16G16_SNORM",
+    "R8G8_SNORM",
+    "R32G32B32A32_SINT",
+    "R16G16B16A16_SINT",
+    "R8G8B8A8_SINT",
+    "R32G32B32A32_UINT",
+    "R16G16B16A16_UINT",
+    "R8G8B8A8_UINT",
+    "R16G16B16A16_UNORM",
+    "R8G8B8A8_UNORM",
+    "R16G16B16A16_SNORM",
+    "R8G8B8A8_SNORM",
 ]
 
 TYPES = [
@@ -81,7 +109,9 @@ def parse(name: str) -> dict:
         "integer": kind in ("SINT", "UINT"),
         "r64": r64,
         "image_prefix": {"SINT": "i", "UINT": "u"}.get(kind, "") + ("64" if r64 else ""),
-        "data_type": {"SINT": "i64vec4", "UINT": "u64vec4"}[kind] if r64 else {"SINT": "ivec4", "UINT": "uvec4"}.get(kind, "vec4"),
+        "data_type": {"SINT": "i64vec4", "UINT": "u64vec4"}[kind]
+        if r64
+        else {"SINT": "ivec4", "UINT": "uvec4"}.get(kind, "vec4"),
     }
 
 
@@ -99,7 +129,11 @@ def main() -> None:
     out = [HEADER]
     count = 0
     for type_name, glsl, sizes in TYPES:
-        coord = "ivec2(gl_GlobalInvocationID.x,gl_GlobalInvocationID.y)" if type_name == "2d" else "ivec3(gl_GlobalInvocationID.x,gl_GlobalInvocationID.y,gl_GlobalInvocationID.z)"
+        coord = (
+            "ivec2(gl_GlobalInvocationID.x,gl_GlobalInvocationID.y)"
+            if type_name == "2d"
+            else "ivec3(gl_GlobalInvocationID.x,gl_GlobalInvocationID.y,gl_GlobalInvocationID.z)"
+        )
         for name in FORMATS:
             fmt = parse(name)
             extensions = ""
@@ -114,11 +148,16 @@ def main() -> None:
                     key = f"alias_{type_name}_{fmt['id']}_{size[0]}_{size[1]}_{size[2]}_m{mip}"
                     derived = {
                         "extensions": extensions,
-                        "wx": wx, "wy": wy, "wz": wz,
+                        "wx": wx,
+                        "wy": wy,
+                        "wz": wz,
                         "qualifier": fmt["id"],
                         "image_type": f"{fmt['image_prefix']}image{glsl}",
-                        "w": grid[0], "h": grid[1], "d": grid[2],
-                        "gx": grid[0], "gy": grid[1],
+                        "w": grid[0],
+                        "h": grid[1],
+                        "d": grid[2],
+                        "gx": grid[0],
+                        "gy": grid[1],
                         "coord": coord,
                         "data_type": fmt["data_type"],
                         "values": values(fmt),

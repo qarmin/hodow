@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::zero_initialize_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_zero_initialize_image.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_zero_initialize_image.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_zero_initialize_image.glsl")
+} else {
+    ""
+};
 
 static SPV_ZII_R8_UNORM_SAMPLED_COMP_1X1_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 468);
 static PROGRAMS_ZII_R8_UNORM_SAMPLED_COMP_1X1: [ProgramBinary; 1] = [ProgramBinary {

@@ -143,7 +143,7 @@ fn get_booleanv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut params: glw::GLboolean = glw::GL_FALSE as glw::GLboolean;
     // SAFETY: as above; the driver writes nothing when it rejects the name.
     unsafe {
-        ctx.gl().get_booleanv(BAD_ENUM, &mut params);
+        ctx.gl().get_booleanv(BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
     }
     ctx.end_section();
@@ -157,20 +157,22 @@ fn get_booleani_v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     // SAFETY: as above.
     unsafe {
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not indexed state queriable with these commands.");
-        ctx.gl().get_booleani_v(BAD_ENUM, 0, &mut data);
+        ctx.gl().get_booleani_v(BAD_ENUM, 0, &raw mut data);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section(
             "GL_INVALID_VALUE is generated if index is outside of the valid range for the indexed state target.",
         );
-        ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
+        ctx.gl().get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().get_booleani_v(
             glw::GL_UNIFORM_BUFFER_BINDING,
             max_uniform_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -183,7 +185,7 @@ fn get_floatv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut params = 0.0f32;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().get_floatv(BAD_ENUM, &mut params);
+        ctx.gl().get_floatv(BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
     }
     ctx.end_section();
@@ -195,7 +197,7 @@ fn get_integerv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     ctx.begin_section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     // SAFETY: as above.
     unsafe {
-        ctx.gl().get_integerv(BAD_ENUM, &mut params);
+        ctx.gl().get_integerv(BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
     }
     ctx.end_section();
@@ -207,7 +209,7 @@ fn get_integer64v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     ctx.begin_section("GL_INVALID_ENUM is generated if pname is not one of the allowed values.");
     // SAFETY: as above.
     unsafe {
-        ctx.gl().get_integer_64v(BAD_ENUM, &mut params);
+        ctx.gl().get_integer_64v(BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
     }
     ctx.end_section();
@@ -222,20 +224,22 @@ fn get_integeri_v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     // SAFETY: as above.
     unsafe {
         ctx.begin_section("GL_INVALID_ENUM is generated if name is not an accepted value.");
-        ctx.gl().get_integeri_v(BAD_ENUM, 0, &mut data);
+        ctx.gl().get_integeri_v(BAD_ENUM, 0, &raw mut data);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section(
             "GL_INVALID_VALUE is generated if index is outside of the valid range for the indexed state target.",
         );
-        ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
+        ctx.gl().get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().get_integeri_v(
             glw::GL_UNIFORM_BUFFER_BINDING,
             max_uniform_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -245,13 +249,13 @@ fn get_integeri_v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         );
         ctx.gl().get_integerv(
             glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS,
-            &mut max_shader_storage_buffer_bindings,
+            &raw mut max_shader_storage_buffer_bindings,
         );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().get_integeri_v(
             glw::GL_SHADER_STORAGE_BUFFER_BINDING,
             max_shader_storage_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -267,20 +271,22 @@ fn get_integer64i_v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
     // SAFETY: as above.
     unsafe {
         ctx.begin_section("GL_INVALID_ENUM is generated if name is not an accepted value.");
-        ctx.gl().get_integer_64i_v(BAD_ENUM, 0, &mut data);
+        ctx.gl().get_integer_64i_v(BAD_ENUM, 0, &raw mut data);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section(
             "GL_INVALID_VALUE is generated if index is outside of the valid range for the indexed state target.",
         );
-        ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
+        ctx.gl().get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().get_integer_64i_v(
             glw::GL_UNIFORM_BUFFER_START,
             max_uniform_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -290,19 +296,19 @@ fn get_integer64i_v(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> 
         );
         ctx.gl().get_integerv(
             glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS,
-            &mut max_shader_storage_buffer_bindings,
+            &raw mut max_shader_storage_buffer_bindings,
         );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().get_integer_64i_v(
             glw::GL_SHADER_STORAGE_BUFFER_START,
             max_shader_storage_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.gl().get_integer_64i_v(
             glw::GL_SHADER_STORAGE_BUFFER_SIZE,
             max_shader_storage_buffer_bindings as GLuint,
-            &mut data,
+            &raw mut data,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -332,7 +338,7 @@ fn get_stringi(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if index is outside the valid range for indexed state name.");
-        ctx.gl().get_integerv(glw::GL_NUM_EXTENSIONS, &mut num_extensions);
+        ctx.gl().get_integerv(glw::GL_NUM_EXTENSIONS, &raw mut num_extensions);
         let _ = ctx.gl().get_stringi(glw::GL_EXTENSIONS, num_extensions as GLuint);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -765,7 +771,7 @@ fn get_nuniform_common(
         let program_empty = ctx.gl().create_program();
         let mut buffer_size: GLint = 0;
         ctx.gl()
-            .get_integerv(glw::GL_MAX_COMBINED_UNIFORM_BLOCKS, &mut buffer_size);
+            .get_integerv(glw::GL_MAX_COMBINED_UNIFORM_BLOCKS, &raw mut buffer_size);
 
         ctx.begin_section("GL_INVALID_VALUE is generated if program is not a value generated by OpenGL.");
         getter.call_n(ctx, BAD_ENUM, unif, buffer_size);
@@ -836,7 +842,7 @@ fn get_active_uniform(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
     unsafe {
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
         ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
+            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
         log::debug!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms} (expected 4).");
 
         let no_length = std::ptr::null_mut::<GLsizei>();
@@ -892,16 +898,16 @@ fn get_active_uniformsiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
         ctx.gl().use_program(program.program());
         ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
+            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
         log::debug!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms} (expected 4).");
 
         ctx.begin_section("GL_INVALID_VALUE is generated if program is not a value generated by OpenGL.");
         ctx.gl().get_active_uniformsiv(
             BAD_ENUM,
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             glw::GL_UNIFORM_TYPE,
-            &mut unused_param_dst,
+            &raw mut unused_param_dst,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
@@ -910,9 +916,9 @@ fn get_active_uniformsiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         ctx.gl().get_active_uniformsiv(
             shader,
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             glw::GL_UNIFORM_TYPE,
-            &mut unused_param_dst,
+            &raw mut unused_param_dst,
         );
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
@@ -940,9 +946,9 @@ fn get_active_uniformsiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         ctx.gl().get_active_uniformsiv(
             program.program(),
             1,
-            &unused_uniform_index,
+            &raw const unused_uniform_index,
             BAD_ENUM,
-            &mut unused_param_dst,
+            &raw mut unused_param_dst,
         );
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
@@ -961,8 +967,11 @@ fn get_active_uniform_blockiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
     // SAFETY: as above.
     unsafe {
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+        ctx.gl().get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        );
         log::debug!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks} (expected 1).");
         ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -970,13 +979,13 @@ fn get_active_uniform_blockiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
             "GL_INVALID_VALUE is generated if program is not the name of either a program or shader object.",
         );
         ctx.gl()
-            .get_active_uniform_blockiv(BAD_ENUM, 0, glw::GL_UNIFORM_BLOCK_BINDING, &mut params);
+            .get_active_uniform_blockiv(BAD_ENUM, 0, glw::GL_UNIFORM_BLOCK_BINDING, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if program is the name of a shader object");
         ctx.gl()
-            .get_active_uniform_blockiv(shader, 0, glw::GL_UNIFORM_BLOCK_BINDING, &mut params);
+            .get_active_uniform_blockiv(shader, 0, glw::GL_UNIFORM_BLOCK_BINDING, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
@@ -987,14 +996,14 @@ fn get_active_uniform_blockiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
             program.program(),
             num_active_blocks as GLuint,
             glw::GL_UNIFORM_BLOCK_BINDING,
-            &mut params,
+            &raw mut params,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not one of the accepted tokens.");
         ctx.gl()
-            .get_active_uniform_blockiv(program.program(), 0, BAD_ENUM, &mut params);
+            .get_active_uniform_blockiv(program.program(), 0, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
@@ -1012,8 +1021,11 @@ fn get_active_uniform_block_name(ctx: &mut NegativeTestContext<'_>) -> Result<()
     // SAFETY: as above; the name buffer is 128 bytes and that is the size passed.
     unsafe {
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+        ctx.gl().get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        );
         log::debug!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks} (expected 1).");
         ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -1022,7 +1034,7 @@ fn get_active_uniform_block_name(ctx: &mut NegativeTestContext<'_>) -> Result<()
             shader,
             num_active_blocks as GLuint,
             glw::GL_UNIFORM_BLOCK_BINDING as GLsizei,
-            &mut length,
+            &raw mut length,
             uniform_block_name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_OPERATION);
@@ -1035,7 +1047,7 @@ fn get_active_uniform_block_name(ctx: &mut NegativeTestContext<'_>) -> Result<()
             BAD_ENUM,
             num_active_blocks as GLuint,
             glw::GL_UNIFORM_BLOCK_BINDING as GLsizei,
-            &mut length,
+            &raw mut length,
             uniform_block_name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -1048,7 +1060,7 @@ fn get_active_uniform_block_name(ctx: &mut NegativeTestContext<'_>) -> Result<()
             program.program(),
             num_active_blocks as GLuint,
             uniform_block_name.len() as GLsizei,
-            &mut length,
+            &raw mut length,
             uniform_block_name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -1070,8 +1082,11 @@ fn get_active_attrib(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
     // SAFETY: as above; the name buffer is 32 bytes and that is the size passed.
     unsafe {
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_ATTRIBUTES, &mut num_active_attributes);
+        ctx.gl().get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_ATTRIBUTES,
+            &raw mut num_active_attributes,
+        );
         log::debug!("// GL_ACTIVE_ATTRIBUTES = {num_active_attributes} (expected 1).");
         ctx.gl().use_program(program.program());
 
@@ -1080,17 +1095,24 @@ fn get_active_attrib(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             BAD_ENUM,
             0,
             32,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if program is not a program object.");
-        ctx.gl()
-            .get_active_attrib(shader, 0, 32, &mut length, &mut size, &mut ty, name.as_mut_ptr().cast());
+        ctx.gl().get_active_attrib(
+            shader,
+            0,
+            32,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
+            name.as_mut_ptr().cast(),
+        );
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
@@ -1099,9 +1121,9 @@ fn get_active_attrib(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             program.program(),
             num_active_attributes as GLuint,
             name.len() as GLsizei,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -1112,9 +1134,9 @@ fn get_active_attrib(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError>
             program.program(),
             0,
             -1,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -1135,21 +1157,25 @@ fn get_uniform_indices(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
     // SAFETY: as above; one name is passed and one index of output is given.
     unsafe {
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+        ctx.gl().get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        );
         log::debug!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks}");
         ctx.expect_error(glw::GL_NO_ERROR);
 
         let name_ptr = uniform_name.as_ptr();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if program is a name of shader object.");
-        ctx.gl().get_uniform_indices(shader, 1, &name_ptr, &mut uniform_indices);
+        ctx.gl()
+            .get_uniform_indices(shader, 1, &raw const name_ptr, &raw mut uniform_indices);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if program is not name of program or shader object.");
         ctx.gl()
-            .get_uniform_indices(BAD_ENUM, 1, &name_ptr, &mut uniform_indices);
+            .get_uniform_indices(BAD_ENUM, 1, &raw const name_ptr, &raw mut uniform_indices);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
@@ -1196,7 +1222,7 @@ fn get_vertex_attrib_common(ctx: &mut NegativeTestContext<'_>, getter: VertexAtt
 
         ctx.begin_section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+            .get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         call(
             ctx,
             max_vertex_attribs as GLuint,
@@ -1240,7 +1266,7 @@ fn get_vertex_attrib_pointerv(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
 
         ctx.begin_section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
         ctx.gl()
-            .get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+            .get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         ctx.gl().get_vertex_attrib_pointerv(
             max_vertex_attribs as GLuint,
             glw::GL_VERTEX_ATTRIB_ARRAY_POINTER,
@@ -1282,28 +1308,28 @@ fn get_buffer_parameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
 
     // SAFETY: as above; one buffer name is asked for and deleted at the end.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target or value is not an accepted value.");
         ctx.gl()
-            .get_buffer_parameteriv(BAD_ENUM, glw::GL_BUFFER_SIZE, &mut params);
+            .get_buffer_parameteriv(BAD_ENUM, glw::GL_BUFFER_SIZE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.gl()
-            .get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+            .get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
-        ctx.gl().get_buffer_parameteriv(BAD_ENUM, BAD_ENUM, &mut params);
+        ctx.gl().get_buffer_parameteriv(BAD_ENUM, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if the reserved buffer object name 0 is bound to target.");
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, 0);
         ctx.gl()
-            .get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &mut params);
+            .get_buffer_parameteriv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1314,28 +1340,28 @@ fn get_buffer_parameteri64v(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target or value is not an accepted value.");
         ctx.gl()
-            .get_buffer_parameteri_64v(BAD_ENUM, glw::GL_BUFFER_SIZE, &mut params);
+            .get_buffer_parameteri_64v(BAD_ENUM, glw::GL_BUFFER_SIZE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.gl()
-            .get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+            .get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
-        ctx.gl().get_buffer_parameteri_64v(BAD_ENUM, BAD_ENUM, &mut params);
+        ctx.gl().get_buffer_parameteri_64v(BAD_ENUM, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if the reserved buffer object name 0 is bound to target.");
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, 0);
         ctx.gl()
-            .get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &mut params);
+            .get_buffer_parameteri_64v(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_SIZE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1346,26 +1372,26 @@ fn get_buffer_pointerv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, buf);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target or pname is not an accepted value.");
         ctx.gl()
-            .get_buffer_pointerv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &mut params);
+            .get_buffer_pointerv(glw::GL_ARRAY_BUFFER, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.gl()
-            .get_buffer_pointerv(BAD_ENUM, glw::GL_BUFFER_MAP_POINTER, &mut params);
+            .get_buffer_pointerv(BAD_ENUM, glw::GL_BUFFER_MAP_POINTER, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if the reserved buffer object name 0 is bound to target.");
         ctx.gl().bind_buffer(glw::GL_ARRAY_BUFFER, 0);
         ctx.gl()
-            .get_buffer_pointerv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_MAP_POINTER, &mut params);
+            .get_buffer_pointerv(glw::GL_ARRAY_BUFFER, glw::GL_BUFFER_MAP_POINTER, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -1377,7 +1403,7 @@ fn get_framebuffer_attachment_parameteriv(ctx: &mut NegativeTestContext<'_>) -> 
 
     // SAFETY: as above; the framebuffer and both renderbuffers are this function's own.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().gen_renderbuffers(2, rbo.as_mut_ptr());
 
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
@@ -1485,7 +1511,7 @@ fn get_framebuffer_attachment_parameteriv(ctx: &mut NegativeTestContext<'_>) -> 
         ctx.expect_error2(glw::GL_INVALID_OPERATION, glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
         ctx.gl().delete_renderbuffers(2, rbo.as_ptr());
     }
     Ok(())
@@ -1497,7 +1523,7 @@ fn get_renderbuffer_parameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(),
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_renderbuffers(1, &mut rbo);
+        ctx.gl().gen_renderbuffers(1, &raw mut rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_RENDERBUFFER.");
@@ -1520,7 +1546,7 @@ fn get_renderbuffer_parameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(),
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_renderbuffers(1, &rbo);
+        ctx.gl().delete_renderbuffers(1, &raw const rbo);
         ctx.gl().bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
     }
     Ok(())
@@ -1614,11 +1640,12 @@ fn get_queryiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     ctx.begin_section("GL_INVALID_ENUM is generated if target or pname is not an accepted value.");
     // SAFETY: as above.
     unsafe {
-        ctx.gl().get_queryiv(glw::GL_ANY_SAMPLES_PASSED, BAD_ENUM, &mut params);
+        ctx.gl()
+            .get_queryiv(glw::GL_ANY_SAMPLES_PASSED, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
-        ctx.gl().get_queryiv(BAD_ENUM, glw::GL_CURRENT_QUERY, &mut params);
+        ctx.gl().get_queryiv(BAD_ENUM, glw::GL_CURRENT_QUERY, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
-        ctx.gl().get_queryiv(BAD_ENUM, BAD_ENUM, &mut params);
+        ctx.gl().get_queryiv(BAD_ENUM, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
     }
     ctx.end_section();
@@ -1631,15 +1658,15 @@ fn get_query_objectuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
 
     // SAFETY: as above; the query object is this function's own.
     unsafe {
-        ctx.gl().gen_queries(1, &mut id);
+        ctx.gl().gen_queries(1, &raw mut id);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if id is not the name of a query object.");
         ctx.gl()
-            .get_query_objectuiv(BAD_ENUM, glw::GL_QUERY_RESULT_AVAILABLE, &mut params);
+            .get_query_objectuiv(BAD_ENUM, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         log::debug!("// Note: {id} is not a query object yet, since it hasn't been used by glBeginQuery");
         ctx.gl()
-            .get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &mut params);
+            .get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
@@ -1647,7 +1674,7 @@ fn get_query_objectuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
         ctx.gl().end_query(glw::GL_ANY_SAMPLES_PASSED);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
-        ctx.gl().get_query_objectuiv(id, BAD_ENUM, &mut params);
+        ctx.gl().get_query_objectuiv(id, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
@@ -1655,13 +1682,13 @@ fn get_query_objectuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
         ctx.gl().begin_query(glw::GL_ANY_SAMPLES_PASSED, id);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &mut params);
+            .get_query_objectuiv(id, glw::GL_QUERY_RESULT_AVAILABLE, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.gl().end_query(glw::GL_ANY_SAMPLES_PASSED);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
 
-        ctx.gl().delete_queries(1, &id);
+        ctx.gl().delete_queries(1, &raw const id);
     }
     Ok(())
 }
@@ -1679,7 +1706,7 @@ fn get_synciv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
             std::ptr::null_mut(),
             glw::GL_OBJECT_TYPE,
             32,
-            &mut length,
+            &raw mut length,
             values.as_mut_ptr(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -1689,7 +1716,7 @@ fn get_synciv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         let sync = ctx.gl().fence_sync(glw::GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_synciv(sync, BAD_ENUM, 32, &mut length, values.as_mut_ptr());
+            .get_synciv(sync, BAD_ENUM, 32, &raw mut length, values.as_mut_ptr());
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
@@ -1699,7 +1726,7 @@ fn get_synciv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         let sync = ctx.gl().fence_sync(glw::GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_synciv(sync, glw::GL_OBJECT_TYPE, -1, &mut length, values.as_mut_ptr());
+            .get_synciv(sync, glw::GL_OBJECT_TYPE, -1, &raw mut length, values.as_mut_ptr());
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 

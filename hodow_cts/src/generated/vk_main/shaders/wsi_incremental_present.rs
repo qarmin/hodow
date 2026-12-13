@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::wsi::incremental_present_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("wsi_incremental_present.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("wsi_incremental_present.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("wsi_incremental_present.glsl")
+} else {
+    ""
+};
 
 static SPV_INCREMENTAL_PRESENT_QUAD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 216);
 static SPV_INCREMENTAL_PRESENT_QUAD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 216, 520);

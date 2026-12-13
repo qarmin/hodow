@@ -14,7 +14,7 @@ libc = "0.2"
 hodow_gpu = { path = "../hodow_gpu", default-features = false, optional = true }
 gl = { version = "0.14", optional = true }
 ash = { version = "0.38", optional = true }
-naga = { version = "30", optional = true, features = ["wgsl-in", "spv-out", "glsl-out"] }
+naga = { version = "31", optional = true, features = ["wgsl-in", "spv-out", "glsl-out"] }
 # OpenCL and TensorFlow Lite, dlopened at run time like the GL and Vulkan loaders
 libloading = { version = "0.9", optional = true }
 

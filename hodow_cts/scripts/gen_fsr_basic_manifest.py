@@ -27,12 +27,37 @@ rust_module = "fragment_shading_rate/basic_tests"
 """
 
 GROUPS = [
-    "basic", "apisamplemask", "samplemaskin", "conservativeunder", "conservativeover", "fragdepth", "fragstencil", "multiviewport",
-    "colorlayered", "srlayered", "multiview", "multiviewsrlayered", "multiviewcorrelation", "interlock", "samplelocations",
-    "sampleshadingenable", "sampleshadinginput", "fragdepth_early_late", "fragstencil_early_late", "fragdepth_clear",
-    "fragstencil_clear", "fragdepth_baselevel", "fragstencil_baselevel", "multipass", "multipass_fragdepth", "multipass_fragstencil",
-    "maintenance6", "samplemaskout", "ds_baselevel",
-    "ds_baselayer", "ds_baselevel_baselayer",
+    "basic",
+    "apisamplemask",
+    "samplemaskin",
+    "conservativeunder",
+    "conservativeover",
+    "fragdepth",
+    "fragstencil",
+    "multiviewport",
+    "colorlayered",
+    "srlayered",
+    "multiview",
+    "multiviewsrlayered",
+    "multiviewcorrelation",
+    "interlock",
+    "samplelocations",
+    "sampleshadingenable",
+    "sampleshadinginput",
+    "fragdepth_early_late",
+    "fragstencil_early_late",
+    "fragdepth_clear",
+    "fragstencil_clear",
+    "fragdepth_baselevel",
+    "fragstencil_baselevel",
+    "multipass",
+    "multipass_fragdepth",
+    "multipass_fragstencil",
+    "maintenance6",
+    "samplemaskout",
+    "ds_baselevel",
+    "ds_baselayer",
+    "ds_baselevel_baselayer",
 ]
 ATTACHMENTS = ["noattachment", "attachment", "noattachmentptr"]
 SHADER_RATES = [False, True]
@@ -53,8 +78,20 @@ def py(value) -> str:
 
 def case_flags(group: str, shader: str, writes: bool) -> dict:
     ds_groups = ("ds_baselevel", "ds_baselayer", "ds_baselevel_baselayer")
-    frag_depth = group in ("fragdepth", "fragdepth_early_late", "fragdepth_clear", "fragdepth_baselevel", "multipass_fragdepth")
-    frag_stencil = group in ("fragstencil", "fragstencil_early_late", "fragstencil_clear", "fragstencil_baselevel", "multipass_fragstencil")
+    frag_depth = group in (
+        "fragdepth",
+        "fragdepth_early_late",
+        "fragdepth_clear",
+        "fragdepth_baselevel",
+        "multipass_fragdepth",
+    )
+    frag_stencil = group in (
+        "fragstencil",
+        "fragstencil_early_late",
+        "fragstencil_clear",
+        "fragstencil_baselevel",
+        "multipass_fragstencil",
+    )
     return {
         "shader_writes_rate": writes,
         "geometry_shader": shader == "gs",
@@ -107,25 +144,55 @@ def collect() -> dict:
                                         use_gs = flags["geometry_shader"]
                                         if use_gs and not writes:
                                             continue
-                                        if group != "basic" and (not dynamic or cmb0 not in ("keep", "replace") or cmb1 not in ("keep", "replace")):
+                                        if group != "basic" and (
+                                            not dynamic
+                                            or cmb0 not in ("keep", "replace")
+                                            or cmb1 not in ("keep", "replace")
+                                        ):
                                             continue
-                                        if use_gs and (flags["api_sample_mask"] or flags["sample_mask_in"] or flags["cons_rast"] or flags["use_depth_stencil"] or flags["maintenance6"] or flags["sample_mask_out"]):
+                                        if use_gs and (
+                                            flags["api_sample_mask"]
+                                            or flags["sample_mask_in"]
+                                            or flags["cons_rast"]
+                                            or flags["use_depth_stencil"]
+                                            or flags["maintenance6"]
+                                            or flags["sample_mask_out"]
+                                        ):
                                             continue
                                         if use_gs and not dynamic:
                                             continue
-                                        if group.startswith("multipass") and (attachment != "attachment" or samples != 1):
+                                        if group.startswith("multipass") and (
+                                            attachment != "attachment" or samples != 1
+                                        ):
                                             continue
                                         if (flags["multi_viewport"] or flags["color_layered"]) and not writes:
                                             continue
                                         key_map, vtx_depth = keys(flags, samples, extent)
                                         found[key_map["fs"]] = {"kind": "fs", "flags": dict(flags)}
                                         if group.startswith("multipass"):
-                                            found[key_map["simple"]] = {"kind": "simple", "flags": dict(flags), "vtx_depth": vtx_depth}
-                                        found[key_map["cs"]] = {"kind": "cs", "flags": dict(flags), "samples": samples, "extent": extent}
+                                            found[key_map["simple"]] = {
+                                                "kind": "simple",
+                                                "flags": dict(flags),
+                                                "vtx_depth": vtx_depth,
+                                            }
+                                        found[key_map["cs"]] = {
+                                            "kind": "cs",
+                                            "flags": dict(flags),
+                                            "samples": samples,
+                                            "extent": extent,
+                                        }
                                         if flags["mesh_shader"]:
-                                            found[key_map["ms"]] = {"kind": "ms", "flags": dict(flags), "vtx_depth": vtx_depth}
+                                            found[key_map["ms"]] = {
+                                                "kind": "ms",
+                                                "flags": dict(flags),
+                                                "vtx_depth": vtx_depth,
+                                            }
                                         else:
-                                            found[key_map["vs"]] = {"kind": "vs", "flags": dict(flags), "vtx_depth": vtx_depth}
+                                            found[key_map["vs"]] = {
+                                                "kind": "vs",
+                                                "flags": dict(flags),
+                                                "vtx_depth": vtx_depth,
+                                            }
     # misc_tests.sample_mask_test and misc_tests.helper_invocation: 32x33, 4 samples, a vertex shader writing the rate
     for helper_invocation in (False, True):
         flags = case_flags("basic", "vs", True)
@@ -135,6 +202,12 @@ def collect() -> dict:
         found[key_map["fs"]] = {"kind": "fs", "flags": dict(flags)}
         found[key_map["cs"]] = {"kind": "cs", "flags": dict(flags), "samples": 4, "extent": (32, 33)}
         found[key_map["vs"]] = {"kind": "vs", "flags": dict(flags), "vtx_depth": vtx_depth}
+    # misc_tests.garbage_color_attachment: 32x33, 1 sample, a vertex shader that does not write the rate
+    flags = case_flags("basic", "vs", False)
+    key_map, vtx_depth = keys(flags, 1, (32, 33))
+    found[key_map["fs"]] = {"kind": "fs", "flags": dict(flags)}
+    found[key_map["cs"]] = {"kind": "cs", "flags": dict(flags), "samples": 1, "extent": (32, 33)}
+    found[key_map["vs"]] = {"kind": "vs", "flags": dict(flags), "vtx_depth": vtx_depth}
     return found
 
 
@@ -197,7 +270,11 @@ def main() -> None:
                 f'{{ name = "vert_simple", template = "{t}/vert_simple.vert", stage = "vert" }}',
                 f'{{ name = "frag_simple", template = "{t}/frag_simple.frag", stage = "frag" }}',
             ]
-            derived = {"vtx_depth": bool(entry["vtx_depth"]), "frag_depth": f["frag_depth"], "frag_stencil": f["frag_stencil"]}
+            derived = {
+                "vtx_depth": bool(entry["vtx_depth"]),
+                "frag_depth": f["frag_depth"],
+                "frag_stencil": f["frag_stencil"],
+            }
             out.append(emit(name, programs, derived))
         elif entry["kind"] == "fs":
             programs = [f'{{ name = "frag", template = "{t}/frag.frag", stage = "frag" }}']

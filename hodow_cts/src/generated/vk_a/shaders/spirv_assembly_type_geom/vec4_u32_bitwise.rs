@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec4_u32_bitwise.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec4_u32_bitwise.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec4_u32_bitwise.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC4_U32_BITWISE_OR_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC4_U32_BITWISE_OR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 449, 788);

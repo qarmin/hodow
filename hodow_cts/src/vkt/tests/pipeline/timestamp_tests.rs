@@ -121,18 +121,18 @@ impl TransferMethod {
     /// `getTransferMethodStr`
     fn name(self) -> &'static str {
         match self {
-            TransferMethod::CopyBuffer => "copy_buffer_method",
-            TransferMethod::CopyImage => "copy_image_method",
-            TransferMethod::BlitImage => "blit_image_method",
-            TransferMethod::CopyBufferToImage => "copy_buffer_to_image_method",
-            TransferMethod::CopyImageToBuffer => "copy_image_to_buffer_method",
-            TransferMethod::UpdateBuffer => "update_buffer_method",
-            TransferMethod::FillBuffer => "fill_buffer_method",
-            TransferMethod::ClearColorImage => "clear_color_image_method",
-            TransferMethod::ClearDepthStencilImage => "clear_depth_stencil_image_method",
-            TransferMethod::ResolveImage => "resolve_image_method",
-            TransferMethod::CopyQueryPoolResults => "copy_query_pool_results_method",
-            TransferMethod::CopyQueryPoolResultsStrideZero => "copy_query_pool_results_stride_zero_method",
+            Self::CopyBuffer => "copy_buffer_method",
+            Self::CopyImage => "copy_image_method",
+            Self::BlitImage => "blit_image_method",
+            Self::CopyBufferToImage => "copy_buffer_to_image_method",
+            Self::CopyImageToBuffer => "copy_image_to_buffer_method",
+            Self::UpdateBuffer => "update_buffer_method",
+            Self::FillBuffer => "fill_buffer_method",
+            Self::ClearColorImage => "clear_color_image_method",
+            Self::ClearDepthStencilImage => "clear_depth_stencil_image_method",
+            Self::ResolveImage => "resolve_image_method",
+            Self::CopyQueryPoolResults => "copy_query_pool_results_method",
+            Self::CopyQueryPoolResultsStrideZero => "copy_query_pool_results_stride_zero_method",
         }
     }
 
@@ -140,12 +140,12 @@ impl TransferMethod {
     fn needs_graphics_or_compute_queue(self) -> bool {
         matches!(
             self,
-            TransferMethod::BlitImage
-                | TransferMethod::ClearColorImage
-                | TransferMethod::ClearDepthStencilImage
-                | TransferMethod::ResolveImage
-                | TransferMethod::CopyQueryPoolResults
-                | TransferMethod::CopyQueryPoolResultsStrideZero
+            Self::BlitImage
+                | Self::ClearColorImage
+                | Self::ClearDepthStencilImage
+                | Self::ResolveImage
+                | Self::CopyQueryPoolResults
+                | Self::CopyQueryPoolResultsStrideZero
         )
     }
 }
@@ -303,7 +303,7 @@ fn check_timestamp_test_support(context: &Context<'_>, param: &Param) -> Result<
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if host_query_reset_features.host_query_reset == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -331,7 +331,7 @@ fn bytes_to_u64s(bytes: &[u8]) -> Vec<u64> {
         .collect()
 }
 
-fn create_query_pool<'a>(device: &'a Device, query_count: u32) -> Result<Unique<'a, vk::QueryPool>, TestError> {
+fn create_query_pool(device: &Device, query_count: u32) -> Result<Unique<'_, vk::QueryPool>, TestError> {
     let query_pool_params = vk::QueryPoolCreateInfo::builder()
         .query_type(vk::QueryType::TIMESTAMP)
         .query_count(query_count);
@@ -415,7 +415,7 @@ struct TimestampCore<'a> {
     context: &'a Context<'a>,
     device: &'a Device,
     queue: vk::Queue,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     queue_family_index: u32,
     param: Param,
     cmd_buffer: UniqueCommandBuffer<'a>,
@@ -462,7 +462,7 @@ impl<'a> TimestampCore<'a> {
         for (timestamp_entry, &stage) in self.param.stages.iter().enumerate() {
             unsafe {
                 self.device
-                    .cmd_write_timestamp(cmd, stage, *self.query_pool, timestamp_entry as u32)
+                    .cmd_write_timestamp(cmd, stage, *self.query_pool, timestamp_entry as u32);
             };
         }
     }
@@ -685,13 +685,11 @@ struct GraphicsResources<'a> {
     pipeline: Option<Unique<'a, vk::Pipeline>>,
     shader_objects: Option<ShaderObjectDraw<'a>>,
     state: DrawPipelineState,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     pipeline_layout: Unique<'a, vk::PipelineLayout>,
     framebuffer: Unique<'a, vk::Framebuffer>,
     render_pass: Unique<'a, vk::RenderPass>,
-    #[allow(dead_code)]
     depth_view: Unique<'a, vk::ImageView>,
-    #[allow(dead_code)]
     color_view: Unique<'a, vk::ImageView>,
     depth_image: ImageWithMemory<'a>,
     color_image: ImageWithMemory<'a>,
@@ -871,10 +869,10 @@ impl<'a> GraphicsResources<'a> {
 
         // Prepare the indirect draw buffer
         let (indirect_buffer, draw_count) = if adv {
-            let draw_count = if features.multi_draw_indirect != vk::FALSE {
-                2
-            } else {
+            let draw_count = if features.multi_draw_indirect == vk::FALSE {
                 1
+            } else {
+                2
             };
             let indirect_commands: [vk::DrawIndirectCommand; 2] = [
                 vk::DrawIndirectCommand {
@@ -1054,7 +1052,7 @@ impl<'a> ComputeResources<'a> {
                 input_values.as_ptr().cast::<u8>(),
                 input_buf.get_allocation().get_host_ptr(),
                 size as usize,
-            )
+            );
         };
         flush_alloc(device, input_buf.get_allocation())?;
 
@@ -1385,7 +1383,7 @@ impl<'a> TransferResources<'a> {
                     size: self.buf_size,
                 };
                 unsafe {
-                    device.cmd_copy_buffer(cmd, self.src_buffer.get(), self.dst_buffer.get(), &[copy_buf_region])
+                    device.cmd_copy_buffer(cmd, self.src_buffer.get(), self.dst_buffer.get(), &[copy_buf_region]);
                 };
             }
             TransferMethod::CopyImage => {
@@ -1404,7 +1402,7 @@ impl<'a> TransferResources<'a> {
                         self.dst_image.get(),
                         vk::ImageLayout::GENERAL,
                         &[copy_image_region],
-                    )
+                    );
                 };
             }
             TransferMethod::CopyBufferToImage => {
@@ -1415,7 +1413,7 @@ impl<'a> TransferResources<'a> {
                         self.dst_image.get(),
                         vk::ImageLayout::GENERAL,
                         &[buffer_image_copy],
-                    )
+                    );
                 };
             }
             TransferMethod::CopyImageToBuffer => {
@@ -1426,7 +1424,7 @@ impl<'a> TransferResources<'a> {
                         vk::ImageLayout::GENERAL,
                         self.dst_buffer.get(),
                         &[buffer_image_copy],
-                    )
+                    );
                 };
             }
             TransferMethod::BlitImage => {
@@ -1445,7 +1443,7 @@ impl<'a> TransferResources<'a> {
                         vk::ImageLayout::GENERAL,
                         &[image_blt],
                         vk::Filter::NEAREST,
-                    )
+                    );
                 };
             }
             TransferMethod::ClearColorImage => {
@@ -1456,7 +1454,7 @@ impl<'a> TransferResources<'a> {
                         vk::ImageLayout::GENERAL,
                         &src_clear_value,
                         &[sub_range_color],
-                    )
+                    );
                 };
             }
             TransferMethod::ClearDepthStencilImage => {
@@ -1476,7 +1474,7 @@ impl<'a> TransferResources<'a> {
                         vk::ImageLayout::GENERAL,
                         &clear_ds_value,
                         &[sub_range_depth],
-                    )
+                    );
                 };
             }
             TransferMethod::FillBuffer => {
@@ -1504,7 +1502,7 @@ impl<'a> TransferResources<'a> {
                         0,
                         copy_stride,
                         vk::QueryResultFlags::_64 | vk::QueryResultFlags::WAIT,
-                    )
+                    );
                 };
 
                 let buffer_barrier = make_buffer_memory_barrier(
@@ -1629,7 +1627,7 @@ fn iterate_two_cmd_buffers(core: &TimestampCore<'_>, cmd_buffer_level: vk::Comma
                 0,
                 0,
                 param.query_result_flags,
-            )
+            );
         };
         host_barrier(second_cmd);
         unsafe { device.end_command_buffer(second_cmd) }.vk_check("vkEndCommandBuffer")?;
@@ -1659,7 +1657,7 @@ fn iterate_two_cmd_buffers(core: &TimestampCore<'_>, cmd_buffer_level: vk::Comma
                     0,
                     0,
                     param.query_result_flags,
-                )
+                );
             };
         }
         host_barrier(cmd);
@@ -1968,7 +1966,7 @@ fn iterate_consistent_results(context: &Context<'_>) -> TestOutcome {
             0,
             size_of::<u64>() as vk::DeviceSize,
             vk::QueryResultFlags::_64 | vk::QueryResultFlags::WAIT,
-        )
+        );
     };
     cmd_buffer_to_host_barrier(device, cmd, result_buffer_64_bits.get());
 
@@ -2033,7 +2031,7 @@ fn iterate_consistent_results(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     let has_maint7 = maintenance7_features.maintenance7 != vk::FALSE;
 
@@ -2201,7 +2199,7 @@ fn iterate_sequential(context: &Context<'_>) -> TestOutcome {
             src_data.as_ptr(),
             src_buffer.get_allocation().get_host_ptr(),
             src_data.len(),
-        )
+        );
     };
     flush_alloc(device, src_buffer.get_allocation())?;
 

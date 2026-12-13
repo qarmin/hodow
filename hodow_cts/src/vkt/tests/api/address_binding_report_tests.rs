@@ -38,7 +38,7 @@ struct BindingData {
 
 impl BindingData {
     /// `BindingData::operator==`, which leaves the binding type out.
-    fn matches(&self, rhs: &BindingData) -> bool {
+    fn matches(&self, rhs: &Self) -> bool {
         self.binding_address == rhs.binding_address && self.size == rhs.size && self.object_handle == rhs.object_handle
     }
 }
@@ -60,7 +60,7 @@ impl BindingCallbackRecorder {
     }
 
     fn callback_internal(&self, callback_data: &vk::DebugUtilsMessengerCallbackDataEXT) {
-        let binding_callback_data = unsafe { &*(callback_data.next as *const vk::DeviceAddressBindingCallbackDataEXT) };
+        let binding_callback_data = unsafe { &*callback_data.next.cast::<vk::DeviceAddressBindingCallbackDataEXT>() };
         let object = unsafe { &*callback_data.objects };
 
         let binding_data = BindingData {
@@ -153,7 +153,7 @@ fn check_support_address_binding_report(context: &Context<'_>) -> Result<(), Tes
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut device_features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut device_features2);
     };
 
     if device_address_binding_report_features.report_address_binding == vk::FALSE {
@@ -252,11 +252,7 @@ fn create_destroy_object_test(context: &Context<'_>, params: Option<&ObjectParam
         .message_severity(vk::DebugUtilsMessageSeverityFlagsEXT::INFO)
         .message_type(vk::DebugUtilsMessageTypeFlagsEXT::DEVICE_ADDRESS_BINDING)
         .user_callback(Some(binding_callback))
-        .user_data(unsafe {
-            &mut *(&recorder as *const BindingCallbackRecorder)
-                .cast_mut()
-                .cast::<c_void>()
-        });
+        .user_data(unsafe { &mut *(&raw const recorder).cast_mut().cast::<c_void>() });
 
     let messenger = unsafe { instance.create_debug_utils_messenger_ext(&debug_utils_messenger_create_info, None) }
         .vk_check("vkCreateDebugUtilsMessengerEXT")?;

@@ -92,7 +92,7 @@ impl TestCase for PipelineCacheCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -196,7 +196,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -354,7 +354,7 @@ impl PipelineCacheInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 resources.out_buffer,
                 &[copy_region],
-            )
+            );
         };
         let to_host = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
         unsafe {
@@ -527,7 +527,7 @@ impl TestInstance for PipelineCacheInstance<'_> {
                 values.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 size_of::<[f32; 4]>(),
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
         let index = 0u32;
@@ -536,7 +536,7 @@ impl TestInstance for PipelineCacheInstance<'_> {
                 std::ptr::addr_of!(index).cast::<u8>(),
                 index_buffer.get_allocation().get_host_ptr(),
                 size_of::<u32>(),
-            )
+            );
         };
         flush_alloc(device, index_buffer.get_allocation())?;
 
@@ -785,7 +785,7 @@ impl TestInstance for PipelineCacheInstance<'_> {
                     image.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[copy_region],
-                )
+                );
             };
             let dst_stage = if self.use_compute {
                 vk::PipelineStageFlags::COMPUTE_SHADER
@@ -834,7 +834,7 @@ impl TestInstance for PipelineCacheInstance<'_> {
                 std::ptr::addr_of!(invalid_index).cast::<u8>(),
                 index_buffer.get_allocation().get_host_ptr(),
                 size_of::<u32>(),
-            )
+            );
         };
         flush_alloc(device, index_buffer.get_allocation())?;
 

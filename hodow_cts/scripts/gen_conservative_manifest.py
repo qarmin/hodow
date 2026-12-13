@@ -5,6 +5,7 @@
 sample count), and whether it reads gl_FragFullyCoveredNV. The vertex shader is the multisample `color.vert`, the copy shaders are the
 multisample `quad.vert` and `copy_sample.frag`.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent

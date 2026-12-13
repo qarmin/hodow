@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::astc_decode_mode_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_astc_decode_mode.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_astc_decode_mode.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_astc_decode_mode.glsl")
+} else {
+    ""
+};
 
 static SPV_ASTC_2D_PLAIN_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 460);
 static PROGRAMS_ASTC_2D_PLAIN: [ProgramBinary; 1] = [ProgramBinary {
@@ -71,4 +75,10 @@ pub static ASTC_3D_SFLOAT_E5: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_ASTC_3D_SFLOAT_E5),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [&ASTC_2D_PLAIN, &ASTC_2D_UNORM_E5, &ASTC_3D_PLAIN, &ASTC_3D_UNORM_E5, &ASTC_3D_SFLOAT_E5];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [
+    &ASTC_2D_PLAIN,
+    &ASTC_2D_UNORM_E5,
+    &ASTC_3D_PLAIN,
+    &ASTC_3D_UNORM_E5,
+    &ASTC_3D_SFLOAT_E5,
+];

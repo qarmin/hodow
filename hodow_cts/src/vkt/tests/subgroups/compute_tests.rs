@@ -344,8 +344,8 @@ impl TestInstance for SubgroupComputeInstance<'_> {
 }
 
 /// `makeComputePipeline`: the local size goes in through the specialization constants 0, 1 and 2.
-fn make_compute_pipeline<'a>(
-    device: &'a Device,
+fn make_compute_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     shader_module: vk::ShaderModule,
     flags: vk::PipelineCreateFlags,
@@ -353,7 +353,7 @@ fn make_compute_pipeline<'a>(
     local_size: [u32; 3],
     required_subgroup_size: u32,
     stage_flags: vk::PipelineShaderStageCreateFlags,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entries = [
         vk::SpecializationMapEntry {
             constant_id: 0,
@@ -385,7 +385,7 @@ fn make_compute_pipeline<'a>(
     let stage = vk::PipelineShaderStageCreateInfo {
         s_type: vk::StructureType::PIPELINE_SHADER_STAGE_CREATE_INFO,
         next: if required_subgroup_size != 0 {
-            (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast()
+            (&raw const subgroup_size_info).cast()
         } else {
             std::ptr::null()
         },
@@ -393,7 +393,7 @@ fn make_compute_pipeline<'a>(
         stage: vk::ShaderStageFlags::COMPUTE,
         module: shader_module,
         name: c"main".as_ptr().cast(),
-        specialization_info: &info,
+        specialization_info: &raw const info,
     };
     let create_info = vk::ComputePipelineCreateInfo {
         s_type: vk::StructureType::COMPUTE_PIPELINE_CREATE_INFO,
@@ -431,8 +431,8 @@ fn make_empty_render_pass(device: &Device) -> Result<Unique<'_, vk::RenderPass>,
 
 /// `makeMeshPipeline`: the optional task and the mesh stage, both with the local size specialized, over a 1x1 viewport. The required
 /// subgroup size is on the task stage when there is one and on the mesh stage otherwise.
-fn make_mesh_pipeline<'a>(
-    device: &'a Device,
+fn make_mesh_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     task_module: Option<vk::ShaderModule>,
     mesh_module: vk::ShaderModule,
@@ -442,7 +442,7 @@ fn make_mesh_pipeline<'a>(
     required_subgroup_size: u32,
     stage_flags: vk::PipelineShaderStageCreateFlags,
     render_pass: vk::RenderPass,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entries = [
         vk::SpecializationMapEntry {
             constant_id: 0,
@@ -472,7 +472,7 @@ fn make_mesh_pipeline<'a>(
         required_subgroup_size,
     };
     let subgroup_size_chain: *const std::ffi::c_void = if required_subgroup_size != 0 {
-        (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast()
+        (&raw const subgroup_size_info).cast()
     } else {
         std::ptr::null()
     };
@@ -484,7 +484,7 @@ fn make_mesh_pipeline<'a>(
             stage,
             module,
             name: c"main".as_ptr().cast(),
-            specialization_info: &info,
+            specialization_info: &raw const info,
         }
     };
 

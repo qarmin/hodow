@@ -162,8 +162,8 @@ impl VertexData {
     }
 }
 
-/// The vertex list of one topology: the first half is drawn for PROVOKING_VERTEX_FIRST, the reversed second half
-/// for PROVOKING_VERTEX_LAST.
+/// The vertex list of one topology: the first half is drawn for `PROVOKING_VERTEX_FIRST`, the reversed second half
+/// for `PROVOKING_VERTEX_LAST`.
 fn make_vertex_data(topology: vk::PrimitiveTopology) -> VertexData {
     let mut d = VertexData::default();
     match topology {
@@ -351,14 +351,14 @@ impl TestCase for ProvokingVertexTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             let mut properties = vk::PhysicalDeviceProvokingVertexPropertiesEXT::default();
             let mut properties2 = vk::PhysicalDeviceProperties2::builder().push_next(&mut properties);
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
 
             if params.transform_feedback && features.transform_feedback_preserves_provoking_vertex != vk::TRUE {
@@ -646,10 +646,10 @@ impl TestInstance for ProvokingVertexTestInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -688,7 +688,7 @@ impl TestInstance for ProvokingVertexTestInstance<'_> {
                     counter_buffer.get_allocation().get_host_ptr(),
                     0,
                     counter_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, counter_buffer.get_allocation())?;
             xfb_buffers = Some((xfb_buffer, counter_buffer));
@@ -844,18 +844,7 @@ impl TestInstance for ProvokingVertexTestInstance<'_> {
                 log::debug!("[{i}]\t{result:?}");
             }
 
-            if params.provoking_vertex_mode != ProvokingVertexMode::PerPipeline {
-                if let Err(error_message) = verify_xfb_buffer(
-                    xfb_results,
-                    vertices,
-                    provoking,
-                    count,
-                    params.primitive_topology,
-                    params.provoking_vertex_mode,
-                ) {
-                    return Ok(TestStatus::fail(error_message));
-                }
-            } else {
+            if params.provoking_vertex_mode == ProvokingVertexMode::PerPipeline {
                 let half_count = count / 2;
 
                 if let Err(error_message) = verify_xfb_buffer(
@@ -876,6 +865,17 @@ impl TestInstance for ProvokingVertexTestInstance<'_> {
                     half_count,
                     params.primitive_topology,
                     ProvokingVertexMode::Last,
+                ) {
+                    return Ok(TestStatus::fail(error_message));
+                }
+            } else {
+                if let Err(error_message) = verify_xfb_buffer(
+                    xfb_results,
+                    vertices,
+                    provoking,
+                    count,
+                    params.primitive_topology,
+                    params.provoking_vertex_mode,
                 ) {
                     return Ok(TestStatus::fail(error_message));
                 }

@@ -50,11 +50,11 @@ fn shader_compiler_supported(case: &mut ApiCase<'_>) -> bool {
     let gl = case.gl();
     let mut supported = glw::FALSE;
     // SAFETY: GL_SHADER_COMPILER is a single boolean.
-    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &mut supported) };
-    if supported != glw::FALSE {
-        log::debug!("// Shader compiler supported");
-    } else {
+    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &raw mut supported) };
+    if supported == glw::FALSE {
         log::debug!("// Shader compiler not supported, always expect GL_INVALID_OPERATION");
+    } else {
+        log::debug!("// Shader compiler supported");
     }
     supported != glw::FALSE
 }
@@ -196,7 +196,7 @@ fn shader_binary(case: &mut ApiCase<'_>) {
         case.expect_error2(glw::GL_INVALID_OPERATION, glw::GL_INVALID_VALUE);
 
         case.section("GL_INVALID_OPERATION is generated if any value in shaders is not a shader object.");
-        unsafe { gl.shader_binary(1, &program, format, std::ptr::null(), 0) };
+        unsafe { gl.shader_binary(1, &raw const program, format, std::ptr::null(), 0) };
         case.expect_error2(glw::GL_INVALID_OPERATION, glw::GL_INVALID_VALUE);
 
         case.section("GL_INVALID_OPERATION is generated if there is more than one vertex shader object handle or more than one fragment shader object handle in shaders.");
@@ -355,7 +355,7 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -369,7 +369,7 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -383,7 +383,7 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -397,7 +397,7 @@ fn get_active_attrib(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -532,7 +532,7 @@ fn get_active_uniform(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -546,7 +546,7 @@ fn get_active_uniform(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -575,7 +575,7 @@ fn get_active_uniform(case: &mut ApiCase<'_>) {
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -605,14 +605,14 @@ fn release_shader_compiler(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut supported = glw::FALSE;
     // SAFETY: a single boolean out, then a call with no arguments.
-    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &mut supported) };
+    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &raw mut supported) };
 
     case.section("GL_INVALID_OPERATION is generated if a shader compiler is not supported.");
     unsafe { gl.release_shader_compiler() };
-    case.expect_error(if supported != glw::FALSE {
-        glw::GL_NONE
-    } else {
+    case.expect_error(if supported == glw::FALSE {
         glw::GL_INVALID_OPERATION
+    } else {
+        glw::GL_NONE
     });
 }
 

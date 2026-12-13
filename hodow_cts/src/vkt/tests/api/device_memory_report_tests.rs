@@ -37,11 +37,11 @@ enum CallbackMarker {
     Unknown,
     Allocate,
     Free,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     Import,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     Unimport,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     AllocationFailed,
 }
 
@@ -131,7 +131,11 @@ fn create_device_with_memory_report(
     let mut device_memory_report_create_info = vk::DeviceDeviceMemoryReportCreateInfoEXT::builder()
         .flags(vk::DeviceMemoryReportFlagsEXT::empty())
         .user_callback(Some(memory_report_callback))
-        .user_data(unsafe { &mut *(recorder as *const CallbackRecorder).cast_mut().cast::<c_void>() });
+        .user_data(unsafe {
+            &mut *std::ptr::from_ref::<CallbackRecorder>(recorder)
+                .cast_mut()
+                .cast::<c_void>()
+        });
     // Enable all available features since some tests require them to be enabled, VK_IMAGE_VIEW_CUBE_ARRAY for example
     let enabled_features = unsafe { instance.get_physical_device_features(physical_device) };
     let device_create_info = vk::DeviceCreateInfo::builder()
@@ -159,7 +163,7 @@ fn check_support_device_memory_report(context: &Context<'_>) -> Result<(), TestE
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut avail_features)
+            .get_physical_device_features2(context.get_physical_device(), &mut avail_features);
     };
 
     if device_memory_report_features.device_memory_report == vk::FALSE {

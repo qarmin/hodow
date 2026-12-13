@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::global_priority_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_global_priority.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_global_priority.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_global_priority.glsl")
+} else {
+    ""
+};
 
 static SPV_PREEMPTION_GRAPHICS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_PREEMPTION_GRAPHICS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 196, 269);
@@ -66,4 +70,5 @@ pub static PREEMPTION_GRAPHICS_COMPUTE: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_PREEMPTION_GRAPHICS_COMPUTE),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&PREEMPTION_GRAPHICS, &PREEMPTION_COMPUTE, &PREEMPTION_GRAPHICS_COMPUTE];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] =
+    [&PREEMPTION_GRAPHICS, &PREEMPTION_COMPUTE, &PREEMPTION_GRAPHICS_COMPUTE];

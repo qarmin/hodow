@@ -163,8 +163,8 @@ impl<'gl> MultisampleHarness<'gl> {
                         FBO_COLOR_FORMAT,
                         glw::GL_SAMPLES,
                         1,
-                        &mut max_samples,
-                    )
+                        &raw mut max_samples,
+                    );
                 };
                 max_samples
             }
@@ -204,8 +204,8 @@ impl<'gl> MultisampleHarness<'gl> {
                         FBO_COLOR_FORMAT,
                         glw::GL_SAMPLES,
                         1,
-                        &mut max_sample_count,
-                    )
+                        &raw mut max_sample_count,
+                    );
                 };
                 crate::glu::expect_no_error(gl, "glGetInternalformativ")?;
                 if max_sample_count < num_samples {
@@ -297,7 +297,7 @@ impl<'gl> MultisampleHarness<'gl> {
         // SAFETY: takes plain integers only.
         unsafe {
             self.gl
-                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size)
+                .viewport(self.viewport_x, self.viewport_y, self.viewport_size, self.viewport_size);
         };
     }
 
@@ -1157,7 +1157,7 @@ impl TestCase for MaskProportionalityCase {
                     unsafe {
                         harness
                             .gl
-                            .sample_coverage(coverage_value, if is_inverted { glw::TRUE } else { glw::FALSE })
+                            .sample_coverage(coverage_value, if is_inverted { glw::TRUE } else { glw::FALSE });
                     };
                 }
             }
@@ -1302,7 +1302,7 @@ impl TestCase for MaskConstancyCase {
                             } else {
                                 glw::FALSE
                             },
-                        )
+                        );
                     };
                 }
 

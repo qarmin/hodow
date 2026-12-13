@@ -258,7 +258,7 @@ impl TestInstance for LargeViewportTestInstance<'_> {
                     color_buffer.buffer.get(),
                     WIDTH,
                     HEIGHT,
-                )
+                );
             },
         )?;
 

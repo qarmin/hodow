@@ -120,7 +120,7 @@ struct TestConfig {
 }
 
 impl TestConfig {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         shader_type: ShaderType,
         format: vk::Format,
@@ -329,7 +329,7 @@ impl TestCase for ConversionCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.sampler_ycbcr_conversion == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -504,7 +504,7 @@ fn eval_shader(
         .map(|conversion_info| {
             let sampler_info = vk::SamplerCreateInfo {
                 s_type: vk::StructureType::SAMPLER_CREATE_INFO,
-                next: (conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+                next: std::ptr::from_ref::<vk::SamplerYcbcrConversionInfo>(conversion_info).cast(),
                 flags: vk::SamplerCreateFlags::empty(),
                 mag_filter: config.texture_filter,
                 min_filter: config.texture_filter,
@@ -567,7 +567,7 @@ fn eval_shader(
         .map(|conversion_info| {
             let view_info = vk::ImageViewCreateInfo {
                 s_type: vk::StructureType::IMAGE_VIEW_CREATE_INFO,
-                next: (conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+                next: std::ptr::from_ref::<vk::SamplerYcbcrConversionInfo>(conversion_info).cast(),
                 flags: vk::ImageViewCreateFlags::empty(),
                 image: *image,
                 view_type: vk::ImageViewType::_2D,
@@ -903,11 +903,7 @@ impl TestInstance for ConversionInstance<'_> {
                     log::error!("  JMin : {}", ij_bounds[i][ndx][2]);
                     log::error!("  JMax : {}", ij_bounds[i][ndx][3]);
 
-                    let linear_extra = if config.texture_filter == vk::Filter::LINEAR {
-                        1
-                    } else {
-                        0
-                    };
+                    let linear_extra = i32::from(config.texture_filter == vk::Filter::LINEAR);
                     let channels: &[(&ChannelAccess, &str)] = if is_x_chroma_subsampled(config.format) {
                         &[(&g_channel_access, "luma"), (&a_channel_access, "alpha")]
                     } else {
@@ -1062,7 +1058,7 @@ impl ConversionTestBuilder {
         self.rng.choose(CHROMA_LOCATIONS).1
     }
 
-    /// `getIdentitySwizzle`: alternate between swizzle_identity and its equivalent, both should work.
+    /// `getIdentitySwizzle`: alternate between `swizzle_identity` and its equivalent, both should work.
     fn identity_swizzle(&mut self) -> vk::ComponentMapping {
         let mapping_a = vk::ComponentMapping {
             r: vk::ComponentSwizzle::IDENTITY,

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("stable_colorgrid_modulo_true_conditional_simple_loop.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "stable_colorgrid_modulo_true_conditional_simple_loop.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("stable_colorgrid_modulo_true_conditional_simple_loop.glsl")
 } else {
@@ -15,7 +17,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 
 static SPV_GFZ_STABLE_COLORGRID_MODULO_TRUE_CONDITIONAL_SIMPLE_LOOP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_STABLE_COLORGRID_MODULO_TRUE_CONDITIONAL_SIMPLE_LOOP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 821);
-static SPV_GFZ_STABLE_COLORGRID_MODULO_TRUE_CONDITIONAL_SIMPLE_LOOP_FRAG_1: &[u32] = spirv_words(SPIRV_BLOB, 1098, 1024);
+static SPV_GFZ_STABLE_COLORGRID_MODULO_TRUE_CONDITIONAL_SIMPLE_LOOP_FRAG_1: &[u32] =
+    spirv_words(SPIRV_BLOB, 1098, 1024);
 static PROGRAMS_GFZ_STABLE_COLORGRID_MODULO_TRUE_CONDITIONAL_SIMPLE_LOOP: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

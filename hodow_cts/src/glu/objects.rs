@@ -117,7 +117,7 @@ impl<'gl> BufferMemMap<'gl> {
                 self.pointer
                     .byte_add(offset + stride * index)
                     .cast::<T>()
-                    .write_unaligned(*value)
+                    .write_unaligned(*value);
             };
         }
     }

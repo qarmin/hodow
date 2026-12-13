@@ -157,7 +157,7 @@ impl TestInstance for UniformControlFlowInstance<'_> {
                     words.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     words.len() * 4,
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             buffers.push((spec.name, spec.count as usize, buffer));

@@ -60,7 +60,9 @@ def split_top_level(text: str) -> list[str]:
 def rust_u32(expr: str) -> str:
     expr = expr.strip()
     expr = re.sub(r"\(uint32_t\)~0", "u32::MAX", expr)
-    expr = expr.replace("maxPerStageResourcesMin", "max_per_stage_resources_min").replace("shaderStages", "shader_stages")
+    expr = expr.replace("maxPerStageResourcesMin", "max_per_stage_resources_min").replace(
+        "shaderStages", "shader_stages"
+    )
     expr = re.sub(r"VK_SAMPLE_COUNT_(\d+)_BIT", lambda m: f"vk::SampleCountFlags::_{m.group(1)}.bits()", expr)
     expr = expr.replace("(1 << 24) - 1", "(1u32 << 24) - 1")
     return expr
@@ -98,7 +100,9 @@ def main() -> int:
         elif fmt == "LIMIT_FORMAT_SIGNED_INT":
             lines.append(f'    c.int("{name}", {access}, {int_v}, {kind});')
         elif fmt == "LIMIT_FORMAT_DEVICE_SIZE":
-            lines.append(f'    c.size("{name}", {access}, {size_v.replace("UL", "u64")}u64, {kind});'.replace("u64u64", "u64"))
+            lines.append(
+                f'    c.size("{name}", {access}, {size_v.replace("UL", "u64")}u64, {kind});'.replace("u64u64", "u64")
+            )
         elif fmt == "LIMIT_FORMAT_FLOAT":
             expected = DYNAMIC_FLOATS.get(name, float_v.replace("f", ""))
             lines.append(f'    c.float("{name}", {access}, {expected}, {kind});')
@@ -272,7 +276,9 @@ def main() -> int:
         "",
     ]
     OUT.write_text("\n".join(out))
-    print(f"wrote {OUT.relative_to(CRATE_DIR.parent)} with {len(lines)} limits and {len(unsupported)} feature fallbacks")
+    print(
+        f"wrote {OUT.relative_to(CRATE_DIR.parent)} with {len(lines)} limits and {len(unsupported)} feature fallbacks"
+    )
     return 0
 
 

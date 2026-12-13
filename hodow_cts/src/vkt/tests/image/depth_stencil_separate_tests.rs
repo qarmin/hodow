@@ -76,7 +76,7 @@ fn writes_with_resolve(m: WriteMechanism) -> bool {
 
 #[derive(Clone, Copy)]
 struct TestParams {
-    /// In the [D16_UNORM_S8_UINT, D32_SFLOAT_S8_UINT] range.
+    /// In the [`D16_UNORM_S8_UINT`, `D32_SFLOAT_S8_UINT`] range.
     image_format: vk::Format,
     /// Either depth or stencil, and the other one will be the sample aspect.
     write_aspect: vk::ImageAspectFlags,
@@ -85,7 +85,7 @@ struct TestParams {
     general_layout: bool,
     /// Use separate layouts for depth and stencil.
     separate_layouts: bool,
-    /// Set StencilRefEXT from the shader; used when writing stencil through a test.
+    /// Set `StencilRefEXT` from the shader; used when writing stencil through a test.
     dynamic_stencil_ref: bool,
 }
 
@@ -202,7 +202,7 @@ impl VertexData {
     fn binding_descriptions() -> Vec<vk::VertexInputBindingDescription> {
         vec![vk::VertexInputBindingDescription {
             binding: 0,
-            stride: std::mem::size_of::<VertexData>() as u32,
+            stride: std::mem::size_of::<Self>() as u32,
             input_rate: vk::VertexInputRate::VERTEX,
         }]
     }
@@ -213,19 +213,19 @@ impl VertexData {
                 location: 0,
                 binding: 0,
                 format: vk::Format::R32G32B32A32_SFLOAT,
-                offset: std::mem::offset_of!(VertexData, coords) as u32,
+                offset: std::mem::offset_of!(Self, coords) as u32,
             },
             vk::VertexInputAttributeDescription {
                 location: 1,
                 binding: 0,
                 format: vk::Format::R32G32B32A32_SFLOAT,
-                offset: std::mem::offset_of!(VertexData, color) as u32,
+                offset: std::mem::offset_of!(Self, color) as u32,
             },
             vk::VertexInputAttributeDescription {
                 location: 2,
                 binding: 0,
                 format: vk::Format::R32G32B32A32_SINT,
-                offset: std::mem::offset_of!(VertexData, extra) as u32,
+                offset: std::mem::offset_of!(Self, extra) as u32,
             },
         ]
     }
@@ -331,7 +331,7 @@ impl TestCase for DepthStencilSeparateCase {
                     &mut img_format_properties,
                 )
             } {
-                Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) | Err(vk::ErrorCode::IMAGE_USAGE_NOT_SUPPORTED_KHR) => {
+                Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED | vk::ErrorCode::IMAGE_USAGE_NOT_SUPPORTED_KHR) => {
                     return Err(TestError::NotSupported(format!(
                         "Format not supported or usage not supported for this format with sample count {}",
                         sample_count.bits()
@@ -417,7 +417,7 @@ struct AttachmentDescription {
 }
 
 impl AttachmentDescription {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         format: vk::Format,
         samples: vk::SampleCountFlags,
@@ -671,7 +671,7 @@ fn make_separate_render_pass<'a>(
             depth_resolve_mode: vk::ResolveModeFlags::SAMPLE_ZERO,
             stencil_resolve_mode: vk::ResolveModeFlags::SAMPLE_ZERO,
             depth_stencil_resolve_attachment: if is_multisample {
-                &references[3]
+                &raw const references[3]
             } else {
                 std::ptr::null()
             },
@@ -690,13 +690,13 @@ fn make_separate_render_pass<'a>(
             input_attachment_count: 0,
             input_attachments: std::ptr::null(),
             color_attachment_count: 1,
-            color_attachments: &references[0],
+            color_attachments: &raw const references[0],
             resolve_attachments: if is_multisample {
-                &references[2]
+                &raw const references[2]
             } else {
                 std::ptr::null()
             },
-            depth_stencil_attachment: &references[1],
+            depth_stencil_attachment: &raw const references[1],
             preserve_attachment_count: 0,
             preserve_attachments: std::ptr::null(),
         };
@@ -708,7 +708,7 @@ fn make_separate_render_pass<'a>(
             attachment_count: descriptions.len() as u32,
             attachments: descriptions.as_ptr(),
             subpass_count: 1,
-            subpasses: &subpass,
+            subpasses: &raw const subpass,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,
@@ -769,7 +769,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 

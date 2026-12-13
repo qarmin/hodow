@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::mipmap_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_mipmap_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_mipmap_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_mipmap_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_PROJECTED_DERIVATIVES_VERTEX_CUBE_FLOAT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_PROJECTED_DERIVATIVES_FRAGMENT_CUBE_FLOAT: &[u32] = spirv_words(SPIRV_BLOB, 173, 350);

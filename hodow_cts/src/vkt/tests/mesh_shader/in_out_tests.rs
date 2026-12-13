@@ -259,7 +259,7 @@ impl TestCase for InterfaceVariablesCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if float16_int8_features.shader_float16 == vk::FALSE {
@@ -276,7 +276,7 @@ impl TestCase for InterfaceVariablesCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if storage_features.storage_input_output16 == vk::FALSE {

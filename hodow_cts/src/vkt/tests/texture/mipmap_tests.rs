@@ -824,10 +824,10 @@ impl LodControl {
     fn is_image_view_min_lod(self) -> bool {
         matches!(
             self,
-            LodControl::ImageViewMinLod
-                | LodControl::ImageViewMinLodBaseLevel
-                | LodControl::ImageViewMinLodIntTexCoord
-                | LodControl::ImageViewMinLodBaseLevelIntTexCoord
+            Self::ImageViewMinLod
+                | Self::ImageViewMinLodBaseLevel
+                | Self::ImageViewMinLodIntTexCoord
+                | Self::ImageViewMinLodBaseLevelIntTexCoord
         )
     }
 
@@ -835,7 +835,7 @@ impl LodControl {
     fn is_int_tex_coord(self) -> bool {
         matches!(
             self,
-            LodControl::ImageViewMinLodIntTexCoord | LodControl::ImageViewMinLodBaseLevelIntTexCoord
+            Self::ImageViewMinLodIntTexCoord | Self::ImageViewMinLodBaseLevelIntTexCoord
         )
     }
 }
@@ -861,7 +861,7 @@ fn check_robust_image_access2_support(context: &Context<'_>) -> Result<(), TestE
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if robustness2_features.robust_image_access2 == vk::FALSE {
@@ -889,7 +889,7 @@ fn check_image_view_min_lod_support(context: &Context<'_>) -> Result<(), TestErr
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if min_lod_features.min_lod == vk::FALSE {
@@ -1834,7 +1834,7 @@ impl TestCase for CubeProjectedDerivativesCase {
         Ok(())
     }
 
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "projected_derivatives"
     }
 
@@ -1999,9 +1999,7 @@ impl TestInstance for CubeProjectedDerivativesInstance<'_> {
                         result_gradient_direction[0] += corner_direction[0] * (1.0 - weight);
                         result_gradient_direction[1] += corner_direction[1] * (1.0 - weight);
                     }
-                    let result_length = (result_gradient_direction[0] * result_gradient_direction[0]
-                        + result_gradient_direction[1] * result_gradient_direction[1])
-                        .sqrt();
+                    let result_length = result_gradient_direction[0].hypot(result_gradient_direction[1]);
                     result_gradient_direction = [
                         result_gradient_direction[0] / result_length,
                         result_gradient_direction[1] / result_length,

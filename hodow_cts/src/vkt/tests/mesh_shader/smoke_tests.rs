@@ -15,7 +15,7 @@
 // geometry from mesh and task shaders, and checks the images against what the shaders were written to produce.
 
 use vulkanalia::prelude::v1_0::*;
-use vulkanalia::vk::ExtMeshShaderExtensionDeviceCommands;
+use vulkanalia::vk::{DeviceV1_3, ExtMeshShaderExtensionDeviceCommands, ExtShaderObjectExtensionDeviceCommands};
 
 use crate::generated::shaders::mesh_shader_smoke::{
     SMOKE_DEPTH_ONLY_POINTS, SMOKE_DEPTH_ONLY_POINTS_POSITION_COMPONENTS, SMOKE_DEPTH_ONLY_TRIANGLES,
@@ -52,6 +52,10 @@ use crate::vkt::tests::mesh_shader::util::{
     FragmentSize, check_task_mesh_shader_support_ext, get_shading_rate_size, mesh_shader_features,
 };
 use crate::vkt::tests::pipeline::pipeline_util::{make_color_depth_render_pass, read_depth_attachment};
+use crate::vkt::tests::shader_object::util::{
+    bind_graphics_shaders, create_shader, get_mesh_shader_features, set_default_shader_object_dynamic_states,
+    shader_create_info,
+};
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 pub(super) const CLEAR_COLOR: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
@@ -266,10 +270,10 @@ impl TestInstance for MeshTriangleRenderer<'_> {
         } else {
             None
         };
-        let frag_module = if !params.rasterization_disabled {
-            Some(create_shader_module(device, binaries.get("frag")?)?)
-        } else {
+        let frag_module = if params.rasterization_disabled {
             None
+        } else {
+            Some(create_shader_module(device, binaries.get("frag")?)?)
         };
         let mesh_module = create_shader_module(device, binaries.get("mesh")?)?;
 
@@ -488,7 +492,7 @@ impl TestInstance for GradientInstance<'_> {
         let block_height = rate_size.height;
 
         let mut global_fail = false;
-        let diagonal_edge = (size + size) / 2 - 1;
+        let diagonal_edge = u32::midpoint(size, size) - 1;
 
         for y in 0..size / block_height {
             for x in 0..size / block_width {
@@ -1150,80 +1154,92 @@ impl TestInstance for DepthOnlyInstance<'_> {
         let mesh_shader = create_shader_module(device, binaries.get("mesh")?)?;
         let pipeline_layout = make_pipeline_layout(device, &[set_layout.get()])?;
 
-        let render_pass = make_color_depth_render_pass(
-            device,
-            vk::Format::UNDEFINED,
-            depth_format,
-            vk::AttachmentLoadOp::CLEAR,
-            vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
-            vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
-            vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
-            vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
-        )?;
-        let framebuffer = make_framebuffer(device, *render_pass, &[*depth_view], width, height, 1)?;
-
-        // Stencil not used so we provide some default values.
-        let stencil_op_state = vk::StencilOpState::builder()
-            .fail_op(vk::StencilOp::KEEP)
-            .pass_op(vk::StencilOp::KEEP)
-            .depth_fail_op(vk::StencilOp::KEEP)
-            .compare_op(vk::CompareOp::NEVER)
-            .compare_mask(0)
-            .write_mask(0)
-            .reference(0)
-            .build();
-
-        let mut state = mesh_pipeline_state(width, height);
-        state.color_attachment_count = 0;
-        state.depth_stencil = vk::PipelineDepthStencilStateCreateInfo::builder()
-            .depth_test_enable(true)
-            .depth_write_enable(true)
-            .depth_compare_op(vk::CompareOp::LESS)
-            .depth_bounds_test_enable(false)
-            .stencil_test_enable(false)
-            .front(stencil_op_state)
-            .back(stencil_op_state)
-            .min_depth_bounds(0.0)
-            .max_depth_bounds(0.0)
-            .build();
-        // The fragment shader is omitted on purpose.
-        let pipeline = create_draw_pipeline(
-            device,
-            *pipeline_layout,
-            *render_pass,
-            &[(vk::ShaderStageFlags::MESH_EXT, *mesh_shader)],
-            &state,
-        )?;
-
-        let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
-        let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
-        let cmd = *cmd_buffer;
-
-        begin_command_buffer(device, cmd)?;
-        let clear_values = [vk::ClearValue {
-            depth_stencil: vk::ClearDepthStencilValue { depth: 1.0, stencil: 0 },
-        }];
-        let begin_info = vk::RenderPassBeginInfo::builder()
-            .render_pass(*render_pass)
-            .framebuffer(*framebuffer)
-            .render_area(make_rect_2d(0, 0, width, height))
-            .clear_values(&clear_values);
-        unsafe {
-            device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE);
-            device.cmd_bind_descriptor_sets(
-                cmd,
-                vk::PipelineBindPoint::GRAPHICS,
+        if crate::vk::pipeline_construction::ambient_construction_type().is_shader_object() {
+            self.draw_shader_objects(
+                binaries.get("mesh")?,
+                set_layout.get(),
                 *pipeline_layout,
-                0,
-                &[descriptor_set.get()],
-                &[] as &[u32],
-            );
-            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline.get());
-            device.cmd_draw_mesh_tasks_ext(cmd, api_extent.height, 1, 1);
-            device.cmd_end_render_pass(cmd);
+                descriptor_set.get(),
+                depth_image.get(),
+                *depth_view,
+                api_extent,
+            )?;
+        } else {
+            let render_pass = make_color_depth_render_pass(
+                device,
+                vk::Format::UNDEFINED,
+                depth_format,
+                vk::AttachmentLoadOp::CLEAR,
+                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+                vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+                vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+            )?;
+            let framebuffer = make_framebuffer(device, *render_pass, &[*depth_view], width, height, 1)?;
+
+            // Stencil not used so we provide some default values.
+            let stencil_op_state = vk::StencilOpState::builder()
+                .fail_op(vk::StencilOp::KEEP)
+                .pass_op(vk::StencilOp::KEEP)
+                .depth_fail_op(vk::StencilOp::KEEP)
+                .compare_op(vk::CompareOp::NEVER)
+                .compare_mask(0)
+                .write_mask(0)
+                .reference(0)
+                .build();
+
+            let mut state = mesh_pipeline_state(width, height);
+            state.color_attachment_count = 0;
+            state.depth_stencil = vk::PipelineDepthStencilStateCreateInfo::builder()
+                .depth_test_enable(true)
+                .depth_write_enable(true)
+                .depth_compare_op(vk::CompareOp::LESS)
+                .depth_bounds_test_enable(false)
+                .stencil_test_enable(false)
+                .front(stencil_op_state)
+                .back(stencil_op_state)
+                .min_depth_bounds(0.0)
+                .max_depth_bounds(0.0)
+                .build();
+            // The fragment shader is omitted on purpose.
+            let pipeline = create_draw_pipeline(
+                device,
+                *pipeline_layout,
+                *render_pass,
+                &[(vk::ShaderStageFlags::MESH_EXT, *mesh_shader)],
+                &state,
+            )?;
+
+            let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
+            let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
+            let cmd = *cmd_buffer;
+
+            begin_command_buffer(device, cmd)?;
+            let clear_values = [vk::ClearValue {
+                depth_stencil: vk::ClearDepthStencilValue { depth: 1.0, stencil: 0 },
+            }];
+            let begin_info = vk::RenderPassBeginInfo::builder()
+                .render_pass(*render_pass)
+                .framebuffer(*framebuffer)
+                .render_area(make_rect_2d(0, 0, width, height))
+                .clear_values(&clear_values);
+            unsafe {
+                device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE);
+                device.cmd_bind_descriptor_sets(
+                    cmd,
+                    vk::PipelineBindPoint::GRAPHICS,
+                    *pipeline_layout,
+                    0,
+                    &[descriptor_set.get()],
+                    &[] as &[u32],
+                );
+                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, pipeline.get());
+                device.cmd_draw_mesh_tasks_ext(cmd, api_extent.height, 1, 1);
+                device.cmd_end_render_pass(cmd);
+            }
+            end_command_buffer(device, cmd)?;
+            submit_commands_and_wait(device, context.get_universal_queue(), cmd)?;
         }
-        end_command_buffer(device, cmd)?;
-        submit_commands_and_wait(device, context.get_universal_queue(), cmd)?;
 
         let result = read_depth_attachment(
             context,
@@ -1251,6 +1267,123 @@ impl TestInstance for DepthOnlyInstance<'_> {
         }
 
         Ok(TestStatus::pass("Pass"))
+    }
+}
+
+impl DepthOnlyInstance<'_> {
+    /// The `shader_objects` flavour of the draw in `depthOnlyRun`: the mesh shader is a shader object, no fragment shader is bound and the depth
+    /// attachment is rendered to with dynamic rendering.
+    #[expect(clippy::too_many_arguments, reason = "the objects the draw uses, as the C++ locals")]
+    fn draw_shader_objects(
+        &self,
+        mesh_binary: crate::vk::programs::ProgramBinary,
+        set_layout: vk::DescriptorSetLayout,
+        pipeline_layout: vk::PipelineLayout,
+        descriptor_set: vk::DescriptorSet,
+        depth_image: vk::Image,
+        depth_view: vk::ImageView,
+        api_extent: vk::Extent3D,
+    ) -> Result<(), TestError> {
+        let context = self.context;
+        let device = context.get_device();
+        let (width, height) = (api_extent.width, api_extent.height);
+
+        let set_layouts = [set_layout];
+        let mesh_info = shader_create_info(
+            vk::ShaderCreateFlagsEXT::NO_TASK_SHADER,
+            vk::ShaderStageFlags::MESH_EXT,
+            vk::ShaderStageFlags::FRAGMENT,
+            vk::ShaderCodeTypeEXT::SPIRV,
+            std::mem::size_of_val(mesh_binary.spirv),
+            mesh_binary.spirv.as_ptr().cast(),
+            &set_layouts,
+            &[],
+        );
+        let mesh_shader = create_shader(device, &mesh_info)?;
+        let mesh_features = get_mesh_shader_features(context);
+
+        let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
+        let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
+        let cmd = *cmd_buffer;
+
+        begin_command_buffer(device, cmd)?;
+        let depth_range = make_image_subresource_range(vk::ImageAspectFlags::DEPTH, 0, 1, 0, 1);
+        let to_attachment = make_image_memory_barrier(
+            vk::AccessFlags::empty(),
+            vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_READ | vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_WRITE,
+            vk::ImageLayout::UNDEFINED,
+            vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+            depth_image,
+            depth_range,
+        );
+        let depth_attachment = vk::RenderingAttachmentInfo::builder()
+            .image_view(depth_view)
+            .image_layout(vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
+            .resolve_mode(vk::ResolveModeFlags::NONE)
+            .load_op(vk::AttachmentLoadOp::CLEAR)
+            .store_op(vk::AttachmentStoreOp::STORE)
+            .clear_value(vk::ClearValue {
+                depth_stencil: vk::ClearDepthStencilValue { depth: 1.0, stencil: 0 },
+            })
+            .build();
+        let rendering_info = vk::RenderingInfo::builder()
+            .render_area(make_rect_2d(0, 0, width, height))
+            .layer_count(1)
+            .view_mask(0)
+            .depth_attachment(&depth_attachment);
+        unsafe {
+            device.cmd_pipeline_barrier(
+                cmd,
+                vk::PipelineStageFlags::TOP_OF_PIPE,
+                vk::PipelineStageFlags::EARLY_FRAGMENT_TESTS | vk::PipelineStageFlags::LATE_FRAGMENT_TESTS,
+                vk::DependencyFlags::empty(),
+                &[] as &[vk::MemoryBarrier],
+                &[] as &[vk::BufferMemoryBarrier],
+                &[to_attachment],
+            );
+            device.cmd_begin_rendering(cmd, &rendering_info);
+            device.cmd_bind_descriptor_sets(
+                cmd,
+                vk::PipelineBindPoint::GRAPHICS,
+                pipeline_layout,
+                0,
+                &[descriptor_set],
+                &[] as &[u32],
+            );
+        }
+        bind_graphics_shaders(
+            device,
+            cmd,
+            vk::ShaderEXT::null(),
+            vk::ShaderEXT::null(),
+            vk::ShaderEXT::null(),
+            vk::ShaderEXT::null(),
+            vk::ShaderEXT::null(),
+            mesh_features.task_shader != vk::FALSE,
+            mesh_features.mesh_shader != vk::FALSE,
+        );
+        set_default_shader_object_dynamic_states(
+            device,
+            cmd,
+            context.get_device_extensions(),
+            vk::PrimitiveTopology::TRIANGLE_LIST,
+            true,
+            false,
+            width,
+            height,
+        );
+        unsafe {
+            device.cmd_set_depth_test_enable_ext(cmd, true);
+            device.cmd_set_depth_write_enable_ext(cmd, true);
+            device.cmd_set_depth_compare_op_ext(cmd, vk::CompareOp::LESS);
+            device.cmd_set_front_face_ext(cmd, vk::FrontFace::COUNTER_CLOCKWISE);
+            device.cmd_bind_shaders_ext(cmd, &[vk::ShaderStageFlags::MESH_EXT], &[mesh_shader.get()]);
+            device.cmd_draw_mesh_tasks_ext(cmd, height, 1, 1);
+            device.cmd_end_rendering(cmd);
+        }
+        end_command_buffer(device, cmd)?;
+        submit_commands_and_wait(device, context.get_universal_queue(), cmd)?;
+        Ok(())
     }
 }
 

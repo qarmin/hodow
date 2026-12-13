@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::compute_smoke_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_compute_smoke.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_compute_smoke.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_compute_smoke.glsl")
+} else {
+    ""
+};
 
 static SPV_SMOKE_S4_HOST_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 338);
 static PROGRAMS_SMOKE_S4_HOST: [ProgramBinary; 1] = [ProgramBinary {
@@ -72,4 +76,5 @@ pub static SMOKE_S1024_GEN: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SMOKE_S1024_GEN),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&SMOKE_S4_HOST, &SMOKE_S4_GEN, &SMOKE_S1024_HOST, &SMOKE_S1024_GEN];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&SMOKE_S4_HOST, &SMOKE_S4_GEN, &SMOKE_S1024_HOST, &SMOKE_S1024_GEN];

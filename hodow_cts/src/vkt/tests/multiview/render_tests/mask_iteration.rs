@@ -7,10 +7,16 @@
 
 use vulkanalia::vk::DeviceV1_3;
 
-use super::*;
+use super::{
+    BufferWithMemory, DeviceV1_0, Handle, HasBuilder, ImageWithMemory, MemoryRequirement, RenderPassOptions, Run,
+    TestOutcome, TestStatus, Unique, VkResultExt, allocate_command_buffer, begin_command_buffer, clear_value_color,
+    create_shader_module, end_command_buffer, invalidate_alloc, make_buffer_create_info, make_command_pool,
+    make_framebuffer, make_image_subresource_range, make_image_view, make_pipeline_layout, rect_2d,
+    submit_commands_and_wait, vk,
+};
 use crate::vk::obj_util::make_memory_barrier;
 
-impl<'a> Run<'a> {
+impl Run<'_> {
     /// `MultiViewMaskIterationTestInstance::beforeRender`
     fn mask_iteration_before_render(&self, cmd: vk::CommandBuffer, image: vk::Image) {
         let device = self.context.get_device();
@@ -279,15 +285,7 @@ impl<'a> Run<'a> {
             begin_command_buffer(device, cmd)?;
             self.mask_iteration_before_render(cmd, color_image.get());
 
-            if !self.dynamic() {
-                let clear_values = [clear_value];
-                let begin_info = vk::RenderPassBeginInfo::builder()
-                    .render_pass(render_pass_handle)
-                    .framebuffer(frame_buffer.as_ref().map_or_else(vk::Framebuffer::null, |fb| **fb))
-                    .render_area(scissors[0])
-                    .clear_values(&clear_values);
-                self.cmd_begin_render_pass_with(cmd, &begin_info, vk::SubpassContents::INLINE);
-            } else {
+            if self.dynamic() {
                 let color_attachments = [vk::RenderingAttachmentInfo::builder()
                     .image_view(*color_view)
                     .image_layout(attachment_layout)
@@ -304,6 +302,14 @@ impl<'a> Run<'a> {
                     .view_mask(layer_mask)
                     .color_attachments(&color_attachments);
                 unsafe { device.cmd_begin_rendering(cmd, &rendering_info) };
+            } else {
+                let clear_values = [clear_value];
+                let begin_info = vk::RenderPassBeginInfo::builder()
+                    .render_pass(render_pass_handle)
+                    .framebuffer(frame_buffer.as_ref().map_or_else(vk::Framebuffer::null, |fb| **fb))
+                    .render_area(scissors[0])
+                    .clear_values(&clear_values);
+                self.cmd_begin_render_pass_with(cmd, &begin_info, vk::SubpassContents::INLINE);
             }
 
             unsafe {
@@ -311,10 +317,10 @@ impl<'a> Run<'a> {
                 device.cmd_draw(cmd, 3, 1, 0, 0);
             }
 
-            if !self.dynamic() {
-                self.cmd_end_render_pass(cmd);
-            } else {
+            if self.dynamic() {
                 unsafe { device.cmd_end_rendering(cmd) };
+            } else {
+                self.cmd_end_render_pass(cmd);
             }
 
             self.mask_iteration_after_render(cmd, color_image.get());
@@ -339,7 +345,7 @@ impl<'a> Run<'a> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL
             };
             unsafe {
-                device.cmd_copy_image_to_buffer(cmd, color_image.get(), layout, color_buffer.get(), &[copy_region])
+                device.cmd_copy_image_to_buffer(cmd, color_image.get(), layout, color_buffer.get(), &[copy_region]);
             };
 
             // Global barrier to synchronize verification buffers to host reads.

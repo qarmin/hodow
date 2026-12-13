@@ -13,7 +13,7 @@ pub mod basic_tests;
 
 use crate::vkt::TestCaseGroup;
 
-/// `createTests` - the `fragment_shader_interlock` group (VK_EXT_fragment_shader_interlock).
+/// `createTests` - the `fragment_shader_interlock` group (`VK_EXT_fragment_shader_interlock`).
 pub fn create_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("fragment_shader_interlock");
     group.add_child(basic_tests::create_basic_tests());

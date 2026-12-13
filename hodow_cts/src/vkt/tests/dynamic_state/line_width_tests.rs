@@ -169,7 +169,7 @@ impl<'a> LineWidthInstance<'a> {
                 vertices.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 size,
-            )
+            );
         };
         Ok((buffer, vertices.len() as u32))
     }
@@ -215,7 +215,7 @@ impl<'a> LineWidthInstance<'a> {
     }
 
     /// `LineWidthInstance::buildPipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn build_pipeline(
         &self,
         line_topology: vk::PrimitiveTopology,
@@ -252,7 +252,7 @@ impl<'a> LineWidthInstance<'a> {
         let dynamic_states = [vk::DynamicState::LINE_WIDTH];
         let dynamic_state = vk::PipelineDynamicStateCreateInfo::builder().dynamic_states(&dynamic_states);
 
-        let binding_idx = if dynamic { 0 } else { 1 };
+        let binding_idx = u32::from(!dynamic);
         let attributes = [vk::VertexInputAttributeDescription {
             location: 0,
             binding: binding_idx,
@@ -434,7 +434,7 @@ impl TestInstance for LineWidthInstance<'_> {
             params.dynamic_topo,
             params.dynamic_width as f32,
             true,
-            if params.dynamic_first { 0 } else { 1 },
+            u32::from(!params.dynamic_first),
             *pipeline_layout,
             *vertex,
             *fragment,
@@ -444,7 +444,7 @@ impl TestInstance for LineWidthInstance<'_> {
             params.static_topo,
             params.static_width as f32,
             false,
-            if params.dynamic_first { 1 } else { 0 },
+            u32::from(params.dynamic_first),
             *pipeline_layout,
             *vertex,
             *fragment,
@@ -487,15 +487,15 @@ impl TestInstance for LineWidthInstance<'_> {
         unsafe { device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE) };
 
         if params.dynamic_first {
-            put_dynamics()
+            put_dynamics();
         } else {
-            put_statics()
+            put_statics();
         }
         unsafe { device.cmd_next_subpass(cmd, vk::SubpassContents::INLINE) };
         if params.dynamic_first {
-            put_statics()
+            put_statics();
         } else {
-            put_dynamics()
+            put_dynamics();
         }
         unsafe {
             device.cmd_end_render_pass(cmd);

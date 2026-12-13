@@ -340,10 +340,10 @@ impl TestInstance for TransientAttachmentInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

@@ -27,7 +27,7 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 const MIN_DEPTH_FLOAT: f32 = 0.125;
 const MAX_DEPTH_FLOAT: f32 = 1.0;
 /// `kMaxDepthFloatValUnrestricted` - beyond 1.0, which a D32 image only accepts with
-/// VK_EXT_depth_range_unrestricted.
+/// `VK_EXT_depth_range_unrestricted`.
 const MAX_DEPTH_FLOAT_UNRESTRICTED: f32 = 10.0;
 /// `kDepth24Mask`
 const DEPTH24_MASK: u32 = 0x00FF_FFFF;
@@ -388,7 +388,7 @@ impl TestInstance for DsColorCopyInstance<'_> {
                 src_values.as_ptr(),
                 src_buffer.get_allocation().get_host_ptr(),
                 src_values.len(),
-            )
+            );
         };
         flush_alloc(vk_device, src_buffer.get_allocation())?;
 

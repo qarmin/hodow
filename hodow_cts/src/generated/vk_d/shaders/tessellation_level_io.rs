@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::max_io_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_level_io.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_level_io.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_level_io.glsl")
+} else {
+    ""
+};
 
 static SPV_LEVEL_IO_TES_READS_INNER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 255);
 static SPV_LEVEL_IO_TES_READS_INNER_TESC: &[u32] = spirv_words(SPIRV_BLOB, 255, 384);

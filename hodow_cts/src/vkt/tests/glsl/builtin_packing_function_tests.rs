@@ -222,8 +222,8 @@ fn decode_f32(bytes: &[u8]) -> Vec<f32> {
 
 /// `composeHalfFloat`, with the sign given as "negative".
 fn compose_half_float(negative: bool, exponent: u32, significand: u32) -> u16 {
-    assert!(exponent & !((1 << 5) - 1) == 0);
-    assert!(significand & !((1 << 10) - 1) == 0);
+    assert_eq!(exponent & !((1 << 5) - 1), 0);
+    assert_eq!(significand & !((1 << 10) - 1), 0);
     ((((u32::from(negative)) << 5 | exponent) << 10) | significand) as u16
 }
 
@@ -409,7 +409,7 @@ impl PackingInstance<'_> {
                 let (min_exp, max_exp) = (-14, 15);
                 for _ in 0..95 {
                     let mut v = vec![0.0f32; 2];
-                    for component in v.iter_mut() {
+                    for component in &mut v {
                         let s = if rnd.get_bool() { 1 } else { -1 };
                         let exp = rnd.get_int(min_exp, max_exp);
                         let mantissa = rnd.get_uint32() & ((1 << 23) - 1);
@@ -420,7 +420,7 @@ impl PackingInstance<'_> {
                 }
             }
             // Convert input values to fp16 and back to make sure they can be represented exactly in mediump.
-            for input in inputs.iter_mut() {
+            for input in &mut inputs {
                 *input = vec![Float16::new(input[0]).as_float(), Float16::new(input[1]).as_float()];
             }
 
@@ -539,28 +539,23 @@ impl PackingInstance<'_> {
             let input = inputs[val_ndx];
             let results = &outputs[val_ndx * size..(val_ndx + 1) * size];
 
-            let ok = match op {
-                Op::UnpackHalf2x16 => {
-                    let (in0, in1) = ((input & 0xffff) as u16, (input >> 16) as u16);
-                    // checkValue is called for both values even when the first failed: it may fix the conversion type.
-                    let value0 = check_half_value(in0, results[0], &mut conversion);
-                    let value1 = check_half_value(in1, results[1], &mut conversion);
-                    value0 && value1
-                }
-                _ => {
-                    let max_diff = 1; // Rounding error.
-                    (0..size).all(|c| {
-                        let reference = match op {
-                            Op::UnpackSnorm2x16 => {
-                                ((input >> (16 * c)) as u16 as i16 as f32 / 32767.0).clamp(-1.0, 1.0)
-                            }
-                            Op::UnpackUnorm2x16 => (input >> (16 * c)) as u16 as f32 / 65535.0,
-                            Op::UnpackSnorm4x8 => ((input >> (8 * c)) as u8 as i8 as f32 / 127.0).clamp(-1.0, 1.0),
-                            _ => (input >> (8 * c)) as u8 as f32 / 255.0,
-                        };
-                        get_ulp_diff(reference, results[c]) <= max_diff
-                    })
-                }
+            let ok = if op == Op::UnpackHalf2x16 {
+                let (in0, in1) = ((input & 0xffff) as u16, (input >> 16) as u16);
+                // checkValue is called for both values even when the first failed: it may fix the conversion type.
+                let value0 = check_half_value(in0, results[0], &mut conversion);
+                let value1 = check_half_value(in1, results[1], &mut conversion);
+                value0 && value1
+            } else {
+                let max_diff = 1; // Rounding error.
+                (0..size).all(|c| {
+                    let reference = match op {
+                        Op::UnpackSnorm2x16 => ((input >> (16 * c)) as u16 as i16 as f32 / 32767.0).clamp(-1.0, 1.0),
+                        Op::UnpackUnorm2x16 => (input >> (16 * c)) as u16 as f32 / 65535.0,
+                        Op::UnpackSnorm4x8 => ((input >> (8 * c)) as u8 as i8 as f32 / 127.0).clamp(-1.0, 1.0),
+                        _ => (input >> (8 * c)) as u8 as f32 / 255.0,
+                    };
+                    get_ulp_diff(reference, results[c]) <= max_diff
+                })
             };
 
             if !ok {

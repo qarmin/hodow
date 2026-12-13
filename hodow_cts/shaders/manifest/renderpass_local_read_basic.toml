@@ -175,6 +175,24 @@ programs = [
 ]
 
 [[case]]
+name = "mapping_so"
+rust_const = "LRB_MAPPING_SO"
+rust_type = "SharedProgram"
+programs = [
+    { name = "vert", template = "renderpass/local_read_basic/vert.vert", stage = "vert" },
+    { name = "frag", template = "renderpass/local_read_basic/mapping_so_frag.frag", stage = "frag" },
+]
+
+[[case]]
+name = "mapping_gpl"
+rust_const = "LRB_MAPPING_GPL"
+rust_type = "SharedProgram"
+programs = [
+    { name = "vert", template = "renderpass/local_read_basic/vert.vert", stage = "vert" },
+    { name = "frag", template = "renderpass/local_read_basic/mapping_gpl_frag.frag", stage = "frag" },
+]
+
+[[case]]
 name = "frag_only_color"
 rust_const = "LRB_FRAG_ONLY_COLOR"
 rust_type = "SharedProgram"

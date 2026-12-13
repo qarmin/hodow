@@ -68,7 +68,7 @@ fn validate_getter(context: &Context<'_>) -> TestOutcome {
     let physical_device = context.get_physical_device();
 
     let mut tool_count: u32 = 0;
-    let result = unsafe { get_tool_properties(physical_device, &mut tool_count, std::ptr::null_mut()) };
+    let result = unsafe { get_tool_properties(physical_device, &raw mut tool_count, std::ptr::null_mut()) };
 
     if result != vk::Result::SUCCESS {
         log::info!("getPhysicalDeviceToolPropertiesEXT wrong result code");
@@ -79,7 +79,8 @@ fn validate_getter(context: &Context<'_>) -> TestOutcome {
         let mut tool_count_second_call = tool_count;
         let mut tools = blank_tools(tool_count_second_call as usize);
 
-        let result = unsafe { get_tool_properties(physical_device, &mut tool_count_second_call, tools.as_mut_ptr()) };
+        let result =
+            unsafe { get_tool_properties(physical_device, &raw mut tool_count_second_call, tools.as_mut_ptr()) };
 
         if result != vk::Result::SUCCESS {
             log::info!("getPhysicalDeviceToolPropertiesEXT wrong result code");
@@ -94,7 +95,8 @@ fn validate_getter(context: &Context<'_>) -> TestOutcome {
         tool_count_second_call += 1;
         tools = blank_tools(tool_count_second_call as usize);
 
-        let result = unsafe { get_tool_properties(physical_device, &mut tool_count_second_call, tools.as_mut_ptr()) };
+        let result =
+            unsafe { get_tool_properties(physical_device, &raw mut tool_count_second_call, tools.as_mut_ptr()) };
 
         if result != vk::Result::SUCCESS {
             log::info!("getPhysicalDeviceToolPropertiesEXT wrong result code");
@@ -108,7 +110,8 @@ fn validate_getter(context: &Context<'_>) -> TestOutcome {
 
         tool_count_second_call = 0;
 
-        let result = unsafe { get_tool_properties(physical_device, &mut tool_count_second_call, tools.as_mut_ptr()) };
+        let result =
+            unsafe { get_tool_properties(physical_device, &raw mut tool_count_second_call, tools.as_mut_ptr()) };
 
         if result != vk::Result::INCOMPLETE {
             log::info!("getPhysicalDeviceToolPropertiesEXT wrong result code");
@@ -125,7 +128,8 @@ fn validate_getter(context: &Context<'_>) -> TestOutcome {
         let mut tool_count_second_call = tool_count / 2;
         let mut tools = blank_tools(tool_count_second_call as usize);
 
-        let result = unsafe { get_tool_properties(physical_device, &mut tool_count_second_call, tools.as_mut_ptr()) };
+        let result =
+            unsafe { get_tool_properties(physical_device, &raw mut tool_count_second_call, tools.as_mut_ptr()) };
 
         if result != vk::Result::INCOMPLETE {
             log::info!("getPhysicalDeviceToolPropertiesEXT wrong result code");
@@ -148,7 +152,7 @@ fn validate_tools_properties(context: &Context<'_>) -> TestOutcome {
     let mut result = true;
     let mut tool_count: u32 = 0;
 
-    let vk_result = unsafe { get_tool_properties(physical_device, &mut tool_count, std::ptr::null_mut()) };
+    let vk_result = unsafe { get_tool_properties(physical_device, &raw mut tool_count, std::ptr::null_mut()) };
     if vk_result != vk::Result::SUCCESS {
         return Err(TestError::Fail(format!(
             "vkGetPhysicalDeviceToolProperties returned {vk_result:?}"
@@ -158,7 +162,7 @@ fn validate_tools_properties(context: &Context<'_>) -> TestOutcome {
     if tool_count > 0 {
         let mut tools = blank_tools(tool_count as usize);
 
-        let vk_result = unsafe { get_tool_properties(physical_device, &mut tool_count, tools.as_mut_ptr()) };
+        let vk_result = unsafe { get_tool_properties(physical_device, &raw mut tool_count, tools.as_mut_ptr()) };
         if vk_result != vk::Result::SUCCESS {
             return Err(TestError::Fail(format!(
                 "vkGetPhysicalDeviceToolProperties returned {vk_result:?}"

@@ -219,6 +219,10 @@ fn run_test(context: &Context<'_>, params: &RunParams) -> Result<TestStatus, Tes
         result_bytes,
     );
 
+    #[expect(
+        clippy::single_match_else,
+        reason = "mirrors the upstream switch with a default case"
+    )]
     let ok = match params.reference_png {
         Some(name) => {
             let png = reference_png(name)

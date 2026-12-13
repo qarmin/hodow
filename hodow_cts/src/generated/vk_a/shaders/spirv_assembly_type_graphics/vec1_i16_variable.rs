@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec1_i16_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec1_i16_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec1_i16_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 923);
 static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 923, 408);
@@ -51,7 +55,8 @@ pub static TYPE_VEC1_I16_VARIABLE_INITIALIZER_FRAG: TypeGraphicsCase = TypeGraph
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_VARIABLE_INITIALIZER_FRAG),
 };
 
-static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 2662, 936);
+static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 2662, 936);
 static PROGRAMS_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -71,7 +76,8 @@ pub static TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_VERT: TypeGrap
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_VERT),
 };
 
-static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 3598, 895);
+static SPV_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 3598, 895);
 static PROGRAMS_TYPE_VEC1_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

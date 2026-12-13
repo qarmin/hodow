@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::store_load_consistency_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_store_load_consistency.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_store_load_consistency.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_store_load_consistency.glsl")
+} else {
+    ""
+};
 
 static SPV_SLC_1D_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 443);
 static PROGRAMS_SLC_1D: [ProgramBinary; 1] = [ProgramBinary {

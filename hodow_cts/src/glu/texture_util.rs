@@ -33,7 +33,12 @@ pub struct TransferFormat {
 /// `glu::getTransferFormat` - maps a `tcu::TextureFormat` onto the GL enums that
 /// describe the same layout in memory.
 pub fn get_transfer_format(tex_format: TextureFormat) -> Result<TransferFormat, TestError> {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SNORM_INT8,
+        SNORM_INT16, UNORM_INT_101010, UNORM_INT_1010102_REV, UNORM_INT8, UNORM_INT16, UNORM_SHORT_565,
+        UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_24_8, UNSIGNED_INT_999_E5_REV,
+        UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+    };
 
     let is_int = matches!(
         tex_format.type_,
@@ -137,7 +142,12 @@ pub fn get_transfer_format(tex_format: TextureFormat) -> Result<TransferFormat, 
 /// The normalized bit is ignored where it does not apply. `None` is upstream's
 /// `DE_ASSERT(false)` for a data type with no mapping.
 fn map_gl_channel_type(data_type: GLenum, normalized: bool) -> Option<ChannelType> {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SNORM_INT8,
+        SNORM_INT16, SNORM_INT32, UNORM_INT_1010102_REV, UNORM_INT8, UNORM_INT16, UNORM_INT32, UNORM_SHORT_565,
+        UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_24_8, UNSIGNED_INT_999_E5_REV,
+        UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+    };
 
     let normalized_or = |yes: ChannelType, no: ChannelType| if normalized { yes } else { no };
 

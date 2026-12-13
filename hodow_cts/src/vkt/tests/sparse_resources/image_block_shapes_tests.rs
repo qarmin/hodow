@@ -159,7 +159,7 @@ fn standard_block_shape(image_type: ImageType, num_samples: u32, pixel_size: u32
             32 => (32, 32, 16),
             64 => (32, 16, 16),
             _ => {
-                assert!(pixel_size == 128);
+                assert_eq!(pixel_size, 128);
                 (16, 16, 16)
             }
         };
@@ -325,7 +325,7 @@ impl TestInstance for ImageBlockShapesInstance<'_> {
                     ));
                 }
             } else {
-                assert!(self.num_samples == 1);
+                assert_eq!(self.num_samples, 1);
 
                 if sparse_properties.residency_standard_2d_block_shape == vk::FALSE {
                     return Ok(TestStatus::pass("Pass (residencyStandard2DBlockShape disabled)"));

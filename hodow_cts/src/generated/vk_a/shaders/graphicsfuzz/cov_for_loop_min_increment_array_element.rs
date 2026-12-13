@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_for_loop_min_increment_array_element.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_for_loop_min_increment_array_element.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_for_loop_min_increment_array_element.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_FOR_LOOP_MIN_INCREMENT_ARRAY_ELEMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_FOR_LOOP_MIN_INCREMENT_ARRAY_ELEMENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 534);

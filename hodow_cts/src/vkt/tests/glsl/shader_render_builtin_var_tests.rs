@@ -42,7 +42,7 @@ fn builtin_case(name: &str, key_name: &str) -> ShaderRenderCase {
     )
 }
 
-/// The texel `index` of a R16G16B16A16_UNORM image as floats
+/// The texel `index` of a `R16G16B16A16_UNORM` image as floats
 fn unorm16_texel(data: &[u8], index: usize) -> [f32; 4] {
     std::array::from_fn(|channel| {
         let offset = (index * 4 + channel) * 2;
@@ -83,7 +83,7 @@ fn fragcoord_xyz_case() -> ShaderRenderCase {
         matches_reference(data, |x, y| {
             let xf = (x as f32 + 0.5) / size;
             let yf = ((VIEWPORT_SIZE - y - 1) as f32 + 0.5) / size;
-            let z = (xf + yf) / 2.0;
+            let z = f32::midpoint(xf, yf);
             [(x as f32 + 0.5) / size, (y as f32 + 0.5) / size, z, 1.0]
         })
     };

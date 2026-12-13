@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_interpolation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_interpolation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_interpolation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_interpolation.glsl")
+} else {
+    ""
+};
 
 static SPV_DISTINCT_SAMPLE_QUALIFIER_VERTEX_SHADER: &[u32] = spirv_words(SPIRV_BLOB, 0, 151);
 static SPV_DISTINCT_SAMPLE_QUALIFIER_FRAGMENT_SHADER: &[u32] = spirv_words(SPIRV_BLOB, 151, 221);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::subpass_dependency_self_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_subpass_dependencies_self.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_subpass_dependencies_self.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_subpass_dependencies_self.glsl")
+} else {
+    ""
+};
 
 static SPV_SELF_BACKWARDS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_SELF_BACKWARDS_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 126, 493);

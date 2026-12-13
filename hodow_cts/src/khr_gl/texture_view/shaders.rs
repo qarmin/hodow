@@ -97,4 +97,5 @@ pub(super) const FILLER_FS_BODY: &str = "#version 400\n\nuniform vec4 reference_
 
 pub(super) const FILLER_GS_BODY: &str = "#version 400\n\nlayout(points)                           in;\nlayout(triangle_strip, max_vertices = 4) out;\n\nuniform int layer_id;\n\nvoid main()\n{\n    gl_Layer    = layer_id;\n    gl_Position = vec4(-1.0, -1.0, 0.0, 1.0);\n    EmitVertex();\n\n    gl_Layer    = layer_id;\n    gl_Position = vec4(-1.0,  1.0, 0.0, 1.0);\n    EmitVertex();\n\n    gl_Layer    = layer_id;\n    gl_Position = vec4( 1.0, -1.0, 0.0, 1.0);\n    EmitVertex();\n\n    gl_Layer    = layer_id;\n    gl_Position = vec4( 1.0,  1.0, 0.0, 1.0);\n    EmitVertex();\n\n    EndPrimitive();\n\n}\n";
 
-pub(super) const FILLER_VS_BODY: &str = "#version 400\n\nvoid main()\n{\n    gl_Position = vec4(-1.0, -1.0, 0.0, 1.0);\n}\n";
+pub(super) const FILLER_VS_BODY: &str =
+    "#version 400\n\nvoid main()\n{\n    gl_Position = vec4(-1.0, -1.0, 0.0, 1.0);\n}\n";

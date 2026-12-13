@@ -137,7 +137,7 @@ fn value_f16_bits(id: u32) -> u16 {
     }
 }
 
-/// The bits a float of `width` bits holds for the ValueId.
+/// The bits a float of `width` bits holds for the `ValueId`.
 fn value_bits(width: u32, id: u32) -> u64 {
     match width {
         16 => u64::from(value_f16_bits(id)),
@@ -248,7 +248,7 @@ fn input_buffer(width: u32, first: u32, second: u32) -> Vec<u8> {
     bytes
 }
 
-/// `TypeValues::constructOutputBuffer`: the ValueId stored as the float type's bits, twice for fp16 so that the buffer is four bytes.
+/// `TypeValues::constructOutputBuffer`: the `ValueId` stored as the float type's bits, twice for fp16 so that the buffer is four bytes.
 fn output_buffer(width: u32, result: u32) -> Vec<u8> {
     let mut bytes = le_bytes(u64::from(result), width);
     if width == 16 {

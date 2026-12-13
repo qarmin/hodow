@@ -258,7 +258,7 @@ impl TestInstance for MultipleDispatchesInstance<'_> {
 /// `createMultipleDispatchesUniformSubgroupSizeTests`
 pub fn create_multiple_dispatches_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("multiple_dispatches");
-    for case in ALL_MULTIPLE_DISPATCHES_CASE.iter() {
+    for case in &ALL_MULTIPLE_DISPATCHES_CASE {
         group.add_child(Box::new(**case) as Box<dyn TestCase>);
     }
     group

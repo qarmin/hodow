@@ -112,10 +112,10 @@ impl SimpleDraw<'_> {
         let device = self.context.get_device();
         match self.spec.topology {
             vk::PrimitiveTopology::TRIANGLE_LIST => unsafe {
-                device.cmd_draw(cmd_buffer, 6, instance_count, 2, first_instance)
+                device.cmd_draw(cmd_buffer, 6, instance_count, 2, first_instance);
             },
             vk::PrimitiveTopology::TRIANGLE_STRIP => unsafe {
-                device.cmd_draw(cmd_buffer, 4, instance_count, 2, first_instance)
+                device.cmd_draw(cmd_buffer, 4, instance_count, 2, first_instance);
             },
             _ => return Err(TestError::InternalError("Topology not implemented".to_string())),
         }

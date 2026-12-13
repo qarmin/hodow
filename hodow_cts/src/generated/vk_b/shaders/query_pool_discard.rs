@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::query_pool::discard_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("query_pool_discard.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("query_pool_discard.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("query_pool_discard.glsl")
+} else {
+    ""
+};
 
 static SPV_DISCARD_NORMAL_DISCARD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_DISCARD_NORMAL_DISCARD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 280, 203);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::ycbcr::filtering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("ycbcr_filtering.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("ycbcr_filtering.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("ycbcr_filtering.glsl")
+} else {
+    ""
+};
 
 static SPV_FILTERING_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 318);
 static SPV_FILTERING_PROGRAMS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 318, 142);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::work_group_ordering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_misc_work_group_ordering.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_misc_work_group_ordering.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_misc_work_group_ordering.glsl")
+} else {
+    ""
+};
 
 static SPV_WORK_GROUP_ORDERING_TASK: &[u32] = spirv_words(SPIRV_BLOB, 0, 519);
 static SPV_WORK_GROUP_ORDERING_MESH: &[u32] = spirv_words(SPIRV_BLOB, 519, 985);

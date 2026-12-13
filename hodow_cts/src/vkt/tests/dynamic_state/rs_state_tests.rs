@@ -36,7 +36,7 @@ use crate::vkt::tests::dynamic_state::base_class::{
 };
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
-/// `DepthBiasBaseCase`'s configuration: depth test and write enabled with GREATER_OR_EQUAL.
+/// `DepthBiasBaseCase`'s configuration: depth test and write enabled with `GREATER_OR_EQUAL`.
 fn depth_bias_config(data: Vec<PositionColorVertex>) -> BaseConfig {
     let mut config = BaseConfig::vertex_fetch(data);
     config.depth = DepthAttachment::DepthStencil { stencil_load: false };
@@ -507,10 +507,7 @@ impl TestInstance for DepthBiasNonZeroInstance<'_> {
             device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE);
             device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, *pipeline);
             device.cmd_set_depth_bias(cmd, params.depth_bias_constant, params.depth_bias_clamp, 0.0);
-            let pc_bytes = std::slice::from_raw_parts(
-                (&pc_data as *const DepthBiasNonZeroPushConstants).cast::<u8>(),
-                pc_data_size as usize,
-            );
+            let pc_bytes = std::slice::from_raw_parts((&raw const pc_data).cast::<u8>(), pc_data_size as usize);
             device.cmd_push_constants(cmd, *pipeline_layout, pc_stages, 0, pc_bytes);
             if mesh {
                 use vulkanalia::vk::ExtMeshShaderExtensionDeviceCommands;

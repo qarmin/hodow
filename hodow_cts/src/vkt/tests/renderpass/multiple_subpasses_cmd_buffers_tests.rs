@@ -281,9 +281,9 @@ impl MultipleSubpassesMultipleCommandBuffersInstance<'_> {
         unsafe {
             std::ptr::copy_nonoverlapping(
                 buffer.get_allocation().get_host_ptr(),
-                texels.as_mut_ptr() as *mut u8,
+                texels.as_mut_ptr().cast::<u8>(),
                 size,
-            )
+            );
         };
         Ok(texels)
     }
@@ -441,10 +441,10 @@ impl TestInstance for MultipleSubpassesMultipleCommandBuffersInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertex_values.as_ptr() as *const u8,
+                vertex_values.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

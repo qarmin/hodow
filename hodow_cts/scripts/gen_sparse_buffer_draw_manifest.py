@@ -4,6 +4,7 @@
 `initProgramsDrawWithBufferObject` (one fragment shader per flags and buffer type) and `initProgramsDrawGrid` (vertex_buffer, index_buffer and
 indirect_buffer) of vktSparseResourcesBufferTests.cpp.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -73,14 +74,7 @@ VERT_XFB = (
     "}\n"
 )
 
-FRAG_XFB = (
-    "#version 450\n"
-    "layout(location = 0) out vec4 o_color;\n"
-    "void main(void)\n"
-    "{\n"
-    "    o_color = vec4(1.0);\n"
-    "}\n"
-)
+FRAG_XFB = "#version 450\nlayout(location = 0) out vec4 o_color;\nvoid main(void)\n{\n    o_color = vec4(1.0);\n}\n"
 
 COMP_DISPATCH = (
     "#version 450\n"

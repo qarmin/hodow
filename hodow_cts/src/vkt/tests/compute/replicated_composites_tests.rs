@@ -14,7 +14,13 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::{InstanceV1_1, KhrCooperativeMatrixExtensionInstanceCommands};
 
-use crate::generated::shaders::compute_replicated_composites::*;
+use crate::generated::shaders::compute_replicated_composites::{
+    RC_ARRAY_ARRAY_CONSTANT, RC_ARRAY_ARRAY_SPECCONSTANT, RC_ARRAY_ARRAY_VALUE, RC_ARRAY_CONSTANT,
+    RC_ARRAY_SPECCONSTANT, RC_ARRAY_VALUE, RC_COOPMAT_CONSTANT, RC_COOPMAT_SPECCONSTANT, RC_COOPMAT_VALUE,
+    RC_MATRIX_CONSTANT, RC_MATRIX_SPECCONSTANT, RC_MATRIX_VALUE, RC_STRUCT_CONSTANT, RC_STRUCT_SPECCONSTANT,
+    RC_STRUCT_STRUCT_CONSTANT, RC_STRUCT_STRUCT_SPECCONSTANT, RC_STRUCT_STRUCT_VALUE, RC_STRUCT_VALUE,
+    RC_VECTOR_CONSTANT, RC_VECTOR_SPECCONSTANT, RC_VECTOR_VALUE, SECONDARY_COMPUTE_ONLY_QUEUE,
+};
 use crate::tcu::{TestError, TestOutcome, TestResult, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -77,7 +83,7 @@ impl TestCase for ReplicatedCompositesTest {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if replicated_features.shader_replicated_composites == vk::FALSE {
@@ -93,7 +99,7 @@ impl TestCase for ReplicatedCompositesTest {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if coopmat_features.cooperative_matrix == vk::FALSE {
@@ -368,7 +374,7 @@ struct SecondaryCommandBufferComputeOnlyTest {
 }
 
 impl TestCase for SecondaryCommandBufferComputeOnlyTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "secondary_compute_only_queue"
     }
 

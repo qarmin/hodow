@@ -119,35 +119,35 @@ impl State {
     /// `StateInfo::requirements`
     fn requirements(self) -> &'static [&'static str] {
         match self {
-            State::Viewport
-            | State::Scissor
-            | State::LineWidth
-            | State::DepthBias
-            | State::BlendConstants
-            | State::DepthBounds
-            | State::StencilCompareMask
-            | State::StencilWriteMask
-            | State::StencilReference => &[],
-            State::DiscardRectangle => &["VK_EXT_discard_rectangles"],
-            State::SampleLocations => &["VK_EXT_sample_locations"],
-            State::RayTracingPipelineStackSize => &["VK_KHR_ray_tracing_pipeline"],
-            State::FragmentShadingRate => &["VK_KHR_fragment_shading_rate"],
-            State::LineStipple => &["VK_KHR_or_EXT_line_rasterization"],
-            State::CullMode
-            | State::FrontFace
-            | State::PrimitiveTopology
-            | State::ViewportWithCount
-            | State::ScissorWithCount
-            | State::VertexInputBindingStride
-            | State::DepthTestEnable
-            | State::DepthWriteEnable
-            | State::DepthCompareOp
-            | State::DepthBoundsTestEnable
-            | State::StencilTestEnable
-            | State::StencilOp => &["VK_EXT_extended_dynamic_state"],
-            State::ViewportWScaling => &["VK_NV_clip_space_w_scaling"],
-            State::ViewportShadingRatePalette | State::ViewportCoarseSampleOrder => &["VK_NV_shading_rate_image"],
-            State::ExclusiveScissor => &["VK_NV_scissor_exclusive"],
+            Self::Viewport
+            | Self::Scissor
+            | Self::LineWidth
+            | Self::DepthBias
+            | Self::BlendConstants
+            | Self::DepthBounds
+            | Self::StencilCompareMask
+            | Self::StencilWriteMask
+            | Self::StencilReference => &[],
+            Self::DiscardRectangle => &["VK_EXT_discard_rectangles"],
+            Self::SampleLocations => &["VK_EXT_sample_locations"],
+            Self::RayTracingPipelineStackSize => &["VK_KHR_ray_tracing_pipeline"],
+            Self::FragmentShadingRate => &["VK_KHR_fragment_shading_rate"],
+            Self::LineStipple => &["VK_KHR_or_EXT_line_rasterization"],
+            Self::CullMode
+            | Self::FrontFace
+            | Self::PrimitiveTopology
+            | Self::ViewportWithCount
+            | Self::ScissorWithCount
+            | Self::VertexInputBindingStride
+            | Self::DepthTestEnable
+            | Self::DepthWriteEnable
+            | Self::DepthCompareOp
+            | Self::DepthBoundsTestEnable
+            | Self::StencilTestEnable
+            | Self::StencilOp => &["VK_EXT_extended_dynamic_state"],
+            Self::ViewportWScaling => &["VK_NV_clip_space_w_scaling"],
+            Self::ViewportShadingRatePalette | Self::ViewportCoarseSampleOrder => &["VK_NV_shading_rate_image"],
+            Self::ExclusiveScissor => &["VK_NV_scissor_exclusive"],
         }
     }
 
@@ -242,7 +242,7 @@ impl<'a> DeviceHelper<'a> {
     }
 }
 
-/// `BindVertexBuffersData`: a vertex buffer and graphics pipeline are needed for vkCmdBindVertexBuffers2EXT().
+/// `BindVertexBuffersData`: a vertex buffer and graphics pipeline are needed for `vkCmdBindVertexBuffers2EXT()`.
 struct BindVertexBuffersData<'d> {
     vertex_buffer: BufferWithMemory<'d>,
     data_size: vk::DeviceSize,
@@ -275,7 +275,7 @@ impl<'d> BindVertexBuffersData<'d> {
                 vertex.as_ptr().cast::<u8>(),
                 buffer_alloc.get_host_ptr(),
                 data_size as usize,
-            )
+            );
         };
         flush_alloc(device, buffer_alloc)?;
 
@@ -350,13 +350,13 @@ fn record_state(
             State::BlendConstants => device.cmd_set_blend_constants(cmd, [0.0, 0.0, 0.0, 0.0]),
             State::DepthBounds => device.cmd_set_depth_bounds(cmd, 0.0, 1.0),
             State::StencilCompareMask => {
-                device.cmd_set_stencil_compare_mask(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF)
+                device.cmd_set_stencil_compare_mask(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF);
             }
             State::StencilWriteMask => {
-                device.cmd_set_stencil_write_mask(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF)
+                device.cmd_set_stencil_write_mask(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF);
             }
             State::StencilReference => {
-                device.cmd_set_stencil_reference(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF)
+                device.cmd_set_stencil_reference(cmd, vk::StencilFaceFlags::FRONT_AND_BACK, 0xFF);
             }
             State::DiscardRectangle => device.cmd_set_discard_rectangle_ext(cmd, 0, &[unit_rect]),
             State::SampleLocations => {
@@ -398,7 +398,7 @@ fn record_state(
             State::CullMode => device.cmd_set_cull_mode_ext(cmd, vk::CullModeFlags::FRONT_AND_BACK),
             State::FrontFace => device.cmd_set_front_face_ext(cmd, vk::FrontFace::COUNTER_CLOCKWISE),
             State::PrimitiveTopology => {
-                device.cmd_set_primitive_topology_ext(cmd, vk::PrimitiveTopology::TRIANGLE_STRIP)
+                device.cmd_set_primitive_topology_ext(cmd, vk::PrimitiveTopology::TRIANGLE_STRIP);
             }
             State::ViewportWithCount => device.cmd_set_viewport_with_count_ext(cmd, &[unit_viewport]),
             State::ScissorWithCount => device.cmd_set_scissor_with_count_ext(cmd, &[unit_rect]),
@@ -444,7 +444,7 @@ fn record_state(
                 let entry = vk::ShadingRatePaletteEntryNV::NO_INVOCATIONS;
                 let palette = vk::ShadingRatePaletteNV {
                     shading_rate_palette_entry_count: 1,
-                    shading_rate_palette_entries: &entry,
+                    shading_rate_palette_entries: &raw const entry,
                 };
                 device.cmd_set_viewport_shading_rate_palette_nv(cmd, 0, &[palette]);
             }
@@ -563,7 +563,7 @@ fn fill_buffer(device: &Device, buffer: &BufferWithMemory<'_>, values: &[u32]) -
             values.as_ptr().cast::<u8>(),
             alloc.get_host_ptr(),
             std::mem::size_of_val(values),
-        )
+        );
     };
     flush_alloc(device, alloc)
 }

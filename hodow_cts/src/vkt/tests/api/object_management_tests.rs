@@ -429,7 +429,7 @@ pub(super) struct Resources<'a> {
     image: vk::Image,
     /// Framebuffer's colour and depth/stencil views, in that order.
     image_views: Vec<vk::ImageView>,
-    /// GraphicsPipeline's vertex and fragment modules, or ComputePipeline's one.
+    /// `GraphicsPipeline`'s vertex and fragment modules, or `ComputePipeline`'s one.
     shader_modules: Vec<vk::ShaderModule>,
     pipeline_layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
@@ -1500,7 +1500,7 @@ impl TestCase for ObjectManagementCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if private_data.private_data == 0 {
                 return Err(TestError::NotSupported("privateData not supported".to_string()));
@@ -2120,7 +2120,7 @@ fn create_multiple<'a>(
                 .command_buffer_count(count as u32)
                 .build();
             let allocate = device.commands().allocate_command_buffers;
-            let result = unsafe { allocate(device.handle(), &info, handles.as_mut_ptr()) };
+            let result = unsafe { allocate(device.handle(), &raw const info, handles.as_mut_ptr()) };
             let raw = handles.iter().map(|h| h.as_raw() as u64).collect();
             let objects = if result == vk::Result::SUCCESS {
                 handles
@@ -2140,7 +2140,7 @@ fn create_multiple<'a>(
                 .set_layouts(&layouts)
                 .build();
             let allocate = device.commands().allocate_descriptor_sets;
-            let result = unsafe { allocate(device.handle(), &info, handles.as_mut_ptr()) };
+            let result = unsafe { allocate(device.handle(), &raw const info, handles.as_mut_ptr()) };
             let raw = handles.iter().map(|h| h.as_raw()).collect();
             let objects = if result == vk::Result::SUCCESS {
                 handles

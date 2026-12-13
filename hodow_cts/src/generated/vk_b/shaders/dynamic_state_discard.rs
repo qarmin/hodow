@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::discard_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_discard.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_discard.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_discard.glsl")
+} else {
+    ""
+};
 
 static SPV_DISCARD_DISCARD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_DISCARD_DISCARD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 161, 176);

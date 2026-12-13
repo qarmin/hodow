@@ -132,6 +132,7 @@ COMP = (
     "}\n"
 )
 
+
 def tctype(program: str) -> str:
     return "vec3" if program.startswith(("3D", "2D_ARRAY", "CUBE")) else "vec2"
 
@@ -140,21 +141,53 @@ DERIV = "max(length(dPdx * vec2(textureSize(u_sampler, 0))), length(dPdy * vec2(
 
 PROGRAMS = {
     "2D_FLOAT": ("sampler2D", "texture(u_sampler, texCoord)", "textureGrad(u_sampler, texCoord, dPdx, dPdy)"),
-    "2D_FLOAT_BIAS": ("sampler2D", "texture(u_sampler, texCoord, u_bias)", f"textureLod(u_sampler, texCoord, log2({DERIV}) + u_bias)"),
+    "2D_FLOAT_BIAS": (
+        "sampler2D",
+        "texture(u_sampler, texCoord, u_bias)",
+        f"textureLod(u_sampler, texCoord, log2({DERIV}) + u_bias)",
+    ),
     "2D_INT": ("isampler2D", "vec4(texture(u_sampler, texCoord))", "vec4(texture(u_sampler, texCoord))"),
     "2D_UINT": ("usampler2D", "vec4(texture(u_sampler, texCoord))", "vec4(texture(u_sampler, texCoord))"),
-    "2D_SHADOW": ("sampler2DShadow", "vec4(texture(u_sampler, vec3(texCoord, u_ref)), 0.0, 0.0, 1.0)", "vec4(textureGrad(u_sampler, vec3(texCoord, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)"),
+    "2D_SHADOW": (
+        "sampler2DShadow",
+        "vec4(texture(u_sampler, vec3(texCoord, u_ref)), 0.0, 0.0, 1.0)",
+        "vec4(textureGrad(u_sampler, vec3(texCoord, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)",
+    ),
     "3D_FLOAT": ("sampler3D", "texture(u_sampler, texCoord)", "textureGrad(u_sampler, texCoord, dPdx, dPdy)"),
-    "3D_FLOAT_BIAS": ("sampler3D", "texture(u_sampler, texCoord, u_bias)", "textureLod(u_sampler, texCoord, log2(max(length(dPdx * vec3(textureSize(u_sampler, 0))), length(dPdy * vec3(textureSize(u_sampler, 0))))) + u_bias)"),
+    "3D_FLOAT_BIAS": (
+        "sampler3D",
+        "texture(u_sampler, texCoord, u_bias)",
+        "textureLod(u_sampler, texCoord, log2(max(length(dPdx * vec3(textureSize(u_sampler, 0))), length(dPdy * vec3(textureSize(u_sampler, 0))))) + u_bias)",
+    ),
     "3D_UINT": ("usampler3D", "vec4(texture(u_sampler, texCoord))", "vec4(texture(u_sampler, texCoord))"),
-    "2D_ARRAY_FLOAT": ("sampler2DArray", "texture(u_sampler, texCoord)", "textureGrad(u_sampler, texCoord, dPdx.xy, dPdy.xy)"),
+    "2D_ARRAY_FLOAT": (
+        "sampler2DArray",
+        "texture(u_sampler, texCoord)",
+        "textureGrad(u_sampler, texCoord, dPdx.xy, dPdy.xy)",
+    ),
     "2D_ARRAY_UINT": ("usampler2DArray", "vec4(texture(u_sampler, texCoord))", "vec4(texture(u_sampler, texCoord))"),
     "CUBE_FLOAT": ("samplerCube", "texture(u_sampler, texCoord)", "textureGrad(u_sampler, texCoord, dPdx, dPdy)"),
-    "CUBE_FLOAT_BIAS": ("samplerCube", "texture(u_sampler, texCoord, u_bias)", "textureLod(u_sampler, texCoord, log2(max(length(dPdx), length(dPdy)) * float(textureSize(u_sampler, 0).x)) + u_bias)"),
+    "CUBE_FLOAT_BIAS": (
+        "samplerCube",
+        "texture(u_sampler, texCoord, u_bias)",
+        "textureLod(u_sampler, texCoord, log2(max(length(dPdx), length(dPdy)) * float(textureSize(u_sampler, 0).x)) + u_bias)",
+    ),
     "CUBE_UINT": ("usamplerCube", "vec4(texture(u_sampler, texCoord))", "vec4(texture(u_sampler, texCoord))"),
-    "2D_ARRAY_SHADOW": ("sampler2DArrayShadow", "vec4(texture(u_sampler, vec4(texCoord, u_ref)), 0.0, 0.0, 1.0)", "vec4(textureGrad(u_sampler, vec4(texCoord, u_ref), dPdx.xy, dPdy.xy), 0.0, 0.0, 1.0)"),
-    "CUBE_SHADOW": ("samplerCubeShadow", "vec4(texture(u_sampler, vec4(texCoord, u_ref)), 0.0, 0.0, 1.0)", "vec4(textureGrad(u_sampler, vec4(texCoord, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)"),
-    "2D_INT_BIAS": ("isampler2D", "vec4(texture(u_sampler, texCoord, u_bias))", "vec4(textureGrad(u_sampler, texCoord, dPdx * exp2(u_bias), dPdy * exp2(u_bias)))"),
+    "2D_ARRAY_SHADOW": (
+        "sampler2DArrayShadow",
+        "vec4(texture(u_sampler, vec4(texCoord, u_ref)), 0.0, 0.0, 1.0)",
+        "vec4(textureGrad(u_sampler, vec4(texCoord, u_ref), dPdx.xy, dPdy.xy), 0.0, 0.0, 1.0)",
+    ),
+    "CUBE_SHADOW": (
+        "samplerCubeShadow",
+        "vec4(texture(u_sampler, vec4(texCoord, u_ref)), 0.0, 0.0, 1.0)",
+        "vec4(textureGrad(u_sampler, vec4(texCoord, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)",
+    ),
+    "2D_INT_BIAS": (
+        "isampler2D",
+        "vec4(texture(u_sampler, texCoord, u_bias))",
+        "vec4(textureGrad(u_sampler, texCoord, dPdx * exp2(u_bias), dPdy * exp2(u_bias)))",
+    ),
 }
 SWIZZLES = [None, "yx", "xx", "yy"]
 UNNORMAL_PROGRAMS = {
@@ -180,38 +213,68 @@ def main() -> None:
             const = f"TSW_{program}_{(swizzle or 'none').upper()}"
             sources = {
                 "src_vert": VERT.replace("{tctype}", tctype(program)),
-                "src_frag": FRAG.replace("{fragprec}", "mediump").replace("{tctype}", tctype(program)).replace("{sampler}", sampler).replace("{swz}", swz).replace("{lookup}", lookup_frag),
-                "src_comp": COMP.replace("{imgfmt}", "rgba8").replace("{tctype}", tctype(program)).replace("{sampler}", sampler).replace("{swz}", swz).replace("{lookup}", lookup_comp),
+                "src_frag": FRAG.replace("{fragprec}", "mediump")
+                .replace("{tctype}", tctype(program))
+                .replace("{sampler}", sampler)
+                .replace("{swz}", swz)
+                .replace("{lookup}", lookup_frag),
+                "src_comp": COMP.replace("{imgfmt}", "rgba8")
+                .replace("{tctype}", tctype(program))
+                .replace("{sampler}", sampler)
+                .replace("{swz}", swz)
+                .replace("{lookup}", lookup_comp),
             }
             programs = ", ".join(
                 f'{{ name = "{stage}_{program}", template = "texture_swizzle/{key}.glsl", stage = "{short}" }}'
-                for stage, key, short in (("vertex", "src_vert", "vert"), ("fragment", "src_frag", "frag"), ("compute", "src_comp", "comp"))
+                for stage, key, short in (
+                    ("vertex", "src_vert", "vert"),
+                    ("fragment", "src_frag", "frag"),
+                    ("compute", "src_comp", "comp"),
+                )
             )
             derived = ", ".join(f"{key} = {py(src)}" for key, src in sources.items())
-            entries.append(f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n')
+            entries.append(
+                f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n'
+            )
     for program, (sampler, lookup) in UNNORMAL_PROGRAMS.items():
         const = f"TSW_{program}_UNNORMAL"
         sources = {
             "src_vert": VERT.replace("{tctype}", tctype(program)),
-            "src_frag": FRAG.replace("{fragprec}", "mediump").replace("{tctype}", tctype(program)).replace("{sampler}", sampler).replace("{swz}", "").replace("{lookup}", lookup),
-            "src_comp": COMP.replace("{imgfmt}", "rgba8").replace("{tctype}", tctype(program)).replace("{sampler}", sampler).replace("{swz}", "").replace("{lookup}", lookup),
+            "src_frag": FRAG.replace("{fragprec}", "mediump")
+            .replace("{tctype}", tctype(program))
+            .replace("{sampler}", sampler)
+            .replace("{swz}", "")
+            .replace("{lookup}", lookup),
+            "src_comp": COMP.replace("{imgfmt}", "rgba8")
+            .replace("{tctype}", tctype(program))
+            .replace("{sampler}", sampler)
+            .replace("{swz}", "")
+            .replace("{lookup}", lookup),
         }
         programs = ", ".join(
             f'{{ name = "{stage}_{program}", template = "texture_swizzle/{key}.glsl", stage = "{short}" }}'
-            for stage, key, short in (("vertex", "src_vert", "vert"), ("fragment", "src_frag", "frag"), ("compute", "src_comp", "comp"))
+            for stage, key, short in (
+                ("vertex", "src_vert", "vert"),
+                ("fragment", "src_frag", "frag"),
+                ("compute", "src_comp", "comp"),
+            )
         )
         derived = ", ".join(f"{key} = {py(src)}" for key, src in sources.items())
-        entries.append(f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n')
+        entries.append(
+            f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n'
+        )
     # Float render target (highp output, rgba32f storage image): the 2D float program
     entries.append(
         '\n[[case]]\nname = "tsw_2d_float_rgba32f"\nrust_const = "TSW_2D_FLOAT_RGBA32F"\nrust_type = "SharedProgram"\n'
         'programs = [{ name = "vertex_2D_FLOAT", template = "texture_swizzle/src_vert.glsl", stage = "vert" }, { name = "fragment_2D_FLOAT", template = "texture_swizzle/src_frag.glsl", stage = "frag" }, '
         '{ name = "compute_2D_FLOAT", template = "texture_swizzle/src_comp.glsl", stage = "comp" }]\n'
-        f'derived = {{ src_vert = {py(VERT.replace("{tctype}", "vec2"))}, '
-        f'src_frag = {py(FRAG.replace("{fragprec}", "highp").replace("{tctype}", "vec2").replace("{sampler}", "sampler2D").replace("{swz}", "").replace("{lookup}", "texture(u_sampler, texCoord)"))}, '
-        f'src_comp = {py(COMP.replace("{imgfmt}", "rgba32f").replace("{tctype}", "vec2").replace("{sampler}", "sampler2D").replace("{swz}", "").replace("{lookup}", "textureGrad(u_sampler, texCoord, dPdx, dPdy)"))} }}\n'
+        f"derived = {{ src_vert = {py(VERT.replace('{tctype}', 'vec2'))}, "
+        f"src_frag = {py(FRAG.replace('{fragprec}', 'highp').replace('{tctype}', 'vec2').replace('{sampler}', 'sampler2D').replace('{swz}', '').replace('{lookup}', 'texture(u_sampler, texCoord)'))}, "
+        f"src_comp = {py(COMP.replace('{imgfmt}', 'rgba32f').replace('{tctype}', 'vec2').replace('{sampler}', 'sampler2D').replace('{swz}', '').replace('{lookup}', 'textureGrad(u_sampler, texCoord, dPdx, dPdy)'))} }}\n"
     )
-    snorm_vert = "#version 430\nlayout(location = 0) in vec4 position;\nvoid main()\n{\n    gl_Position = position;\n}\n"
+    snorm_vert = (
+        "#version 430\nlayout(location = 0) in vec4 position;\nvoid main()\n{\n    gl_Position = position;\n}\n"
+    )
     for count in (1, 2, 3, 4):
         const = f"TSW_SNORM_CLAMP_{count}"
         frag = (
@@ -221,7 +284,9 @@ def main() -> None:
             "    frag_out = vec4(0, 1, 0, 1);\n}\n"
         )
         programs = '{ name = "vert", template = "texture_swizzle/src_vert.glsl", stage = "vert" }, { name = "frag", template = "texture_swizzle/src_frag.glsl", stage = "frag" }'
-        entries.append(f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ src_vert = {py(snorm_vert)}, src_frag = {py(frag)} }}\n')
+        entries.append(
+            f'\n[[case]]\nname = "{const.lower()}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ src_vert = {py(snorm_vert)}, src_frag = {py(frag)} }}\n'
+        )
     MANIFEST.write_text(HEADER + "".join(entries))
     print(f"{len(entries)} program sets -> {MANIFEST}")
 

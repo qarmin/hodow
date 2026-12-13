@@ -106,7 +106,7 @@ fn wait_for_fences(device: &Device, fences: &[vk::Fence]) -> Result<vk::SuccessC
         .map_err(|e| TestError::ResourceError(format!("vkWaitForFences failed: {e}")))
 }
 
-/// `cmdSetEvent` with an empty dependency info; the legacy wrapper falls back to TOP_OF_PIPE.
+/// `cmdSetEvent` with an empty dependency info; the legacy wrapper falls back to `TOP_OF_PIPE`.
 fn cmd_set_event_empty(device: &Device, sync: SyncType, cmd_buffer: vk::CommandBuffer, event: vk::Event) {
     unsafe {
         if sync == SyncType::Synchronization2 {
@@ -118,7 +118,7 @@ fn cmd_set_event_empty(device: &Device, sync: SyncType, cmd_buffer: vk::CommandB
     }
 }
 
-/// `cmdWaitEvents` with an empty dependency info; the legacy fallback is TOP_OF_PIPE -> ALL_COMMANDS.
+/// `cmdWaitEvents` with an empty dependency info; the legacy fallback is `TOP_OF_PIPE` -> `ALL_COMMANDS`.
 fn cmd_wait_event_empty(device: &Device, sync: SyncType, cmd_buffer: vk::CommandBuffer, event: vk::Event) {
     unsafe {
         if sync == SyncType::Synchronization2 {

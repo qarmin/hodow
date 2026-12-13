@@ -125,20 +125,20 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
     // Calculate primitive size
     match topology {
         vk::PrimitiveTopology::POINT_LIST => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2 - 1) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2 - 1) as f32;
         }
         vk::PrimitiveTopology::LINE_LIST | vk::PrimitiveTopology::LINE_LIST_WITH_ADJACENCY => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count - 1) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count - 1) as f32;
         }
         vk::PrimitiveTopology::LINE_STRIP | vk::PrimitiveTopology::LINE_STRIP_WITH_ADJACENCY => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2) as f32;
         }
         vk::PrimitiveTopology::TRIANGLE_LIST | vk::PrimitiveTopology::TRIANGLE_LIST_WITH_ADJACENCY => {
             primitive_size_x =
                 (2.0 - 2.0 * border) / (primitive_count + primitive_count / 2 + primitive_count % 2 - 1) as f32;
         }
         vk::PrimitiveTopology::TRIANGLE_STRIP | vk::PrimitiveTopology::TRIANGLE_STRIP_WITH_ADJACENCY => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2) as f32;
         }
         vk::PrimitiveTopology::TRIANGLE_FAN => {
             primitive_size_x = 1.0 - border;
@@ -166,7 +166,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
             for primitive_ndx in 0..primitive_count {
                 for vertex_ndx in 0..2 {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx * 2 + vertex_ndx) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx * 2, vertex_ndx) as f32 * primitive_size_x,
                         origin_y + (vertex_ndx % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -198,7 +198,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
             for primitive_ndx in 0..primitive_count {
                 for vertex_ndx in 0..3 {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx * 3 + vertex_ndx) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx * 3, vertex_ndx) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx * 3 + vertex_ndx) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -220,7 +220,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
                     }
                 } else {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx + 2) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx, 2) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx + 2) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -265,7 +265,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
 
                 for vertex_ndx in 0..2 {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx * 2 + vertex_ndx) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx * 2, vertex_ndx) as f32 * primitive_size_x,
                         origin_y + (vertex_ndx % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -306,7 +306,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
             for primitive_ndx in 0..primitive_count {
                 for vertex_ndx in 0..3 {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx * 3 + vertex_ndx) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx * 3, vertex_ndx) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx * 3 + vertex_ndx) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -332,7 +332,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
                     }
                 } else {
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx + 2) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx, 2) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx + 2) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -349,7 +349,7 @@ fn create_topology_buffer_data(topology: vk::PrimitiveTopology, primitive_count:
 }
 
 /// `PrimitiveRestartTest::createListPrimitives`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn create_list_primitives(
     restart_primitives: &[u32],
     primitive_count: i32,
@@ -424,7 +424,7 @@ fn create_restart_buffer_data(
     // Calculate primitive size
     match topology {
         vk::PrimitiveTopology::POINT_LIST => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2 - 1) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2 - 1) as f32;
         }
         vk::PrimitiveTopology::LINE_LIST
         | vk::PrimitiveTopology::LINE_LIST_WITH_ADJACENCY
@@ -437,7 +437,7 @@ fn create_restart_buffer_data(
         | vk::PrimitiveTopology::TRIANGLE_STRIP
         | vk::PrimitiveTopology::TRIANGLE_STRIP_WITH_ADJACENCY
         | vk::PrimitiveTopology::PATCH_LIST => {
-            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2) as f32
+            primitive_size_x = (2.0 - 2.0 * border) / (primitive_count / 2 + primitive_count % 2) as f32;
         }
         vk::PrimitiveTopology::TRIANGLE_FAN => {
             primitive_size_x = 1.0 - border;
@@ -486,7 +486,7 @@ fn create_restart_buffer_data(
                     if primitive_start && restart_type != RestartType::All {
                         for vertex_ndx in 0..2 {
                             vertices.push(vertex(
-                                origin_x + ((primitive_ndx + vertex_ndx) / 2) as f32 * primitive_size_x,
+                                origin_x + i32::midpoint(primitive_ndx, vertex_ndx) as f32 * primitive_size_x,
                                 origin_y + ((primitive_ndx + vertex_ndx) % 2) as f32 * primitive_size_y,
                                 RED,
                             ));
@@ -496,7 +496,7 @@ fn create_restart_buffer_data(
                         primitive_start = false;
                     }
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx + 2) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx, 2) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx + 2) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -582,7 +582,7 @@ fn create_restart_buffer_data(
                     if primitive_start && restart_type != RestartType::All {
                         for vertex_ndx in 0..2 {
                             vertices.push(vertex(
-                                origin_x + ((primitive_ndx + vertex_ndx) / 2) as f32 * primitive_size_x,
+                                origin_x + i32::midpoint(primitive_ndx, vertex_ndx) as f32 * primitive_size_x,
                                 origin_y + ((primitive_ndx + vertex_ndx) % 2) as f32 * primitive_size_y,
                                 RED,
                             ));
@@ -594,7 +594,7 @@ fn create_restart_buffer_data(
                     }
 
                     vertices.push(vertex(
-                        origin_x + ((primitive_ndx + 2) / 2) as f32 * primitive_size_x,
+                        origin_x + i32::midpoint(primitive_ndx, 2) as f32 * primitive_size_x,
                         origin_y + ((primitive_ndx + 2) % 2) as f32 * primitive_size_y,
                         RED,
                     ));
@@ -801,7 +801,7 @@ impl TestCase for InputAssemblyTest {
                         unsafe {
                             context
                                 .get_instance()
-                                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                                .get_physical_device_features2(context.get_physical_device(), &mut features2);
                         };
                     }
                     if features.primitive_topology_list_restart == vk::FALSE {
@@ -1221,7 +1221,7 @@ impl TestInstance for InputAssemblyInstance<'_> {
                     first_half_count - vertices_per_primitive,
                     0,
                     0,
-                )
+                );
             };
             end_pass();
         } else {

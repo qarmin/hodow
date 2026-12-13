@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::compute::cooperative_matrix_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("khr_a_subgroupscope_multicomponent_vec4_save_float32.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "khr_a_subgroupscope_multicomponent_vec4_save_float32.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("khr_a_subgroupscope_multicomponent_vec4_save_float32.glsl")
 } else {

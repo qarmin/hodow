@@ -112,7 +112,7 @@ impl<'a> DepthBiasInstance<'a> {
                 values.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 size,
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
         Ok(buffer)

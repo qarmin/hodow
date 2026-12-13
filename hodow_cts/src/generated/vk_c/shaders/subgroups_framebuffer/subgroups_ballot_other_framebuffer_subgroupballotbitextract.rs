@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_framebuffer_subgroupballotbitextract.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_framebuffer_subgroupballotbitextract.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_framebuffer_subgroupballotbitextract.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 634);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 634);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 1273),
 }];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_vertex",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_vertex",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_VERTEX),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 634, 768);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1402, 788);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 634, 768);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1402, 788);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL: 
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_EVAL),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2190, 829);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 3019, 862);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2190, 829);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3019, 862);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTRO
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_TESS_CONTROL),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 3881, 710);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4591, 734);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 3881, 710);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4591, 734);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +95,9 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY: [
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_geometry",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotbitextract_geometry",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTBITEXTRACT_GEOMETRY),
+    };

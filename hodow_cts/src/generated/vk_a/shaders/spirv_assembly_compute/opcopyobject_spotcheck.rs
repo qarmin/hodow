@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opcopyobject_spotcheck.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opcopyobject_spotcheck.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opcopyobject_spotcheck.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPCOPYOBJECT_SPOTCHECK_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 279);
 static PROGRAMS_SPVASM_OPCOPYOBJECT_SPOTCHECK: [ProgramBinary; 1] = [ProgramBinary {

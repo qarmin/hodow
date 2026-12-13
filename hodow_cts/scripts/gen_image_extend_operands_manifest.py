@@ -95,16 +95,34 @@ def case_entry(kind: str, read_name: str, write_name: str, forced: bool, relaxed
     sampled_postfix = ("i" if signed_sample_type else "u") + ("64" if using64 else "32")
     extend_operand = "SignExtend" if is_signed else "ZeroExtend"
     sampled_type = f"%type_{sampled_postfix}"
-    write_operand = ("Nontemporal" if kind == "nontemporal" else (extend_operand if is_write_test else ""))
+    write_operand = "Nontemporal" if kind == "nontemporal" else (extend_operand if is_write_test else "")
     read_operand = extend_operand if not is_write_test else ""
 
     if read_name == write_name:
-        types, uniforms, variables, load = image_decl("%type_image", "%type_ptr_uniform_const_image", "%src_image_ptr", "%src_image", sampled_type, read[1])
-        t2, u2, v2, l2 = image_decl("%type_image", "%type_ptr_uniform_const_image", "%dst_image_ptr", "%dst_image", sampled_type, read[1])
+        types, uniforms, variables, load = image_decl(
+            "%type_image", "%type_ptr_uniform_const_image", "%src_image_ptr", "%src_image", sampled_type, read[1]
+        )
+        t2, u2, v2, l2 = image_decl(
+            "%type_image", "%type_ptr_uniform_const_image", "%dst_image_ptr", "%dst_image", sampled_type, read[1]
+        )
         image_types, image_uniforms, image_variables, image_load = types, uniforms, variables + v2, load + l2
     else:
-        t1, u1, v1, l1 = image_decl("%type_src_image", "%type_ptr_uniform_const_src_image", "%src_image_ptr", "%src_image", sampled_type, read[1])
-        t2, u2, v2, l2 = image_decl("%type_dst_image", "%type_ptr_uniform_const_dst_image", "%dst_image_ptr", "%dst_image", sampled_type, write[1])
+        t1, u1, v1, l1 = image_decl(
+            "%type_src_image",
+            "%type_ptr_uniform_const_src_image",
+            "%src_image_ptr",
+            "%src_image",
+            sampled_type,
+            read[1],
+        )
+        t2, u2, v2, l2 = image_decl(
+            "%type_dst_image",
+            "%type_ptr_uniform_const_dst_image",
+            "%dst_image_ptr",
+            "%dst_image",
+            sampled_type,
+            write[1],
+        )
         image_types, image_uniforms, image_variables, image_load = t1 + t2, u1 + u2, v1 + v2, l1 + l2
 
     derived = {

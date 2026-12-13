@@ -181,7 +181,7 @@ fn add_case(
 }
 
 /// `ProgramUniformTests::init`
-#[allow(clippy::too_many_lines)]
+#[expect(clippy::too_many_lines)]
 pub fn create_tests() -> TestCaseGroup {
     let collections = default_uniform_collections();
     let mut group = TestCaseGroup::new("program_uniform");

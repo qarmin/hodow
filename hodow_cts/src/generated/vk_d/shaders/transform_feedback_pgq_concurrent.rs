@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::transform_feedback::primitives_generated_query_concurrent_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("transform_feedback_pgq_concurrent.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("transform_feedback_pgq_concurrent.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("transform_feedback_pgq_concurrent.glsl")
+} else {
+    ""
+};
 
 static SPV_PGQ_CONCURRENT_PLAIN_POINT_LIST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 206);
 static SPV_PGQ_CONCURRENT_PLAIN_POINT_LIST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 206, 294);

@@ -80,7 +80,7 @@ fn with_texture(case: &mut ApiCase<'_>, target: GLenum, body: impl FnOnce(&mut A
     let mut texture = 0;
     // SAFETY: the name is this case's own and is deleted below.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(target, texture);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -88,7 +88,7 @@ fn with_texture(case: &mut ApiCase<'_>, target: GLenum, body: impl FnOnce(&mut A
     body(case);
 
     // SAFETY: as above.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 

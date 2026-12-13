@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import DeRandom, de_string_hash, to_f32  # noqa: E402
+from de_random import DeRandom, de_string_hash, to_f32
 
 CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "memory_model_shared_layout.toml"
@@ -66,19 +66,44 @@ add_type("FLOAT16", "float16_t", "float16", 1, 1)
 for size in (2, 3, 4):
     add_type(f"FLOAT16_VEC{size}", f"f16vec{size}", "float16", 1, size)
 
-TYPE_BY_KEY = {key: (index, name, scalar, columns, rows) for index, (key, name, scalar, columns, rows) in enumerate(TYPES)}
+TYPE_BY_KEY = {
+    key: (index, name, scalar, columns, rows) for index, (key, name, scalar, columns, rows) in enumerate(TYPES)
+}
 EXPLICIT_PRECISION_SCALARS = {"uint8", "int8", "uint16", "int16", "float16"}
 
 PROMOTED = {
-    "UINT8": "UINT", "UINT8_VEC2": "UINT_VEC2", "UINT8_VEC3": "UINT_VEC3", "UINT8_VEC4": "UINT_VEC4",
-    "INT8": "INT", "INT8_VEC2": "INT_VEC2", "INT8_VEC3": "INT_VEC3", "INT8_VEC4": "INT_VEC4",
-    "UINT16": "UINT", "UINT16_VEC2": "UINT_VEC2", "UINT16_VEC3": "UINT_VEC3", "UINT16_VEC4": "UINT_VEC4",
-    "INT16": "INT", "INT16_VEC2": "INT_VEC2", "INT16_VEC3": "INT_VEC3", "INT16_VEC4": "INT_VEC4",
-    "FLOAT16": "FLOAT", "FLOAT16_VEC2": "FLOAT_VEC2", "FLOAT16_VEC3": "FLOAT_VEC3", "FLOAT16_VEC4": "FLOAT_VEC4",
+    "UINT8": "UINT",
+    "UINT8_VEC2": "UINT_VEC2",
+    "UINT8_VEC3": "UINT_VEC3",
+    "UINT8_VEC4": "UINT_VEC4",
+    "INT8": "INT",
+    "INT8_VEC2": "INT_VEC2",
+    "INT8_VEC3": "INT_VEC3",
+    "INT8_VEC4": "INT_VEC4",
+    "UINT16": "UINT",
+    "UINT16_VEC2": "UINT_VEC2",
+    "UINT16_VEC3": "UINT_VEC3",
+    "UINT16_VEC4": "UINT_VEC4",
+    "INT16": "INT",
+    "INT16_VEC2": "INT_VEC2",
+    "INT16_VEC3": "INT_VEC3",
+    "INT16_VEC4": "INT_VEC4",
+    "FLOAT16": "FLOAT",
+    "FLOAT16_VEC2": "FLOAT_VEC2",
+    "FLOAT16_VEC3": "FLOAT_VEC3",
+    "FLOAT16_VEC4": "FLOAT_VEC4",
 }
 
 SCALAR_TYPE = {  # scalar kind -> the type key of its generateValue branch
-    "float": "float", "float16": "float", "int": "int", "int8": "int", "int16": "int", "uint": "uint", "uint8": "uint", "uint16": "uint", "bool": "bool",
+    "float": "float",
+    "float16": "float",
+    "int": "int",
+    "int8": "int",
+    "int16": "int",
+    "uint": "uint",
+    "uint8": "uint",
+    "uint16": "uint",
+    "bool": "bool",
 }
 
 
@@ -208,7 +233,16 @@ class RandomLayout:
                 candidates += [f"{kind}_VEC{size}" for kind in ("FLOAT", "INT", "UINT", "BOOL") for size in (2, 3, 4)]
 
         if rnd.get_float() < weight_matrices:
-            candidates += ["FLOAT_MAT2", "FLOAT_MAT2X3", "FLOAT_MAT3X2", "FLOAT_MAT3", "FLOAT_MAT3X4", "FLOAT_MAT4X2", "FLOAT_MAT4X3", "FLOAT_MAT4"]
+            candidates += [
+                "FLOAT_MAT2",
+                "FLOAT_MAT2X3",
+                "FLOAT_MAT3X2",
+                "FLOAT_MAT3",
+                "FLOAT_MAT3X4",
+                "FLOAT_MAT4X2",
+                "FLOAT_MAT4X3",
+                "FLOAT_MAT4",
+            ]
 
         key = choose(rnd, candidates)
         precision = choose(rnd, ["lowp", "mediump", "highp"]) if supports_precision(key) else None
@@ -217,7 +251,11 @@ class RandomLayout:
 
 def declare_type_name(vartype):
     if isinstance(vartype, Basic):
-        prefix = f"{vartype.precision} " if vartype.precision is not None and TYPE_BY_KEY[vartype.key][2] != "float16" else ""
+        prefix = (
+            f"{vartype.precision} "
+            if vartype.precision is not None and TYPE_BY_KEY[vartype.key][2] != "float16"
+            else ""
+        )
         return prefix + type_name(vartype.key)
     return vartype.name
 
@@ -411,7 +449,11 @@ def main():
         ("basic_arrays", unused | all_basic | FEATURE_ARRAYS, 50),
         ("arrays_of_arrays", unused | all_basic | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS, 950),
         ("nested_structs", unused | all_basic | FEATURE_STRUCTS, 100),
-        ("nested_structs_arrays", unused | all_basic | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS, 150),
+        (
+            "nested_structs_arrays",
+            unused | all_basic | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_ARRAYS_OF_ARRAYS,
+            150,
+        ),
     ]
 
     out = [

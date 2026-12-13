@@ -458,7 +458,7 @@ fn add_case(group: &mut TestCaseGroup, name: String, spec: TestSpec) {
     // `m_random(deStringHash(spec.name))` - the case's own name is its rng seed.
     let seed = de_string_hash(&name);
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        read_pixels_test(case, spec, seed)
+        read_pixels_test(case, spec, seed);
     });
 }
 

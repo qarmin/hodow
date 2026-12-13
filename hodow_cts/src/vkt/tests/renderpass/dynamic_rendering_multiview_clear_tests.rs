@@ -120,7 +120,7 @@ fn color_encoding() -> PlaneEncoding {
     }
 }
 
-/// `getDepthCopyFormat`: D16 stays 16 bit, D24 is copied as X8_D24 (padding is not
+/// `getDepthCopyFormat`: D16 stays 16 bit, D24 is copied as `X8_D24` (padding is not
 /// compared), D32 as float.
 fn depth_encoding(format: vk::Format) -> PlaneEncoding {
     match format {

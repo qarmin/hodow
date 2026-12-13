@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opname_entry.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opname_entry.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opname_entry.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPNAME_ENTRY_MAIN_MAIN_IS_MAIN_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 179);
 static PROGRAMS_SPVASM_OPNAME_ENTRY_MAIN_MAIN_IS_MAIN: [ProgramBinary; 1] = [ProgramBinary {

@@ -88,7 +88,7 @@ fn validate_limits12(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     let limits = properties2.properties.limits;
     let features = *context.get_device_features();
@@ -1089,17 +1089,17 @@ fn validate_limits_ext_descriptor_indexing(context: &Context<'_>) -> TestOutcome
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     let limits = properties2.properties.limits;
     let di = query_properties!(context, vk::PhysicalDeviceDescriptorIndexingProperties);
     let features = *context.get_device_features();
-    let tessellation_shader_count = if features.tessellation_shader != vk::FALSE {
-        2
-    } else {
+    let tessellation_shader_count = if features.tessellation_shader == vk::FALSE {
         0
+    } else {
+        2
     };
-    let geometry_shader_count = if features.geometry_shader != vk::FALSE { 1 } else { 0 };
+    let geometry_shader_count = u32::from(features.geometry_shader != vk::FALSE);
     let shader_stages = 3 + tessellation_shader_count + geometry_shader_count;
     log::info!("{di:?}");
 
@@ -1577,7 +1577,7 @@ fn validate_limits_robustness2(context: &Context<'_>) -> TestOutcome {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     let robust_buffer_access = features2.features.robust_buffer_access;
 

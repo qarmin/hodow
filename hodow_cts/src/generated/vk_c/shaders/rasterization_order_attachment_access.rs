@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::order_attachment_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_order_attachment_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_order_attachment_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_order_attachment_access.glsl")
+} else {
+    ""
+};
 
 static SPV_OAA_COLOR_FLOAT_ATT1_S1_D_VERT1: &[u32] = spirv_words(SPIRV_BLOB, 0, 252);
 static SPV_OAA_COLOR_FLOAT_ATT1_S1_D_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 252, 1130);

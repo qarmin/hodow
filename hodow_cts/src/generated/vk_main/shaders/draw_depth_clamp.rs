@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::depth_clamp_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_depth_clamp.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_depth_clamp.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_depth_clamp.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_CLAMP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_DEPTH_CLAMP_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 177, 491);

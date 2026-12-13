@@ -9,6 +9,7 @@ developer tools here, never a runtime dependency, so the modules are produced on
                                 OpMemberName line dropped, as SpirvModulesStateQueriesTest does
 Usage: python3 hodow_cts/scripts/gen_gl_spirv_blobs.py [--check]
 """
+
 import subprocess
 import sys
 import tempfile
@@ -29,7 +30,9 @@ def build(source: Path, out: Path):
     else:
         run("glslangValidator", "-G", "--target-env", "spirv1.0", "-S", source.suffix[1:], source, "-o", out)
     if source.stem == "state_queries" and source.suffix == ".vert":
-        text = subprocess.run(["spirv-dis", "--no-header", "--raw-id", out], check=True, capture_output=True, text=True).stdout
+        text = subprocess.run(
+            ["spirv-dis", "--no-header", "--raw-id", out], check=True, capture_output=True, text=True
+        ).stdout
         kept = [line for line in text.split("\n") if "OpName" not in line and "OpMemberName" not in line]
         with tempfile.TemporaryDirectory() as tmp:
             asm = Path(tmp) / "stripped.spvasm"

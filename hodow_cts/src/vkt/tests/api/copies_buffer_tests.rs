@@ -56,7 +56,7 @@ pub enum QueueSelection {
 pub enum CopyCommandVariant {
     Core,
     CopyCommands2,
-    /// `DEVICE_ADDRESS_COMMANDS`: the copy commands of VK_KHR_device_address_commands (`vkCmdCopyMemoryKHR` and its image forms).
+    /// `DEVICE_ADDRESS_COMMANDS`: the copy commands of `VK_KHR_device_address_commands` (`vkCmdCopyMemoryKHR` and its image forms).
     DeviceAddress,
 }
 
@@ -77,8 +77,8 @@ fn linear_interpolate(t: f32, min_val: f32, max_val: f32) -> f32 {
     min_val + (max_val - min_val) * t
 }
 
-/// `tcu::PixelBufferAccess::setPixel` for an UNSIGNED_INT32 channel: round to nearest,
-/// saturate. Only the R channel exists in R32_UINT, which is the format
+/// `tcu::PixelBufferAccess::setPixel` for an `UNSIGNED_INT32` channel: round to nearest,
+/// saturate. Only the R channel exists in `R32_UINT`, which is the format
 /// `generateFilledBuffer` uses for every buffer-to-buffer case.
 fn set_pixel_r32_uint(value: f32) -> u32 {
     if value <= 0.0 {
@@ -92,12 +92,12 @@ fn set_pixel_r32_uint(value: f32) -> u32 {
     }
 }
 
-/// `generateBuffer(.., FILL_MODE_GRADIENT)` on the R32_UINT texture that
+/// `generateBuffer(.., FILL_MODE_GRADIENT)` on the `R32_UINT` texture that
 /// `CopyBufferToBuffer::generateFilledBuffer` builds: width = size/4, height = 1.
 ///
-/// The `maxValue` for R32_UINT comes from `generateBuffer`'s integer branch: 32 bits,
+/// The `maxValue` for `R32_UINT` comes from `generateBuffer`'s integer branch: 32 bits,
 /// unsigned, so `(1 << 32) - 1`. The other three channels have zero bits and keep the
-/// default 1.0, but R32_UINT has no other channels to write.
+/// default 1.0, but `R32_UINT` has no other channels to write.
 ///
 /// This pattern does not decide the verdict for buffer-to-buffer - both the expected
 /// image and the device's result derive from it - but it is reproduced faithfully
@@ -112,7 +112,7 @@ fn generate_filled_buffer(size: u64) -> Vec<u8> {
     let t = 0.5f32;
     for x in 0..level_width {
         let s = (x as f32 + 0.5) / level_width as f32;
-        let r = linear_interpolate((s + t) * 0.5, 0.0, max_r);
+        let r = linear_interpolate(f32::midpoint(s, t), 0.0, max_r);
         out.extend_from_slice(&set_pixel_r32_uint(r).to_ne_bytes());
     }
     // The texture covers floor(size/4) texels; a size that is not a multiple of 4
@@ -126,8 +126,8 @@ fn generate_filled_buffer(size: u64) -> Vec<u8> {
 // ---------------------------------------------------------------------------------
 
 /// Picks the queue family a case wants. Upstream builds a custom device for the
-/// transfer-only variants; hodow_cts has one device, so a driver with no
-/// transfer-only family reports NotSupported - which is the same verdict upstream
+/// transfer-only variants; `hodow_cts` has one device, so a driver with no
+/// transfer-only family reports `NotSupported` - which is the same verdict upstream
 /// gives, since it cannot create that device either.
 /// The queue a case runs its copy on, with its family index.
 ///
@@ -151,7 +151,7 @@ pub(crate) fn select_queue(context: &Context<'_>, selection: QueueSelection) -> 
 }
 
 /// Allocates and binds host-visible memory for `buffer`, honouring the allocation
-/// kind: DEDICATED chains a VkMemoryDedicatedAllocateInfo, which is the whole point of
+/// kind: DEDICATED chains a `VkMemoryDedicatedAllocateInfo`, which is the whole point of
 /// the `dedicated_allocation` group.
 pub(crate) fn bind_buffer_memory<'a>(
     context: &'a Context<'a>,
@@ -306,7 +306,7 @@ impl TestInstance for BufferToBufferInstance<'_> {
 
         // `copyRegionToTextureLevel`: the expected image is the destination's initial
         // content with each region memcpy'd over it, in order.
-        let mut expected = dst_data.clone();
+        let mut expected = dst_data;
         for region in self.params.regions {
             let src = region.src_offset as usize;
             let dst = region.dst_offset as usize;
@@ -382,7 +382,7 @@ impl TestInstance for BufferToBufferInstance<'_> {
                         })
                         .collect();
                     let info = CopyDeviceMemoryInfo::new(&regions);
-                    (commands.copy_memory)(*cmd_buffer, &info);
+                    (commands.copy_memory)(*cmd_buffer, &raw const info);
                 }
                 CopyCommandVariant::CopyCommands2 => {
                     let regions2: Vec<vk::BufferCopy2> = copies
@@ -754,7 +754,7 @@ fn add_copy_buffer_to_buffer_offset_tests(group: &mut TestCaseGroup) {
     group.add_child(sub_group);
 }
 
-/// `addDeviceAddressTests`: the copies of VK_KHR_device_address_commands.
+/// `addDeviceAddressTests`: the copies of `VK_KHR_device_address_commands`.
 fn create_device_address_copy_tests() -> TestCaseGroup {
     let allocation_kind = AllocationKind::Suballocated;
     let command_variant = CopyCommandVariant::DeviceAddress;

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::indirect_compute_dispatch_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_indirect_dispatch.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_indirect_dispatch.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_indirect_dispatch.glsl")
+} else {
+    ""
+};
 
 static SPV_SINGLE_INVOCATION_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 226);
 static SPV_SINGLE_INVOCATION_GENERATE: &[u32] = spirv_words(SPIRV_BLOB, 226, 289);

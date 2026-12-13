@@ -283,7 +283,7 @@ pub(super) fn get_sample_locations_properties(context: &Context<'_>) -> vk::Phys
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties);
         };
     }
     sample_locations_properties
@@ -360,7 +360,7 @@ fn test_query_multisample_properties(context: &Context<'_>) -> TestOutcome {
                 context.get_physical_device(),
                 samples,
                 &mut multisample_properties,
-            )
+            );
         };
 
         let grid_size = multisample_properties.max_sample_location_grid_size;
@@ -439,11 +439,11 @@ fn make_image<'a>(
 }
 
 /// The render pass of `TestBase::drawSinglePass`: the multisampled colour attachment, resolved into the second one when the sample count is above one.
-fn make_verify_render_pass<'a>(
-    device: &'a Device,
+fn make_verify_render_pass(
+    device: &Device,
     num_samples: vk::SampleCountFlags,
     msaa: bool,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachments = [
         vk::AttachmentDescription::builder()
             .format(COLOR_FORMAT)
@@ -659,7 +659,7 @@ fn test_pixel_grid<'a>(
             unsafe {
                 base.add(index * std::mem::size_of::<u32>())
                     .cast::<u32>()
-                    .write_unaligned(value)
+                    .write_unaligned(value);
             };
         }
         if kind == VerifyKind::Interpolation {
@@ -910,7 +910,7 @@ fn iterate_verify<'a>(context: &'a Context<'a>, params: &VerifyParams, kind: Ver
                 context.get_physical_device(),
                 params.num_samples,
                 &mut multisample_properties,
-            )
+            );
         };
 
         let mut y = multisample_properties.max_sample_location_grid_size.height;

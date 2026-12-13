@@ -111,7 +111,7 @@ impl BrickGlTexture {
             // SAFETY: one object requested into one `GLuint`; every call targets that bound object and
             // the pixel pointer covers width * height * 4 bytes.
             unsafe {
-                gl.gen_textures(1, &mut texture);
+                gl.gen_textures(1, &raw mut texture);
                 gl.bind_texture(glw::GL_TEXTURE_2D, texture);
                 gl.tex_parameteri(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_MIN_FILTER, glw::GL_LINEAR as GLint);
                 gl.tex_parameteri(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_MAG_FILTER, glw::GL_LINEAR as GLint);
@@ -157,7 +157,7 @@ impl BrickGlTexture {
     pub fn cleanup(&self, context: &Context) {
         if let Some(&texture) = self.texture.get() {
             // SAFETY: owned by this object, deleted at most once.
-            unsafe { context.gl().delete_textures(1, &texture) };
+            unsafe { context.gl().delete_textures(1, &raw const texture) };
         }
     }
 }

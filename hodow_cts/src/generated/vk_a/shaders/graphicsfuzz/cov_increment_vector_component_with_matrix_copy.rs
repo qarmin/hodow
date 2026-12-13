@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_increment_vector_component_with_matrix_copy.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_increment_vector_component_with_matrix_copy.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_increment_vector_component_with_matrix_copy.glsl")
 } else {

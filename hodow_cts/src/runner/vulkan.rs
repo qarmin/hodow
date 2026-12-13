@@ -69,14 +69,13 @@ pub fn execute_selected(
         VALIDATION_MESSAGES.store(0, std::sync::atomic::Ordering::Relaxed);
         context.set_binary_collection(flat.case.programs());
 
-        let status = match flat.case.check_support(&context) {
-            Err(e) => e.to_status(),
-            Ok(()) => {
-                let mut instance = flat.case.create_instance(&context);
-                match instance.iterate() {
-                    Ok(status) => status,
-                    Err(e) => e.to_status(),
-                }
+        let status = if let Err(e) = flat.case.check_support(&context) {
+            e.to_status()
+        } else {
+            let mut instance = flat.case.create_instance(&context);
+            match instance.iterate() {
+                Ok(status) => status,
+                Err(e) => e.to_status(),
             }
         };
 

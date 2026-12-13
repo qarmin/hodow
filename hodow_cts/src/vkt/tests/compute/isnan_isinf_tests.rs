@@ -58,7 +58,7 @@ impl TestCase for IsnanIsinfCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if features12.shader_float16 == vk::FALSE {
                     return Err(TestError::NotSupported("shaderFloat16 not supported".to_string()));

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::transform_feedback::simple_stream_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("transform_feedback_simple_streams.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("transform_feedback_simple_streams.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("transform_feedback_simple_streams.glsl")
+} else {
+    ""
+};
 
 static SPV_XFB_STREAM_PROGRAMS_MULTIQUERY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 100);
 static SPV_XFB_STREAM_PROGRAMS_LINES_TRIANGLES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100, 42);

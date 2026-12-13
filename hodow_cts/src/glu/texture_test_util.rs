@@ -228,7 +228,10 @@ pub enum SamplerType {
 /// `sampler2D`) and an ordinary 16-/32-bit unsigned integer colour format (sampled as
 /// `usampler2D`) - `format.order` is what tells the two apart.
 pub fn get_sampler_type(format: TextureFormat) -> SamplerType {
-    use ChannelType::*;
+    use ChannelType::{
+        SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, UNSIGNED_INT_24_8, UNSIGNED_INT_1010102_REV, UNSIGNED_INT8,
+        UNSIGNED_INT16, UNSIGNED_INT32,
+    };
     match format.type_ {
         SIGNED_INT8 | SIGNED_INT16 | SIGNED_INT32 => SamplerType::Int,
         UNSIGNED_INT8 | UNSIGNED_INT32 | UNSIGNED_INT_1010102_REV => SamplerType::Uint,
@@ -248,7 +251,10 @@ pub fn get_sampler_type(format: TextureFormat) -> SamplerType {
 /// classification, `Fetch*` variants in place of the ordinary ones - there is no
 /// `FetchShadow` because `samplerBufferShadow` does not exist in GLSL.
 pub fn get_fetch_sampler_type(format: TextureFormat) -> SamplerType {
-    use ChannelType::*;
+    use ChannelType::{
+        SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, UNSIGNED_INT_24_8, UNSIGNED_INT_1010102_REV, UNSIGNED_INT8,
+        UNSIGNED_INT16, UNSIGNED_INT32,
+    };
     match format.type_ {
         SIGNED_INT8 | SIGNED_INT16 | SIGNED_INT32 => SamplerType::FetchInt,
         UNSIGNED_INT8 | UNSIGNED_INT32 | UNSIGNED_INT_1010102_REV => SamplerType::FetchUint,
@@ -417,9 +423,7 @@ pub fn compute_lod_from_derivates_1d(_mode: LodMode, dudx: f32, dudy: f32) -> f3
 /// `computeLodFromDerivates` (2D lookup).
 pub fn compute_lod_from_derivates_2d(mode: LodMode, dudx: f32, dvdx: f32, dudy: f32, dvdy: f32) -> f32 {
     let p = match mode {
-        LodMode::Exact => (dudx * dudx + dvdx * dvdx)
-            .sqrt()
-            .max((dudy * dudy + dvdy * dvdy).sqrt()),
+        LodMode::Exact => dudx.hypot(dvdx).max(dudy.hypot(dvdy)),
         LodMode::MinBound | LodMode::MaxBound => {
             let mu = dudx.abs().max(dudy.abs());
             let mv = dvdx.abs().max(dvdy.abs());
@@ -534,7 +538,7 @@ fn tri_derivate_y(s: Vec3, w: Vec3, wy: f32, height: f32, nx: f32) -> f32 {
 }
 
 /// `computeProjectedTriLod` (2D lookup).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_projected_tri_lod_2d(
     mode: LodMode,
     u: Vec3,
@@ -553,7 +557,7 @@ pub fn compute_projected_tri_lod_2d(
 }
 
 /// `computeProjectedTriLod` (3D overload)
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_projected_tri_lod_3d(
     mode: LodMode,
     u: Vec3,
@@ -746,7 +750,7 @@ fn sample_texture_non_projected_2d(
 
             // Top-left fill rule - matches `rr`/upstream's own triangle split for a
             // screen-aligned quad.
-            let tri_ndx = if xf + yf >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(xf + yf >= 1.0);
             let tri_x = if tri_ndx == 1 { 1.0 - xf } else { xf };
             let tri_y = if tri_ndx == 1 { 1.0 - yf } else { yf };
 
@@ -827,7 +831,7 @@ fn sample_texture_projected_2d(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -987,7 +991,7 @@ pub fn sample_texture_2d_array(
             let yf = (y as f32 + 0.5) / dh as f32;
             let xf = (x as f32 + 0.5) / dw as f32;
 
-            let tri_ndx = if xf + yf >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(xf + yf >= 1.0);
             let tri_x = if tri_ndx == 1 { 1.0 - xf } else { xf };
             let tri_y = if tri_ndx == 1 { 1.0 - yf } else { yf };
 
@@ -1133,7 +1137,7 @@ pub fn sample_texture_cube(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(nx + ny >= 1.0);
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
             let tri_ny = if tri_ndx == 1 { 1.0 - ny } else { ny };
 
@@ -1280,7 +1284,7 @@ pub fn sample_texture_3d(
             let yf = (y as f32 + 0.5) / dh as f32;
             let xf = (x as f32 + 0.5) / dw as f32;
 
-            let tri_ndx = if xf + yf >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(xf + yf >= 1.0);
             let tri_x = if tri_ndx == 1 { 1.0 - xf } else { xf };
             let tri_y = if tri_ndx == 1 { 1.0 - yf } else { yf };
 
@@ -1338,7 +1342,7 @@ fn sample_texture_projected_3d(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -1400,13 +1404,9 @@ fn to_verifier_wrap_mode(w: PixelWrapMode) -> WrapMode {
 /// answer at a level this function never considers would be reported as a failure.
 fn sampler_min_filter_mode(sampler: &Sampler) -> MinFilterMode {
     match (sampler.filter, sampler.mip_filter) {
-        (FilterMode::Nearest, None) | (FilterMode::Nearest, Some(MipmapFilterMode::Nearest)) => {
-            MinFilterMode::NearestMipmapNearest
-        }
+        (FilterMode::Nearest, None | Some(MipmapFilterMode::Nearest)) => MinFilterMode::NearestMipmapNearest,
         (FilterMode::Nearest, Some(MipmapFilterMode::Linear)) => MinFilterMode::NearestMipmapLinear,
-        (FilterMode::Linear, None) | (FilterMode::Linear, Some(MipmapFilterMode::Nearest)) => {
-            MinFilterMode::LinearMipmapNearest
-        }
+        (FilterMode::Linear, None | Some(MipmapFilterMode::Nearest)) => MinFilterMode::LinearMipmapNearest,
         (FilterMode::Linear, Some(MipmapFilterMode::Linear)) => MinFilterMode::LinearMipmapLinear,
         (FilterMode::Cubic, _) => unimplemented!(
             "compute_texture_lookup_diff_2d: cubic filtering is not ported, matching tex_verifier's own narrowing"
@@ -1438,7 +1438,7 @@ fn sampler_min_filter_mode(sampler: &Sampler) -> MinFilterMode {
 /// matching the `border_color`-is-a-caller-argument reasoning `tcu::tex_verifier::
 /// LookupPrecision`'s own doc comment gives for the same kind of gap), and no watchdog
 /// (there is no long-running native test harness pumping one here).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_lookup_diff_2d(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -1509,8 +1509,8 @@ pub fn compute_texture_lookup_diff_2d(
             // A pixel can belong to either triangle if it lies close enough to the
             // shared edge - matching upstream's `for (triNdx = tri0 ? 0 : 1; triNdx <=
             // tri1 ? 1 : 0; triNdx++)` exactly.
-            let tri_lo: usize = if tri0 { 0 } else { 1 };
-            let tri_hi: usize = if tri1 { 1 } else { 0 };
+            let tri_lo: usize = usize::from(!tri0);
+            let tri_hi: usize = usize::from(tri1);
             for tri_ndx in tri_lo..=tri_hi {
                 let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
                 let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
@@ -1616,7 +1616,7 @@ pub fn compute_texture_lookup_diff_2d(
 /// (`tcu::Texture2DArrayView::getNumLayers`) - `sample_texture_2d_array` already reads the
 /// same field as `src_size`'s ignored third component, confirmed by reading that function
 /// first rather than guessing the layout.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_lookup_diff_2d_array(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -1681,7 +1681,7 @@ pub fn compute_texture_lookup_diff_2d_array(
 
             // No `tri0`/`tri1` edge-widening in this overload - see this function's own
             // doc comment, confirmed directly against upstream.
-            let tri_ndx: usize = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx: usize = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -1779,7 +1779,7 @@ pub fn compute_texture_lookup_diff_2d_array(
 /// component on both axes, where the 2D/2D-array overloads always pass `0.0` for it.
 /// Needs `wrap_r` (`pixel::Sampler::wrap_r`, unused by every 2D-shaped overload above) via
 /// `to_verifier_wrap_mode`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_lookup_diff_3d(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -1850,8 +1850,8 @@ pub fn compute_texture_lookup_diff_3d(
 
             let mut is_ok = false;
 
-            let tri_lo: usize = if tri0 { 0 } else { 1 };
-            let tri_hi: usize = if tri1 { 1 } else { 0 };
+            let tri_lo: usize = usize::from(!tri0);
+            let tri_hi: usize = usize::from(tri1);
             for tri_ndx in tri_lo..=tri_hi {
                 let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
                 let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
@@ -1972,7 +1972,7 @@ pub fn compute_texture_lookup_diff_3d(
 /// `is_lookup_result_valid_cube` takes no `wrap_s`/`wrap_t` at all (a cube face's edge
 /// behaviour is `seamless_cube_map`/per-face clamping, not a `WrapMode`), so this function
 /// needs no `to_verifier_wrap_mode` call anywhere, unlike every overload above it.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_lookup_diff_cube(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2055,8 +2055,8 @@ pub fn compute_texture_lookup_diff_cube(
 
             let mut is_ok = false;
 
-            let tri_lo: usize = if tri0 { 0 } else { 1 };
-            let tri_hi: usize = if tri1 { 1 } else { 0 };
+            let tri_lo: usize = usize::from(!tri0);
+            let tri_hi: usize = usize::from(tri1);
             for tri_ndx in tri_lo..=tri_hi {
                 let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
                 let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
@@ -2167,7 +2167,7 @@ pub fn compute_texture_lookup_diff_cube(
 /// `wrap_s`/`wrap_t`/`min_filter` this file's own `to_verifier_wrap_mode`/
 /// `sampler_min_filter_mode` produce - confirmed by reading that function's own doc
 /// comment, which explains why both are needed side by side.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_compare_diff_2d(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2231,7 +2231,7 @@ pub fn compute_texture_compare_diff_2d(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx: usize = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx: usize = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -2324,7 +2324,7 @@ pub fn compute_texture_compare_diff_2d(
 /// relates to `compute_texture_lookup_diff_2d` - confirmed directly against upstream's
 /// body rather than assumed, including that it keeps the single-`triNdx` shape (no
 /// `tri0`/`tri1` edge-widening here either).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_compare_diff_2d_array(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2387,7 +2387,7 @@ pub fn compute_texture_compare_diff_2d_array(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx: usize = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx: usize = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -2486,7 +2486,7 @@ pub fn compute_texture_compare_diff_2d_array(
 /// property. Still needs a fresh `coord_o` per offset (not just derivatives), the same
 /// reason `compute_texture_lookup_diff_cube` does: `compute_cube_lod_bounds_from_derivates`
 /// is a function of position as well as derivative.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_compare_diff_cube(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2546,7 +2546,7 @@ pub fn compute_texture_compare_diff_cube(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx: usize = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx: usize = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -2635,7 +2635,7 @@ pub fn compute_texture_compare_diff_cube(
 /// property. Still needs a fresh `coord_o` per offset (not just derivatives), the same
 /// reason `compute_texture_lookup_diff_cube` does: `compute_cube_lod_bounds_from_derivates`
 /// is a function of position as well as derivative.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_compare_diff_cube_array(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2697,7 +2697,7 @@ pub fn compute_texture_compare_diff_cube_array(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx: usize = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx: usize = usize::from(nx + ny >= 1.0);
             let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
             let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
@@ -2780,7 +2780,6 @@ pub fn compute_texture_compare_diff_cube_array(
 
 /// `execSample(TextureCubeArrayView, ...)` for a non-shadow sampler. Same mip-filter dispatch
 /// as `exec_sample_cube`, with the layer coordinate `q`.
-#[allow(clippy::too_many_arguments)]
 fn exec_sample_cube_array(
     levels: &[ConstPixelBufferAccess<'_>],
     params: &ReferenceParams,
@@ -2858,7 +2857,7 @@ pub fn sample_texture_cube_array(
             let nx = wx / dst_w;
             let ny = wy / dst_h;
 
-            let tri_ndx = if nx + ny >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(nx + ny >= 1.0);
             let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
             let tri_ny = if tri_ndx == 1 { 1.0 - ny } else { ny };
 
@@ -2895,7 +2894,7 @@ pub fn sample_texture_cube_array(
 /// `glu::computeTextureLookupDiff` for `TextureCubeArrayView` - `compute_texture_lookup_diff_cube`
 /// with the layer coordinate carried through `is_lookup_result_valid_cube_array`.
 /// `layer_coord_bits` is upstream's `coordBits.w()`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn compute_texture_lookup_diff_cube_array(
     result: &ConstPixelBufferAccess<'_>,
     reference: &ConstPixelBufferAccess<'_>,
@@ -2975,8 +2974,8 @@ pub fn compute_texture_lookup_diff_cube_array(
 
             let mut is_ok = false;
 
-            let tri_lo: usize = if tri0 { 0 } else { 1 };
-            let tri_hi: usize = if tri1 { 1 } else { 0 };
+            let tri_lo: usize = usize::from(!tri0);
+            let tri_hi: usize = usize::from(tri1);
             for tri_ndx in tri_lo..=tri_hi {
                 let tri_wx = if tri_ndx == 1 { dst_w - wx } else { wx };
                 let tri_wy = if tri_ndx == 1 { dst_h - wy } else { wy };

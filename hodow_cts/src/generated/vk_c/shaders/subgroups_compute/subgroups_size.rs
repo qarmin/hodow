@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_size.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_size.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_size.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 386);
 static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,17 +26,21 @@ pub static SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE),
 };
 
-static SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 386, 454);
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 386, 454);
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
 pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/size_control/compute/require_full_subgroups_allow_varying_subgroup_size",
     spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=3:none:full:1:0;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE,
+    ),
 };
 
 static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS: [ProgramBinary; 1] = [ProgramBinary {
@@ -47,28 +55,34 @@ pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
 pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS: SubgroupCase = SubgroupCase {
     name: "subgroups/size_control/compute/required_subgroup_size_max_require_full_subgroups",
     spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:max:full:1:0;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS,
+    ),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
 pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS: SubgroupCase = SubgroupCase {
     name: "subgroups/size_control/compute/required_subgroup_size_min_require_full_subgroups",
     spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:min:full:1:0;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS,
+    ),
 };
 
 static SPV_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP: &[u32] = spirv_words(SPIRV_BLOB, 840, 407);
@@ -84,18 +98,23 @@ pub static SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
 };
 
-static SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1247, 475);
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 1247, 475);
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/require_full_subgroups_allow_varying_subgroup_size_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:none:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/require_full_subgroups_allow_varying_subgroup_size_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:none:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -109,35 +128,44 @@ pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_SPIRV16: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_SPIRV16),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/required_subgroup_size_max_require_full_subgroups_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:max:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/required_subgroup_size_max_require_full_subgroups_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:max:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_SPIRV16,
+        ),
+    };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
-    glsl: glsl_text(GLSL_BLOB, 528, 650),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
+        glsl: glsl_text(GLSL_BLOB, 528, 650),
+    }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/required_subgroup_size_min_require_full_subgroups_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:min:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/required_subgroup_size_min_require_full_subgroups_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=0:min:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_SPIRV16,
+        ),
+    };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 528),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 528),
+    }];
 
 pub static SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupCase = SubgroupCase {
     name: "subgroups/size_control/compute/allow_varying_subgroup_size_flags_spirv16",
@@ -145,17 +173,21 @@ pub static SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: Su
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
     glsl: glsl_text(GLSL_BLOB, 528, 650),
 }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/require_full_subgroups_allow_varying_subgroup_size_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=3:none:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/require_full_subgroups_allow_varying_subgroup_size_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=3:none:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -169,29 +201,37 @@ pub static SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
     glsl: glsl_text(GLSL_BLOB, 528, 650),
 }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/required_subgroup_size_max_require_full_subgroups_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:max:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/required_subgroup_size_max_require_full_subgroups_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:max:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16,
+        ),
+    };
 
-static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_SIZE_CONTROL_COMPUTE_REQUIRE_FULL_SUBGROUPS_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_COMP,
     glsl: glsl_text(GLSL_BLOB, 528, 650),
 }];
 
-pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: SubgroupCase = SubgroupCase {
-    name: "subgroups/size_control/compute/required_subgroup_size_min_require_full_subgroups_flags_spirv16",
-    spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:min:full:1:1;rescomps=4",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16),
-};
+pub static SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/size_control/compute/required_subgroup_size_min_require_full_subgroups_flags_spirv16",
+        spec: "feature=none;type=u32;comps=1;rss=0;check=0x0;req=;inputs=;sc=2:min:full:1:1;rescomps=4",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MIN_REQUIRE_FULL_SUBGROUPS_FLAGS_SPIRV16,
+        ),
+    };
 
 static PROGRAMS_SG_SIZE_CONTROL_COMPUTE_REQUIRED_SUBGROUP_SIZE_MAX: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",

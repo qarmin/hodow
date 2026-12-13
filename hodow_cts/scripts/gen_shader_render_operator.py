@@ -10,6 +10,7 @@ do. The binary operators of the `isNormalOp` loop are expanded from the loop bod
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_operator.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -23,10 +24,38 @@ IN_SWIZZLES = [["z", "wy", "zxy", "yzwx"], ["x", "yx", "yzx", "wzyx"], ["y", "zy
 OUT_SWIZZLES = ["x", "yz", "xyz", "xyzw"]
 OUT_MASKS = [(1, 0, 0, 0), (0, 1, 1, 0), (1, 1, 1, 0), (1, 1, 1, 1)]
 SCALAR = {"F", "B", "I", "U"}
-KIND_OF = {"F": "f", "FV": "f", "GT": "f", "V3": "f", "B": "b", "BV": "b", "BGT": "b", "I": "i", "IV": "i", "IGT": "i", "U": "u", "UV": "u", "UGT": "u"}
-GLSL_TYPE = {"f": ["float", "vec2", "vec3", "vec4"], "i": ["int", "ivec2", "ivec3", "ivec4"], "u": ["uint", "uvec2", "uvec3", "uvec4"], "b": ["bool", "bvec2", "bvec3", "bvec4"]}
-FUNC_SIZES = {"BOOL_FUNCS": (1,), "FLOAT_VEC_FUNCS": (2, 3, 4), "INT_VEC_FUNCS": (2, 3, 4), "UINT_VEC_FUNCS": (2, 3, 4), "BOOL_VEC_FUNCS": (2, 3, 4),
-              "FLOAT_GENTYPE_FUNCS": (1, 2, 3, 4), "INT_GENTYPE_FUNCS": (1, 2, 3, 4), "UINT_GENTYPE_FUNCS": (1, 2, 3, 4), "BOOL_GENTYPE_FUNCS": (1, 2, 3, 4)}
+KIND_OF = {
+    "F": "f",
+    "FV": "f",
+    "GT": "f",
+    "V3": "f",
+    "B": "b",
+    "BV": "b",
+    "BGT": "b",
+    "I": "i",
+    "IV": "i",
+    "IGT": "i",
+    "U": "u",
+    "UV": "u",
+    "UGT": "u",
+}
+GLSL_TYPE = {
+    "f": ["float", "vec2", "vec3", "vec4"],
+    "i": ["int", "ivec2", "ivec3", "ivec4"],
+    "u": ["uint", "uvec2", "uvec3", "uvec4"],
+    "b": ["bool", "bvec2", "bvec3", "bvec4"],
+}
+FUNC_SIZES = {
+    "BOOL_FUNCS": (1,),
+    "FLOAT_VEC_FUNCS": (2, 3, 4),
+    "INT_VEC_FUNCS": (2, 3, 4),
+    "UINT_VEC_FUNCS": (2, 3, 4),
+    "BOOL_VEC_FUNCS": (2, 3, 4),
+    "FLOAT_GENTYPE_FUNCS": (1, 2, 3, 4),
+    "INT_GENTYPE_FUNCS": (1, 2, 3, 4),
+    "UINT_GENTYPE_FUNCS": (1, 2, 3, 4),
+    "BOOL_GENTYPE_FUNCS": (1, 2, 3, 4),
+}
 PRECISIONS = {1: "mediump", 2: "highp"}
 
 
@@ -78,7 +107,9 @@ def parse_entries(text):
     start = text.index("void ShaderOperatorTests::init")
     text = text[start:]
     events = []
-    for m in re.finditer(r'BuiltinFuncGroup\(\s*"(\w+)"|BuiltinFuncGroup binaryOpGroup\(\s*"(\w+)"|binaryOpGroup\s*(?=<<)', text):
+    for m in re.finditer(
+        r'BuiltinFuncGroup\(\s*"(\w+)"|BuiltinFuncGroup binaryOpGroup\(\s*"(\w+)"|binaryOpGroup\s*(?=<<)', text
+    ):
         events.append((m.start(), "group", m.group(1) or m.group(2) or "binary_operator"))
     for m in re.finditer(r'<<\s*(Builtin(?:Post)?(?:SideEff)?(?:Oper|Func)Info)\(\s*"', text):
         events.append((m.start(), "info", m.group(1)))
@@ -102,14 +133,27 @@ def expand_binary_loop(text):
     end = init.index("// Rest of binary operators.")
     header = init[header_start:start]
     body = init[start:end]
-    three_way = {m.group(1): (m.group(2), m.group(3), m.group(4)) for m in re.finditer(r'const char \*(\w+)\s*=\s*isNormalOp\s*\?\s*"([^"]*)"\s*:\s*isAssignEff\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)";', header)}
-    two_way = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(r'const char \*(\w+)\s*=\s*isNormalOp\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)";', header)}
+    three_way = {
+        m.group(1): (m.group(2), m.group(3), m.group(4))
+        for m in re.finditer(
+            r'const char \*(\w+)\s*=\s*isNormalOp\s*\?\s*"([^"]*)"\s*:\s*isAssignEff\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)";',
+            header,
+        )
+    }
+    two_way = {
+        m.group(1): (m.group(2), m.group(3))
+        for m in re.finditer(r'const char \*(\w+)\s*=\s*isNormalOp\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)";', header)
+    }
 
     def unroll(match):
         block = re.sub(r"\s*ValueType (?:g|s)Type = [^;]*;", "", match.group(1))
-        return "".join(re.sub(r"\bgType\b", g, re.sub(r"\bsType\b", sc, block)) for g, sc in (("UGT", "U"), ("IGT", "I")))
+        return "".join(
+            re.sub(r"\bgType\b", g, re.sub(r"\bsType\b", sc, block)) for g, sc in (("UGT", "U"), ("IGT", "I"))
+        )
 
-    body = re.sub(r"for \(int isSignedAmount[^)]*\)\s*\{(.*?)\n        \}\n", lambda m: unroll(m) + "\n", body, flags=re.S)
+    body = re.sub(
+        r"for \(int isSignedAmount[^)]*\)\s*\{(.*?)\n        \}\n", lambda m: unroll(m) + "\n", body, flags=re.DOTALL
+    )
     entries = []
     for variant in range(3):
         text_v = body
@@ -137,7 +181,12 @@ def build_cases(entries):
         inputs = [i for i in inputs]
         scale, bias = number(args[6]), number(args[7])
         rest = args[8:]
-        if len(rest) in (2, 4) and "FUNCS" not in rest[1] and not rest[1].startswith("eval_") and "PRECMASK" not in rest[1]:
+        if (
+            len(rest) in (2, 4)
+            and "FUNCS" not in rest[1]
+            and not rest[1].startswith("eval_")
+            and "PRECMASK" not in rest[1]
+        ):
             pass
         ref_scale, ref_bias = scale, bias
         # [refScale, refBias,] precMask, funcs [, type, isUnaryPrefix]
@@ -160,12 +209,28 @@ def build_cases(entries):
             extra = rest[ndx + 5 :]
         else:
             continue
-        op_type = {"BuiltinOperInfo": "operator", "BuiltinPostOperInfo": "operator", "BuiltinSideEffOperInfo": "side_effect", "BuiltinPostSideEffOperInfo": "side_effect", "BuiltinFuncInfo": "function"}[info_kind]
+        op_type = {
+            "BuiltinOperInfo": "operator",
+            "BuiltinPostOperInfo": "operator",
+            "BuiltinSideEffOperInfo": "side_effect",
+            "BuiltinPostSideEffOperInfo": "side_effect",
+            "BuiltinFuncInfo": "function",
+        }[info_kind]
         if info_kind == "BuiltinFuncInfo" and extra:
-            op_type = "side_effect" if "SIDE_EFFECT" in extra[0] else ("operator" if "OPERATOR" in extra[0] else "function")
-        unary_prefix = not (info_kind in ("BuiltinPostOperInfo", "BuiltinPostSideEffOperInfo") or (len(extra) > 1 and extra[1] == "false"))
+            op_type = (
+                "side_effect" if "SIDE_EFFECT" in extra[0] else ("operator" if "OPERATOR" in extra[0] else "function")
+            )
+        unary_prefix = not (
+            info_kind in ("BuiltinPostOperInfo", "BuiltinPostSideEffOperInfo")
+            or (len(extra) > 1 and extra[1] == "false")
+        )
         is_bool_case = prec_mask == "PRECMASK_NA"
-        mask_bits = {"PRECMASK_NA": 0, "PRECMASK_MEDIUMP": 1 << 1, "PRECMASK_HIGHP": 1 << 2, "PRECMASK_ALL": (1 << 1) | (1 << 2)}[prec_mask]
+        mask_bits = {
+            "PRECMASK_NA": 0,
+            "PRECMASK_MEDIUMP": 1 << 1,
+            "PRECMASK_HIGHP": 1 << 2,
+            "PRECMASK_ALL": (1 << 1) | (1 << 2),
+        }[prec_mask]
         out_kind = KIND_OF[out_value]
         key = (group, case_name)
         for in_size in (1, 2, 3, 4):
@@ -201,7 +266,9 @@ def build_cases(entries):
                             name += cur_type + "_"
                         if op_type in ("operator", "function"):
                             if input_ndx != 0:
-                                shader_op += (" " + func_name + " ") if (op_type == "operator" and not is_unary) else ", "
+                                shader_op += (
+                                    (" " + func_name + " ") if (op_type == "operator" and not is_unary) else ", "
+                                )
                             shader_op += f"in{input_ndx}"
                             if op_type == "operator" and is_unary and not unary_prefix:
                                 shader_op += func_name
@@ -217,9 +284,35 @@ def build_cases(entries):
                     shader_op += ";"
                     name += shader_name
                     out_type = GLSL_TYPE[out_kind][out_size - 1]
-                    glsl = shader_source(is_vertex, None if is_bool_case else PRECISIONS[precision], spec_inputs, out_type, out_kind, out_size, scale, bias, shader_op)
-                    cases.append(dict(group=group, inner=case_name, name=name, is_vertex=is_vertex, eval=eval_name, inputs=spec_inputs, out_kind=out_kind, out_size=out_size,
-                                      scale=scale, bias=bias, ref_scale=ref_scale, ref_bias=ref_bias, vtx=glsl[0], frag=glsl[1]))
+                    glsl = shader_source(
+                        is_vertex,
+                        None if is_bool_case else PRECISIONS[precision],
+                        spec_inputs,
+                        out_type,
+                        out_kind,
+                        out_size,
+                        scale,
+                        bias,
+                        shader_op,
+                    )
+                    cases.append(
+                        dict(
+                            group=group,
+                            inner=case_name,
+                            name=name,
+                            is_vertex=is_vertex,
+                            eval=eval_name,
+                            inputs=spec_inputs,
+                            out_kind=out_kind,
+                            out_size=out_size,
+                            scale=scale,
+                            bias=bias,
+                            ref_scale=ref_scale,
+                            ref_bias=ref_bias,
+                            vtx=glsl[0],
+                            frag=glsl[1],
+                        )
+                    )
     return cases
 
 
@@ -315,9 +408,35 @@ def selection_cases():
                 for shader_name, is_vertex in (("vertex", True), ("fragment", False)):
                     inputs = [("b", 1, -1.0, 1.0), (kind, size, lo, hi), (kind, size, lo, hi)]
                     out_type = GLSL_TYPE[kind][size - 1]
-                    glsl = shader_source(is_vertex, None if kind == "b" else PRECISIONS[precision], inputs, out_type, kind, size, scale, bias, "res = in0 ? in1 : in2;")
-                    cases.append(dict(group="selection", inner="", name=f"{prefix}{out_type}_{shader_name}", is_vertex=is_vertex, eval="selection", inputs=inputs, out_kind=kind, out_size=size,
-                                      scale=scale, bias=bias, ref_scale=scale, ref_bias=bias, vtx=glsl[0], frag=glsl[1]))
+                    glsl = shader_source(
+                        is_vertex,
+                        None if kind == "b" else PRECISIONS[precision],
+                        inputs,
+                        out_type,
+                        kind,
+                        size,
+                        scale,
+                        bias,
+                        "res = in0 ? in1 : in2;",
+                    )
+                    cases.append(
+                        dict(
+                            group="selection",
+                            inner="",
+                            name=f"{prefix}{out_type}_{shader_name}",
+                            is_vertex=is_vertex,
+                            eval="selection",
+                            inputs=inputs,
+                            out_kind=kind,
+                            out_size=size,
+                            scale=scale,
+                            bias=bias,
+                            ref_scale=scale,
+                            ref_bias=bias,
+                            vtx=glsl[0],
+                            frag=glsl[1],
+                        )
+                    )
     return cases
 
 
@@ -331,7 +450,14 @@ def sequence_cases():
         (True, "vec4", "in0++, in1 = in0 + in2, in2 = in1", ["f4", "f4", "f4"], "f4", "seq_se0"),
         (True, "float_uint", "in1++, in0 = float(in1), in1 = uint(in0 + in2)", ["f1", "u1", "f1"], "u1", "seq_se1"),
         (True, "bool_vec2", "in1 = in0, in2++, in2 = in2 + vec2(in1), ivec2(in2)", ["b1", "b1", "f2"], "i2", "seq_se2"),
-        (True, "vec4_ivec4_bvec4", "in0 = in0 + vec4(in2), in1 = in1 + ivec4(in0), in1++", ["f4", "i4", "b4"], "i4", "seq_se3"),
+        (
+            True,
+            "vec4_ivec4_bvec4",
+            "in0 = in0 + vec4(in2), in1 = in1 + ivec4(in0), in1++",
+            ["f4", "i4", "b4"],
+            "i4",
+            "seq_se3",
+        ),
     ]
     ranges = {"f": (-0.5, 0.5), "i": (-2.0, 2.0), "u": (0.0, 2.0), "b": (-1.0, 1.0)}
     cases = []
@@ -340,9 +466,35 @@ def sequence_cases():
             for shader_name, is_vertex in (("vertex", True), ("fragment", False)):
                 inputs = [(t[0], int(t[1]), ranges[t[0]][0], ranges[t[0]][1]) for t in input_types]
                 out_kind, out_size = result[0], int(result[1])
-                glsl = shader_source(is_vertex, PRECISIONS[precision], inputs, GLSL_TYPE[out_kind][out_size - 1], out_kind, out_size, 0.5, 0.0, f"res = ({expression});")
-                cases.append(dict(group="sequence", inner="side_effects" if side_effects else "no_side_effects", name=f"{PRECISIONS[precision]}_{case_name}_{shader_name}", is_vertex=is_vertex,
-                                  eval=eval_name, inputs=inputs, out_kind=out_kind, out_size=out_size, scale=0.5, bias=0.0, ref_scale=0.5, ref_bias=0.0, vtx=glsl[0], frag=glsl[1]))
+                glsl = shader_source(
+                    is_vertex,
+                    PRECISIONS[precision],
+                    inputs,
+                    GLSL_TYPE[out_kind][out_size - 1],
+                    out_kind,
+                    out_size,
+                    0.5,
+                    0.0,
+                    f"res = ({expression});",
+                )
+                cases.append(
+                    dict(
+                        group="sequence",
+                        inner="side_effects" if side_effects else "no_side_effects",
+                        name=f"{PRECISIONS[precision]}_{case_name}_{shader_name}",
+                        is_vertex=is_vertex,
+                        eval=eval_name,
+                        inputs=inputs,
+                        out_kind=out_kind,
+                        out_size=out_size,
+                        scale=0.5,
+                        bias=0.0,
+                        ref_scale=0.5,
+                        ref_bias=0.0,
+                        vtx=glsl[0],
+                        frag=glsl[1],
+                    )
+                )
     return cases
 
 
@@ -374,12 +526,23 @@ def main():
         if key in seen:
             raise SystemExit("duplicate case " + key)
         seen.add(key)
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", c["vtx"]), ("frag", "frag", c["frag"])):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_operator/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_operator/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
-        ins = ", ".join(f"OperatorInput {{ kind: '{k}', size: {s}, min: {lo!r}_f32, max: {hi!r}_f32 }}" for k, s, lo, hi in c["inputs"])
+        ins = ", ".join(
+            f"OperatorInput {{ kind: '{k}', size: {s}, min: {lo!r}_f32, max: {hi!r}_f32 }}"
+            for k, s, lo, hi in c["inputs"]
+        )
         table.append(
             f'    OperatorCaseData {{ group: "{c["group"]}", inner: "{c["inner"]}", name: "{c["name"]}", is_vertex: {str(c["is_vertex"]).lower()}, eval: "{c["eval"]}", inputs: &[{ins}], '
             f"out_kind: '{c['out_kind']}', out_size: {c['out_size']}, ref_scale: {c['ref_scale']!r}_f32, ref_bias: {c['ref_bias']!r}_f32 }},"

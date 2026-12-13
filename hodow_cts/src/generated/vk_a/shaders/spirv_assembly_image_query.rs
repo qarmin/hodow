@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::image_query_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_image_query.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_image_query.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_image_query.glsl")
+} else {
+    ""
+};
 
 static SPV_IMAGE_QUERY_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 181);
 static PROGRAMS_IMAGE_QUERY: [ProgramBinary; 1] = [ProgramBinary {

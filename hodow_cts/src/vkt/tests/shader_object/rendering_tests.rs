@@ -272,9 +272,10 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
     let device = second_device
         .as_ref()
         .map_or_else(|| context.get_device(), |second| second.device());
-    let queue = second_device
-        .as_ref()
-        .map_or_else(|| context.get_universal_queue(), |second| second.queue());
+    let queue = second_device.as_ref().map_or_else(
+        || context.get_universal_queue(),
+        super::second_device::SecondDevice::queue,
+    );
     let allocator = second_device
         .as_ref()
         .map_or_else(|| context.get_default_allocator(), |second| second.allocator());
@@ -374,7 +375,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
     let mut color_output_buffers = Vec::new();
     for &format in &color_format_list {
         let pixel_size = map_vk_format(format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::NotPorted("colour format without a pixel size".to_string()))?;
         color_output_buffers.push(BufferWithMemory::new(
             device,
@@ -472,7 +473,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
 
         if params.dummy_render_pass == DummyRenderPass::Static {
@@ -552,7 +553,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
     }
 
@@ -574,7 +575,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
     }
 
@@ -720,7 +721,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
     }
 
@@ -742,7 +743,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[barrier],
-            )
+            );
         };
     }
 
@@ -752,7 +753,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
     );
     for (image, buffer) in color_images.iter().zip(&color_output_buffers) {
         unsafe {
-            device.cmd_copy_image_to_buffer(cmd, image.get(), vk::ImageLayout::GENERAL, buffer.get(), &[copy_region])
+            device.cmd_copy_image_to_buffer(cmd, image.get(), vk::ImageLayout::GENERAL, buffer.get(), &[copy_region]);
         };
     }
     for buffer in &color_output_buffers {
@@ -772,7 +773,7 @@ fn run_rendering(context: &Context<'_>, params: &TestParams) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     }
 
@@ -864,7 +865,7 @@ fn query_color_write_enable(context: &Context<'_>) -> bool {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     color_write.color_write_enable != vk::FALSE

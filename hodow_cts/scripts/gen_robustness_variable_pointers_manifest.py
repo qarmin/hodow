@@ -40,9 +40,7 @@ class Ops:
 
 
 op = Ops()
-for _name in ("Capability Extension ExtInstImport EntryPoint MemoryModel ExecutionMode Decorate MemberDecorate Name MemberName TypeVoid TypeBool TypeInt TypeFloat TypeVector "
-              "TypeMatrix TypeArray TypeStruct TypeFunction TypePointer TypeImage TypeSampledImage Constant ConstantComposite Variable Function FunctionEnd Label Return "
-              "LogicalEqual IEqual Select AccessChain Load Store").split():
+for _name in ["Capability", "Extension", "ExtInstImport", "EntryPoint", "MemoryModel", "ExecutionMode", "Decorate", "MemberDecorate", "Name", "MemberName", "TypeVoid", "TypeBool", "TypeInt", "TypeFloat", "TypeVector", "TypeMatrix", "TypeArray", "TypeStruct", "TypeFunction", "TypePointer", "TypeImage", "TypeSampledImage", "Constant", "ConstantComposite", "Variable", "Function", "FunctionEnd", "Label", "Return", "LogicalEqual", "IEqual", "Select", "AccessChain", "Load", "Store"]:
     setattr(op, _name, Operation("Op" + _name))
 
 
@@ -109,17 +107,29 @@ class ShaderStream:
             self.vars[id(a)] = self.vars[id(b)]
 
     def str(self) -> str:
-        return (self.capabilities + "; ----------------- PREAMBLE -----------------\n" + self.preamble + "; ----------------- DEBUG --------------------\n" + self.names
-                + "; ----------------- DECORATIONS --------------\n" + self.decorations + "; ----------------- TYPES --------------------\n" + self.basictypes
-                + "; ----------------- CONSTANTS ----------------\n" + self.constants + "; ----------------- ADVANCED TYPES -----------\n" + self.compositetypes
-                + ("; ----------------- CONSTANTS ----------------\n" if self.compositeconstants else "") + self.compositeconstants
-                + "; ----------------- VARIABLES & FUNCTIONS ----\n" + self.shaderstream)
+        return (
+            self.capabilities
+            + "; ----------------- PREAMBLE -----------------\n"
+            + self.preamble
+            + "; ----------------- DEBUG --------------------\n"
+            + self.names
+            + "; ----------------- DECORATIONS --------------\n"
+            + self.decorations
+            + "; ----------------- TYPES --------------------\n"
+            + self.basictypes
+            + "; ----------------- CONSTANTS ----------------\n"
+            + self.constants
+            + "; ----------------- ADVANCED TYPES -----------\n"
+            + self.compositetypes
+            + ("; ----------------- CONSTANTS ----------------\n" if self.compositeconstants else "")
+            + self.compositeconstants
+            + "; ----------------- VARIABLES & FUNCTIONS ----\n"
+            + self.shaderstream
+        )
 
 
 class Variables:
-    NAMES = ("version mainFunc mainFuncLabel voidFuncVoid copy_type copy_type_vec buffer_type_vec copy_type_ptr buffer_type voidId v4f32 v4s32 v4u32 v4s64 v4u64 s32 f32 u32 s64 u64 "
-             "boolean array_content_type s32_type_ptr dataSelectorStructPtrType dataSelectorStructPtr dataArrayType dataInput dataInputPtrType dataInputType dataInputSampledType "
-             "dataOutput dataOutputPtrType dataOutputType dataSelectorStructType input inputPtr output outputPtr").split()
+    NAMES = ["version", "mainFunc", "mainFuncLabel", "voidFuncVoid", "copy_type", "copy_type_vec", "buffer_type_vec", "copy_type_ptr", "buffer_type", "voidId", "v4f32", "v4s32", "v4u32", "v4s64", "v4u64", "s32", "f32", "u32", "s64", "u64", "boolean", "array_content_type", "s32_type_ptr", "dataSelectorStructPtrType", "dataSelectorStructPtr", "dataArrayType", "dataInput", "dataInputPtrType", "dataInputType", "dataInputSampledType", "dataOutput", "dataOutputPtrType", "dataOutputType", "dataSelectorStructType", "input", "inputPtr", "output", "outputPtr"]
 
     def __init__(self):
         for name in self.NAMES:
@@ -140,51 +150,84 @@ def make_shader(stage: str, shader_type: str, fmt: str, reads: bool, unused: boo
     src(op.Capability, "Shader")(op.Capability, "VariablePointersStorageBuffer")
     if is_r64:
         src(op.Capability, "Int64")
-    src(op.Extension, '"SPV_KHR_storage_buffer_storage_class"')(op.Extension, '"SPV_KHR_variable_pointers"')(var.version, IS, op.ExtInstImport, '"GLSL.std.450"')(op.MemoryModel, "Logical", "GLSL450")
+    src(op.Extension, '"SPV_KHR_storage_buffer_storage_class"')(op.Extension, '"SPV_KHR_variable_pointers"')(
+        var.version, IS, op.ExtInstImport, '"GLSL.std.450"'
+    )(op.MemoryModel, "Logical", "GLSL450")
 
     if stage == "compute":
         src(op.EntryPoint, "GLCompute", var.mainFunc, '"main"')(op.ExecutionMode, var.mainFunc, "LocalSize", 1, 1, 1)
     elif stage == "vertex":
-        src(op.EntryPoint, "Vertex", var.mainFunc, '"main"', var.input, var.output)(op.Decorate, var.output, "BuiltIn", "Position")(op.Decorate, var.input, "Location", 0)
+        src(op.EntryPoint, "Vertex", var.mainFunc, '"main"', var.input, var.output)(
+            op.Decorate, var.output, "BuiltIn", "Position"
+        )(op.Decorate, var.input, "Location", 0)
     elif stage == "fragment":
-        src(op.EntryPoint, "Fragment", var.mainFunc, '"main"', var.output)(op.ExecutionMode, var.mainFunc, "OriginUpperLeft")(op.Decorate, var.output, "Location", 0)
+        src(op.EntryPoint, "Fragment", var.mainFunc, '"main"', var.output)(
+            op.ExecutionMode, var.mainFunc, "OriginUpperLeft"
+        )(op.Decorate, var.output, "Location", 0)
 
     if unused:
         if stage == "fragment":
-            src(var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(var.f32, IS, op.TypeFloat, 32)(var.v4f32, IS, op.TypeVector, var.f32, 4)(
-                var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(var.output, IS, op.Variable, var.outputPtr, "Output")(var.constants[6], IS, op.Constant, var.f32, 1)(
-                var.constants[7], IS, op.ConstantComposite, var.v4f32, var.constants[6], var.constants[6], var.constants[6], var.constants[6])(
-                var.mainFunc, IS, op.Function, var.voidId, "None", var.voidFuncVoid)(var.mainFuncLabel, IS, op.Label)
+            src(var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(
+                var.f32, IS, op.TypeFloat, 32
+            )(var.v4f32, IS, op.TypeVector, var.f32, 4)(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(
+                var.output, IS, op.Variable, var.outputPtr, "Output"
+            )(var.constants[6], IS, op.Constant, var.f32, 1)(
+                var.constants[7],
+                IS,
+                op.ConstantComposite,
+                var.v4f32,
+                var.constants[6],
+                var.constants[6],
+                var.constants[6],
+                var.constants[6],
+            )(var.mainFunc, IS, op.Function, var.voidId, "None", var.voidFuncVoid)(var.mainFuncLabel, IS, op.Label)
         elif stage == "vertex":
-            src(var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(var.f32, IS, op.TypeFloat, 32)(var.v4f32, IS, op.TypeVector, var.f32, 4)(
-                var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(var.output, IS, op.Variable, var.outputPtr, "Output")(var.inputPtr, IS, op.TypePointer, "Input", var.v4f32)(
-                var.input, IS, op.Variable, var.inputPtr, "Input")(var.mainFunc, IS, op.Function, var.voidId, "None", var.voidFuncVoid)(var.mainFuncLabel, IS, op.Label)
+            src(var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(
+                var.f32, IS, op.TypeFloat, 32
+            )(var.v4f32, IS, op.TypeVector, var.f32, 4)(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(
+                var.output, IS, op.Variable, var.outputPtr, "Output"
+            )(var.inputPtr, IS, op.TypePointer, "Input", var.v4f32)(var.input, IS, op.Variable, var.inputPtr, "Input")(
+                var.mainFunc, IS, op.Function, var.voidId, "None", var.voidFuncVoid
+            )(var.mainFuncLabel, IS, op.Label)
     else:
-        src(op.Decorate, var.dataInput, "DescriptorSet", 0)(op.Decorate, var.dataInput, "Binding", 0)(op.Decorate, var.dataOutput, "DescriptorSet", 0)(
-            op.Decorate, var.dataOutput, "Binding", 1)
+        src(op.Decorate, var.dataInput, "DescriptorSet", 0)(op.Decorate, var.dataInput, "Binding", 0)(
+            op.Decorate, var.dataOutput, "DescriptorSet", 0
+        )(op.Decorate, var.dataOutput, "Binding", 1)
 
         if type_for_code in (SCALAR_COPY, VECTOR_COPY):
             src(op.Decorate, var.array_content_type, "ArrayStride", 32 if is_r64 else 16)
 
         src(op.Decorate, var.dataArrayType, "ArrayStride", 128 if is_r64 else 64)
 
-        src(op.MemberDecorate, var.dataOutputType, 0, "Offset", 0)(op.Decorate, var.dataOutputType, "Block")(op.MemberDecorate, var.dataInputType, 0, "NonWritable")(
-            op.MemberDecorate, var.dataInputType, 0, "Offset", 0)(op.Decorate, var.dataInputType, "Block")(op.MemberDecorate, var.dataSelectorStructType, 0, "Offset", 0)(
-            op.MemberDecorate, var.dataSelectorStructType, 1, "Offset", 4)(op.MemberDecorate, var.dataSelectorStructType, 2, "Offset", 8)(
-            op.Decorate, var.dataSelectorStructType, "Block")(op.Decorate, var.dataSelectorStructPtr, "DescriptorSet", 0)(op.Decorate, var.dataSelectorStructPtr, "Binding", 2)(
-            var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(var.boolean, IS, op.TypeBool)(var.f32, IS, op.TypeFloat, 32)(
-            var.s32, IS, op.TypeInt, 32, 1)(var.u32, IS, op.TypeInt, 32, 0)
+        src(op.MemberDecorate, var.dataOutputType, 0, "Offset", 0)(op.Decorate, var.dataOutputType, "Block")(
+            op.MemberDecorate, var.dataInputType, 0, "NonWritable"
+        )(op.MemberDecorate, var.dataInputType, 0, "Offset", 0)(op.Decorate, var.dataInputType, "Block")(
+            op.MemberDecorate, var.dataSelectorStructType, 0, "Offset", 0
+        )(op.MemberDecorate, var.dataSelectorStructType, 1, "Offset", 4)(
+            op.MemberDecorate, var.dataSelectorStructType, 2, "Offset", 8
+        )(op.Decorate, var.dataSelectorStructType, "Block")(op.Decorate, var.dataSelectorStructPtr, "DescriptorSet", 0)(
+            op.Decorate, var.dataSelectorStructPtr, "Binding", 2
+        )(var.voidId, IS, op.TypeVoid)(var.voidFuncVoid, IS, op.TypeFunction, var.voidId)(var.boolean, IS, op.TypeBool)(
+            var.f32, IS, op.TypeFloat, 32
+        )(var.s32, IS, op.TypeInt, 32, 1)(var.u32, IS, op.TypeInt, 32, 0)
 
         if is_r64:
             src(var.s64, IS, op.TypeInt, 64, 1)(var.u64, IS, op.TypeInt, 64, 0)
 
-        src(var.v4f32, IS, op.TypeVector, var.f32, 4)(var.v4s32, IS, op.TypeVector, var.s32, 4)(var.v4u32, IS, op.TypeVector, var.u32, 4)
+        src(var.v4f32, IS, op.TypeVector, var.f32, 4)(var.v4s32, IS, op.TypeVector, var.s32, 4)(
+            var.v4u32, IS, op.TypeVector, var.u32, 4
+        )
 
         if is_r64:
             src(var.v4s64, IS, op.TypeVector, var.s64, 4)(var.v4u64, IS, op.TypeVector, var.u64, 4)
 
-        aliases = {"R32_SINT": (var.s32, var.v4s32), "R32_UINT": (var.u32, var.v4u32), "R32_SFLOAT": (var.f32, var.v4f32), "R64_SINT": (var.s64, var.v4s64),
-                   "R64_UINT": (var.u64, var.v4u64)}
+        aliases = {
+            "R32_SINT": (var.s32, var.v4s32),
+            "R32_UINT": (var.u32, var.v4u32),
+            "R32_SFLOAT": (var.f32, var.v4f32),
+            "R64_SINT": (var.s64, var.v4s64),
+            "R64_UINT": (var.u64, var.v4u64),
+        }
         scalar, vector = aliases[fmt]
         src.make_same(var.buffer_type, scalar)
         src.make_same(var.buffer_type_vec, vector)
@@ -198,8 +241,9 @@ def make_shader(stage: str, shader_type: str, fmt: str, reads: bool, unused: boo
             src(var.copy_type, IS, op.TypeMatrix, var.buffer_type_vec, 4)
 
         c = var.constants
-        src(c[0], IS, op.Constant, var.s32, 0)(c[1], IS, op.Constant, var.s32, 1)(c[2], IS, op.Constant, var.s32, 2)(c[3], IS, op.Constant, var.s32, 3)(
-            c[4], IS, op.Constant, var.u32, 4)(c[5], IS, op.Constant, var.u32, 1024)
+        src(c[0], IS, op.Constant, var.s32, 0)(c[1], IS, op.Constant, var.s32, 1)(c[2], IS, op.Constant, var.s32, 2)(
+            c[3], IS, op.Constant, var.s32, 3
+        )(c[4], IS, op.Constant, var.u32, 4)(c[5], IS, op.Constant, var.u32, 1024)
 
         if stage == "fragment":
             src(c[6], IS, op.Constant, var.f32, 1)(c[7], IS, op.ConstantComposite, var.v4f32, c[6], c[6], c[6], c[6])
@@ -209,29 +253,45 @@ def make_shader(stage: str, shader_type: str, fmt: str, reads: bool, unused: boo
         else:
             src.make_same(var.array_content_type, var.copy_type)
 
-        src(var.dataArrayType, IS, op.TypeArray, var.array_content_type, c[5])(var.dataInputType, IS, op.TypeStruct, var.dataArrayType)(
-            var.dataOutputType, IS, op.TypeStruct, var.dataArrayType)(var.dataInputPtrType, IS, op.TypePointer, "StorageBuffer", var.dataInputType)(
-            var.dataOutputPtrType, IS, op.TypePointer, "StorageBuffer", var.dataOutputType)(var.dataInput, IS, op.Variable, var.dataInputPtrType, "StorageBuffer")(
-            var.dataOutput, IS, op.Variable, var.dataOutputPtrType, "StorageBuffer")(var.dataSelectorStructType, IS, op.TypeStruct, var.s32, var.s32, var.s32)(
-            var.dataSelectorStructPtrType, IS, op.TypePointer, "Uniform", var.dataSelectorStructType)(var.dataSelectorStructPtr, IS, op.Variable, var.dataSelectorStructPtrType,
-                                                                                                         "Uniform")
+        src(var.dataArrayType, IS, op.TypeArray, var.array_content_type, c[5])(
+            var.dataInputType, IS, op.TypeStruct, var.dataArrayType
+        )(var.dataOutputType, IS, op.TypeStruct, var.dataArrayType)(
+            var.dataInputPtrType, IS, op.TypePointer, "StorageBuffer", var.dataInputType
+        )(var.dataOutputPtrType, IS, op.TypePointer, "StorageBuffer", var.dataOutputType)(
+            var.dataInput, IS, op.Variable, var.dataInputPtrType, "StorageBuffer"
+        )(var.dataOutput, IS, op.Variable, var.dataOutputPtrType, "StorageBuffer")(
+            var.dataSelectorStructType, IS, op.TypeStruct, var.s32, var.s32, var.s32
+        )(var.dataSelectorStructPtrType, IS, op.TypePointer, "Uniform", var.dataSelectorStructType)(
+            var.dataSelectorStructPtr, IS, op.Variable, var.dataSelectorStructPtrType, "Uniform"
+        )
 
         if stage == "vertex":
-            src(var.inputPtr, IS, op.TypePointer, "Input", var.v4f32)(var.input, IS, op.Variable, var.inputPtr, "Input")(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(
-                var.output, IS, op.Variable, var.outputPtr, "Output")
+            src(var.inputPtr, IS, op.TypePointer, "Input", var.v4f32)(
+                var.input, IS, op.Variable, var.inputPtr, "Input"
+            )(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(
+                var.output, IS, op.Variable, var.outputPtr, "Output"
+            )
         elif stage == "fragment":
-            src(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(var.output, IS, op.Variable, var.outputPtr, "Output")
+            src(var.outputPtr, IS, op.TypePointer, "Output", var.v4f32)(
+                var.output, IS, op.Variable, var.outputPtr, "Output"
+            )
 
-        src(var.copy_type_ptr, IS, op.TypePointer, "StorageBuffer", var.copy_type)(var.s32_type_ptr, IS, op.TypePointer, "Uniform", var.s32)
+        src(var.copy_type_ptr, IS, op.TypePointer, "StorageBuffer", var.copy_type)(
+            var.s32_type_ptr, IS, op.TypePointer, "Uniform", var.s32
+        )
 
         src(var.mainFunc, IS, op.Function, var.voidId, "None", var.voidFuncVoid)(var.mainFuncLabel, IS, op.Label)
 
         copy_from_ptr, copy_to_ptr, zero_ptr = Variable(), Variable(), Variable()
         copy_from, copy_to, zero = Variable(), Variable(), Variable()
 
-        src(copy_to_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[1])(copy_to, IS, op.Load, var.s32, copy_to_ptr)(
-            copy_from_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[0])(copy_from, IS, op.Load, var.s32, copy_from_ptr)(
-            zero_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[2])(zero, IS, op.Load, var.s32, zero_ptr)
+        src(copy_to_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[1])(
+            copy_to, IS, op.Load, var.s32, copy_to_ptr
+        )(copy_from_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[0])(
+            copy_from, IS, op.Load, var.s32, copy_from_ptr
+        )(zero_ptr, IS, op.AccessChain, var.s32_type_ptr, var.dataSelectorStructPtr, c[2])(
+            zero, IS, op.Load, var.s32, zero_ptr
+        )
 
         def copy(indices_from: list, indices_to: list) -> None:
             actual_load, actual_store, load_result = Variable(), Variable(), Variable()
@@ -240,14 +300,16 @@ def make_shader(stage: str, shader_type: str, fmt: str, reads: bool, unused: boo
             src(selection, IS, op.IEqual, var.boolean, zero, c[0])
             if reads:
                 src(lc_a, IS, op.AccessChain, var.copy_type_ptr, var.dataInput, c[0], copy_from, *indices_from)(
-                    lc_b, IS, op.AccessChain, var.copy_type_ptr, var.dataInput, c[0], copy_from, *indices_from)(
-                    actual_load, IS, op.Select, var.copy_type_ptr, selection, lc_a, lc_b)(
-                    actual_store, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to)
+                    lc_b, IS, op.AccessChain, var.copy_type_ptr, var.dataInput, c[0], copy_from, *indices_from
+                )(actual_load, IS, op.Select, var.copy_type_ptr, selection, lc_a, lc_b)(
+                    actual_store, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to
+                )
             else:
                 src(actual_load, IS, op.AccessChain, var.copy_type_ptr, var.dataInput, c[0], copy_from, *indices_from)(
-                    sc_a, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to)(
-                    sc_b, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to)(
-                    actual_store, IS, op.Select, var.copy_type_ptr, selection, sc_a, sc_b)
+                    sc_a, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to
+                )(sc_b, IS, op.AccessChain, var.copy_type_ptr, var.dataOutput, c[0], copy_to, *indices_to)(
+                    actual_store, IS, op.Select, var.copy_type_ptr, selection, sc_a, sc_b
+                )
             src(load_result, IS, op.Load, var.copy_type, actual_load)(op.Store, actual_store, load_result)
 
         if type_for_code == SCALAR_COPY:
@@ -262,7 +324,9 @@ def make_shader(stage: str, shader_type: str, fmt: str, reads: bool, unused: boo
 
     if stage == "vertex":
         input_value, output_location = Variable(), Variable()
-        src(input_value, IS, op.Load, var.v4f32, var.input)(output_location, IS, op.AccessChain, var.outputPtr, var.output)(op.Store, output_location, input_value)
+        src(input_value, IS, op.Load, var.v4f32, var.input)(
+            output_location, IS, op.AccessChain, var.outputPtr, var.output
+        )(op.Store, output_location, input_value)
     elif stage == "fragment":
         src(op.Store, var.output, var.constants[7])
 
@@ -294,10 +358,18 @@ def main() -> None:
                     if stage == "compute":
                         programs = {"compute": make_shader("compute", shader_type, fmt, reads, False)}
                     else:
-                        programs = {"vertex": make_shader("vertex", shader_type, fmt, reads, stage != "vertex"), "fragment": make_shader("fragment", shader_type, fmt, reads, stage != "fragment")}
-                    program_text = ", ".join(f'{{ name = "{name}", template = "robustness/variable_pointers/src_{name}.spvasm", stage = "asm" }}' for name in programs)
+                        programs = {
+                            "vertex": make_shader("vertex", shader_type, fmt, reads, stage != "vertex"),
+                            "fragment": make_shader("fragment", shader_type, fmt, reads, stage != "fragment"),
+                        }
+                    program_text = ", ".join(
+                        f'{{ name = "{name}", template = "robustness/variable_pointers/src_{name}.spvasm", stage = "asm" }}'
+                        for name in programs
+                    )
                     derived = ", ".join(f"src_{name} = {py(text)}" for name, text in programs.items())
-                    entries.append(f'\n[[case]]\nname = "{key.replace(".", "_")}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{program_text}]\nderived = {{ {derived} }}\n')
+                    entries.append(
+                        f'\n[[case]]\nname = "{key.replace(".", "_")}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{program_text}]\nderived = {{ {derived} }}\n'
+                    )
                     table.append((key, const))
     MANIFEST.write_text(HEADER + "".join(entries))
 

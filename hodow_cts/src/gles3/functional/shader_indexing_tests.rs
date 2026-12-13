@@ -252,7 +252,7 @@ impl ShaderRenderCaseSpec for ShaderIndexingCaseSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        (self.eval_func)(ctx)
+        (self.eval_func)(ctx);
     }
 
     fn use_level(&self) -> bool {

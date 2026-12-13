@@ -35,7 +35,7 @@ use crate::vk::programs::{BinaryCollection, create_shader_module};
 use crate::vk::ref_util::Unique;
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
-#[allow(dead_code)]
+#[expect(dead_code)]
 const SIZE_OF_UINT_IN_SHADER: u32 = 4;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -49,9 +49,9 @@ impl BufferInitCommand {
     /// `getbufferInitCmdName`
     fn name(self) -> &'static str {
         match self {
-            BufferInitCommand::Copy => "copy",
-            BufferInitCommand::Fill => "fill",
-            BufferInitCommand::Update => "update",
+            Self::Copy => "copy",
+            Self::Fill => "fill",
+            Self::Update => "update",
         }
     }
 }
@@ -71,11 +71,11 @@ struct TestParams {
 }
 
 /// The pipeline layout of these cases is one set and a compute push constant range, which `ComputePipelineWrapper` cannot build.
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -91,11 +91,11 @@ fn create_compute_pipeline<'a>(
     Ok(Unique::new(device, pipelines.0[0]))
 }
 
-fn make_pipeline_layout_with_push_constants<'a>(
-    device: &'a Device,
+fn make_pipeline_layout_with_push_constants(
+    device: &Device,
     set_layout: vk::DescriptorSetLayout,
     push_constant_size: u32,
-) -> Result<Unique<'a, vk::PipelineLayout>, TestError> {
+) -> Result<Unique<'_, vk::PipelineLayout>, TestError> {
     let set_layouts = [set_layout];
     let push_constant_ranges = [vk::PushConstantRange {
         stage_flags: vk::ShaderStageFlags::COMPUTE,
@@ -204,7 +204,7 @@ impl TestInstance for BufferSparseResidencyInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirements.size % buffer_mem_requirements.alignment == 0);
+        assert_eq!(buffer_mem_requirements.size % buffer_mem_requirements.alignment, 0);
 
         let num_sparse_slots = (buffer_mem_requirements.size / buffer_mem_requirements.alignment) as u32;
         let mut device_memory: Vec<Unique<'_, vk::DeviceMemory>> = Vec::new();
@@ -264,7 +264,7 @@ impl TestInstance for BufferSparseResidencyInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -341,7 +341,7 @@ impl TestInstance for BufferSparseResidencyInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         let buffer_barrier = |src_access: vk::AccessFlags,
@@ -605,7 +605,7 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirements.size % buffer_mem_requirements.alignment == 0);
+        assert_eq!(buffer_mem_requirements.size % buffer_mem_requirements.alignment, 0);
 
         // Create sparse buffer memory bind semaphore
         let buffer_memory_bind_semaphore = Unique::new(
@@ -614,10 +614,10 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                 .vk_check("vkCreateSemaphore")?,
         );
 
-        let num_sparse_slots = if !params.is_buffer_non_resident {
-            (buffer_mem_requirements.size / buffer_mem_requirements.alignment) as u32
-        } else {
+        let num_sparse_slots = if params.is_buffer_non_resident {
             0
+        } else {
+            (buffer_mem_requirements.size / buffer_mem_requirements.alignment) as u32
         };
 
         let mut device_memory: Vec<Unique<'_, vk::DeviceMemory>> = Vec::new();
@@ -692,7 +692,7 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -713,7 +713,7 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                     random_data.as_ptr(),
                     output_buffer.get_allocation().get_host_ptr(),
                     buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, output_buffer.get_allocation())?;
         }
@@ -881,7 +881,7 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                                 vk::ShaderStageFlags::COMPUTE,
                                 0,
                                 &push_constants,
-                            )
+                            );
                         };
                     }
                     // Read sparse buffer in the compute shader and output verification result
@@ -1039,7 +1039,7 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                             *sparse_buffer,
                             data_offset as vk::DeviceSize,
                             &reference_data[data_offset as usize..(data_offset + chunk) as usize],
-                        )
+                        );
                     };
                     data_offset += chunk_size;
                 }
@@ -1075,7 +1075,9 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
         let wait_stage_bits = [vk::PipelineStageFlags::TRANSFER];
 
         // Submit transfer commands for execution and wait for completion
-        if !params.is_buffer_non_resident {
+        if params.is_buffer_non_resident {
+            submit_commands_and_wait(device, cmd_queue.handle, *command_buffer, &[], &[], &[])?;
+        } else {
             submit_commands_and_wait(
                 device,
                 cmd_queue.handle,
@@ -1084,8 +1086,6 @@ impl TestInstance for BufferSparseResidencyNonResidentInstance<'_> {
                 &wait_stage_bits,
                 &[],
             )?;
-        } else {
-            submit_commands_and_wait(device, cmd_queue.handle, *command_buffer, &[], &[], &[])?;
         }
 
         if params.buffer_init_cmd == BufferInitCommand::Copy && !params.is_copy_src_sparse {

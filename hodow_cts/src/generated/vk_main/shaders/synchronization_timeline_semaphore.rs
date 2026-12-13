@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::timeline_semaphore_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_timeline_semaphore.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_timeline_semaphore.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_timeline_semaphore.glsl")
+} else {
+    ""
+};
 
 static SPV_IGNORE_TIMELINE_SEMAPHORE_INFO_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 175);
 static PROGRAMS_IGNORE_TIMELINE_SEMAPHORE_INFO: [ProgramBinary; 1] = [ProgramBinary {

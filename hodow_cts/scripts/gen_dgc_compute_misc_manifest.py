@@ -173,15 +173,13 @@ programs = [ {", ".join(programs)} ]
         "layout (push_constant, std430) uniform PushConstantBlock { uint bufferOffset; } pc;\n"
     )
     (SRC_DIR / "misc_null_set_layouts_1.comp").write_text(
-        header
-        + "void main(void) {\n"
+        header + "void main(void) {\n"
         "    const uint idx = gl_LocalInvocationIndex + pc.bufferOffset;\n"
         "    outputBuffer.values[idx] = inputBuffer.values[idx];\n"
         "}\n"
     )
     (SRC_DIR / "misc_null_set_layouts_2.comp").write_text(
-        header
-        + "void main(void) {\n"
+        header + "void main(void) {\n"
         "    const uint srcIdx = gl_LocalInvocationIndex + pc.bufferOffset;\n"
         "    const uint dstIdx = (gl_WorkGroupSize.x - 1u - gl_LocalInvocationIndex) + pc.bufferOffset;\n"
         "    outputBuffer.values[dstIdx] = inputBuffer.values[srcIdx];\n"

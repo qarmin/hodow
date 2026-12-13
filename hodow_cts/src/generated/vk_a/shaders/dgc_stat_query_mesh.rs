@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::stat_query_mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_stat_query_mesh.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_stat_query_mesh.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_stat_query_mesh.glsl")
+} else {
+    ""
+};
 
 static SPV_SQ_MESH_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 0, 94);
 static SPV_SQ_MESH_TASK0: &[u32] = spirv_words(SPIRV_BLOB, 94, 270);

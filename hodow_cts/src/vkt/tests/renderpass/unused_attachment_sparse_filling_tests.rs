@@ -349,7 +349,7 @@ impl TestInstance for InputAttachmentSparseFillingInstance<'_> {
         )?;
 
         let output_pixel_size = map_vk_format(vk::Format::R32G32_UINT)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::NotPorted("pixel size of R32G32_UINT".to_string()))?
             as u64;
         let output_buffer = BufferWithMemory::new(
@@ -435,7 +435,7 @@ impl TestInstance for InputAttachmentSparseFillingInstance<'_> {
                     .dst_set(descriptor_set.get())
                     .dst_binding(i as u32)
                     .descriptor_type(vk::DescriptorType::INPUT_ATTACHMENT)
-                    .image_info(&descriptor_image_infos[i..i + 1])
+                    .image_info(&descriptor_image_infos[i..=i])
                     .build(),
             );
         }
@@ -576,9 +576,9 @@ impl InputAttachmentSparseFillingInstance<'_> {
                 attachment_count: attachments2.len() as u32,
                 attachments: attachments2.as_ptr(),
                 subpass_count: 1,
-                subpasses: &subpass,
+                subpasses: &raw const subpass,
                 dependency_count: 1,
-                dependencies: &dependency,
+                dependencies: &raw const dependency,
                 correlated_view_mask_count: 0,
                 correlated_view_masks: std::ptr::null(),
             };
@@ -958,7 +958,7 @@ impl InputAttachmentSparseFillingInstance<'_> {
                 vk::ImageLayout::GENERAL,
                 &vk::ClearColorValue { uint32: [0, 0, 0, 0] },
                 &[range],
-            )
+            );
         };
         barrier(
             vk::PipelineStageFlags::TRANSFER,
@@ -1003,7 +1003,7 @@ impl InputAttachmentSparseFillingInstance<'_> {
                         float32: [1.0, 1.0, 1.0, 1.0],
                     },
                     &[range],
-                )
+                );
             };
             barrier(
                 vk::PipelineStageFlags::TRANSFER,
@@ -1038,7 +1038,7 @@ impl InputAttachmentSparseFillingInstance<'_> {
         }
     }
 
-    /// `postRenderCommands`, i.e. `copyImageToBuffer` from SHADER_WRITE in the GENERAL layout.
+    /// `postRenderCommands`, i.e. `copyImageToBuffer` from `SHADER_WRITE` in the GENERAL layout.
     fn post_render_commands(&self, resources: &Resources<'_>, cmd: vk::CommandBuffer) {
         let device = self.context.get_device();
         let image = resources.output_image.get();

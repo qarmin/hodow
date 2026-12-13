@@ -73,7 +73,9 @@ def main() -> None:
             derived = []
             for name, stage, src, spv in signature:
                 spv_text = f', spirv_version = "{spv}"' if spv else ""
-                programs.append(f'{{ name = "{name}", template = "robustness/exts/{template_name(name)}.glsl", stage = "{stage}"{spv_text} }}')
+                programs.append(
+                    f'{{ name = "{name}", template = "robustness/exts/{template_name(name)}.glsl", stage = "{stage}"{spv_text} }}'
+                )
                 derived.append(f"{template_name(name)} = {py(src)}")
             entries.append(
                 f'\n[[case]]\nname = "rx_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\n'
@@ -111,7 +113,9 @@ def main() -> None:
     lines += [f'    ("{key}", &{const}),' for key, const in table]
     lines.append("];")
     PROGRAM_TABLE.write_text("\n".join(lines) + "\n")
-    print(f"{len(key_to_sets)} shader keys, {len(entries)} program sets -> {len(modules)} manifests {', '.join(modules)}")
+    print(
+        f"{len(key_to_sets)} shader keys, {len(entries)} program sets -> {len(modules)} manifests {', '.join(modules)}"
+    )
 
 
 if __name__ == "__main__":

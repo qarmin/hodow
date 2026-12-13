@@ -47,7 +47,7 @@ impl Default for PrimitiveRestartIndexFeaturesExt {
 unsafe impl vk::ExtendsPhysicalDeviceFeatures2 for PrimitiveRestartIndexFeaturesExt {}
 
 unsafe impl vk::Cast for PrimitiveRestartIndexFeaturesExt {
-    type Target = PrimitiveRestartIndexFeaturesExt;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -82,7 +82,7 @@ impl Default for ShaderOcpMicroscalingTypesFeaturesExt {
 unsafe impl vk::ExtendsPhysicalDeviceFeatures2 for ShaderOcpMicroscalingTypesFeaturesExt {}
 
 unsafe impl vk::Cast for ShaderOcpMicroscalingTypesFeaturesExt {
-    type Target = ShaderOcpMicroscalingTypesFeaturesExt;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -111,7 +111,7 @@ impl Default for ShaderConstantDataFeaturesKhr {
 unsafe impl vk::ExtendsPhysicalDeviceFeatures2 for ShaderConstantDataFeaturesKhr {}
 
 unsafe impl vk::Cast for ShaderConstantDataFeaturesKhr {
-    type Target = ShaderConstantDataFeaturesKhr;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -331,15 +331,15 @@ impl<'a> Context<'a> {
     }
 
     /// `Context::isDeviceFunctionalitySupported` - the same question without the
-    /// NotSupported, for the checks that accept any of several extensions.
+    /// `NotSupported`, for the checks that accept any of several extensions.
     pub fn is_device_functionality_supported(&self, extension: &str) -> bool {
         self.require_device_functionality(extension).is_ok()
     }
 
     /// `Context::requireDeviceFunctionality`
     ///
-    /// Upstream throws NotSupportedError here; returning it has the same effect, since
-    /// the runner turns it into a NotSupported verdict rather than a failure. A device
+    /// Upstream throws `NotSupportedError` here; returning it has the same effect, since
+    /// the runner turns it into a `NotSupported` verdict rather than a failure. A device
     /// that lacks an extension is not a device that failed a test.
     pub fn require_device_functionality(&self, extension: &str) -> Result<(), TestError> {
         if self.device_extensions.iter().any(|e| e == extension) {
@@ -402,7 +402,7 @@ impl Drop for Context<'_> {
 
 /// The core version an extension was promoted into, for the extensions the ported
 /// tests ask for. Kept as an explicit table rather than derived from vk.xml: the list
-/// is short, and a wrong entry here silently turns a real verdict into NotSupported.
+/// is short, and a wrong entry here silently turns a real verdict into `NotSupported`.
 fn promoted_to_core_version(extension: &str) -> Option<u32> {
     Some(match extension {
         "VK_KHR_spirv_1_4" | "VK_KHR_shader_float16_int8" | "VK_KHR_8bit_storage" | "VK_KHR_16bit_storage" => {
@@ -622,7 +622,7 @@ fn create_device_with_everything_robustness(
     // Only nullDescriptor is wanted: the robustBufferAccess2/robustImageAccess2 bits are cleared again below, because they change
     // what every other test's out-of-bounds accesses do. The pointer is how they are reached once the chain borrows the struct.
     let mut robustness2_features = vk::PhysicalDeviceRobustness2FeaturesEXT::default();
-    let robustness2_ptr: *mut vk::PhysicalDeviceRobustness2FeaturesEXT = &mut robustness2_features;
+    let robustness2_ptr: *mut vk::PhysicalDeviceRobustness2FeaturesEXT = &raw mut robustness2_features;
     let mut pipeline_robustness_features = vk::PhysicalDevicePipelineRobustnessFeatures::default();
     let mut mutable_descriptor_type_features = vk::PhysicalDeviceMutableDescriptorTypeFeaturesEXT::default();
     let mut device_address_commands_features =

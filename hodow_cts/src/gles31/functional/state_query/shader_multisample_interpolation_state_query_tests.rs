@@ -60,7 +60,7 @@ fn max_interpolation_offset(case: &mut ApiCase<'_>, verifier: QueryType) {
         case.gl().get_floatv(
             glw::GL_FRAGMENT_INTERPOLATION_OFFSET_BITS,
             &raw mut fragment_interpolation_offset_bits,
-        )
+        );
     };
     case.expect_no_error("glGetIntegerv");
 
@@ -83,7 +83,7 @@ pub fn create_tests() -> TestCaseGroup {
     let mut min_group = TestCaseGroup::new("min_fragment_interpolation_offset");
     for (name, verifier) in VERIFIERS {
         add_api_case(&mut min_group, name, move |case: &mut ApiCase<'_>| {
-            min_interpolation_offset(case, verifier)
+            min_interpolation_offset(case, verifier);
         });
     }
     group.add_child(min_group);
@@ -91,7 +91,7 @@ pub fn create_tests() -> TestCaseGroup {
     let mut max_group = TestCaseGroup::new("max_fragment_interpolation_offset");
     for (name, verifier) in VERIFIERS {
         add_api_case(&mut max_group, name, move |case: &mut ApiCase<'_>| {
-            max_interpolation_offset(case, verifier)
+            max_interpolation_offset(case, verifier);
         });
     }
     group.add_child(max_group);
@@ -99,7 +99,7 @@ pub fn create_tests() -> TestCaseGroup {
     let mut bits_group = TestCaseGroup::new("fragment_interpolation_offset_bits");
     for (name, verifier) in VERIFIERS {
         add_api_case(&mut bits_group, name, move |case: &mut ApiCase<'_>| {
-            fragment_interpolation_offset_bits(case, verifier)
+            fragment_interpolation_offset_bits(case, verifier);
         });
     }
     group.add_child(bits_group);

@@ -168,7 +168,6 @@ const NOT_USED: Value = v(ValueType::None, 0.0, 0.0);
 enum OperationType {
     Function,
     Operator,
-    #[allow(dead_code)]
     SideEffectOperator,
 }
 
@@ -323,7 +322,7 @@ struct BuiltinFuncInfo {
 }
 
 /// `BuiltinFuncInfo(...)` with the default `FUNCTION` type.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn func_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -353,7 +352,7 @@ const fn func_info(
 }
 
 /// `BuiltinOperInfo` - operator syntax (`res = a <op> b;`), prefix when unary.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn op_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -383,7 +382,7 @@ const fn op_info(
 }
 
 /// `BuiltinPostOperInfo` - postfix unary operator syntax (`res = in0<op>;`).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn post_op_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -415,7 +414,7 @@ const fn post_op_info(
 /// `BuiltinSideEffOperInfo` - tests a side-effect operator's mutation of its own operand
 /// (`res = in0;\n<op>res;` for a prefix unary op, `res = in0;\nres <op>= in1;` for a
 /// binary assignment op), not the expression's own result.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn side_eff_op_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -445,7 +444,7 @@ const fn side_eff_op_info(
 }
 
 /// `BuiltinPostSideEffOperInfo` - postfix unary side-effect (`res = in0;\nres<op>;`).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn post_side_eff_op_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -3980,10 +3979,10 @@ fn apply(func: Func, ins: &[Operand], out_size: usize) -> Result {
 
     match func {
         Func::BoolNot => bool_lanes(&|ndx| !ins[0].bool_at(ndx)),
-        Func::LessThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_lt())),
-        Func::LessThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_le())),
-        Func::GreaterThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_gt())),
-        Func::GreaterThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_ge())),
+        Func::LessThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_lt)),
+        Func::LessThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_le)),
+        Func::GreaterThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_gt)),
+        Func::GreaterThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_ge)),
         Func::Equal => bool_lanes(&|ndx| lanes_equal(ins[0], ins[1], ndx)),
         Func::NotEqual => bool_lanes(&|ndx| !lanes_equal(ins[0], ins[1], ndx)),
         Func::Any => {
@@ -4369,7 +4368,7 @@ fn build_case(
             } else if is_int_val {
                 Precision::HighP.name()
             } else {
-                spec.precision.map(Precision::name).unwrap_or(Precision::MediumP.name())
+                spec.precision.map_or(Precision::MediumP.name(), Precision::name)
             }
         })
         .collect();
@@ -4403,9 +4402,8 @@ fn build_case(
     // a plain constant, and only a *symbolic* one (not ported) ever yields a nonzero mask.
     let is_res_bool_out = is_bool_data_type(spec.output);
     let is_res_float_vec = is_float_data_type(spec.output);
-    let has_reference = !is_res_float_vec
-        && !is_res_bool_out
-        && matches!(spec.precision, Some(Precision::LowP) | Some(Precision::MediumP));
+    let has_reference =
+        !is_res_float_vec && !is_res_bool_out && matches!(spec.precision, Some(Precision::LowP | Precision::MediumP));
     let mut ref_shader_op = shader_op.to_string();
 
     // Expression inputs.
@@ -4526,14 +4524,14 @@ fn build_case(
     //         lsb = log2((~diff + 1u) & diff)  --> log2(0 .. 0 1 0 ...0) == findLSB(diff)
     //         outOfRangeMask = 0xFFFFFFFF << lsb  --> 1 ... 1 0 ... 0
     //         (res & outOfRangeMask) == 0: accept res
-    let float_type = if !is_res_float_vec {
+    let float_type = if is_res_float_vec {
+        String::new()
+    } else {
         if out_scalar_size == 1 {
             "float".to_string()
         } else {
             format!("vec{out_scalar_size}")
         }
-    } else {
-        String::new()
     };
 
     if has_reference {
@@ -4667,7 +4665,14 @@ fn glsl_uint_bits(gl: &glw::Functions, shader_type_gl: glw::GLenum, precision_ty
     let mut precision = 0i32;
     // SAFETY: `range` is two `GLint`s and `precision` one, both stack-allocated and sized
     // exactly to what the driver writes.
-    unsafe { gl.get_shader_precision_format(shader_type_gl, precision_type_gl, range.as_mut_ptr(), &mut precision) };
+    unsafe {
+        gl.get_shader_precision_format(
+            shader_type_gl,
+            precision_type_gl,
+            range.as_mut_ptr(),
+            &raw mut precision,
+        )
+    };
     range[0] + 1
 }
 

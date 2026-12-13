@@ -77,7 +77,7 @@ fn scale_bias(v: [f32; 4], scale: [f32; 4], bias: [f32; 4]) -> [f32; 4] {
 }
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 fn grid_colors(num_levels: usize, level_ndx: usize, face_ndx: usize, cube: bool) -> (RGBA, RGBA) {
@@ -537,7 +537,7 @@ impl ShadowCase {
                 de_string_hash(&self.name) ^ de_int32_hash(case_ndx as i32),
             );
             let mut rendered = Surface::new(viewport.width, viewport.height);
-            let mid_layer = (min_coord[2] + max_coord[2]) / 2.0;
+            let mid_layer = f32::midpoint(min_coord[2], max_coord[2]);
             #[rustfmt::skip]
             let tex_coord: [f32; 12] = [
                 min_coord[0], min_coord[1], min_coord[2],

@@ -208,7 +208,7 @@ fn thread_counts(threads: u32) -> Vec<u32> {
     counts
 }
 
-/// The library reporting the newest OpenCL version - the one every row runs on, while the
+/// The library reporting the newest `OpenCL` version - the one every row runs on, while the
 /// others only repeat the rows that compare libraries.
 fn primary_lib(probe: &Probe) -> Option<&str> {
     probe

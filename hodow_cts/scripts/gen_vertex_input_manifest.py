@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import DeRandom, to_f32  # noqa: E402
+from de_random import DeRandom, to_f32
 
 CRATE = Path(__file__).resolve().parent.parent
 PIPELINE_DIR = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "pipeline"
@@ -33,31 +33,89 @@ K_MAX_COMPONENTS = 4
 
 # (name, vertexInputComponentCount, vertexInputCount, basic type)
 GLSL_TYPES = [
-    ("int", 1, 1, "int"), ("ivec2", 2, 1, "int"), ("ivec3", 3, 1, "int"), ("ivec4", 4, 1, "int"),
-    ("uint", 1, 1, "uint"), ("uvec2", 2, 1, "uint"), ("uvec3", 3, 1, "uint"), ("uvec4", 4, 1, "uint"),
-    ("float", 1, 1, "float"), ("vec2", 2, 1, "float"), ("vec3", 3, 1, "float"), ("vec4", 4, 1, "float"),
-    ("float16_t", 1, 1, "float16"), ("f16vec2", 2, 1, "float16"), ("f16vec3", 3, 1, "float16"), ("f16vec4", 4, 1, "float16"),
-    ("mat2", 2, 2, "float"), ("mat3", 3, 3, "float"), ("mat4", 4, 4, "float"),
-    ("double", 1, 1, "double"), ("dvec2", 2, 1, "double"), ("dvec3", 3, 1, "double"), ("dvec4", 4, 1, "double"),
-    ("dmat2", 2, 2, "double"), ("dmat3", 3, 3, "double"), ("dmat4", 4, 4, "double"),
+    ("int", 1, 1, "int"),
+    ("ivec2", 2, 1, "int"),
+    ("ivec3", 3, 1, "int"),
+    ("ivec4", 4, 1, "int"),
+    ("uint", 1, 1, "uint"),
+    ("uvec2", 2, 1, "uint"),
+    ("uvec3", 3, 1, "uint"),
+    ("uvec4", 4, 1, "uint"),
+    ("float", 1, 1, "float"),
+    ("vec2", 2, 1, "float"),
+    ("vec3", 3, 1, "float"),
+    ("vec4", 4, 1, "float"),
+    ("float16_t", 1, 1, "float16"),
+    ("f16vec2", 2, 1, "float16"),
+    ("f16vec3", 3, 1, "float16"),
+    ("f16vec4", 4, 1, "float16"),
+    ("mat2", 2, 2, "float"),
+    ("mat3", 3, 3, "float"),
+    ("mat4", 4, 4, "float"),
+    ("double", 1, 1, "double"),
+    ("dvec2", 2, 1, "double"),
+    ("dvec3", 3, 1, "double"),
+    ("dvec4", 4, 1, "double"),
+    ("dmat2", 2, 2, "double"),
+    ("dmat3", 3, 3, "double"),
+    ("dmat4", 4, 4, "double"),
 ]
 GLSL_DOUBLE = 19
 GLSL_MAT2 = 16
 
 EXPAND_TO_FULL = {
-    "int": "ivec4", "ivec2": "ivec4", "ivec3": "ivec4", "ivec4": "ivec4",
-    "uint": "uvec4", "uvec2": "uvec4", "uvec3": "uvec4", "uvec4": "uvec4",
-    "float": "vec4", "vec2": "vec4", "vec3": "vec4", "vec4": "vec4",
-    "float16_t": "f16vec4", "f16vec2": "f16vec4", "f16vec3": "f16vec4", "f16vec4": "f16vec4",
-    "mat2": "mat2x4", "mat3": "mat3x4", "mat4": "mat4",
+    "int": "ivec4",
+    "ivec2": "ivec4",
+    "ivec3": "ivec4",
+    "ivec4": "ivec4",
+    "uint": "uvec4",
+    "uvec2": "uvec4",
+    "uvec3": "uvec4",
+    "uvec4": "uvec4",
+    "float": "vec4",
+    "vec2": "vec4",
+    "vec3": "vec4",
+    "vec4": "vec4",
+    "float16_t": "f16vec4",
+    "f16vec2": "f16vec4",
+    "f16vec3": "f16vec4",
+    "f16vec4": "f16vec4",
+    "mat2": "mat2x4",
+    "mat3": "mat3x4",
+    "mat4": "mat4",
 }
 
-FLAGS = ["BGR", "ABGR", "ARGB", "SINT", "UINT", "SFLOAT", "UFLOAT", "UNORM", "SNORM", "SRGB", "SSCALED", "USCALED", "DOUBLE", "PACKED"]
+FLAGS = [
+    "BGR",
+    "ABGR",
+    "ARGB",
+    "SINT",
+    "UINT",
+    "SFLOAT",
+    "UFLOAT",
+    "UNORM",
+    "SNORM",
+    "SRGB",
+    "SSCALED",
+    "USCALED",
+    "DOUBLE",
+    "PACKED",
+]
 BOOL_FUNCTIONS = {
-    "isVertexFormatComponentOrderBGR": "BGR", "isVertexFormatComponentOrderABGR": "ABGR", "isVertexFormatComponentOrderARGB": "ARGB",
-    "isVertexFormatSint": "SINT", "isVertexFormatUint": "UINT", "isVertexFormatSfloat": "SFLOAT", "isVertexFormatUfloat": "UFLOAT",
-    "isVertexFormatUnorm": "UNORM", "isVertexFormatSnorm": "SNORM", "isVertexFormatSRGB": "SRGB", "isVertexFormatSscaled": "SSCALED",
-    "isVertexFormatUscaled": "USCALED", "isVertexFormatDouble": "DOUBLE", "isVertexFormatPacked": "PACKED",
+    "isVertexFormatComponentOrderBGR": "BGR",
+    "isVertexFormatComponentOrderABGR": "ABGR",
+    "isVertexFormatComponentOrderARGB": "ARGB",
+    "isVertexFormatSint": "SINT",
+    "isVertexFormatUint": "UINT",
+    "isVertexFormatSfloat": "SFLOAT",
+    "isVertexFormatUfloat": "UFLOAT",
+    "isVertexFormatUnorm": "UNORM",
+    "isVertexFormatSnorm": "SNORM",
+    "isVertexFormatSRGB": "SRGB",
+    "isVertexFormatSscaled": "SSCALED",
+    "isVertexFormatUscaled": "USCALED",
+    "isVertexFormatDouble": "DOUBLE",
+    "isVertexFormatPacked": "PACKED",
 }
 
 
@@ -69,17 +127,21 @@ def parse_util():
     """The vertex format tables of vktPipelineVertexUtil.cpp as {format: {size, comps, comp_size, widths, flags}}."""
     text = UTIL_CPP.read_text()
     bodies = {}
-    matches = list(re.finditer(r"^(?:uint32_t|bool) (\w+)\(", text, re.M))
+    matches = list(re.finditer(r"^(?:uint32_t|bool) (\w+)\(", text, re.MULTILINE))
     for i, m in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-        bodies[m.group(1)] = text[m.end():end]
+        bodies[m.group(1)] = text[m.end() : end]
 
     info = {}
 
     def entry(fmt):
         return info.setdefault(fmt, {"size": None, "comps": None, "comp_size": None, "widths": None, "flags": set()})
 
-    for func, key in (("getVertexFormatSize", "size"), ("getVertexFormatComponentCount", "comps"), ("getVertexFormatComponentSize", "comp_size")):
+    for func, key in (
+        ("getVertexFormatSize", "size"),
+        ("getVertexFormatComponentCount", "comps"),
+        ("getVertexFormatComponentSize", "comp_size"),
+    ):
         labels = []
         for line in bodies[func].splitlines():
             line = line.strip()
@@ -175,8 +237,16 @@ def repr_snorm_packed(fmt, ndx):
 
 
 def format_threshold(fmt):
-    if fmt in ("VK_FORMAT_R32_SFLOAT", "VK_FORMAT_R32G32_SFLOAT", "VK_FORMAT_R32G32B32_SFLOAT", "VK_FORMAT_R32G32B32A32_SFLOAT",
-               "VK_FORMAT_R64_SFLOAT", "VK_FORMAT_R64G64_SFLOAT", "VK_FORMAT_R64G64B64_SFLOAT", "VK_FORMAT_R64G64B64A64_SFLOAT"):
+    if fmt in (
+        "VK_FORMAT_R32_SFLOAT",
+        "VK_FORMAT_R32G32_SFLOAT",
+        "VK_FORMAT_R32G32B32_SFLOAT",
+        "VK_FORMAT_R32G32B32A32_SFLOAT",
+        "VK_FORMAT_R64_SFLOAT",
+        "VK_FORMAT_R64G64_SFLOAT",
+        "VK_FORMAT_R64G64B64_SFLOAT",
+        "VK_FORMAT_R64G64B64A64_SFLOAT",
+    ):
         return [f32(0.00001)] * 4
     if has(fmt, "SNORM"):
         if has(fmt, "PACKED"):
@@ -231,61 +301,95 @@ def attribute_conditions(attr, attribute_index, query_max, missing):
                     if packed:
                         max_int = (1 << (packed_width(fmt, order) - 1)) - 1
                         min_int = -max_int
-                        out.append(f"{indent}if ({access} == clamp(-({total} * {index_id} + {component_index}), {min_int}, {max_int}))\n")
+                        out.append(
+                            f"{indent}if ({access} == clamp(-({total} * {index_id} + {component_index}), {min_int}, {max_int}))\n"
+                        )
                     else:
                         out.append(f"{indent}if ({access} == -({total} * {index_id} + {component_index}))\n")
                 elif has(fmt, "UINT"):
                     if packed:
                         max_uint = (1 << packed_width(fmt, order)) - 1
-                        out.append(f"{indent}if ({access} == clamp(uint({total} * {index_id} + {component_index}), 0, {max_uint}))\n")
+                        out.append(
+                            f"{indent}if ({access} == clamp(uint({total} * {index_id} + {component_index}), 0, {max_uint}))\n"
+                        )
                     else:
                         out.append(f"{indent}if ({access} == uint({total} * {index_id} + {component_index}))\n")
                 elif has(fmt, "SFLOAT"):
                     if basic == "double":
-                        out.append(f"{indent}if (abs({access} + double(0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < double({fx(threshold[row])}))\n")
+                        out.append(
+                            f"{indent}if (abs({access} + double(0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < double({fx(threshold[row])}))\n"
+                        )
                     elif basic == "float16":
-                        out.append(f"{indent}if (abs({access} + float16_t(0.01HF * ({total}.0HF * float16_t({index_id}) + {component_index}.0HF))) < float16_t({fx(threshold[row])}HF))\n")
+                        out.append(
+                            f"{indent}if (abs({access} + float16_t(0.01HF * ({total}.0HF * float16_t({index_id}) + {component_index}.0HF))) < float16_t({fx(threshold[row])}HF))\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} + (0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} + (0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n"
+                        )
                 elif has(fmt, "SSCALED"):
                     if packed:
                         max_scaled = f32(float((1 << (packed_width(fmt, order) - 1)) - 1))
                         min_scaled = f32(-max_scaled - 1.0)
-                        out.append(f"{indent}if (abs({access} + clamp({total}.0 * float({index_id}) + {component_index}.0, {fx(min_scaled)}, {fx(max_scaled)})) < {fx(threshold[order])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} + clamp({total}.0 * float({index_id}) + {component_index}.0, {fx(min_scaled)}, {fx(max_scaled)})) < {fx(threshold[order])})\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} + ({total}.0 * float({index_id}) + {component_index}.0)) < {fx(threshold[row])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} + ({total}.0 * float({index_id}) + {component_index}.0)) < {fx(threshold[row])})\n"
+                        )
                 elif has(fmt, "USCALED"):
                     if packed:
                         max_scaled = f32(float((1 << packed_width(fmt, order)) - 1))
-                        out.append(f"{indent}if (abs({access} - clamp({total}.0 * float({index_id}) + {component_index}.0, 0, {fx(max_scaled)})) < {fx(threshold[order])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - clamp({total}.0 * float({index_id}) + {component_index}.0, 0, {fx(max_scaled)})) < {fx(threshold[order])})\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} - ({total}.0 * float({index_id}) + {component_index}.0)) < {fx(threshold[row])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - ({total}.0 * float({index_id}) + {component_index}.0)) < {fx(threshold[row])})\n"
+                        )
                 elif has(fmt, "SNORM"):
                     diff = repr_snorm_packed(fmt, order) if packed else repr_snorm(fmt)
                     if packed:
-                        out.append(f"{indent}if (abs({access} - clamp((-1.0 + {fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0)), -1.0, 1.0)) < {fx(threshold[order])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - clamp((-1.0 + {fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0)), -1.0, 1.0)) < {fx(threshold[order])})\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} - (-1.0 + {fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - (-1.0 + {fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n"
+                        )
                 elif has(fmt, "UNORM") or has(fmt, "SRGB"):
                     diff = repr_unorm_packed(fmt, order) if packed else repr_unorm(fmt)
                     if packed:
-                        out.append(f"{indent}if (abs({access} - clamp(({fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0)), 0.0, 1.0)) < {fx(threshold[order])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - clamp(({fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0)), 0.0, 1.0)) < {fx(threshold[order])})\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} - ({fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n")
+                        out.append(
+                            f"{indent}if (abs({access} - ({fx(diff)} * ({total}.0 * float({index_id}) + {component_index}.0))) < {fx(threshold[row])})\n"
+                        )
                 elif has(fmt, "UFLOAT"):
                     if basic == "double":
-                        out.append(f"{indent}if (abs({access} - double(0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < double({fx(threshold[row])}))\n")
+                        out.append(
+                            f"{indent}if (abs({access} - double(0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < double({fx(threshold[row])}))\n"
+                        )
                     elif basic == "float16":
-                        out.append(f"{indent}if (abs({access} - float16_t(0.01HF * ({total}.0HF * float16_t({index_id}) + {component_index}.0HF))) < float16_t({fx(threshold[row])}HF))\n")
+                        out.append(
+                            f"{indent}if (abs({access} - float16_t(0.01HF * ({total}.0HF * float16_t({index_id}) + {component_index}.0HF))) < float16_t({fx(threshold[row])}HF))\n"
+                        )
                     else:
-                        out.append(f"{indent}if (abs({access} - (0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < ({fx(threshold[row])}))\n")
+                        out.append(
+                            f"{indent}if (abs({access} - (0.01 * ({total}.0 * float({index_id}) + {component_index}.0))) < ({fx(threshold[row])}))\n"
+                        )
                 else:
                     raise SystemExit(f"unclassified vertex format {fmt}")
                 out.append(f"{indent}\tokCount++;\n\n")
                 component_index += 1
             elif row >= component_count and missing:
                 expected = 1 if row == K_MAX_COMPONENTS - 1 else 0
-                glsl = {"int": "int", "uint": "uint", "float": "float", "double": "double", "float16": "float16_t"}[basic]
+                glsl = {"int": "int", "uint": "uint", "float": "float", "double": "double", "float16": "float16_t"}[
+                    basic
+                ]
                 out.append(f"{indent}if ({access} == {glsl}({expected}))\n")
                 out.append(f"{indent}\tokCount++;\n\n")
     return "".join(out)
@@ -295,7 +399,9 @@ def vertex_check(attrs, query_max, missing):
     out = ["    int okCount = 0;\n"]
     if query_max:
         attr = (GLSL_TYPES.index(next(t for t in GLSL_TYPES if t[0] == "vec4")), "VK_FORMAT_R8G8B8A8_SNORM", "vertex")
-        out.append("    for (int checkNdx = 1; checkNdx < numAttributes; checkNdx++)\n    {\n        uint index = (checkNdx % 2 == 0) ? gl_VertexIndex : gl_InstanceIndex;\n")
+        out.append(
+            "    for (int checkNdx = 1; checkNdx < numAttributes; checkNdx++)\n    {\n        uint index = (checkNdx % 2 == 0) ? gl_VertexIndex : gl_InstanceIndex;\n"
+        )
         out.append(attribute_conditions(attr, "checkNdx-1", True, False) + "    }\n")
         _, comps, count, _ = GLSL_TYPES[attr[0]]
         input_count = f"{count * comps} * (numAttributes-1)"
@@ -340,7 +446,10 @@ def vertex_check(attrs, query_max, missing):
 
 def consumed_locations(attr):
     glsl_type, fmt, _ = attr
-    if GLSL_TYPES[glsl_type][0] in ("dmat2", "dmat3", "dmat4") and fmt in ("VK_FORMAT_R64G64B64_SFLOAT", "VK_FORMAT_R64G64B64A64_SFLOAT"):
+    if GLSL_TYPES[glsl_type][0] in ("dmat2", "dmat3", "dmat4") and fmt in (
+        "VK_FORMAT_R64G64B64_SFLOAT",
+        "VK_FORMAT_R64G64B64A64_SFLOAT",
+    ):
         return 2
     return 1
 
@@ -392,7 +501,7 @@ def vertex_source(attrs, skip, out_of_order, missing, query_max):
 
 def parse_format_lists():
     text = TESTS_CPP.read_text()
-    blocks = re.findall(r"const VkFormat vertexFormats\[\] = \{(.*?)\};", text, re.S)
+    blocks = re.findall(r"const VkFormat vertexFormats\[\] = \{(.*?)\};", text, re.DOTALL)
     assert len(blocks) == 3, len(blocks)
     return [re.findall(r"VK_FORMAT_\w+", b) for b in blocks]
 
@@ -422,7 +531,13 @@ def case_name_for(attr):
 class Case:
     def __init__(self, path, name, attrs, mapping, layout, skip=False, out_of_order=False, missing=False):
         self.path, self.name, self.attrs = path, name, attrs
-        self.mapping, self.layout, self.skip, self.out_of_order, self.missing = mapping, layout, skip, out_of_order, missing
+        self.mapping, self.layout, self.skip, self.out_of_order, self.missing = (
+            mapping,
+            layout,
+            skip,
+            out_of_order,
+            missing,
+        )
 
 
 def single_attribute_cases(formats):
@@ -439,7 +554,16 @@ def single_attribute_cases(formats):
             if comps < K_MAX_COMPONENTS and basic != "double":
                 for rate in ("vertex", "instance"):
                     attr = (glsl_type, fmt, rate)
-                    cases.append(Case(group, case_name_for(attr) + "_missing_components", [attr], "OneToOne", "Interleaved", missing=True))
+                    cases.append(
+                        Case(
+                            group,
+                            case_name_for(attr) + "_missing_components",
+                            [attr],
+                            "OneToOne",
+                            "Interleaved",
+                            missing=True,
+                        )
+                    )
     return cases
 
 
@@ -472,7 +596,16 @@ def multiple_attribute_cases(formats):
                 base = "multiple_attributes"
             recurse(f"{base}/binding_one_to_one/attributes", 2, 0, "OneToOne", "Interleaved", skip, out_of_order, [])
             recurse(f"{base}/binding_one_to_many/attributes", 2, 0, "OneToMany", "Interleaved", skip, out_of_order, [])
-            recurse(f"{base}/binding_one_to_many/attributes_sequential", 2, 0, "OneToMany", "Sequential", skip, out_of_order, [])
+            recurse(
+                f"{base}/binding_one_to_many/attributes_sequential",
+                2,
+                0,
+                "OneToMany",
+                "Sequential",
+                skip,
+                out_of_order,
+                [],
+            )
     return cases
 
 
@@ -505,7 +638,10 @@ def component_mismatch_cases():
         ("VK_FORMAT_R64G64B64A64_SFLOAT", "dvec3", "r64g64b64a64_to_dvec3"),
     ]
     names = [t[0] for t in GLSL_TYPES]
-    return [Case("component_mismatch", name, [(names.index(glsl), fmt, "vertex")], "OneToOne", "Interleaved") for fmt, glsl, name in table]
+    return [
+        Case("component_mismatch", name, [(names.index(glsl), fmt, "vertex")], "OneToOne", "Interleaved")
+        for fmt, glsl, name in table
+    ]
 
 
 def write_formats_rs():
@@ -571,7 +707,12 @@ def toml_str(text):
 
 def main():
     lists = parse_format_lists()
-    cases = single_attribute_cases(lists[0]) + multiple_attribute_cases(lists[1]) + max_attribute_cases(lists[2]) + component_mismatch_cases()
+    cases = (
+        single_attribute_cases(lists[0])
+        + multiple_attribute_cases(lists[1])
+        + max_attribute_cases(lists[2])
+        + component_mismatch_cases()
+    )
 
     shaders = {}
     keys = []

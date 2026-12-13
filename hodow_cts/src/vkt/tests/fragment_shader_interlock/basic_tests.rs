@@ -129,7 +129,7 @@ impl TestCase for FsiTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         let data = &self.data;
@@ -162,7 +162,7 @@ impl TestCase for FsiTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if shading_rate_features.pipeline_fragment_shading_rate == vk::FALSE
@@ -302,7 +302,7 @@ impl TestInstance for FsiTestInstance<'_> {
         unsafe { device.update_descriptor_sets(&writes, &[] as &[vk::CopyDescriptorSet]) };
 
         unsafe {
-            device.cmd_bind_descriptor_sets(*cmd_buffer, bind_point, *pipeline_layout, 0, &[*descriptor_set], &[])
+            device.cmd_bind_descriptor_sets(*cmd_buffer, bind_point, *pipeline_layout, 0, &[*descriptor_set], &[]);
         };
 
         let shading_rate_enable = data.is_shading_rate();

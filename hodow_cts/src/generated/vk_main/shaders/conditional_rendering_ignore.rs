@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::conditional_rendering::ignore_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("conditional_rendering_ignore.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("conditional_rendering_ignore.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("conditional_rendering_ignore.glsl")
+} else {
+    ""
+};
 
 static SPV_IGNORE_PUSH_CONSTANT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 218);
 static PROGRAMS_IGNORE_PUSH_CONSTANT: [ProgramBinary; 1] = [ProgramBinary {
@@ -61,4 +65,5 @@ pub static IGNORE_RAY_TRACING: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_IGNORE_RAY_TRACING),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&IGNORE_PUSH_CONSTANT, &IGNORE_GRAPHICS_BIND, &IGNORE_RAY_TRACING];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] =
+    [&IGNORE_PUSH_CONSTANT, &IGNORE_GRAPHICS_BIND, &IGNORE_RAY_TRACING];

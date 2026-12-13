@@ -7,10 +7,16 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("variable_pointers_graphics_reads.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("variable_pointers_graphics_reads.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("variable_pointers_graphics_reads.glsl")
+} else {
+    ""
+};
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 691);
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 691, 408);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 691);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 691, 408);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,15 +30,19 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_single_buffer_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_single_buffer_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1099, 449);
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 1548, 841);
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2389, 695);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1099, 449);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1548, 841);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2389, 695);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +66,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESS
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_single_buffer_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_single_buffer_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSC),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 3084, 599);
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3683, 937);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 3084, 599);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3683, 937);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +100,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESS
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_single_buffer_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_single_buffer_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_TESSE),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4620, 819);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4620, 819);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -112,13 +127,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_single_buffer_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_single_buffer_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5439, 650);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5439, 650);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -132,13 +149,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_single_buffer_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_single_buffer_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_SINGLE_BUFFER_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 6089, 723);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 6089, 723);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -152,13 +171,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_VERT,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 6812, 873);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 6812, 873);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -182,13 +205,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 7685, 969);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7685, 969);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -212,13 +239,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 8654, 851);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 8654, 851);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -237,13 +268,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_GEOM,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 9505, 682);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 9505, 682);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -257,13 +292,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_single_buffer_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_SINGLE_BUFFER_FRAG,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 10187, 709);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10187, 709);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -277,13 +316,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT: [
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_single_buffer_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_single_buffer_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 10896, 859);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 10896, 859);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -307,13 +348,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC: 
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_single_buffer_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_single_buffer_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSC),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 11755, 955);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11755, 955);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -337,13 +380,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE: 
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_single_buffer_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_single_buffer_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_TESSE),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 12710, 837);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 12710, 837);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -362,13 +407,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM: [
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_single_buffer_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_single_buffer_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 13547, 668);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 13547, 668);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -382,13 +429,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG: [
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_single_buffer_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_single_buffer_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_SINGLE_BUFFER_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 14215, 699);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 14215, 699);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -402,13 +451,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 14914, 849);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 14914, 849);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -432,13 +483,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 15763, 945);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15763, 945);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -462,13 +517,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 16708, 827);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 16708, 827);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -487,13 +546,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 17535, 658);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 17535, 658);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -507,13 +568,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_single_buffer_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_SINGLE_BUFFER_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 18193, 740);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 18193, 740);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -527,13 +590,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUF
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_VERT,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 18933, 890);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 18933, 890);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -557,13 +624,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUF
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 19823, 986);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19823, 986);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -587,13 +658,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUF
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 20809, 868);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 20809, 868);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -612,13 +687,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUF
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_GEOM,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 21677, 699);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 21677, 699);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -632,13 +711,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUF
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_single_buffer_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=1;write=0;varptr=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_SINGLE_BUFFER_FRAG,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 22376, 691);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 22376, 691);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -652,13 +735,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT: 
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_two_buffers_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_two_buffers_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 23067, 841);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 23067, 841);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -682,13 +767,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC:
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_two_buffers_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_two_buffers_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSC),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 23908, 937);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23908, 937);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -712,13 +799,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE:
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_two_buffers_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_two_buffers_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_TESSE),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 24845, 819);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 24845, 819);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -737,13 +826,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM: 
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_two_buffers_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_two_buffers_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 25664, 650);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 25664, 650);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -757,13 +848,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG: 
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opselect_two_buffers_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opselect_two_buffers_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPSELECT_TWO_BUFFERS_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 26314, 723);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 26314, 723);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -777,13 +870,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 27037, 873);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 27037, 873);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -807,13 +902,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 27910, 969);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27910, 969);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -837,13 +936,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 28879, 851);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 28879, 851);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -862,13 +965,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 29730, 682);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 29730, 682);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -882,13 +987,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opfunctioncall_two_buffers_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPFUNCTIONCALL_TWO_BUFFERS_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 30412, 709);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 30412, 709);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -908,7 +1015,8 @@ pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_VERT),
 };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 31121, 859);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 31121, 859);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -932,13 +1040,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC: [P
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_two_buffers_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_two_buffers_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSC),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 31980, 955);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31980, 955);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -962,13 +1072,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE: [P
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opphi_two_buffers_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opphi_two_buffers_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_TESSE),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 32935, 837);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 32935, 837);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -993,7 +1105,8 @@ pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_GEOM),
 };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 33772, 668);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 33772, 668);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1013,7 +1126,8 @@ pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPHI_TWO_BUFFERS_FRAG),
 };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 34440, 699);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 34440, 699);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1027,13 +1141,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_VERT),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 35139, 849);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 35139, 849);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1057,13 +1173,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSC),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 35988, 945);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35988, 945);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1087,13 +1205,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_TESSE),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 36933, 827);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 36933, 827);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1112,13 +1232,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GE
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_GEOM),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37760, 658);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 37760, 658);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1132,13 +1254,15 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FR
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opcopyobject_two_buffers_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPCOPYOBJECT_TWO_BUFFERS_FRAG),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 38418, 740);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 38418, 740);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1152,13 +1276,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFER
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_VERT,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 39158, 890);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 39158, 890);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1182,13 +1310,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFER
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 40048, 986);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40048, 986);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1212,13 +1344,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFER
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 41034, 868);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 41034, 868);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1237,13 +1373,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFER
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_GEOM,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41902, 699);
+static SPV_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 41902, 699);
 static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1257,8 +1397,11 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFER
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/graphics/reads_opptraccesschain_two_buffers_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpg;single=0;write=0;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_GRAPHICS_READS_OPPTRACCESSCHAIN_TWO_BUFFERS_FRAG,
+        ),
+    };

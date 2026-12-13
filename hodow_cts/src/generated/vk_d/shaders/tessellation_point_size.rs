@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::geometry_point_size_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_point_size.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_point_size.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_point_size.glsl")
+} else {
+    ""
+};
 
 static SPV_POINT_SIZE_VERTEX_SET_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 152);
 static SPV_POINT_SIZE_VERTEX_SET_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 152, 87);

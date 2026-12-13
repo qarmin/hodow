@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -1946,10 +1949,26 @@ static C1: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Geometry, S1), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::Geometry, S1),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1962,10 +1981,26 @@ static C2: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S4), (ShaderType::Fragment, S5)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S4),
+                (ShaderType::Fragment, S5),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1978,10 +2013,26 @@ static C3: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6), (ShaderType::Geometry, S7), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S6),
+                (ShaderType::Geometry, S7),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1994,10 +2045,26 @@ static C4: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S8), (ShaderType::Fragment, S9)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S8),
+                (ShaderType::Fragment, S9),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2010,10 +2077,26 @@ static C5: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S7), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S7),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2026,10 +2109,26 @@ static C6: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S10), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S10),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2042,10 +2141,26 @@ static C7: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Geometry, S4), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::Geometry, S4),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2058,10 +2173,26 @@ static C8: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S4), (ShaderType::Fragment, S11)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S4),
+                (ShaderType::Fragment, S11),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2074,10 +2205,26 @@ static C9: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Geometry, S12), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::Geometry, S12),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2090,10 +2237,26 @@ static C10: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Geometry, S13), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::Geometry, S13),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2106,10 +2269,26 @@ static C11: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Geometry, S14), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S0),
+                (ShaderType::Geometry, S14),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2122,10 +2301,32 @@ static C12: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15), (ShaderType::Geometry, S16), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S15),
+                (ShaderType::Geometry, S16),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2138,10 +2339,32 @@ static C13: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15), (ShaderType::Geometry, S17), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S15),
+                (ShaderType::Geometry, S17),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2154,10 +2377,32 @@ static C14: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15), (ShaderType::Geometry, S18), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S15),
+                (ShaderType::Geometry, S18),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2170,10 +2415,32 @@ static C15: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15), (ShaderType::Geometry, S19), (ShaderType::Fragment, S2)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S15),
+                (ShaderType::Geometry, S19),
+                (ShaderType::Fragment, S2),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2186,10 +2453,32 @@ static C16: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S20), (ShaderType::Fragment, S21)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x2 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S20),
+                (ShaderType::Fragment, S21),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x2,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2202,10 +2491,32 @@ static C17: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S22), (ShaderType::Fragment, S23)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x2 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S22),
+                (ShaderType::Fragment, S23),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x2,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2221,7 +2532,19 @@ static C18: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S24), (ShaderType::Fragment, S25)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S24),
+                (ShaderType::Fragment, S25),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2237,7 +2560,19 @@ static C19: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S26), (ShaderType::Fragment, S25)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S26),
+                (ShaderType::Fragment, S25),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2253,7 +2588,19 @@ static C20: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S27), (ShaderType::Fragment, S25)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S27),
+                (ShaderType::Fragment, S25),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2269,7 +2616,19 @@ static C21: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S28), (ShaderType::Fragment, S25)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S28),
+                (ShaderType::Fragment, S25),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2297,7 +2656,10 @@ static G22_CHILDREN: [Node; 21] = [
     Node::Case(&C21),
 ];
 
-static G22: Group = Group { name: r#"rules"#, children: &G22_CHILDREN };
+static G22: Group = Group {
+    name: r#"rules"#,
+    children: &G22_CHILDREN,
+};
 
 static C23: Case = Case {
     name: r#"float"#,
@@ -2307,11 +2669,31 @@ static C23: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S29), (ShaderType::Geometry, S30), (ShaderType::Fragment, S31)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S29),
+                (ShaderType::Geometry, S30),
+                (ShaderType::Fragment, S31),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2323,11 +2705,31 @@ static C24: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S32), (ShaderType::Geometry, S33), (ShaderType::Fragment, S34)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S32),
+                (ShaderType::Geometry, S33),
+                (ShaderType::Fragment, S34),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2339,11 +2741,37 @@ static C25: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0, 32.0, -64.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0, 32.0, -64.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0,
+                    32.0, -64.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -25.65, -7.25, 14.21, 0.0, 1.0, -1.0, 2.25, 2.25, 22.5, 3.4, 9.5, 19.5, 16.0,
+                    32.0, -64.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S35), (ShaderType::Geometry, S36), (ShaderType::Fragment, S37)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S35),
+                (ShaderType::Geometry, S36),
+                (ShaderType::Fragment, S37),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2355,11 +2783,37 @@ static C26: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S38), (ShaderType::Geometry, S39), (ShaderType::Fragment, S40)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S38),
+                (ShaderType::Geometry, S39),
+                (ShaderType::Fragment, S40),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2371,11 +2825,37 @@ static C27: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, 1.0, 1.0, -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                    2.25, 2.25, 22.5, 225.0, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41), (ShaderType::Geometry, S42), (ShaderType::Fragment, S43)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S41),
+                (ShaderType::Geometry, S42),
+                (ShaderType::Fragment, S43),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2387,11 +2867,31 @@ static C28: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44), (ShaderType::Geometry, S45), (ShaderType::Fragment, S46)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S44),
+                (ShaderType::Geometry, S45),
+                (ShaderType::Fragment, S46),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2403,11 +2903,31 @@ static C29: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47), (ShaderType::Geometry, S48), (ShaderType::Fragment, S49)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S47),
+                (ShaderType::Geometry, S48),
+                (ShaderType::Fragment, S49),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2419,11 +2939,31 @@ static C30: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S50), (ShaderType::Geometry, S51), (ShaderType::Fragment, S52)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S50),
+                (ShaderType::Geometry, S51),
+                (ShaderType::Fragment, S52),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2435,11 +2975,37 @@ static C31: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5,
+                    225.0, -9.9, 3.4, 9.5, 19.5, 29.5, 16.0, 32.0, -64.0, -128.0, 256.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53), (ShaderType::Geometry, S54), (ShaderType::Fragment, S55)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S53),
+                (ShaderType::Geometry, S54),
+                (ShaderType::Fragment, S55),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2451,11 +3017,35 @@ static C32: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56), (ShaderType::Geometry, S57), (ShaderType::Fragment, S58)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S56),
+                (ShaderType::Geometry, S57),
+                (ShaderType::Fragment, S58),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2467,11 +3057,31 @@ static C33: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59), (ShaderType::Geometry, S60), (ShaderType::Fragment, S61)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S59),
+                (ShaderType::Geometry, S60),
+                (ShaderType::Fragment, S61),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2483,11 +3093,35 @@ static C34: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S62), (ShaderType::Geometry, S63), (ShaderType::Fragment, S64)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S62),
+                (ShaderType::Geometry, S63),
+                (ShaderType::Fragment, S64),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2499,11 +3133,35 @@ static C35: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S65), (ShaderType::Geometry, S66), (ShaderType::Fragment, S67)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S65),
+                (ShaderType::Geometry, S66),
+                (ShaderType::Fragment, S67),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2515,11 +3173,31 @@ static C36: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, -25, 1, 2, 3, 16]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S68), (ShaderType::Geometry, S69), (ShaderType::Fragment, S70)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S68),
+                (ShaderType::Geometry, S69),
+                (ShaderType::Fragment, S70),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2531,11 +3209,31 @@ static C37: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S71), (ShaderType::Geometry, S72), (ShaderType::Fragment, S73)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S71),
+                (ShaderType::Geometry, S72),
+                (ShaderType::Fragment, S73),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2547,11 +3245,31 @@ static C38: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -2, -25, 25, -3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S74), (ShaderType::Geometry, S75), (ShaderType::Fragment, S76)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S74),
+                (ShaderType::Geometry, S75),
+                (ShaderType::Fragment, S76),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2563,11 +3281,31 @@ static C39: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-1, 1, -2, 2, -25, 25, -3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S77), (ShaderType::Geometry, S78), (ShaderType::Fragment, S79)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S77),
+                (ShaderType::Geometry, S78),
+                (ShaderType::Fragment, S79),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2579,11 +3317,31 @@ static C40: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Uint, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3, 16]) }],
-            outputs: &[Value { data_type: DataType::Uint, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3, 16]) }],
+            inputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3, 16]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3, 16]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S80), (ShaderType::Geometry, S81), (ShaderType::Fragment, S82)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S80),
+                (ShaderType::Geometry, S81),
+                (ShaderType::Fragment, S82),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2595,11 +3353,31 @@ static C41: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec2, name: r#"in0"#, elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]) }],
-            outputs: &[Value { data_type: DataType::UintVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 25, 25, 1, 1, 2, 3, 16, 17]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S83), (ShaderType::Geometry, S84), (ShaderType::Fragment, S85)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S83),
+                (ShaderType::Geometry, S84),
+                (ShaderType::Fragment, S85),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2611,11 +3389,31 @@ static C42: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec3, name: r#"in0"#, elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
-            outputs: &[Value { data_type: DataType::UintVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 2, 25, 25, 3, 1, 1, 1, 2, 3, 4, 16, 17, 18]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S86), (ShaderType::Geometry, S87), (ShaderType::Fragment, S88)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S86),
+                (ShaderType::Geometry, S87),
+                (ShaderType::Fragment, S88),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2627,11 +3425,31 @@ static C43: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::UintVec4, name: r#"in0"#, elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
-            outputs: &[Value { data_type: DataType::UintVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]) }],
+            inputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 2, 2, 25, 25, 3, 3, 1, 1, 1, 1, 2, 3, 4, 5, 16, 17, 18, 19]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S89), (ShaderType::Geometry, S90), (ShaderType::Fragment, S91)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S89),
+                (ShaderType::Geometry, S90),
+                (ShaderType::Fragment, S91),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2643,11 +3461,31 @@ static C44: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, -25.65, 1.0, 2.25, 3.4, 16.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S92), (ShaderType::Geometry, S93), (ShaderType::Fragment, S94)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S92),
+                (ShaderType::Geometry, S93),
+                (ShaderType::Fragment, S94),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2659,11 +3497,37 @@ static C45: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -25.65, -7.25, 0.0, 1.0, 2.25, 2.25, 3.4, 9.5, 16.0, 32.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S95), (ShaderType::Geometry, S96), (ShaderType::Fragment, S97)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#], effective_stages: 0x1 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S95),
+                (ShaderType::Geometry, S96),
+                (ShaderType::Fragment, S97),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_io_blocks"#, r#"GL_EXT_shader_io_blocks"#],
+                    effective_stages: 0x1,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2693,7 +3557,10 @@ static G46_CHILDREN: [Node; 23] = [
     Node::Case(&C45),
 ];
 
-static G46: Group = Group { name: r#"types"#, children: &G46_CHILDREN };
+static G46: Group = Group {
+    name: r#"types"#,
+    children: &G46_CHILDREN,
+};
 
 static C47: Case = Case {
     name: r#"smooth"#,
@@ -2703,11 +3570,31 @@ static C47: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S98), (ShaderType::Geometry, S99), (ShaderType::Fragment, S100)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S98),
+                (ShaderType::Geometry, S99),
+                (ShaderType::Fragment, S100),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2719,11 +3606,31 @@ static C48: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S101), (ShaderType::Geometry, S102), (ShaderType::Fragment, S103)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S101),
+                (ShaderType::Geometry, S102),
+                (ShaderType::Fragment, S103),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2735,11 +3642,31 @@ static C49: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S104), (ShaderType::Geometry, S105), (ShaderType::Fragment, S106)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S104),
+                (ShaderType::Geometry, S105),
+                (ShaderType::Fragment, S106),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2751,30 +3678,53 @@ static C50: Case = Case {
         target_version: GlslVersion::Es310,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S107), (ShaderType::Geometry, S108), (ShaderType::Fragment, S109)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }, RequiredExtension { alternatives: &[r#"GL_OES_shader_multisample_interpolation"#], effective_stages: 0xffffffff }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S107),
+                (ShaderType::Geometry, S108),
+                (ShaderType::Fragment, S109),
+            ],
+            required_extensions: &[
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                    effective_stages: 0x4,
+                },
+                RequiredExtension {
+                    alternatives: &[r#"GL_OES_shader_multisample_interpolation"#],
+                    effective_stages: 0xffffffff,
+                },
+            ],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
-static G51_CHILDREN: [Node; 4] = [
-    Node::Case(&C47),
-    Node::Case(&C48),
-    Node::Case(&C49),
-    Node::Case(&C50),
-];
+static G51_CHILDREN: [Node; 4] = [Node::Case(&C47), Node::Case(&C48), Node::Case(&C49), Node::Case(&C50)];
 
-static G51: Group = Group { name: r#"qualifiers"#, children: &G51_CHILDREN };
+static G51: Group = Group {
+    name: r#"qualifiers"#,
+    children: &G51_CHILDREN,
+};
 
-static G52_CHILDREN: [Node; 3] = [
-    Node::Group(&G22),
-    Node::Group(&G46),
-    Node::Group(&G51),
-];
+static G52_CHILDREN: [Node; 3] = [Node::Group(&G22), Node::Group(&G46), Node::Group(&G51)];
 
-static G52: Group = Group { name: r#"varying"#, children: &G52_CHILDREN };
+static G52: Group = Group {
+    name: r#"varying"#,
+    children: &G52_CHILDREN,
+};
 
 static C53: Case = Case {
     name: r#"type_mismatch_1"#,
@@ -2788,7 +3738,19 @@ static C53: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S110), (ShaderType::Geometry, S111), (ShaderType::Fragment, S112)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S110),
+                (ShaderType::Geometry, S111),
+                (ShaderType::Fragment, S112),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2798,13 +3760,29 @@ static C54: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es310,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_ATOMIC_COUNTERS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_ATOMIC_COUNTERS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_ATOMIC_COUNTERS,
+            reference_value: 0,
+            pname_str: r#"GL_MAX_VERTEX_ATOMIC_COUNTERS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S113), (ShaderType::Geometry, S111), (ShaderType::Fragment, S112)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S113),
+                (ShaderType::Geometry, S111),
+                (ShaderType::Fragment, S112),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2814,13 +3792,29 @@ static C55: Case = Case {
         case_type: CaseType::Complete,
         expect_result: ExpectResult::LinkFail,
         target_version: GlslVersion::Es310,
-        required_caps: &[RequiredCapability::Limit { pname: glw::GL_MAX_VERTEX_IMAGE_UNIFORMS, reference_value: 0, pname_str: r#"GL_MAX_VERTEX_IMAGE_UNIFORMS"# }],
+        required_caps: &[RequiredCapability::Limit {
+            pname: glw::GL_MAX_VERTEX_IMAGE_UNIFORMS,
+            reference_value: 0,
+            pname_str: r#"GL_MAX_VERTEX_IMAGE_UNIFORMS"#,
+        }],
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S114), (ShaderType::Geometry, S111), (ShaderType::Fragment, S112)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S114),
+                (ShaderType::Geometry, S111),
+                (ShaderType::Fragment, S112),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2836,7 +3830,19 @@ static C56: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S115), (ShaderType::Geometry, S116), (ShaderType::Fragment, S112)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S115),
+                (ShaderType::Geometry, S116),
+                (ShaderType::Fragment, S112),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2850,9 +3856,37 @@ static C57: Case = Case {
         values: ValueBlock {
             inputs: &[],
             outputs: &[],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.vtxValue"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.geoValue"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.frgValue"#, elements: Elements::Float(&[1.0]) }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.vtxValue"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.geoValue"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.frgValue"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S117), (ShaderType::Geometry, S118), (ShaderType::Fragment, S119)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S117),
+                (ShaderType::Geometry, S118),
+                (ShaderType::Fragment, S119),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2864,7 +3898,10 @@ static G58_CHILDREN: [Node; 5] = [
     Node::Case(&C57),
 ];
 
-static G58: Group = Group { name: r#"rules"#, children: &G58_CHILDREN };
+static G58: Group = Group {
+    name: r#"rules"#,
+    children: &G58_CHILDREN,
+};
 
 static C59: Case = Case {
     name: r#"float"#,
@@ -2875,10 +3912,30 @@ static C59: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[-1.25]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val"#, elements: Elements::Float(&[-1.25]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::Float,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S120), (ShaderType::Fragment, S121)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S120),
+                (ShaderType::Fragment, S121),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2891,10 +3948,30 @@ static C60: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec2, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S122), (ShaderType::Fragment, S123)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S122),
+                (ShaderType::Fragment, S123),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2907,10 +3984,30 @@ static C61: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[-25.65, -7.25, 14.21]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec3, name: r#"val"#, elements: Elements::Float(&[-25.65, -7.25, 14.21]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-25.65, -7.25, 14.21]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"val"#,
+                elements: Elements::Float(&[-25.65, -7.25, 14.21]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S124), (ShaderType::Fragment, S125)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S124),
+                (ShaderType::Fragment, S125),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2923,10 +4020,30 @@ static C62: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S126), (ShaderType::Fragment, S127)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S126),
+                (ShaderType::Fragment, S127),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2939,10 +4056,30 @@ static C63: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S128), (ShaderType::Fragment, S129)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S128),
+                (ShaderType::Fragment, S129),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2955,10 +4092,30 @@ static C64: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2x3, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat2x3,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S130), (ShaderType::Fragment, S131)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S130),
+                (ShaderType::Fragment, S131),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2971,10 +4128,30 @@ static C65: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat2x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat2x4, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat2x4,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S132), (ShaderType::Fragment, S133)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S132),
+                (ShaderType::Fragment, S133),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2987,10 +4164,30 @@ static C66: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3x2, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat3x2,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S134), (ShaderType::Fragment, S135)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S134),
+                (ShaderType::Fragment, S135),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3003,10 +4200,30 @@ static C67: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 9.9]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S136), (ShaderType::Fragment, S137)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S136),
+                (ShaderType::Fragment, S137),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3019,10 +4236,34 @@ static C68: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat3x4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat3x4, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat3x4,
+                name: r#"val"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S138), (ShaderType::Fragment, S139)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S138),
+                (ShaderType::Fragment, S139),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3035,10 +4276,30 @@ static C69: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4x2, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4x2, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat4x2,
+                name: r#"val"#,
+                elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S140), (ShaderType::Fragment, S141)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S140),
+                (ShaderType::Fragment, S141),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3051,10 +4312,34 @@ static C70: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4x3, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4x3, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat4x3,
+                name: r#"val"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0,
+                ]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S142), (ShaderType::Fragment, S143)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S142),
+                (ShaderType::Fragment, S143),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3067,10 +4352,34 @@ static C71: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatMat4, name: r#"val"#, elements: Elements::Float(&[-1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0]) }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"val"#,
+                elements: Elements::Float(&[
+                    -1.25, 1.25, -9.5, -12.2, -25.65, -7.25, 14.21, -77.7, 0.0, 1.0, -1.0, 2.0, 2.25, 2.25, 22.5, 225.0,
+                ]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Geometry, S144), (ShaderType::Fragment, S145)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S3),
+                (ShaderType::Geometry, S144),
+                (ShaderType::Fragment, S145),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3083,10 +4392,30 @@ static C72: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[3]) }],
-            uniforms: &[Value { data_type: DataType::Int, name: r#"val"#, elements: Elements::Int(&[3]) }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::Int,
+                name: r#"val"#,
+                elements: Elements::Int(&[3]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S147), (ShaderType::Fragment, S148)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S147),
+                (ShaderType::Fragment, S148),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3099,10 +4428,30 @@ static C73: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[-25, 25]) }],
-            uniforms: &[Value { data_type: DataType::IntVec2, name: r#"val"#, elements: Elements::Int(&[-25, 25]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-25, 25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"val"#,
+                elements: Elements::Int(&[-25, 25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S149), (ShaderType::Fragment, S150)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S149),
+                (ShaderType::Fragment, S150),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3115,10 +4464,30 @@ static C74: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[-25, 25, -3]) }],
-            uniforms: &[Value { data_type: DataType::IntVec3, name: r#"val"#, elements: Elements::Int(&[-25, 25, -3]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-25, 25, -3]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"val"#,
+                elements: Elements::Int(&[-25, 25, -3]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S151), (ShaderType::Fragment, S152)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S151),
+                (ShaderType::Fragment, S152),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3131,10 +4500,30 @@ static C75: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-25, 25, -3, 3]) }],
-            uniforms: &[Value { data_type: DataType::IntVec4, name: r#"val"#, elements: Elements::Int(&[-25, 25, -3, 3]) }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-25, 25, -3, 3]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"val"#,
+                elements: Elements::Int(&[-25, 25, -3, 3]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S153), (ShaderType::Fragment, S154)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S153),
+                (ShaderType::Fragment, S154),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3147,10 +4536,30 @@ static C76: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Uint, name: r#"out0"#, elements: Elements::Int(&[3]) }],
-            uniforms: &[Value { data_type: DataType::Uint, name: r#"val"#, elements: Elements::Int(&[3]) }],
+            outputs: &[Value {
+                data_type: DataType::Uint,
+                name: r#"out0"#,
+                elements: Elements::Int(&[3]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::Uint,
+                name: r#"val"#,
+                elements: Elements::Int(&[3]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S155), (ShaderType::Fragment, S156)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S155),
+                (ShaderType::Fragment, S156),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3163,10 +4572,30 @@ static C77: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec2, name: r#"out0"#, elements: Elements::Int(&[16, 17]) }],
-            uniforms: &[Value { data_type: DataType::UintVec2, name: r#"val"#, elements: Elements::Int(&[16, 17]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[16, 17]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::UintVec2,
+                name: r#"val"#,
+                elements: Elements::Int(&[16, 17]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S157), (ShaderType::Fragment, S158)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S157),
+                (ShaderType::Fragment, S158),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3179,10 +4608,30 @@ static C78: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec3, name: r#"out0"#, elements: Elements::Int(&[16, 17, 18]) }],
-            uniforms: &[Value { data_type: DataType::UintVec3, name: r#"val"#, elements: Elements::Int(&[16, 17, 18]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[16, 17, 18]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::UintVec3,
+                name: r#"val"#,
+                elements: Elements::Int(&[16, 17, 18]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S159), (ShaderType::Fragment, S160)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S159),
+                (ShaderType::Fragment, S160),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3195,10 +4644,30 @@ static C79: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::UintVec4, name: r#"out0"#, elements: Elements::Int(&[16, 17, 18, 19]) }],
-            uniforms: &[Value { data_type: DataType::UintVec4, name: r#"val"#, elements: Elements::Int(&[16, 17, 18, 19]) }],
+            outputs: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[16, 17, 18, 19]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::UintVec4,
+                name: r#"val"#,
+                elements: Elements::Int(&[16, 17, 18, 19]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S161), (ShaderType::Fragment, S162)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S161),
+                (ShaderType::Fragment, S162),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3211,10 +4680,30 @@ static C80: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[2.25]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.val"#, elements: Elements::Float(&[2.25]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[2.25]),
+            }],
+            uniforms: &[Value {
+                data_type: DataType::Float,
+                name: r#"val.val"#,
+                elements: Elements::Float(&[2.25]),
+            }],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S146), (ShaderType::Geometry, S163), (ShaderType::Fragment, S164)], required_extensions: &[RequiredExtension { alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#], effective_stages: 0x4 }], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[
+                (ShaderType::Vertex, S146),
+                (ShaderType::Geometry, S163),
+                (ShaderType::Fragment, S164),
+            ],
+            required_extensions: &[RequiredExtension {
+                alternatives: &[r#"GL_OES_geometry_shader"#, r#"GL_EXT_geometry_shader"#],
+                effective_stages: 0x4,
+            }],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3243,18 +4732,21 @@ static G81_CHILDREN: [Node; 22] = [
     Node::Case(&C80),
 ];
 
-static G81: Group = Group { name: r#"types"#, children: &G81_CHILDREN };
+static G81: Group = Group {
+    name: r#"types"#,
+    children: &G81_CHILDREN,
+};
 
-static G82_CHILDREN: [Node; 2] = [
-    Node::Group(&G58),
-    Node::Group(&G81),
-];
+static G82_CHILDREN: [Node; 2] = [Node::Group(&G58), Node::Group(&G81)];
 
-static G82: Group = Group { name: r#"uniform"#, children: &G82_CHILDREN };
+static G82: Group = Group {
+    name: r#"uniform"#,
+    children: &G82_CHILDREN,
+};
 
-static ROOT_CHILDREN: [Node; 2] = [
-    Node::Group(&G52),
-    Node::Group(&G82),
-];
+static ROOT_CHILDREN: [Node; 2] = [Node::Group(&G52), Node::Group(&G82)];
 
-pub static ROOT: Group = Group { name: r#"es31"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"es31"#,
+    children: &ROOT_CHILDREN,
+};

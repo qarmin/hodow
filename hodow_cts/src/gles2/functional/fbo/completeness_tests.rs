@@ -308,7 +308,7 @@ impl SupportedCombinationTest {
 }
 
 impl TestCase for SupportedCombinationTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "exists_supported"
     }
 

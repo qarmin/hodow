@@ -335,7 +335,7 @@ fn write_vertex_input_value_sfloat(dest: &mut [u8], format: vk::Format, componen
     }
 }
 
-/// `writeVertexInputValueUfloat`: only B10G11R11_UFLOAT_PACK32 exists, and its fields have no sign bit but the exponent bits of a float16.
+/// `writeVertexInputValueUfloat`: only `B10G11R11_UFLOAT_PACK32` exists, and its fields have no sign bit but the exponent bits of a float16.
 fn write_vertex_input_value_ufloat(
     dest: &mut [u8],
     packed_format: &mut u32,
@@ -622,7 +622,7 @@ impl TestCase for VertexInputCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if float16_int8.shader_float16 == vk::FALSE {
@@ -642,8 +642,7 @@ impl TestCase for VertexInputCase {
         ALL_SHARED_PROGRAM
             .iter()
             .find(|program| program.name == self.spec.key)
-            .map(|program| program.programs)
-            .unwrap_or_else(|| BinaryCollection::new(&[]))
+            .map_or_else(|| BinaryCollection::new(&[]), |program| program.programs)
     }
 
     fn create_instance<'a>(&'a self, context: &'a Context<'a>) -> Box<dyn TestInstance + 'a> {
@@ -686,7 +685,7 @@ impl VertexInputInstance<'_> {
                 AttributeInfo {
                     glsl_type: GlslType::Vec4,
                     vk_type: vk::Format::R8G8B8A8_SNORM,
-                    input_rate: if attribute_ndx % 2 == 0 {
+                    input_rate: if attribute_ndx.is_multiple_of(2) {
                         vk::VertexInputRate::VERTEX
                     } else {
                         vk::VertexInputRate::INSTANCE
@@ -713,7 +712,7 @@ impl VertexInputInstance<'_> {
         let mut binding_offsets = Vec::new();
         for binding_ndx in 0..num_bindings {
             // Bindings alternate between STEP_RATE_VERTEX and STEP_RATE_INSTANCE
-            let input_rate = if (rate_value(first_input_rate) + binding_ndx as u32) % 2 == 0 {
+            let input_rate = if (rate_value(first_input_rate) + binding_ndx as u32).is_multiple_of(2) {
                 vk::VertexInputRate::VERTEX
             } else {
                 vk::VertexInputRate::INSTANCE
@@ -964,7 +963,10 @@ impl TestInstance for VertexInputInstance<'_> {
             write_vertex_input_data(&mut data, binding, binding_offset, &layout.attribute_descriptions);
             vertex_buffers.push(create_host_buffer(context, &data, vk::BufferUsageFlags::VERTEX_BUFFER)?);
         }
-        let buffer_handles: Vec<vk::Buffer> = vertex_buffers.iter().map(|buffer| buffer.get()).collect();
+        let buffer_handles: Vec<vk::Buffer> = vertex_buffers
+            .iter()
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+            .collect();
 
         let cmd_pool = make_command_pool(device, context.get_universal_queue_family_index())?;
         let cmd_buffer = allocate_command_buffer(device, *cmd_pool, vk::CommandBufferLevel::PRIMARY)?;
@@ -977,7 +979,7 @@ impl TestInstance for VertexInputInstance<'_> {
             cmd,
             shader_objects.as_ref(),
             &state,
-            pipeline.as_ref().map(|pipeline| pipeline.get()),
+            pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
             *render_pass,
             *framebuffer,
             rect_2d(RENDER_SIZE, RENDER_SIZE),
@@ -1027,22 +1029,21 @@ impl TestInstance for VertexInputInstance<'_> {
 
 enum Node {
     Case(&'static CaseSpec),
-    Group(Vec<(&'static str, Node)>),
+    Group(Vec<(&'static str, Self)>),
 }
 
 fn insert_case(children: &mut Vec<(&'static str, Node)>, path: &[&'static str], spec: &'static CaseSpec) {
     match path.split_first() {
         None => children.push((spec.name, Node::Case(spec))),
         Some((&head, rest)) => {
-            let position = match children
+            let position = if let Some(position) = children
                 .iter()
                 .position(|(name, node)| *name == head && matches!(node, Node::Group(_)))
             {
-                Some(position) => position,
-                None => {
-                    children.push((head, Node::Group(Vec::new())));
-                    children.len() - 1
-                }
+                position
+            } else {
+                children.push((head, Node::Group(Vec::new())));
+                children.len() - 1
             };
             if let Node::Group(grandchildren) = &mut children[position].1 {
                 insert_case(grandchildren, rest, spec);
@@ -1070,7 +1071,7 @@ fn build_group(name: &str, children: &[(&'static str, Node)], construction: Pipe
 /// `vertex_input` group in the order `createVertexInputTests` adds them; the two with several attributes are not built with shader objects.
 pub fn add_vertex_input_attribute_tests(vertex_input: &mut TestCaseGroup, construction: PipelineConstructionType) {
     let mut roots: Vec<(&'static str, Node)> = Vec::new();
-    for spec in VERTEX_INPUT_CASES.iter() {
+    for spec in &VERTEX_INPUT_CASES {
         let path: Vec<&'static str> = spec.path.split('/').collect();
         insert_case(&mut roots, &path, spec);
     }

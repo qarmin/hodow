@@ -160,7 +160,7 @@ impl<'a> NegativeTestContext<'a> {
     pub fn get_integer(&self, pname: GLenum) -> GLint {
         let mut retval = 0;
         // SAFETY: one GLint out.
-        unsafe { self.gl().get_integerv(pname, &mut retval) };
+        unsafe { self.gl().get_integerv(pname, &raw mut retval) };
         retval
     }
 
@@ -240,18 +240,18 @@ impl<'a> NegativeTestContext<'a> {
         // single slot the driver fills. The shader is deleted before returning.
         unsafe {
             let shader = gl.create_shader(shader_type.gl_enum());
-            gl.shader_source(shader, 1, &ptr, &length);
+            gl.shader_source(shader, 1, &raw const ptr, &raw const length);
             gl.compile_shader(shader);
 
             let mut status: GLint = 0;
-            gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status);
+            gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status);
 
             let mut log_len: GLint = 0;
-            gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &mut log_len);
+            gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &raw mut log_len);
             if log_len > 1 {
                 let mut buf = vec![0u8; log_len as usize];
                 let mut written = 0;
-                gl.get_shader_info_log(shader, log_len, &mut written, buf.as_mut_ptr().cast());
+                gl.get_shader_info_log(shader, log_len, &raw mut written, buf.as_mut_ptr().cast());
                 buf.truncate(written.max(0) as usize);
                 log::debug!("// {}", String::from_utf8_lossy(&buf));
             }
@@ -350,7 +350,7 @@ impl<'a> NegativeTestContext<'a> {
 
         let mut num_msg = 0;
         // SAFETY: one GLint out.
-        unsafe { gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &mut num_msg) };
+        unsafe { gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &raw mut num_msg) };
 
         if num_msg == 0 {
             return MessageData::default();
@@ -378,7 +378,7 @@ impl<'a> NegativeTestContext<'a> {
 
         let mut msg_len = 0;
         // SAFETY: one GLint out.
-        unsafe { gl.get_integerv(glw::GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH, &mut msg_len) };
+        unsafe { gl.get_integerv(glw::GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH, &raw mut msg_len) };
 
         if !(0..100_000).contains(&msg_len) {
             self.results
@@ -399,11 +399,11 @@ impl<'a> NegativeTestContext<'a> {
             gl.get_debug_message_log(
                 1,
                 msg_len,
-                &mut out_source,
-                &mut out_type,
-                &mut out_id,
-                &mut out_severity,
-                &mut out_len,
+                &raw mut out_source,
+                &raw mut out_type,
+                &raw mut out_id,
+                &raw mut out_severity,
+                &raw mut out_len,
                 buf.as_mut_ptr().cast(),
             );
         }
@@ -550,7 +550,7 @@ impl TestCase for NegativeCase {
                     gl.debug_message_callback(None, std::ptr::null());
 
                     let mut num_msg = 0;
-                    gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &mut num_msg);
+                    gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &raw mut num_msg);
                     gl.get_debug_message_log(
                         num_msg as GLuint,
                         0,

@@ -38,8 +38,8 @@ def main() -> int:
     if not split:
         print("error: GLExtTokens::init has no else branch", file=sys.stderr)
         return 1
-    branches = [body[: split.start()], body[split.end():]]
-    assign = re.compile(r"^\s+(\w+)\s*=\s*(GL_\w+);", re.M)
+    branches = [body[: split.start()], body[split.end() :]]
+    assign = re.compile(r"^\s+(\w+)\s*=\s*(GL_\w+);", re.MULTILINE)
     lists = [assign.findall(b) for b in branches]
     names = [n for n, _ in lists[0]]
     if names != [n for n, _ in lists[1]]:
@@ -68,7 +68,13 @@ def main() -> int:
         "pub struct GlExtTokens {",
     ]
     out += [f"    pub {field(n)}: GLenum," for n in names]
-    out += ["}", "", "impl GlExtTokens {", "    /// `GLExtTokens::init`: ES 3.2 has the functionality in core, anything else gets the extension's tokens.", "    pub fn init(context_type: ContextType) -> Self {"]
+    out += [
+        "}",
+        "",
+        "impl GlExtTokens {",
+        "    /// `GLExtTokens::init`: ES 3.2 has the functionality in core, anything else gets the extension's tokens.",
+        "    pub fn init(context_type: ContextType) -> Self {",
+    ]
     for index, (condition, assignments) in enumerate([("if context_type.supports(3, 2)", lists[0]), ("", lists[1])]):
         values = dict(assignments)
         out.append(f"        {condition} {{" if condition else "        {")

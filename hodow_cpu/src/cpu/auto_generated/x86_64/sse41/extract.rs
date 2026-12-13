@@ -1,17 +1,19 @@
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sse4.1")]
 fn test_x86_64_sse41_mm_extract_epi64_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i32_array([1, 2, 3, 4]));
-        check_int_equality(result, 8589934593).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
+        check_int_equality(result, 8589934593).map_err(|e| {
+            crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i32_array([1, 2, 3, 4]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -28,7 +30,8 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64() -> Result<Verdict, String> {
 fn test_x86_64_sse41_mm_extract_epi64_normal2_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([0, -1]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([0, -1]))"))?;
+        check_int_equality(result, 0)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -45,7 +48,9 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_normal2() -> Result<Verdict, St
 fn test_x86_64_sse41_mm_extract_epi64_normal3_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([100, 200]));
-        check_int_equality(result, 100).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([100, 200]))"))?;
+        check_int_equality(result, 100).map_err(|e| {
+            crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([100, 200]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -62,7 +67,12 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_normal3() -> Result<Verdict, St
 fn test_x86_64_sse41_mm_extract_epi64_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MIN]));
-        check_int_equality(result, -9223372036854775808).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MIN]))"))?;
+        check_int_equality(result, -9223372036854775808).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -79,7 +89,12 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_boundary_min() -> Result<Verdic
 fn test_x86_64_sse41_mm_extract_epi64_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MAX, i64::MAX]));
-        check_int_equality(result, 9223372036854775807).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MAX, i64::MAX]))"))?;
+        check_int_equality(result, 9223372036854775807).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MAX, i64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -96,7 +111,8 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_boundary_max() -> Result<Verdic
 fn test_x86_64_sse41_mm_extract_epi64_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([0, 0]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([0, 0]))"))?;
+        check_int_equality(result, 0)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -113,7 +129,8 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_boundary_zero() -> Result<Verdi
 fn test_x86_64_sse41_mm_extract_epi64_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([-1, -1]));
-        check_int_equality(result, -1).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([-1, -1]))"))?;
+        check_int_equality(result, -1)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([-1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -130,7 +147,12 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_boundary_allones() -> Result<Ve
 fn test_x86_64_sse41_mm_extract_epi64_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MAX]));
-        check_int_equality(result, -9223372036854775808).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MAX]))"))?;
+        check_int_equality(result, -9223372036854775808).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_extract_epi64::<0>(create__m128i_from_i64_array([i64::MIN, i64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<0>(create_random__m128i());
@@ -147,7 +169,9 @@ pub(super) fn test_x86_64_sse41_mm_extract_epi64_boundary_mixed() -> Result<Verd
 fn test_x86_64_sse41_mm_extract_epi64_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm_extract_epi64::<1>(create__m128i_from_i32_array([1, 2, 3, 4]));
-        check_int_equality(result, 17179869187).map_err(|e| crate::cpu::with_call(e, "_mm_extract_epi64::<1>(create__m128i_from_i32_array([1, 2, 3, 4]))"))?;
+        check_int_equality(result, 17179869187).map_err(|e| {
+            crate::cpu::with_call(e, "_mm_extract_epi64::<1>(create__m128i_from_i32_array([1, 2, 3, 4]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_extract_epi64::<1>(create_random__m128i());

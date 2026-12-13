@@ -35,161 +35,581 @@ impl ExtensionTest for SSSE3 {
             (test_x86_ssse3_mm_abs_epi8, "test_x86_ssse3_mm_abs_epi8"),
             (test_x86_ssse3_mm_abs_epi8_normal2, "test_x86_ssse3_mm_abs_epi8_normal2"),
             (test_x86_ssse3_mm_abs_epi8_normal3, "test_x86_ssse3_mm_abs_epi8_normal3"),
-            (test_x86_ssse3_mm_abs_epi8_boundary_min, "test_x86_ssse3_mm_abs_epi8_boundary_min"),
-            (test_x86_ssse3_mm_abs_epi8_boundary_max, "test_x86_ssse3_mm_abs_epi8_boundary_max"),
-            (test_x86_ssse3_mm_abs_epi8_boundary_zero, "test_x86_ssse3_mm_abs_epi8_boundary_zero"),
-            (test_x86_ssse3_mm_abs_epi8_boundary_allones, "test_x86_ssse3_mm_abs_epi8_boundary_allones"),
-            (test_x86_ssse3_mm_abs_epi8_boundary_mixed, "test_x86_ssse3_mm_abs_epi8_boundary_mixed"),
+            (
+                test_x86_ssse3_mm_abs_epi8_boundary_min,
+                "test_x86_ssse3_mm_abs_epi8_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi8_boundary_max,
+                "test_x86_ssse3_mm_abs_epi8_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi8_boundary_zero,
+                "test_x86_ssse3_mm_abs_epi8_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi8_boundary_allones,
+                "test_x86_ssse3_mm_abs_epi8_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi8_boundary_mixed,
+                "test_x86_ssse3_mm_abs_epi8_boundary_mixed",
+            ),
             (test_x86_ssse3_mm_abs_epi16, "test_x86_ssse3_mm_abs_epi16"),
-            (test_x86_ssse3_mm_abs_epi16_normal2, "test_x86_ssse3_mm_abs_epi16_normal2"),
-            (test_x86_ssse3_mm_abs_epi16_normal3, "test_x86_ssse3_mm_abs_epi16_normal3"),
-            (test_x86_ssse3_mm_abs_epi16_boundary_min, "test_x86_ssse3_mm_abs_epi16_boundary_min"),
-            (test_x86_ssse3_mm_abs_epi16_boundary_max, "test_x86_ssse3_mm_abs_epi16_boundary_max"),
-            (test_x86_ssse3_mm_abs_epi16_boundary_zero, "test_x86_ssse3_mm_abs_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_abs_epi16_boundary_allones, "test_x86_ssse3_mm_abs_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_abs_epi16_boundary_mixed, "test_x86_ssse3_mm_abs_epi16_boundary_mixed"),
+            (
+                test_x86_ssse3_mm_abs_epi16_normal2,
+                "test_x86_ssse3_mm_abs_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_normal3,
+                "test_x86_ssse3_mm_abs_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_boundary_min,
+                "test_x86_ssse3_mm_abs_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_boundary_max,
+                "test_x86_ssse3_mm_abs_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_boundary_zero,
+                "test_x86_ssse3_mm_abs_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_boundary_allones,
+                "test_x86_ssse3_mm_abs_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_abs_epi16_boundary_mixed",
+            ),
             (test_x86_ssse3_mm_abs_epi32, "test_x86_ssse3_mm_abs_epi32"),
-            (test_x86_ssse3_mm_abs_epi32_normal2, "test_x86_ssse3_mm_abs_epi32_normal2"),
-            (test_x86_ssse3_mm_abs_epi32_normal3, "test_x86_ssse3_mm_abs_epi32_normal3"),
-            (test_x86_ssse3_mm_abs_epi32_boundary_min, "test_x86_ssse3_mm_abs_epi32_boundary_min"),
-            (test_x86_ssse3_mm_abs_epi32_boundary_max, "test_x86_ssse3_mm_abs_epi32_boundary_max"),
-            (test_x86_ssse3_mm_abs_epi32_boundary_zero, "test_x86_ssse3_mm_abs_epi32_boundary_zero"),
-            (test_x86_ssse3_mm_abs_epi32_boundary_allones, "test_x86_ssse3_mm_abs_epi32_boundary_allones"),
-            (test_x86_ssse3_mm_abs_epi32_boundary_mixed, "test_x86_ssse3_mm_abs_epi32_boundary_mixed"),
+            (
+                test_x86_ssse3_mm_abs_epi32_normal2,
+                "test_x86_ssse3_mm_abs_epi32_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_normal3,
+                "test_x86_ssse3_mm_abs_epi32_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_boundary_min,
+                "test_x86_ssse3_mm_abs_epi32_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_boundary_max,
+                "test_x86_ssse3_mm_abs_epi32_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_boundary_zero,
+                "test_x86_ssse3_mm_abs_epi32_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_boundary_allones,
+                "test_x86_ssse3_mm_abs_epi32_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_abs_epi32_boundary_mixed,
+                "test_x86_ssse3_mm_abs_epi32_boundary_mixed",
+            ),
             (test_x86_ssse3_mm_shuffle_epi8, "test_x86_ssse3_mm_shuffle_epi8"),
-            (test_x86_ssse3_mm_shuffle_epi8_normal2, "test_x86_ssse3_mm_shuffle_epi8_normal2"),
-            (test_x86_ssse3_mm_shuffle_epi8_normal3, "test_x86_ssse3_mm_shuffle_epi8_normal3"),
-            (test_x86_ssse3_mm_shuffle_epi8_boundary_min, "test_x86_ssse3_mm_shuffle_epi8_boundary_min"),
-            (test_x86_ssse3_mm_shuffle_epi8_boundary_max, "test_x86_ssse3_mm_shuffle_epi8_boundary_max"),
-            (test_x86_ssse3_mm_shuffle_epi8_boundary_zero, "test_x86_ssse3_mm_shuffle_epi8_boundary_zero"),
-            (test_x86_ssse3_mm_shuffle_epi8_boundary_allones, "test_x86_ssse3_mm_shuffle_epi8_boundary_allones"),
-            (test_x86_ssse3_mm_shuffle_epi8_boundary_mixed, "test_x86_ssse3_mm_shuffle_epi8_boundary_mixed"),
-            (test_x86_ssse3_mm_shuffle_epi8_asym_min_max, "test_x86_ssse3_mm_shuffle_epi8_asym_min_max"),
-            (test_x86_ssse3_mm_shuffle_epi8_asym_max_min, "test_x86_ssse3_mm_shuffle_epi8_asym_max_min"),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_normal2,
+                "test_x86_ssse3_mm_shuffle_epi8_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_normal3,
+                "test_x86_ssse3_mm_shuffle_epi8_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_boundary_min,
+                "test_x86_ssse3_mm_shuffle_epi8_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_boundary_max,
+                "test_x86_ssse3_mm_shuffle_epi8_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_boundary_zero,
+                "test_x86_ssse3_mm_shuffle_epi8_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_boundary_allones,
+                "test_x86_ssse3_mm_shuffle_epi8_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_boundary_mixed,
+                "test_x86_ssse3_mm_shuffle_epi8_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_asym_min_max,
+                "test_x86_ssse3_mm_shuffle_epi8_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_shuffle_epi8_asym_max_min,
+                "test_x86_ssse3_mm_shuffle_epi8_asym_max_min",
+            ),
             (test_x86_ssse3_mm_alignr_epi8, "test_x86_ssse3_mm_alignr_epi8"),
-            (test_x86_ssse3_mm_alignr_epi8_normal2, "test_x86_ssse3_mm_alignr_epi8_normal2"),
-            (test_x86_ssse3_mm_alignr_epi8_normal3, "test_x86_ssse3_mm_alignr_epi8_normal3"),
-            (test_x86_ssse3_mm_alignr_epi8_boundary_min, "test_x86_ssse3_mm_alignr_epi8_boundary_min"),
-            (test_x86_ssse3_mm_alignr_epi8_boundary_max, "test_x86_ssse3_mm_alignr_epi8_boundary_max"),
-            (test_x86_ssse3_mm_alignr_epi8_boundary_zero, "test_x86_ssse3_mm_alignr_epi8_boundary_zero"),
-            (test_x86_ssse3_mm_alignr_epi8_boundary_allones, "test_x86_ssse3_mm_alignr_epi8_boundary_allones"),
-            (test_x86_ssse3_mm_alignr_epi8_boundary_mixed, "test_x86_ssse3_mm_alignr_epi8_boundary_mixed"),
-            (test_x86_ssse3_mm_alignr_epi8_asym_min_max, "test_x86_ssse3_mm_alignr_epi8_asym_min_max"),
-            (test_x86_ssse3_mm_alignr_epi8_asym_max_min, "test_x86_ssse3_mm_alignr_epi8_asym_max_min"),
-            (test_x86_ssse3_mm_alignr_epi8_imm_1, "test_x86_ssse3_mm_alignr_epi8_imm_1"),
-            (test_x86_ssse3_mm_alignr_epi8_imm_255, "test_x86_ssse3_mm_alignr_epi8_imm_255"),
-            (test_x86_ssse3_mm_alignr_epi8_imm_7, "test_x86_ssse3_mm_alignr_epi8_imm_7"),
-            (test_x86_ssse3_mm_alignr_epi8_imm_8, "test_x86_ssse3_mm_alignr_epi8_imm_8"),
+            (
+                test_x86_ssse3_mm_alignr_epi8_normal2,
+                "test_x86_ssse3_mm_alignr_epi8_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_normal3,
+                "test_x86_ssse3_mm_alignr_epi8_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_boundary_min,
+                "test_x86_ssse3_mm_alignr_epi8_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_boundary_max,
+                "test_x86_ssse3_mm_alignr_epi8_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_boundary_zero,
+                "test_x86_ssse3_mm_alignr_epi8_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_boundary_allones,
+                "test_x86_ssse3_mm_alignr_epi8_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_boundary_mixed,
+                "test_x86_ssse3_mm_alignr_epi8_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_asym_min_max,
+                "test_x86_ssse3_mm_alignr_epi8_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_asym_max_min,
+                "test_x86_ssse3_mm_alignr_epi8_asym_max_min",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_imm_1,
+                "test_x86_ssse3_mm_alignr_epi8_imm_1",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_imm_255,
+                "test_x86_ssse3_mm_alignr_epi8_imm_255",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_imm_7,
+                "test_x86_ssse3_mm_alignr_epi8_imm_7",
+            ),
+            (
+                test_x86_ssse3_mm_alignr_epi8_imm_8,
+                "test_x86_ssse3_mm_alignr_epi8_imm_8",
+            ),
             (test_x86_ssse3_mm_hadd_epi16, "test_x86_ssse3_mm_hadd_epi16"),
-            (test_x86_ssse3_mm_hadd_epi16_normal2, "test_x86_ssse3_mm_hadd_epi16_normal2"),
-            (test_x86_ssse3_mm_hadd_epi16_normal3, "test_x86_ssse3_mm_hadd_epi16_normal3"),
-            (test_x86_ssse3_mm_hadd_epi16_boundary_min, "test_x86_ssse3_mm_hadd_epi16_boundary_min"),
-            (test_x86_ssse3_mm_hadd_epi16_boundary_max, "test_x86_ssse3_mm_hadd_epi16_boundary_max"),
-            (test_x86_ssse3_mm_hadd_epi16_boundary_zero, "test_x86_ssse3_mm_hadd_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_hadd_epi16_boundary_allones, "test_x86_ssse3_mm_hadd_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_hadd_epi16_boundary_mixed, "test_x86_ssse3_mm_hadd_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_hadd_epi16_asym_min_max, "test_x86_ssse3_mm_hadd_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_hadd_epi16_asym_max_min, "test_x86_ssse3_mm_hadd_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hadd_epi16_normal2,
+                "test_x86_ssse3_mm_hadd_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_normal3,
+                "test_x86_ssse3_mm_hadd_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_boundary_min,
+                "test_x86_ssse3_mm_hadd_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_boundary_max,
+                "test_x86_ssse3_mm_hadd_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_boundary_zero,
+                "test_x86_ssse3_mm_hadd_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_boundary_allones,
+                "test_x86_ssse3_mm_hadd_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_hadd_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_asym_min_max,
+                "test_x86_ssse3_mm_hadd_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi16_asym_max_min,
+                "test_x86_ssse3_mm_hadd_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_hadds_epi16, "test_x86_ssse3_mm_hadds_epi16"),
-            (test_x86_ssse3_mm_hadds_epi16_normal2, "test_x86_ssse3_mm_hadds_epi16_normal2"),
-            (test_x86_ssse3_mm_hadds_epi16_normal3, "test_x86_ssse3_mm_hadds_epi16_normal3"),
-            (test_x86_ssse3_mm_hadds_epi16_boundary_min, "test_x86_ssse3_mm_hadds_epi16_boundary_min"),
-            (test_x86_ssse3_mm_hadds_epi16_boundary_max, "test_x86_ssse3_mm_hadds_epi16_boundary_max"),
-            (test_x86_ssse3_mm_hadds_epi16_boundary_zero, "test_x86_ssse3_mm_hadds_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_hadds_epi16_boundary_allones, "test_x86_ssse3_mm_hadds_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_hadds_epi16_boundary_mixed, "test_x86_ssse3_mm_hadds_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_hadds_epi16_asym_min_max, "test_x86_ssse3_mm_hadds_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_hadds_epi16_asym_max_min, "test_x86_ssse3_mm_hadds_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hadds_epi16_normal2,
+                "test_x86_ssse3_mm_hadds_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_normal3,
+                "test_x86_ssse3_mm_hadds_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_boundary_min,
+                "test_x86_ssse3_mm_hadds_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_boundary_max,
+                "test_x86_ssse3_mm_hadds_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_boundary_zero,
+                "test_x86_ssse3_mm_hadds_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_boundary_allones,
+                "test_x86_ssse3_mm_hadds_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_hadds_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_asym_min_max,
+                "test_x86_ssse3_mm_hadds_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadds_epi16_asym_max_min,
+                "test_x86_ssse3_mm_hadds_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_hadd_epi32, "test_x86_ssse3_mm_hadd_epi32"),
-            (test_x86_ssse3_mm_hadd_epi32_normal2, "test_x86_ssse3_mm_hadd_epi32_normal2"),
-            (test_x86_ssse3_mm_hadd_epi32_normal3, "test_x86_ssse3_mm_hadd_epi32_normal3"),
-            (test_x86_ssse3_mm_hadd_epi32_boundary_min, "test_x86_ssse3_mm_hadd_epi32_boundary_min"),
-            (test_x86_ssse3_mm_hadd_epi32_boundary_max, "test_x86_ssse3_mm_hadd_epi32_boundary_max"),
-            (test_x86_ssse3_mm_hadd_epi32_boundary_zero, "test_x86_ssse3_mm_hadd_epi32_boundary_zero"),
-            (test_x86_ssse3_mm_hadd_epi32_boundary_allones, "test_x86_ssse3_mm_hadd_epi32_boundary_allones"),
-            (test_x86_ssse3_mm_hadd_epi32_boundary_mixed, "test_x86_ssse3_mm_hadd_epi32_boundary_mixed"),
-            (test_x86_ssse3_mm_hadd_epi32_asym_min_max, "test_x86_ssse3_mm_hadd_epi32_asym_min_max"),
-            (test_x86_ssse3_mm_hadd_epi32_asym_max_min, "test_x86_ssse3_mm_hadd_epi32_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hadd_epi32_normal2,
+                "test_x86_ssse3_mm_hadd_epi32_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_normal3,
+                "test_x86_ssse3_mm_hadd_epi32_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_boundary_min,
+                "test_x86_ssse3_mm_hadd_epi32_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_boundary_max,
+                "test_x86_ssse3_mm_hadd_epi32_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_boundary_zero,
+                "test_x86_ssse3_mm_hadd_epi32_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_boundary_allones,
+                "test_x86_ssse3_mm_hadd_epi32_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_boundary_mixed,
+                "test_x86_ssse3_mm_hadd_epi32_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_asym_min_max,
+                "test_x86_ssse3_mm_hadd_epi32_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hadd_epi32_asym_max_min,
+                "test_x86_ssse3_mm_hadd_epi32_asym_max_min",
+            ),
             (test_x86_ssse3_mm_hsub_epi16, "test_x86_ssse3_mm_hsub_epi16"),
-            (test_x86_ssse3_mm_hsub_epi16_normal2, "test_x86_ssse3_mm_hsub_epi16_normal2"),
-            (test_x86_ssse3_mm_hsub_epi16_normal3, "test_x86_ssse3_mm_hsub_epi16_normal3"),
-            (test_x86_ssse3_mm_hsub_epi16_boundary_min, "test_x86_ssse3_mm_hsub_epi16_boundary_min"),
-            (test_x86_ssse3_mm_hsub_epi16_boundary_max, "test_x86_ssse3_mm_hsub_epi16_boundary_max"),
-            (test_x86_ssse3_mm_hsub_epi16_boundary_zero, "test_x86_ssse3_mm_hsub_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_hsub_epi16_boundary_allones, "test_x86_ssse3_mm_hsub_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_hsub_epi16_boundary_mixed, "test_x86_ssse3_mm_hsub_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_hsub_epi16_asym_min_max, "test_x86_ssse3_mm_hsub_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_hsub_epi16_asym_max_min, "test_x86_ssse3_mm_hsub_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hsub_epi16_normal2,
+                "test_x86_ssse3_mm_hsub_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_normal3,
+                "test_x86_ssse3_mm_hsub_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_boundary_min,
+                "test_x86_ssse3_mm_hsub_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_boundary_max,
+                "test_x86_ssse3_mm_hsub_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_boundary_zero,
+                "test_x86_ssse3_mm_hsub_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_boundary_allones,
+                "test_x86_ssse3_mm_hsub_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_hsub_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_asym_min_max,
+                "test_x86_ssse3_mm_hsub_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi16_asym_max_min,
+                "test_x86_ssse3_mm_hsub_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_hsubs_epi16, "test_x86_ssse3_mm_hsubs_epi16"),
-            (test_x86_ssse3_mm_hsubs_epi16_normal2, "test_x86_ssse3_mm_hsubs_epi16_normal2"),
-            (test_x86_ssse3_mm_hsubs_epi16_normal3, "test_x86_ssse3_mm_hsubs_epi16_normal3"),
-            (test_x86_ssse3_mm_hsubs_epi16_boundary_min, "test_x86_ssse3_mm_hsubs_epi16_boundary_min"),
-            (test_x86_ssse3_mm_hsubs_epi16_boundary_max, "test_x86_ssse3_mm_hsubs_epi16_boundary_max"),
-            (test_x86_ssse3_mm_hsubs_epi16_boundary_zero, "test_x86_ssse3_mm_hsubs_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_hsubs_epi16_boundary_allones, "test_x86_ssse3_mm_hsubs_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_hsubs_epi16_boundary_mixed, "test_x86_ssse3_mm_hsubs_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_hsubs_epi16_asym_min_max, "test_x86_ssse3_mm_hsubs_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_hsubs_epi16_asym_max_min, "test_x86_ssse3_mm_hsubs_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_normal2,
+                "test_x86_ssse3_mm_hsubs_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_normal3,
+                "test_x86_ssse3_mm_hsubs_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_boundary_min,
+                "test_x86_ssse3_mm_hsubs_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_boundary_max,
+                "test_x86_ssse3_mm_hsubs_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_boundary_zero,
+                "test_x86_ssse3_mm_hsubs_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_boundary_allones,
+                "test_x86_ssse3_mm_hsubs_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_hsubs_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_asym_min_max,
+                "test_x86_ssse3_mm_hsubs_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsubs_epi16_asym_max_min,
+                "test_x86_ssse3_mm_hsubs_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_hsub_epi32, "test_x86_ssse3_mm_hsub_epi32"),
-            (test_x86_ssse3_mm_hsub_epi32_normal2, "test_x86_ssse3_mm_hsub_epi32_normal2"),
-            (test_x86_ssse3_mm_hsub_epi32_normal3, "test_x86_ssse3_mm_hsub_epi32_normal3"),
-            (test_x86_ssse3_mm_hsub_epi32_boundary_min, "test_x86_ssse3_mm_hsub_epi32_boundary_min"),
-            (test_x86_ssse3_mm_hsub_epi32_boundary_max, "test_x86_ssse3_mm_hsub_epi32_boundary_max"),
-            (test_x86_ssse3_mm_hsub_epi32_boundary_zero, "test_x86_ssse3_mm_hsub_epi32_boundary_zero"),
-            (test_x86_ssse3_mm_hsub_epi32_boundary_allones, "test_x86_ssse3_mm_hsub_epi32_boundary_allones"),
-            (test_x86_ssse3_mm_hsub_epi32_boundary_mixed, "test_x86_ssse3_mm_hsub_epi32_boundary_mixed"),
-            (test_x86_ssse3_mm_hsub_epi32_asym_min_max, "test_x86_ssse3_mm_hsub_epi32_asym_min_max"),
-            (test_x86_ssse3_mm_hsub_epi32_asym_max_min, "test_x86_ssse3_mm_hsub_epi32_asym_max_min"),
+            (
+                test_x86_ssse3_mm_hsub_epi32_normal2,
+                "test_x86_ssse3_mm_hsub_epi32_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_normal3,
+                "test_x86_ssse3_mm_hsub_epi32_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_boundary_min,
+                "test_x86_ssse3_mm_hsub_epi32_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_boundary_max,
+                "test_x86_ssse3_mm_hsub_epi32_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_boundary_zero,
+                "test_x86_ssse3_mm_hsub_epi32_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_boundary_allones,
+                "test_x86_ssse3_mm_hsub_epi32_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_boundary_mixed,
+                "test_x86_ssse3_mm_hsub_epi32_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_asym_min_max,
+                "test_x86_ssse3_mm_hsub_epi32_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_hsub_epi32_asym_max_min,
+                "test_x86_ssse3_mm_hsub_epi32_asym_max_min",
+            ),
             (test_x86_ssse3_mm_maddubs_epi16, "test_x86_ssse3_mm_maddubs_epi16"),
-            (test_x86_ssse3_mm_maddubs_epi16_normal2, "test_x86_ssse3_mm_maddubs_epi16_normal2"),
-            (test_x86_ssse3_mm_maddubs_epi16_normal3, "test_x86_ssse3_mm_maddubs_epi16_normal3"),
-            (test_x86_ssse3_mm_maddubs_epi16_boundary_min, "test_x86_ssse3_mm_maddubs_epi16_boundary_min"),
-            (test_x86_ssse3_mm_maddubs_epi16_boundary_max, "test_x86_ssse3_mm_maddubs_epi16_boundary_max"),
-            (test_x86_ssse3_mm_maddubs_epi16_boundary_zero, "test_x86_ssse3_mm_maddubs_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_maddubs_epi16_boundary_allones, "test_x86_ssse3_mm_maddubs_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_maddubs_epi16_boundary_mixed, "test_x86_ssse3_mm_maddubs_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_maddubs_epi16_asym_min_max, "test_x86_ssse3_mm_maddubs_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_maddubs_epi16_asym_max_min, "test_x86_ssse3_mm_maddubs_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_normal2,
+                "test_x86_ssse3_mm_maddubs_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_normal3,
+                "test_x86_ssse3_mm_maddubs_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_boundary_min,
+                "test_x86_ssse3_mm_maddubs_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_boundary_max,
+                "test_x86_ssse3_mm_maddubs_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_boundary_zero,
+                "test_x86_ssse3_mm_maddubs_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_boundary_allones,
+                "test_x86_ssse3_mm_maddubs_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_maddubs_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_asym_min_max,
+                "test_x86_ssse3_mm_maddubs_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_maddubs_epi16_asym_max_min,
+                "test_x86_ssse3_mm_maddubs_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_mulhrs_epi16, "test_x86_ssse3_mm_mulhrs_epi16"),
-            (test_x86_ssse3_mm_mulhrs_epi16_normal2, "test_x86_ssse3_mm_mulhrs_epi16_normal2"),
-            (test_x86_ssse3_mm_mulhrs_epi16_normal3, "test_x86_ssse3_mm_mulhrs_epi16_normal3"),
-            (test_x86_ssse3_mm_mulhrs_epi16_boundary_min, "test_x86_ssse3_mm_mulhrs_epi16_boundary_min"),
-            (test_x86_ssse3_mm_mulhrs_epi16_boundary_max, "test_x86_ssse3_mm_mulhrs_epi16_boundary_max"),
-            (test_x86_ssse3_mm_mulhrs_epi16_boundary_zero, "test_x86_ssse3_mm_mulhrs_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_mulhrs_epi16_boundary_allones, "test_x86_ssse3_mm_mulhrs_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_mulhrs_epi16_boundary_mixed, "test_x86_ssse3_mm_mulhrs_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_mulhrs_epi16_asym_min_max, "test_x86_ssse3_mm_mulhrs_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_mulhrs_epi16_asym_max_min, "test_x86_ssse3_mm_mulhrs_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_normal2,
+                "test_x86_ssse3_mm_mulhrs_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_normal3,
+                "test_x86_ssse3_mm_mulhrs_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_boundary_min,
+                "test_x86_ssse3_mm_mulhrs_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_boundary_max,
+                "test_x86_ssse3_mm_mulhrs_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_boundary_zero,
+                "test_x86_ssse3_mm_mulhrs_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_boundary_allones,
+                "test_x86_ssse3_mm_mulhrs_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_mulhrs_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_asym_min_max,
+                "test_x86_ssse3_mm_mulhrs_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_mulhrs_epi16_asym_max_min,
+                "test_x86_ssse3_mm_mulhrs_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_sign_epi8, "test_x86_ssse3_mm_sign_epi8"),
-            (test_x86_ssse3_mm_sign_epi8_normal2, "test_x86_ssse3_mm_sign_epi8_normal2"),
-            (test_x86_ssse3_mm_sign_epi8_normal3, "test_x86_ssse3_mm_sign_epi8_normal3"),
-            (test_x86_ssse3_mm_sign_epi8_boundary_min, "test_x86_ssse3_mm_sign_epi8_boundary_min"),
-            (test_x86_ssse3_mm_sign_epi8_boundary_max, "test_x86_ssse3_mm_sign_epi8_boundary_max"),
-            (test_x86_ssse3_mm_sign_epi8_boundary_zero, "test_x86_ssse3_mm_sign_epi8_boundary_zero"),
-            (test_x86_ssse3_mm_sign_epi8_boundary_allones, "test_x86_ssse3_mm_sign_epi8_boundary_allones"),
-            (test_x86_ssse3_mm_sign_epi8_boundary_mixed, "test_x86_ssse3_mm_sign_epi8_boundary_mixed"),
-            (test_x86_ssse3_mm_sign_epi8_asym_min_max, "test_x86_ssse3_mm_sign_epi8_asym_min_max"),
-            (test_x86_ssse3_mm_sign_epi8_asym_max_min, "test_x86_ssse3_mm_sign_epi8_asym_max_min"),
+            (
+                test_x86_ssse3_mm_sign_epi8_normal2,
+                "test_x86_ssse3_mm_sign_epi8_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_normal3,
+                "test_x86_ssse3_mm_sign_epi8_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_boundary_min,
+                "test_x86_ssse3_mm_sign_epi8_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_boundary_max,
+                "test_x86_ssse3_mm_sign_epi8_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_boundary_zero,
+                "test_x86_ssse3_mm_sign_epi8_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_boundary_allones,
+                "test_x86_ssse3_mm_sign_epi8_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_boundary_mixed,
+                "test_x86_ssse3_mm_sign_epi8_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_asym_min_max,
+                "test_x86_ssse3_mm_sign_epi8_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi8_asym_max_min,
+                "test_x86_ssse3_mm_sign_epi8_asym_max_min",
+            ),
             (test_x86_ssse3_mm_sign_epi16, "test_x86_ssse3_mm_sign_epi16"),
-            (test_x86_ssse3_mm_sign_epi16_normal2, "test_x86_ssse3_mm_sign_epi16_normal2"),
-            (test_x86_ssse3_mm_sign_epi16_normal3, "test_x86_ssse3_mm_sign_epi16_normal3"),
-            (test_x86_ssse3_mm_sign_epi16_boundary_min, "test_x86_ssse3_mm_sign_epi16_boundary_min"),
-            (test_x86_ssse3_mm_sign_epi16_boundary_max, "test_x86_ssse3_mm_sign_epi16_boundary_max"),
-            (test_x86_ssse3_mm_sign_epi16_boundary_zero, "test_x86_ssse3_mm_sign_epi16_boundary_zero"),
-            (test_x86_ssse3_mm_sign_epi16_boundary_allones, "test_x86_ssse3_mm_sign_epi16_boundary_allones"),
-            (test_x86_ssse3_mm_sign_epi16_boundary_mixed, "test_x86_ssse3_mm_sign_epi16_boundary_mixed"),
-            (test_x86_ssse3_mm_sign_epi16_asym_min_max, "test_x86_ssse3_mm_sign_epi16_asym_min_max"),
-            (test_x86_ssse3_mm_sign_epi16_asym_max_min, "test_x86_ssse3_mm_sign_epi16_asym_max_min"),
+            (
+                test_x86_ssse3_mm_sign_epi16_normal2,
+                "test_x86_ssse3_mm_sign_epi16_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_normal3,
+                "test_x86_ssse3_mm_sign_epi16_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_boundary_min,
+                "test_x86_ssse3_mm_sign_epi16_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_boundary_max,
+                "test_x86_ssse3_mm_sign_epi16_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_boundary_zero,
+                "test_x86_ssse3_mm_sign_epi16_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_boundary_allones,
+                "test_x86_ssse3_mm_sign_epi16_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_boundary_mixed,
+                "test_x86_ssse3_mm_sign_epi16_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_asym_min_max,
+                "test_x86_ssse3_mm_sign_epi16_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi16_asym_max_min,
+                "test_x86_ssse3_mm_sign_epi16_asym_max_min",
+            ),
             (test_x86_ssse3_mm_sign_epi32, "test_x86_ssse3_mm_sign_epi32"),
-            (test_x86_ssse3_mm_sign_epi32_normal2, "test_x86_ssse3_mm_sign_epi32_normal2"),
-            (test_x86_ssse3_mm_sign_epi32_normal3, "test_x86_ssse3_mm_sign_epi32_normal3"),
-            (test_x86_ssse3_mm_sign_epi32_boundary_min, "test_x86_ssse3_mm_sign_epi32_boundary_min"),
-            (test_x86_ssse3_mm_sign_epi32_boundary_max, "test_x86_ssse3_mm_sign_epi32_boundary_max"),
-            (test_x86_ssse3_mm_sign_epi32_boundary_zero, "test_x86_ssse3_mm_sign_epi32_boundary_zero"),
-            (test_x86_ssse3_mm_sign_epi32_boundary_allones, "test_x86_ssse3_mm_sign_epi32_boundary_allones"),
-            (test_x86_ssse3_mm_sign_epi32_boundary_mixed, "test_x86_ssse3_mm_sign_epi32_boundary_mixed"),
-            (test_x86_ssse3_mm_sign_epi32_asym_min_max, "test_x86_ssse3_mm_sign_epi32_asym_min_max"),
-            (test_x86_ssse3_mm_sign_epi32_asym_max_min, "test_x86_ssse3_mm_sign_epi32_asym_max_min"),
+            (
+                test_x86_ssse3_mm_sign_epi32_normal2,
+                "test_x86_ssse3_mm_sign_epi32_normal2",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_normal3,
+                "test_x86_ssse3_mm_sign_epi32_normal3",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_boundary_min,
+                "test_x86_ssse3_mm_sign_epi32_boundary_min",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_boundary_max,
+                "test_x86_ssse3_mm_sign_epi32_boundary_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_boundary_zero,
+                "test_x86_ssse3_mm_sign_epi32_boundary_zero",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_boundary_allones,
+                "test_x86_ssse3_mm_sign_epi32_boundary_allones",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_boundary_mixed,
+                "test_x86_ssse3_mm_sign_epi32_boundary_mixed",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_asym_min_max,
+                "test_x86_ssse3_mm_sign_epi32_asym_min_max",
+            ),
+            (
+                test_x86_ssse3_mm_sign_epi32_asym_max_min,
+                "test_x86_ssse3_mm_sign_epi32_asym_max_min",
+            ),
         ]
     }
 }

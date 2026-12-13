@@ -8,7 +8,8 @@
 use super::*;
 use crate::vkt::tests::synchronization::internally_synchronized_objects_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_internally_synchronized_objects.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("synchronization_internally_synchronized_objects.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("synchronization_internally_synchronized_objects.glsl")
 } else {

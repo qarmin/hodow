@@ -16,7 +16,7 @@ use crate::vkt::gated::build_gated_groups;
 
 const PIPELINE_LIBRARY_CASES: &str = include_str!("graphics_library_cases/pipeline_library.txt");
 
-/// `createPipelineLibraryTests` (graphics_library), names only; None for construction types the mustpass has no such group for.
+/// `createPipelineLibraryTests` (`graphics_library`), names only; None for construction types the mustpass has no such group for.
 pub fn create_graphics_library_tests(construction: PipelineConstructionType) -> Option<TestCaseGroup> {
     if construction != PipelineConstructionType::LinkTimeOptimizedLibrary {
         return None;

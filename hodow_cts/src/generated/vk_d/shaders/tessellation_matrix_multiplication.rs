@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::matrix_multiplication_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_matrix_multiplication.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_matrix_multiplication.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_matrix_multiplication.glsl")
+} else {
+    ""
+};
 
 static SPV_MATRIX_MULTIPLICATION_TESC_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 228);
 static SPV_MATRIX_MULTIPLICATION_TESC_1_TESC: &[u32] = spirv_words(SPIRV_BLOB, 228, 387);

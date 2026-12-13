@@ -57,7 +57,7 @@ fn resource_limit(ctx: &NegativeTestContext<'_>, resource: glw::GLenum) -> GLint
 fn indexed_limit(ctx: &mut NegativeTestContext<'_>, resource: glw::GLenum, index: GLuint) -> GLint {
     let mut value: GLint = 0;
     // SAFETY: one GLint out.
-    unsafe { ctx.gl().get_integeri_v(resource, index, &mut value) };
+    unsafe { ctx.gl().get_integeri_v(resource, index, &raw mut value) };
     ctx.expect_error(glw::GL_NO_ERROR);
     value
 }
@@ -438,7 +438,7 @@ fn invalid_dispatch_compute_indirect(ctx: &mut NegativeTestContext<'_>) -> Resul
 
         {
             let mut buffer: GLuint = 0;
-            ctx.gl().gen_buffers(1, &mut buffer);
+            ctx.gl().gen_buffers(1, &raw mut buffer);
             ctx.gl().bind_buffer(glw::GL_DISPATCH_INDIRECT_BUFFER, 0);
             ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -447,12 +447,12 @@ fn invalid_dispatch_compute_indirect(ctx: &mut NegativeTestContext<'_>) -> Resul
             ctx.expect_error(glw::GL_INVALID_OPERATION);
             ctx.end_section();
 
-            ctx.gl().delete_buffers(1, &buffer);
+            ctx.gl().delete_buffers(1, &raw const buffer);
         }
 
         {
             let mut buffer: GLuint = 0;
-            ctx.gl().gen_buffers(1, &mut buffer);
+            ctx.gl().gen_buffers(1, &raw mut buffer);
             ctx.expect_error(glw::GL_NO_ERROR);
 
             ctx.gl().bind_buffer(glw::GL_DISPATCH_INDIRECT_BUFFER, buffer);
@@ -472,7 +472,7 @@ fn invalid_dispatch_compute_indirect(ctx: &mut NegativeTestContext<'_>) -> Resul
             ctx.end_section();
 
             ctx.gl().bind_buffer(glw::GL_DISPATCH_INDIRECT_BUFFER, 0);
-            ctx.gl().delete_buffers(1, &buffer);
+            ctx.gl().delete_buffers(1, &raw const buffer);
         }
 
         ctx.begin_section(
@@ -484,7 +484,7 @@ fn invalid_dispatch_compute_indirect(ctx: &mut NegativeTestContext<'_>) -> Resul
 
         {
             let mut buffer: GLuint = 0;
-            ctx.gl().gen_buffers(1, &mut buffer);
+            ctx.gl().gen_buffers(1, &raw mut buffer);
             ctx.expect_error(glw::GL_NO_ERROR);
 
             ctx.gl().bind_buffer(glw::GL_DISPATCH_INDIRECT_BUFFER, buffer);
@@ -504,7 +504,7 @@ fn invalid_dispatch_compute_indirect(ctx: &mut NegativeTestContext<'_>) -> Resul
             ctx.end_section();
 
             ctx.gl().bind_buffer(glw::GL_DISPATCH_INDIRECT_BUFFER, 0);
-            ctx.gl().delete_buffers(1, &buffer);
+            ctx.gl().delete_buffers(1, &raw const buffer);
         }
     }
     Ok(())

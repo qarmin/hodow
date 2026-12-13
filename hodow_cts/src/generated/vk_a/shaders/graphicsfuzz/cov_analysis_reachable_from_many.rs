@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_analysis_reachable_from_many.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_analysis_reachable_from_many.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_analysis_reachable_from_many.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_ANALYSIS_REACHABLE_FROM_MANY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_ANALYSIS_REACHABLE_FROM_MANY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 433);

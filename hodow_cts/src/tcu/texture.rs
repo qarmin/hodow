@@ -19,7 +19,7 @@ use vulkanalia::vk;
 
 /// `tcu::TextureFormat::ChannelOrder`
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[allow(non_camel_case_types)]
+#[expect(non_camel_case_types)]
 pub enum ChannelOrder {
     R,
     A,
@@ -51,7 +51,7 @@ pub enum ChannelOrder {
 /// random fill with `deInt32Hash(format.type)`, so a reordering silently changes the
 /// test data rather than failing to build.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[allow(non_camel_case_types)]
+#[expect(non_camel_case_types)]
 #[repr(u32)]
 pub enum ChannelType {
     SNORM_INT8,
@@ -198,7 +198,17 @@ impl ChannelType {
 
     /// `tcu::getTextureChannelClass`
     pub fn channel_class(self) -> TextureChannelClass {
-        use ChannelType::*;
+        use ChannelType::{
+            FLOAT, FLOAT_UNSIGNED_INT_24_8_REV, FLOAT64, HALF_FLOAT, SIGNED_INT_1010102_REV, SIGNED_INT8, SIGNED_INT16,
+            SIGNED_INT32, SIGNED_INT64, SNORM_INT_1010102_REV, SNORM_INT8, SNORM_INT16, SNORM_INT32,
+            SSCALED_INT_1010102_REV, SSCALED_INT8, SSCALED_INT16, UNORM_BYTE_44, UNORM_INT_101010,
+            UNORM_INT_1010102_REV, UNORM_INT8, UNORM_INT16, UNORM_INT24, UNORM_INT32, UNORM_SHORT_10, UNORM_SHORT_12,
+            UNORM_SHORT_555, UNORM_SHORT_565, UNORM_SHORT_1555, UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_BYTE_44,
+            UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_16_8_8, UNSIGNED_INT_24_8, UNSIGNED_INT_24_8_REV,
+            UNSIGNED_INT_999_E5_REV, UNSIGNED_INT_1010102_REV, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT24,
+            UNSIGNED_INT32, UNSIGNED_INT64, UNSIGNED_SHORT_565, UNSIGNED_SHORT_4444, UNSIGNED_SHORT_5551,
+            USCALED_INT_1010102_REV, USCALED_INT8, USCALED_INT16,
+        };
         match self {
             // @generated:channel_class
             SNORM_INT8 => TextureChannelClass::SignedFixedPoint,
@@ -282,7 +292,13 @@ impl TextureFormat {
     /// `tcu::getPixelSize`. A packed type stores every channel in one unit, so its
     /// size is the size of that unit; everything else is channels x channel size.
     pub fn pixel_size(self) -> Option<u32> {
-        use ChannelType::*;
+        use ChannelType::{
+            FLOAT_UNSIGNED_INT_24_8_REV, SIGNED_INT_1010102_REV, SNORM_INT_1010102_REV, SSCALED_INT_1010102_REV,
+            UNORM_BYTE_44, UNORM_INT_101010, UNORM_INT_1010102_REV, UNORM_SHORT_555, UNORM_SHORT_565, UNORM_SHORT_1555,
+            UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_BYTE_44, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_16_8_8,
+            UNSIGNED_INT_24_8, UNSIGNED_INT_24_8_REV, UNSIGNED_INT_999_E5_REV, UNSIGNED_INT_1010102_REV,
+            UNSIGNED_SHORT_565, UNSIGNED_SHORT_4444, UNSIGNED_SHORT_5551, USCALED_INT_1010102_REV,
+        };
         let packed = match self.type_ {
             UNORM_BYTE_44 | UNSIGNED_BYTE_44 => Some(1),
             UNORM_SHORT_565 | UNSIGNED_SHORT_565 | UNORM_SHORT_555 | UNORM_SHORT_4444 | UNSIGNED_SHORT_4444

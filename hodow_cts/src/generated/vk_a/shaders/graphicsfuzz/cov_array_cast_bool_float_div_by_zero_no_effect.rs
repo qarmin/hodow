@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_array_cast_bool_float_div_by_zero_no_effect.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_array_cast_bool_float_div_by_zero_no_effect.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_array_cast_bool_float_div_by_zero_no_effect.glsl")
 } else {

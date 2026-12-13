@@ -244,7 +244,7 @@ fn group_stack_depth_query_case(case: &mut ApiCase<'_>, verifier: QueryType) {
     // state between cases (see `debug_callback_function_case`).
     unsafe {
         case.gl()
-            .push_debug_group(glw::GL_DEBUG_SOURCE_APPLICATION, 1, -1, c"Application group 1".as_ptr())
+            .push_debug_group(glw::GL_DEBUG_SOURCE_APPLICATION, 1, -1, c"Application group 1".as_ptr());
     };
     verify_state_integer(case, glw::GL_DEBUG_GROUP_STACK_DEPTH, 2, verifier);
     // SAFETY: as above.
@@ -517,7 +517,7 @@ fn get_object_label_length(case: &mut ApiCase<'_>, identifier: GLenum, object: G
     // SAFETY: a null label with a zero buffer size asks for the length alone.
     unsafe {
         case.gl()
-            .get_object_label(identifier, object, 0, &raw mut outlen, ptr::null_mut())
+            .get_object_label(identifier, object, 0, &raw mut outlen, ptr::null_mut());
     };
     outlen
 }
@@ -528,7 +528,7 @@ fn get_object_ptr_label_length(case: &mut ApiCase<'_>, sync: GLsync) -> GLsizei 
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_object_ptr_label(sync.cast_const(), 0, &raw mut outlen, ptr::null_mut())
+            .get_object_ptr_label(sync.cast_const(), 0, &raw mut outlen, ptr::null_mut());
     };
     outlen
 }
@@ -877,7 +877,7 @@ fn label_max_size_case(case: &mut ApiCase<'_>) {
 
     let mut max_label_len: GLint = -1;
     // SAFETY: one integer output.
-    unsafe { case.gl().get_integerv(glw::GL_MAX_LABEL_LENGTH, &mut max_label_len) };
+    unsafe { case.gl().get_integerv(glw::GL_MAX_LABEL_LENGTH, &raw mut max_label_len) };
     case.expect_no_error("GL_MAX_LABEL_LENGTH");
 
     log::debug!("GL_MAX_LABEL_LENGTH = {max_label_len}");
@@ -1005,45 +1005,45 @@ fn create_labeled_object(case: &mut ApiCase<'_>, identifier: GLenum) -> GLuint {
     unsafe {
         match identifier {
             glw::GL_BUFFER => {
-                gl.gen_buffers(1, &mut object);
+                gl.gen_buffers(1, &raw mut object);
                 gl.bind_buffer(glw::GL_ARRAY_BUFFER, object);
                 gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
             }
             glw::GL_SHADER => object = gl.create_shader(glw::GL_FRAGMENT_SHADER),
             glw::GL_PROGRAM => object = gl.create_program(),
             glw::GL_QUERY => {
-                gl.gen_queries(1, &mut object);
+                gl.gen_queries(1, &raw mut object);
                 gl.begin_query(glw::GL_ANY_SAMPLES_PASSED, object); // Create
                 gl.end_query(glw::GL_ANY_SAMPLES_PASSED); // Cleanup
             }
             glw::GL_PROGRAM_PIPELINE => {
-                gl.gen_program_pipelines(1, &mut object);
+                gl.gen_program_pipelines(1, &raw mut object);
                 gl.bind_program_pipeline(object); // Create
                 gl.bind_program_pipeline(0); // Cleanup
             }
             glw::GL_TRANSFORM_FEEDBACK => {
-                gl.gen_transform_feedbacks(1, &mut object);
+                gl.gen_transform_feedbacks(1, &raw mut object);
                 gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, object);
                 gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, 0);
             }
             glw::GL_SAMPLER => {
-                gl.gen_samplers(1, &mut object);
+                gl.gen_samplers(1, &raw mut object);
                 gl.bind_sampler(0, object);
                 gl.bind_sampler(0, 0);
             }
             glw::GL_TEXTURE => {
-                gl.gen_textures(1, &mut object);
+                gl.gen_textures(1, &raw mut object);
                 gl.bind_texture(glw::GL_TEXTURE_2D, object);
                 gl.bind_texture(glw::GL_TEXTURE_2D, 0);
             }
             glw::GL_RENDERBUFFER => {
-                gl.gen_renderbuffers(1, &mut object);
+                gl.gen_renderbuffers(1, &raw mut object);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, object);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
             }
             // `getDefaultFramebuffer()` upstream; every surface this port creates is 0.
             glw::GL_FRAMEBUFFER => {
-                gl.gen_framebuffers(1, &mut object);
+                gl.gen_framebuffers(1, &raw mut object);
                 gl.bind_framebuffer(glw::GL_DRAW_FRAMEBUFFER, object);
                 gl.bind_framebuffer(glw::GL_DRAW_FRAMEBUFFER, 0);
             }
@@ -1060,16 +1060,16 @@ fn delete_labeled_object(case: &mut ApiCase<'_>, identifier: GLenum, object: GLu
     // SAFETY: `object` was created above by the matching arm and is not used afterwards.
     unsafe {
         match identifier {
-            glw::GL_BUFFER => gl.delete_buffers(1, &object),
+            glw::GL_BUFFER => gl.delete_buffers(1, &raw const object),
             glw::GL_SHADER => gl.delete_shader(object),
             glw::GL_PROGRAM => gl.delete_program(object),
-            glw::GL_QUERY => gl.delete_queries(1, &object),
-            glw::GL_PROGRAM_PIPELINE => gl.delete_program_pipelines(1, &object),
-            glw::GL_TRANSFORM_FEEDBACK => gl.delete_transform_feedbacks(1, &object),
-            glw::GL_SAMPLER => gl.delete_samplers(1, &object),
-            glw::GL_TEXTURE => gl.delete_textures(1, &object),
-            glw::GL_RENDERBUFFER => gl.delete_renderbuffers(1, &object),
-            glw::GL_FRAMEBUFFER => gl.delete_framebuffers(1, &object),
+            glw::GL_QUERY => gl.delete_queries(1, &raw const object),
+            glw::GL_PROGRAM_PIPELINE => gl.delete_program_pipelines(1, &raw const object),
+            glw::GL_TRANSFORM_FEEDBACK => gl.delete_transform_feedbacks(1, &raw const object),
+            glw::GL_SAMPLER => gl.delete_samplers(1, &raw const object),
+            glw::GL_TEXTURE => gl.delete_textures(1, &raw const object),
+            glw::GL_RENDERBUFFER => gl.delete_renderbuffers(1, &raw const object),
+            glw::GL_FRAMEBUFFER => gl.delete_framebuffers(1, &raw const object),
             _ => unreachable!("Invalid identifier"),
         }
     }
@@ -1156,7 +1156,7 @@ fn object_labels_group() -> TestCaseGroup {
 
     for (identifier, name) in LABEL_OBJECTS {
         add_api_case(&mut labels, name, move |case: &mut ApiCase<'_>| {
-            label_case(case, identifier)
+            label_case(case, identifier);
         });
     }
     add_api_case(&mut labels, "sync", sync_label_case);
@@ -1240,7 +1240,7 @@ fn emit_messages(ctx: &mut NegativeTestContext<'_>, source: GLenum) {
             // application/third-party source, which `glDebugMessageInsert` accepts.
             unsafe {
                 ctx.gl()
-                    .debug_message_insert(source, ty, severity, severity, -1, msg.as_ptr())
+                    .debug_message_insert(source, ty, severity, severity, -1, msg.as_ptr());
             };
             ctx.expect_message(source, ty);
         }
@@ -1440,7 +1440,7 @@ fn verify_group_message(
 struct GroupCase;
 
 impl TestCase for GroupCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "push_pop_consistency"
     }
 
@@ -1580,7 +1580,7 @@ struct FilterMessage {
     /// this. Kept because upstream's `MessageData` carries it, and dropping it would
     /// make the callback below stop reading the driver's string at all - which is
     /// itself worth exercising.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     message: String,
 }
 
@@ -1631,7 +1631,7 @@ unsafe extern "C" fn filter_callback(
 ) {
     // SAFETY: the caller's contract - this is the pointer passed to
     // `glDebugMessageCallback`, and it outlives every call the driver can make.
-    let sink = unsafe { &*(user_param as *const MessageSink) };
+    let sink = unsafe { &*user_param.cast::<MessageSink>() };
     // SAFETY: the driver promises `length` bytes at `message`, or a null-terminated
     // string when `length` is negative.
     let text = unsafe {
@@ -1677,7 +1677,17 @@ fn verify_message_count(
 ) -> VerificationResult {
     // This message should not be filtered out
     if message_enabled {
-        if res_count != ref_count {
+        if res_count == ref_count {
+            // Passed as appropriate
+            VerificationResult {
+                result: TestResult::Pass,
+                result_message: String::new(),
+                log_message: format!(
+                    "Message was found when expected: ({id}) with {}",
+                    debug_severity_str(severity)
+                ),
+            }
+        } else {
             let is_deterministic = id.source == glw::GL_DEBUG_SOURCE_APPLICATION
                 || id.source == glw::GL_DEBUG_SOURCE_THIRD_PARTY
                 || ((id.source == glw::GL_DEBUG_SOURCE_API || id.source == glw::GL_DEBUG_SOURCE_SHADER_COMPILER)
@@ -1738,16 +1748,6 @@ fn verify_message_count(
                         "Instances of message were missing but the message is non-deterministic(ignored): {counts}"
                     ),
                 }
-            }
-        } else {
-            // Passed as appropriate
-            VerificationResult {
-                result: TestResult::Pass,
-                result_message: String::new(),
-                log_message: format!(
-                    "Message was found when expected: ({id}) with {}",
-                    debug_severity_str(severity)
-                ),
             }
         }
     }
@@ -1998,7 +1998,7 @@ impl FilterRun<'_> {
             } else {
                 debug_assert!(filter.source != glw::GL_DONT_CARE);
                 debug_assert!(filter.ty != glw::GL_DONT_CARE);
-                debug_assert!(filter.severity == glw::GL_DONT_CARE);
+                debug_assert_eq!(filter.severity, glw::GL_DONT_CARE);
 
                 if filter.source != id.source || filter.ty != id.ty {
                     continue;
@@ -2289,7 +2289,7 @@ impl AsyncSink {
     /// The lock is only ever held for a map update, and nothing between `lock` and
     /// `unlock` can panic, so a poisoned lock cannot mean stale data here.
     fn counts(&self) -> MutexGuard<'_, BTreeMap<MessageId, MessageCount>> {
-        self.counts.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+        self.counts.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 }
 
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn async_callback(
 
     // SAFETY: the caller's contract - this is the pointer passed to
     // `glDebugMessageCallback`, and it outlives every call the driver can make.
-    let sink = unsafe { &*(user_param as *const AsyncSink) };
+    let sink = unsafe { &*user_param.cast::<AsyncSink>() };
 
     sink.counts().entry(MessageId { source, ty, id }).or_default().received += 1;
 }
@@ -2322,12 +2322,12 @@ unsafe extern "C" fn async_callback(
 fn fetch_log_messages(gl: &glw::Functions, sink: &AsyncSink) {
     let mut num_msg = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &mut num_msg) };
+    unsafe { gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &raw mut num_msg) };
 
     for _ in 0..num_msg {
         let mut msg_len = 0;
         // SAFETY: one GLint out.
-        unsafe { gl.get_integerv(glw::GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH, &mut msg_len) };
+        unsafe { gl.get_integerv(glw::GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH, &raw mut msg_len) };
 
         // Upstream's two `TCU_CHECK_MSG`es, which throw out of `expectMessage`. Nothing
         // can unwind out of this port's hook, so a driver answering with nonsense stops
@@ -2350,11 +2350,11 @@ fn fetch_log_messages(gl: &glw::Functions, sink: &AsyncSink) {
             gl.get_debug_message_log(
                 1,
                 msg_len,
-                &mut source,
-                &mut ty,
-                &mut id,
-                &mut severity,
-                &mut out_len,
+                &raw mut source,
+                &raw mut ty,
+                &raw mut id,
+                &raw mut severity,
+                &raw mut out_len,
                 buf.as_mut_ptr().cast(),
             );
         }
@@ -2396,7 +2396,7 @@ fn begin_async_run(gl: &glw::Functions, sink: &AsyncSink, use_callbacks: bool) {
     unsafe {
         // Clear log from earlier messages
         let mut num_messages = 0;
-        gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &mut num_messages);
+        gl.get_integerv(glw::GL_DEBUG_LOGGED_MESSAGES, &raw mut num_messages);
         gl.get_debug_message_log(
             num_messages as GLuint,
             0,
@@ -2600,7 +2600,7 @@ impl AsyncCase {
 }
 
 /// `m_testCtx.getCommandLine().getBaseSeed()` - deqp's `--deqp-base-seed`, which defaults
-/// to 0 and which this port has no option for. It is XORed into every seed below, so it
+/// to 0 and which this port has no option for. It is `XORed` into every seed below, so it
 /// has to be written down for the generated filters to match upstream's.
 const BASE_SEED: u32 = 0;
 

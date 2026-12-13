@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_mesh_draw_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_mesh_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_mesh_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_mesh_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_MESH_DRAW_FRAG0: &[u32] = spirv_words(SPIRV_BLOB, 0, 144);
 static SPV_MESH_DRAW_MESH0: &[u32] = spirv_words(SPIRV_BLOB, 144, 1181);

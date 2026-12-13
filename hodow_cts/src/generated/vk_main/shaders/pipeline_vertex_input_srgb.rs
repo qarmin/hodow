@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::vertex_input_srgb_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_vertex_input_srgb.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_vertex_input_srgb.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_vertex_input_srgb.glsl")
+} else {
+    ""
+};
 
 static SPV_SRGB_VERTEX_X_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 359);
 static SPV_SRGB_VERTEX_X_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 359, 88);

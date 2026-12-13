@@ -47,9 +47,9 @@ fn type_set(types: &[vk::DescriptorType]) -> TypeSet {
 /// as we assign descriptor counts to the different types. A limit is affected by (or itself affects) one or more
 /// descriptor types. Note a type may be involved in several limits, and a limit may affect several types.
 struct Limit {
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     name: &'static str,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     max_value: u32,
     remaining: u32,
     affected_types: TypeSet,
@@ -326,20 +326,7 @@ fn calculate_bindings(
     let mut bindings: Vec<vk::DescriptorSetLayoutBinding> = Vec::new();
     for (&type_raw, state) in &type_counts {
         let descriptor_type = vk::DescriptorType::from_raw(type_raw);
-        if descriptor_type != vk::DescriptorType::INLINE_UNIFORM_BLOCK {
-            bindings.push(
-                vk::DescriptorSetLayoutBinding::builder()
-                    .binding(binding_number)
-                    .descriptor_count(state.count)
-                    .descriptor_type(descriptor_type)
-                    .stage_flags(if descriptor_type == vk::DescriptorType::INPUT_ATTACHMENT {
-                        vk::ShaderStageFlags::FRAGMENT
-                    } else {
-                        vk::ShaderStageFlags::ALL
-                    })
-                    .build(),
-            );
-        } else {
+        if descriptor_type == vk::DescriptorType::INLINE_UNIFORM_BLOCK {
             // Inline uniform blocks are special because descriptorCount represents the size of that block.
             // The only way of creating several blocks is by adding more structures to the list instead of creating an array.
             for i in 0..state.count {
@@ -353,6 +340,19 @@ fn calculate_bindings(
                         .build(),
                 );
             }
+        } else {
+            bindings.push(
+                vk::DescriptorSetLayoutBinding::builder()
+                    .binding(binding_number)
+                    .descriptor_count(state.count)
+                    .descriptor_type(descriptor_type)
+                    .stage_flags(if descriptor_type == vk::DescriptorType::INPUT_ATTACHMENT {
+                        vk::ShaderStageFlags::FRAGMENT
+                    } else {
+                        vk::ShaderStageFlags::ALL
+                    })
+                    .build(),
+            );
         }
         binding_number += state.count;
     }
@@ -401,7 +401,7 @@ fn maintenance3_struct(context: &Context<'_>) -> TestOutcome {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut prop2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut prop2);
         };
     }
 
@@ -568,7 +568,7 @@ fn check_support_count_layout_support(
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if indexing_features.descriptor_binding_variable_descriptor_count == vk::FALSE {
@@ -605,7 +605,7 @@ fn get_set_layout_support_and_count(
     unsafe {
         context
             .get_device()
-            .get_descriptor_set_layout_support(set_layout_create_info, &mut set_layout_support)
+            .get_descriptor_set_layout_support(set_layout_create_info, &mut set_layout_support);
     };
     SetLayoutSupportAndCount {
         supported: set_layout_support.supported == vk::TRUE,
@@ -661,7 +661,7 @@ fn test_count_layout_support(context: &Context<'_>, params: CountLayoutSupportPa
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut props2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut props2);
             };
         }
         max_inline_uniform_block_size = inline_uniform_props.max_inline_uniform_block_size;
@@ -702,13 +702,7 @@ fn test_count_layout_support(context: &Context<'_>, params: CountLayoutSupportPa
         return Err(TestError::NotSupported("Set layout not supported".to_string()));
     }
 
-    if !params.use_variable_size {
-        if normal_values.max_variable_descriptor_count != 0 {
-            return Ok(TestStatus::fail(
-                "Nonzero maxVariableDescriptorCount when using no variable descriptor counts",
-            ));
-        }
-    } else {
+    if params.use_variable_size {
         // Check that the reported number makes sense.
         if params.descriptor_type == vk::DescriptorType::INLINE_UNIFORM_BLOCK {
             let mut iub_properties = vk::PhysicalDeviceInlineUniformBlockProperties::default();
@@ -717,7 +711,7 @@ fn test_count_layout_support(context: &Context<'_>, params: CountLayoutSupportPa
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut props2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut props2);
                 };
             }
             if normal_values.max_variable_descriptor_count > iub_properties.max_inline_uniform_block_size {
@@ -768,6 +762,12 @@ fn test_count_layout_support(context: &Context<'_>, params: CountLayoutSupportPa
                 "Mismatch in maxVariableDescriptorCount when using one and the maximum descriptor counts",
             ));
         }
+    } else {
+        if normal_values.max_variable_descriptor_count != 0 {
+            return Ok(TestStatus::fail(
+                "Nonzero maxVariableDescriptorCount when using no variable descriptor counts",
+            ));
+        }
     }
 
     if params.create_layout {
@@ -791,7 +791,8 @@ fn make_create_info(
     flags_info: &vk::DescriptorSetLayoutBindingFlagsCreateInfo,
 ) -> vk::DescriptorSetLayoutCreateInfo {
     vk::DescriptorSetLayoutCreateInfo {
-        next: (flags_info as *const vk::DescriptorSetLayoutBindingFlagsCreateInfo).cast::<std::ffi::c_void>(),
+        next: std::ptr::from_ref::<vk::DescriptorSetLayoutBindingFlagsCreateInfo>(flags_info)
+            .cast::<std::ffi::c_void>(),
         flags: vk::DescriptorSetLayoutCreateFlags::empty(),
         binding_count: bindings.len() as u32,
         bindings: bindings.as_ptr(),

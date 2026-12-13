@@ -40,6 +40,7 @@ OUTPUT_MEMBER = {
 
 COOPMAT_TYPE = "coopmat<float16_t, gl_ScopeSubgroup, rows, cols, gl_MatrixUseA>"
 
+
 # the declarations of the composite, at global scope (`indent` empty, with `const`) or in main (four spaces, without)
 def declarations(ty: str, indent: str, const: str) -> str:
     c = const
@@ -54,8 +55,10 @@ def declarations(ty: str, indent: str, const: str) -> str:
     if ty == "struct":
         return f"{indent}{c}uint six = 6;\n{indent}struct S {{ uint a; uint b; uint c; }};\n{indent}{c}S str = S(six, six, six);\n\n"
     if ty == "struct_struct":
-        return (f"{indent}{c}uint six = 6;\n{indent}struct S {{ uint a; uint b; uint c; }};\n{indent}struct SS {{ S a; S b; }};\n"
-                f"{indent}{c}S str = S(six, six, six);\n{indent}{c}SS str2 = SS(str, str);\n\n")
+        return (
+            f"{indent}{c}uint six = 6;\n{indent}struct S {{ uint a; uint b; uint c; }};\n{indent}struct SS {{ S a; S b; }};\n"
+            f"{indent}{c}S str = S(six, six, six);\n{indent}{c}SS str2 = SS(str, str);\n\n"
+        )
     if ty == "coopmat":
         return f"{indent}{c}float one = 1.0;\n{indent}{c}{COOPMAT_TYPE} mat = {COOPMAT_TYPE}(one);\n"
     raise AssertionError(ty)
@@ -67,16 +70,22 @@ STORES = {
     "array": "".join(f"    sb_out.arr[{i}] = arr[{i}];\n" for i in range(3)),
     "array_array": "".join(f"    sb_out.arrarr[{a * 3 + b}] = arrarr[{a}][{b}];\n" for a in range(2) for b in range(3)),
     "struct": "    sb_out.str[0] = str.a;\n    sb_out.str[1] = str.b;\n    sb_out.str[2] = str.c;\n",
-    "struct_struct": "".join(f"    sb_out.str[{i * 3 + j}] = str2.{'ab'[i]}.{'abc'[j]};\n" for i in range(2) for j in range(3)),
-    "coopmat": ("    if (gl_LocalInvocationIndex == 0) {\n        sb_out.mat[0] = float(mat[0]);\n"
-                "        sb_out.mat[1] = (mat.length() > 1) ? float(mat[1]) : float(mat[0]);\n    }\n"),
+    "struct_struct": "".join(
+        f"    sb_out.str[{i * 3 + j}] = str2.{'ab'[i]}.{'abc'[j]};\n" for i in range(2) for j in range(3)
+    ),
+    "coopmat": (
+        "    if (gl_LocalInvocationIndex == 0) {\n        sb_out.mat[0] = float(mat[0]);\n"
+        "        sb_out.mat[1] = (mat.length() > 1) ? float(mat[1]) : float(mat[0]);\n    }\n"
+    ),
 }
 
 
 def source(ty: str, inst: str) -> str:
-    s = ("#version 460 core\n#extension GL_EXT_scalar_block_layout : enable\n#extension GL_KHR_cooperative_matrix : enable\n"
-         "#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable\n#extension GL_KHR_memory_scope_semantics : enable\n"
-         "#extension GL_EXT_spec_constant_composites : enable\n#pragma use_replicated_composites\n")
+    s = (
+        "#version 460 core\n#extension GL_EXT_scalar_block_layout : enable\n#extension GL_KHR_cooperative_matrix : enable\n"
+        "#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable\n#extension GL_KHR_memory_scope_semantics : enable\n"
+        "#extension GL_EXT_spec_constant_composites : enable\n#pragma use_replicated_composites\n"
+    )
     s += f"layout (local_size_x = {'64' if ty == 'coopmat' else '1'}) in;\n"
     s += "layout(binding = 0, scalar) buffer Output {\n" + OUTPUT_MEMBER[ty] + "} sb_out;\n\n"
     if ty == "coopmat":
@@ -96,8 +105,10 @@ def source(ty: str, inst: str) -> str:
     return s
 
 
-SECONDARY = ("#version 450\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\nlayout(set = 0, binding = 0, std430) buffer Out\n{\n"
-             "    uint data[];\n};\nvoid main (void)\n{\ndata[0] = 1;}\n")
+SECONDARY = (
+    "#version 450\nlayout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\nlayout(set = 0, binding = 0, std430) buffer Out\n{\n"
+    "    uint data[];\n};\nvoid main (void)\n{\ndata[0] = 1;}\n"
+)
 
 
 def py(value) -> str:

@@ -184,7 +184,7 @@ const MULTI_DRAW_INFO_SIZE: u32 = std::mem::size_of::<vk::MultiDrawInfoEXT>() as
 const MULTI_DRAW_INDEXED_INFO_SIZE: u32 = std::mem::size_of::<vk::MultiDrawIndexedInfoEXT>() as u32;
 
 impl DrawInfoPacker {
-    /// Are draws indexed and using the offset member of VkMultiDrawIndexedInfoEXT?
+    /// Are draws indexed and using the offset member of `VkMultiDrawIndexedInfoEXT`?
     fn indexed_with_offset(draw_type: DrawType, offset_type: Option<VertexOffsetType>) -> bool {
         draw_type == DrawType::Indexed && offset_type != Some(VertexOffsetType::ConstantPack)
     }
@@ -332,7 +332,7 @@ impl TestCase for MultiDrawTest {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
 
             if multiview_features.multiview == vk::FALSE {
@@ -521,7 +521,7 @@ impl MultiDrawInstance<'_> {
                 let offset_ptr: *const i32 = if buffers.is_mixed_mode {
                     std::ptr::null()
                 } else {
-                    &buffers.vertex_offset
+                    &raw const buffers.vertex_offset
                 };
                 (device.commands().cmd_draw_multi_indexed_ext)(
                     cmd_buffer,
@@ -852,7 +852,7 @@ impl TestInstance for MultiDrawInstance<'_> {
                 triangle_vertices.as_ptr().cast::<u8>(),
                 vertex_buffer_alloc.get_host_ptr(),
                 vertex_buffer_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer_alloc)?;
 
@@ -879,7 +879,7 @@ impl TestInstance for MultiDrawInstance<'_> {
                     indices.as_ptr().cast::<u8>(),
                     index_buffer_alloc.get_host_ptr(),
                     index_buffer_size,
-                )
+                );
             };
             flush_alloc(device, index_buffer_alloc)?;
             index_buffer_handle = buffer.get();

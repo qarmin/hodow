@@ -107,7 +107,7 @@ impl<'gl> RenderHarness<'gl> {
 
         let mut subpixel_bits: GLint = 0;
         // SAFETY: one query, one GLint of output.
-        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &mut subpixel_bits) };
+        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &raw mut subpixel_bits) };
 
         Ok(Self {
             shader,
@@ -364,13 +364,13 @@ impl TriangleInterpolationCase {
         for vtx_ndx in 0..6usize {
             let mut x = rnd.get_float_range(-0.9, 0.9);
             let mut y = rnd.get_float_range(-0.9, 0.9);
-            let w = if !self.projective {
-                1.0
-            } else {
+            let w = if self.projective {
                 let w = rnd.get_float_range(0.2, 4.0);
                 x *= w;
                 y *= w;
                 w
+            } else {
+                1.0
             };
             vertices.push(Vec4::new(x, y, 0.0, w));
             colors.push(Self::COLORS[vtx_ndx % Self::COLORS.len()]);
@@ -780,7 +780,7 @@ impl PointCase {
 }
 
 impl TestCase for PointCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "points"
     }
 
@@ -825,7 +825,7 @@ impl TestCase for PointCase {
 struct PointSizeClampedTest;
 
 impl TestCase for PointSizeClampedTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "points"
     }
 
@@ -842,7 +842,7 @@ impl TestCase for PointSizeClampedTest {
         let mut max_viewport_dims = [0 as GLint; 2];
         // SAFETY: plain integer-state queries.
         unsafe {
-            gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &mut max_renderbuffer_size);
+            gl.get_integerv(glw::GL_MAX_RENDERBUFFER_SIZE, &raw mut max_renderbuffer_size);
             gl.get_integerv(glw::GL_MAX_VIEWPORT_DIMS, max_viewport_dims.as_mut_ptr());
         }
         let max_fbo_width = max_renderbuffer_size.min(max_viewport_dims[0]);
@@ -872,9 +872,9 @@ impl TestCase for PointSizeClampedTest {
         // SAFETY: plain object creation, binding and state toggles on a current context.
         unsafe {
             gl.viewport(0, 0, fbo_width, FBO_HEIGHT);
-            gl.gen_framebuffers(1, &mut fbo);
+            gl.gen_framebuffers(1, &raw mut fbo);
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
-            gl.gen_renderbuffers(1, &mut rbo);
+            gl.gen_renderbuffers(1, &raw mut rbo);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
             gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA8, fbo_width, FBO_HEIGHT);
             gl.framebuffer_renderbuffer(
@@ -889,8 +889,8 @@ impl TestCase for PointSizeClampedTest {
             // SAFETY: cleanup of objects this case created itself.
             unsafe {
                 gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-                gl.delete_framebuffers(1, &fbo);
-                gl.delete_renderbuffers(1, &rbo);
+                gl.delete_framebuffers(1, &raw const fbo);
+                gl.delete_renderbuffers(1, &raw const rbo);
             }
             return Ok(TestStatus::new(
                 TestResult::CompatibilityWarning,
@@ -943,8 +943,8 @@ impl TestCase for PointSizeClampedTest {
         unsafe {
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
-            gl.delete_framebuffers(1, &fbo);
-            gl.delete_renderbuffers(1, &rbo);
+            gl.delete_framebuffers(1, &raw const fbo);
+            gl.delete_renderbuffers(1, &raw const rbo);
         }
         readback?;
 
@@ -1136,13 +1136,13 @@ impl LineInterpolationCase {
         for vtx_ndx in 0..6usize {
             let mut x = rnd.get_float_range(-0.9, 0.9);
             let mut y = rnd.get_float_range(-0.9, 0.9);
-            let w = if !self.projective {
-                1.0
-            } else {
+            let w = if self.projective {
                 let w = rnd.get_float_range(0.2, 4.0);
                 x *= w;
                 y *= w;
                 w
+            } else {
+                1.0
             };
             vertices.push(Vec4::new(x, y, 0.0, w));
             colors.push(Self::COLORS[vtx_ndx % Self::COLORS.len()]);
@@ -1231,7 +1231,7 @@ impl TestCase for LineInterpolationCase {
                     "Interpolation was calculated using projected coordinateds".to_string(),
                 ),
                 LineInterpolationMethod::Incorrect => {
-                    result.add_result(TestResult::Fail, "Found invalid pixel values".to_string())
+                    result.add_result(TestResult::Fail, "Found invalid pixel values".to_string());
                 }
             }
         }

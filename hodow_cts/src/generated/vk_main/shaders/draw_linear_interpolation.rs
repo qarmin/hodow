@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::linear_interpolation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_linear_interpolation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_linear_interpolation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_linear_interpolation.glsl")
+} else {
+    ""
+};
 
 static SPV_LINEAR_INTERPOLATION_NO_OFFSET_VERTREF: &[u32] = spirv_words(SPIRV_BLOB, 0, 232);
 static SPV_LINEAR_INTERPOLATION_NO_OFFSET_VERTNOPER: &[u32] = spirv_words(SPIRV_BLOB, 232, 235);
@@ -103,4 +107,8 @@ pub static LINEAR_INTERPOLATION_OFFSET_MAX: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_LINEAR_INTERPOLATION_OFFSET_MAX),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&LINEAR_INTERPOLATION_NO_OFFSET, &LINEAR_INTERPOLATION_OFFSET_MIN, &LINEAR_INTERPOLATION_OFFSET_MAX];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &LINEAR_INTERPOLATION_NO_OFFSET,
+    &LINEAR_INTERPOLATION_OFFSET_MIN,
+    &LINEAR_INTERPOLATION_OFFSET_MAX,
+];

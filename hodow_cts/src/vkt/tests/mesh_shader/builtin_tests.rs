@@ -8,14 +8,16 @@
 // Licensed under the Apache License, Version 2.0 (see LICENSE at the repo root).
 //
 // Modifications: rewritten in Rust for hodow_cts. The `pipeline` group (the clip and cull distance cases under the non-monolithic construction types) reports
-// NotPorted for `shader_objects`, and `primitive_id_spirv` pairs the same mesh shader with a hand-assembled fragment shader. The shaders have
+// the mesh and fragment shader objects of a draw without task shader, viewport array or multiview (`record_shader_objects`), and `primitive_id_spirv` pairs the same mesh shader with a hand-assembled fragment shader. The shaders have
 // everything upstream formats into them written out in the manifest.
 //
 // One shared runner draws the case's mesh shading pipeline (one subpass and pipeline per layer when multiview is on) into an image
 // and compares it, per layer, against flat colours, quadrants or a handful of pixels.
 
 use vulkanalia::prelude::v1_0::*;
-use vulkanalia::vk::{ExtMeshShaderExtensionDeviceCommands, InstanceV1_1};
+use vulkanalia::vk::{
+    DeviceV1_3, ExtMeshShaderExtensionDeviceCommands, ExtShaderObjectExtensionDeviceCommands, InstanceV1_1,
+};
 
 use crate::generated::shaders::mesh_shader_builtin::{
     BUILTIN_CLIP_DISTANCE, BUILTIN_CLIP_DISTANCE_MIX, BUILTIN_CULL_DISTANCE, BUILTIN_CULL_DISTANCE_MIX,
@@ -53,6 +55,10 @@ use crate::vkt::tests::draw::util::{DrawPipelineState, clear_value_color, create
 use crate::vkt::tests::mesh_shader::util::{
     FragmentSize, check_task_mesh_shader_support_ext, get_bad_shading_rate_size, get_shading_rate_size,
     mesh_shader_features, mesh_shader_properties,
+};
+use crate::vkt::tests::shader_object::util::{
+    ShaderObject, bind_graphics_shaders, create_shader, get_mesh_shader_features,
+    set_default_shader_object_dynamic_states, shader_create_info,
 };
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
@@ -142,8 +148,8 @@ impl Verifier {
             for y in 0..height {
                 for x in 0..width {
                     let expected = match self {
-                        Verifier::FullScreenColor(colors) => colors[z as usize],
-                        Verifier::Quadrants {
+                        Self::FullScreenColor(colors) => colors[z as usize],
+                        Self::Quadrants {
                             top_left,
                             top_right,
                             bottom_left,
@@ -160,7 +166,7 @@ impl Verifier {
                                 *bottom_right
                             }
                         }
-                        Verifier::Pixels { background, pixels } => pixels
+                        Self::Pixels { background, pixels } => pixels
                             .iter()
                             .find(|(coords, _)| *coords == (x, y))
                             .map_or(*background, |(_, color)| *color),
@@ -240,6 +246,116 @@ fn create_custom_render_pass(
         device,
         unsafe { device.create_render_pass(&info, None) }.vk_check("vkCreateRenderPass")?,
     ))
+}
+
+/// The mesh and fragment shader objects of a case that has no task shader.
+fn create_builtin_shader_objects<'a>(
+    device: &'a Device,
+    binaries: &BinaryCollection,
+    set_layout: vk::DescriptorSetLayout,
+) -> Result<(ShaderObject<'a>, ShaderObject<'a>), TestError> {
+    let set_layouts = [set_layout];
+    let mesh_binary = binaries.get("mesh")?;
+    let frag_binary = binaries.get("frag")?;
+    let mesh_info = shader_create_info(
+        vk::ShaderCreateFlagsEXT::NO_TASK_SHADER,
+        vk::ShaderStageFlags::MESH_EXT,
+        vk::ShaderStageFlags::FRAGMENT,
+        vk::ShaderCodeTypeEXT::SPIRV,
+        std::mem::size_of_val(mesh_binary.spirv),
+        mesh_binary.spirv.as_ptr().cast(),
+        &set_layouts,
+        &[],
+    );
+    let frag_info = shader_create_info(
+        vk::ShaderCreateFlagsEXT::empty(),
+        vk::ShaderStageFlags::FRAGMENT,
+        vk::ShaderStageFlags::empty(),
+        vk::ShaderCodeTypeEXT::SPIRV,
+        std::mem::size_of_val(frag_binary.spirv),
+        frag_binary.spirv.as_ptr().cast(),
+        &set_layouts,
+        &[],
+    );
+    Ok((create_shader(device, &mesh_info)?, create_shader(device, &frag_info)?))
+}
+
+/// The draw of `run_builtin` with shader objects: dynamic rendering into the colour image (cleared), the mesh and fragment shaders bound as objects.
+fn record_shader_objects(
+    context: &Context<'_>,
+    cmd: vk::CommandBuffer,
+    shaders: (&ShaderObject<'_>, &ShaderObject<'_>),
+    color: (vk::Image, vk::ImageView),
+    color_srr: vk::ImageSubresourceRange,
+    extent: vk::Extent3D,
+    draw_args: &[vk::DrawMeshTasksIndirectCommandEXT],
+) {
+    let device = context.get_device();
+    let (mesh_shader, frag_shader) = shaders;
+    let (color_image, color_view) = color;
+    let mesh_features = get_mesh_shader_features(context);
+
+    let to_attachment = make_image_memory_barrier(
+        vk::AccessFlags::empty(),
+        vk::AccessFlags::COLOR_ATTACHMENT_READ | vk::AccessFlags::COLOR_ATTACHMENT_WRITE,
+        vk::ImageLayout::UNDEFINED,
+        vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+        color_image,
+        color_srr,
+    );
+    let color_attachment = [vk::RenderingAttachmentInfo::builder()
+        .image_view(color_view)
+        .image_layout(vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL)
+        .resolve_mode(vk::ResolveModeFlags::NONE)
+        .load_op(vk::AttachmentLoadOp::CLEAR)
+        .store_op(vk::AttachmentStoreOp::STORE)
+        .clear_value(clear_value_color(CLEAR_COLOR))
+        .build()];
+    let rendering_info = vk::RenderingInfo::builder()
+        .render_area(rect_2d(extent.width, extent.height))
+        .layer_count(1)
+        .view_mask(0)
+        .color_attachments(&color_attachment);
+    unsafe {
+        device.cmd_pipeline_barrier(
+            cmd,
+            vk::PipelineStageFlags::TOP_OF_PIPE,
+            vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+            vk::DependencyFlags::empty(),
+            &[] as &[vk::MemoryBarrier],
+            &[] as &[vk::BufferMemoryBarrier],
+            &[to_attachment],
+        );
+        device.cmd_begin_rendering(cmd, &rendering_info);
+    }
+    bind_graphics_shaders(
+        device,
+        cmd,
+        vk::ShaderEXT::null(),
+        vk::ShaderEXT::null(),
+        vk::ShaderEXT::null(),
+        vk::ShaderEXT::null(),
+        frag_shader.get(),
+        mesh_features.task_shader != vk::FALSE,
+        mesh_features.mesh_shader != vk::FALSE,
+    );
+    set_default_shader_object_dynamic_states(
+        device,
+        cmd,
+        context.get_device_extensions(),
+        vk::PrimitiveTopology::TRIANGLE_LIST,
+        true,
+        false,
+        extent.width,
+        extent.height,
+    );
+    unsafe {
+        device.cmd_bind_shaders_ext(cmd, &[vk::ShaderStageFlags::MESH_EXT], &[mesh_shader.get()]);
+        for command in draw_args {
+            device.cmd_draw_mesh_tasks_ext(cmd, command.group_count_x, command.group_count_y, command.group_count_z);
+        }
+        device.cmd_end_rendering(cmd);
+    }
 }
 
 /// `MeshShaderBuiltinInstance::iterate`
@@ -332,6 +448,25 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
             .build()
     });
 
+    let eso = crate::vk::pipeline_construction::ambient_construction_type().is_shader_object();
+    let eso_shaders = if eso {
+        if use_task
+            || params.multiview
+            || params.indirect
+            || params.fragment_size.is_some()
+            || !params.viewports.is_empty()
+            || params.num_layers != 1
+        {
+            return Err(TestError::NotPorted(
+                "shader objects are ported for a mesh and fragment shader drawn directly with the default viewport"
+                    .to_string(),
+            ));
+        }
+        Some(create_builtin_shader_objects(device, &binaries, set_layout.get())?)
+    } else {
+        None
+    };
+
     // Pipelines, one per subpass.
     let mut stages = Vec::new();
     if let Some(task) = &task_module {
@@ -342,7 +477,7 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
         stages.push((vk::ShaderStageFlags::FRAGMENT, **frag));
     }
     let mut pipelines = Vec::with_capacity(num_passes as usize);
-    for subpass_idx in 0..num_passes {
+    for subpass_idx in 0..(if eso { 0 } else { num_passes }) {
         let mut state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_LIST);
         state.viewport_count = viewports.len() as u32;
         state.viewports = viewports.clone();
@@ -394,9 +529,21 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
         .framebuffer(*framebuffer)
         .render_area(rect_2d(extent.width, extent.height))
         .clear_values(&clear_values);
-    unsafe { device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE) };
+    if let Some((mesh_shader, frag_shader)) = &eso_shaders {
+        record_shader_objects(
+            context,
+            cmd,
+            (mesh_shader, frag_shader),
+            (color_buffer.get(), *color_buffer_view),
+            color_srr,
+            extent,
+            &params.draw_args,
+        );
+    } else {
+        unsafe { device.cmd_begin_render_pass(cmd, &begin_info, vk::SubpassContents::INLINE) };
+    }
 
-    for subpass_idx in 0..num_passes as usize {
+    for subpass_idx in 0..(if eso { 0 } else { num_passes as usize }) {
         if subpass_idx > 0 {
             unsafe { device.cmd_next_subpass(cmd, vk::SubpassContents::INLINE) };
         }
@@ -412,7 +559,7 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
                             command.group_count_x,
                             command.group_count_y,
                             command.group_count_z,
-                        )
+                        );
                     };
                 }
             }
@@ -424,7 +571,9 @@ fn run_builtin(context: &Context<'_>, params: &IterationParams, verifier: &Verif
         }
     }
 
-    unsafe { device.cmd_end_render_pass(cmd) };
+    if !eso {
+        unsafe { device.cmd_end_render_pass(cmd) };
+    }
 
     // Transition image layout and copy it to the output buffer.
     let pre_transfer_barrier = make_image_memory_barrier(
@@ -541,7 +690,7 @@ pub(super) fn vulkan_12_features(context: &Context<'_>) -> vk::PhysicalDeviceVul
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -554,7 +703,7 @@ fn multiview_supported(context: &Context<'_>) -> bool {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features.multiview != vk::FALSE
@@ -563,11 +712,11 @@ fn multiview_supported(context: &Context<'_>) -> bool {
 impl Kind {
     fn task_needed(self) -> bool {
         match self {
-            Kind::WorkGroupId { task_needed }
-            | Kind::LocalInvocation { task_needed, .. }
-            | Kind::GlobalInvocationId { task_needed }
-            | Kind::DrawIndex { task_needed } => task_needed,
-            Kind::NumWorkgroups { task_groups, .. } => task_groups.is_some(),
+            Self::WorkGroupId { task_needed }
+            | Self::LocalInvocation { task_needed, .. }
+            | Self::GlobalInvocationId { task_needed }
+            | Self::DrawIndex { task_needed } => task_needed,
+            Self::NumWorkgroups { task_groups, .. } => task_groups.is_some(),
             _ => false,
         }
     }
@@ -590,13 +739,13 @@ impl Kind {
         };
 
         match self {
-            Kind::PrimitiveIdGlsl => {
+            Self::PrimitiveIdGlsl => {
                 // Fragment shader in GLSL means glslang will use the Geometry capability due to gl_PrimitiveID.
                 if features.geometry_shader == vk::FALSE {
                     return not_supported("geometryShader");
                 }
             }
-            Kind::PointSize => {
+            Self::PointSize => {
                 if features.large_points == vk::FALSE {
                     return not_supported("largePoints");
                 }
@@ -608,17 +757,17 @@ impl Kind {
                     ));
                 }
             }
-            Kind::ClipDistance { .. } => {
+            Self::ClipDistance { .. } => {
                 if features.shader_clip_distance == vk::FALSE {
                     return not_supported("shaderClipDistance");
                 }
             }
-            Kind::CullDistance { .. } => {
+            Self::CullDistance { .. } => {
                 if features.shader_cull_distance == vk::FALSE {
                     return not_supported("shaderCullDistance");
                 }
             }
-            Kind::Layer { .. } => {
+            Self::Layer { .. } => {
                 if context.api_version() < (1, 2, 0) {
                     context.require_device_functionality("VK_EXT_shader_viewport_index_layer")?;
                 } else if vulkan_12_features(context).shader_output_layer == vk::FALSE {
@@ -627,7 +776,7 @@ impl Kind {
                     ));
                 }
             }
-            Kind::ViewportIndex { .. } => {
+            Self::ViewportIndex { .. } => {
                 if features.multi_viewport == vk::FALSE {
                     return not_supported("multiViewport");
                 }
@@ -640,7 +789,7 @@ impl Kind {
                     ));
                 }
             }
-            Kind::ViewIndex => {
+            Self::ViewIndex => {
                 if !multiview_supported(context) {
                     return Err(TestError::NotSupported("Multiview not supported".to_string()));
                 }
@@ -658,7 +807,7 @@ impl Kind {
                     )));
                 }
             }
-            Kind::PrimitiveShadingRate { .. } => {
+            Self::PrimitiveShadingRate { .. } => {
                 context.require_device_functionality("VK_KHR_fragment_shading_rate")?;
 
                 if mesh_shader_features(context).primitive_fragment_shading_rate_mesh_shader == vk::FALSE {
@@ -675,61 +824,61 @@ impl Kind {
 
     fn programs(self) -> BinaryCollection {
         match self {
-            Kind::Position => BUILTIN_POSITION.programs,
-            Kind::PointSize => BUILTIN_POINT_SIZE.programs,
-            Kind::ClipDistance { mixed: false } => BUILTIN_CLIP_DISTANCE.programs,
-            Kind::ClipDistance { mixed: true } => BUILTIN_CLIP_DISTANCE_MIX.programs,
-            Kind::CullDistance { mixed: false } => BUILTIN_CULL_DISTANCE.programs,
-            Kind::CullDistance { mixed: true } => BUILTIN_CULL_DISTANCE_MIX.programs,
-            Kind::PrimitiveIdGlsl => BUILTIN_PRIMITIVE_ID_GLSL.programs,
-            Kind::PrimitiveIdSpirv => BUILTIN_PRIMITIVE_ID_SPIRV.programs,
-            Kind::Layer {
+            Self::Position => BUILTIN_POSITION.programs,
+            Self::PointSize => BUILTIN_POINT_SIZE.programs,
+            Self::ClipDistance { mixed: false } => BUILTIN_CLIP_DISTANCE.programs,
+            Self::ClipDistance { mixed: true } => BUILTIN_CLIP_DISTANCE_MIX.programs,
+            Self::CullDistance { mixed: false } => BUILTIN_CULL_DISTANCE.programs,
+            Self::CullDistance { mixed: true } => BUILTIN_CULL_DISTANCE_MIX.programs,
+            Self::PrimitiveIdGlsl => BUILTIN_PRIMITIVE_ID_GLSL.programs,
+            Self::PrimitiveIdSpirv => BUILTIN_PRIMITIVE_ID_SPIRV.programs,
+            Self::Layer {
                 write_val: true,
                 share_vertices: false,
             } => BUILTIN_LAYER.programs,
-            Kind::Layer {
+            Self::Layer {
                 write_val: true,
                 share_vertices: true,
             } => BUILTIN_LAYER_SHARED.programs,
-            Kind::Layer { write_val: false, .. } => BUILTIN_LAYER_NO_WRITE.programs,
-            Kind::ViewportIndex {
+            Self::Layer { write_val: false, .. } => BUILTIN_LAYER_NO_WRITE.programs,
+            Self::ViewportIndex {
                 write_val: true,
                 share_vertices: false,
             } => BUILTIN_VIEWPORT_INDEX.programs,
-            Kind::ViewportIndex {
+            Self::ViewportIndex {
                 write_val: true,
                 share_vertices: true,
             } => BUILTIN_VIEWPORT_INDEX_SHARED.programs,
-            Kind::ViewportIndex { write_val: false, .. } => BUILTIN_VIEWPORT_INDEX_NO_WRITE.programs,
-            Kind::WorkGroupId { task_needed: false } => BUILTIN_WORK_GROUP_ID_MESH.programs,
-            Kind::WorkGroupId { task_needed: true } => BUILTIN_WORK_GROUP_ID_TASK.programs,
-            Kind::NumWorkgroups { task_groups: None, .. } => BUILTIN_NUM_WORK_GROUPS_MESH.programs,
-            Kind::NumWorkgroups {
+            Self::ViewportIndex { write_val: false, .. } => BUILTIN_VIEWPORT_INDEX_NO_WRITE.programs,
+            Self::WorkGroupId { task_needed: false } => BUILTIN_WORK_GROUP_ID_MESH.programs,
+            Self::WorkGroupId { task_needed: true } => BUILTIN_WORK_GROUP_ID_TASK.programs,
+            Self::NumWorkgroups { task_groups: None, .. } => BUILTIN_NUM_WORK_GROUPS_MESH.programs,
+            Self::NumWorkgroups {
                 task_groups: Some(_), ..
             } => BUILTIN_NUM_WORK_GROUPS_TASK_AND_MESH.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: false,
                 variable: LocalInvocation::Id,
             } => BUILTIN_LOCAL_INVOCATION_ID_MESH.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: false,
                 variable: LocalInvocation::Index,
             } => BUILTIN_LOCAL_INVOCATION_INDEX_MESH.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: true,
                 variable: LocalInvocation::Id,
             } => BUILTIN_LOCAL_INVOCATION_ID_TASK.programs,
-            Kind::LocalInvocation {
+            Self::LocalInvocation {
                 task_needed: true,
                 variable: LocalInvocation::Index,
             } => BUILTIN_LOCAL_INVOCATION_INDEX_TASK.programs,
-            Kind::GlobalInvocationId { task_needed: false } => BUILTIN_GLOBAL_INVOCATION_ID_MESH.programs,
-            Kind::GlobalInvocationId { task_needed: true } => BUILTIN_GLOBAL_INVOCATION_ID_TASK.programs,
-            Kind::DrawIndex { task_needed: false } => BUILTIN_DRAW_INDEX_MESH.programs,
-            Kind::DrawIndex { task_needed: true } => BUILTIN_DRAW_INDEX_TASK.programs,
-            Kind::ViewIndex => BUILTIN_VIEW_INDEX.programs,
-            Kind::CullPrimitives => BUILTIN_CULL_PRIMITIVES.programs,
-            Kind::PrimitiveShadingRate { top_size, bottom_size } => match (top_size, bottom_size) {
+            Self::GlobalInvocationId { task_needed: false } => BUILTIN_GLOBAL_INVOCATION_ID_MESH.programs,
+            Self::GlobalInvocationId { task_needed: true } => BUILTIN_GLOBAL_INVOCATION_ID_TASK.programs,
+            Self::DrawIndex { task_needed: false } => BUILTIN_DRAW_INDEX_MESH.programs,
+            Self::DrawIndex { task_needed: true } => BUILTIN_DRAW_INDEX_TASK.programs,
+            Self::ViewIndex => BUILTIN_VIEW_INDEX.programs,
+            Self::CullPrimitives => BUILTIN_CULL_PRIMITIVES.programs,
+            Self::PrimitiveShadingRate { top_size, bottom_size } => match (top_size, bottom_size) {
                 (FragmentSize::Size2x2, FragmentSize::Size2x2) => BUILTIN_PRIMITIVE_SHADING_RATE_2X2_2X2.programs,
                 (FragmentSize::Size2x2, FragmentSize::Size2x1) => BUILTIN_PRIMITIVE_SHADING_RATE_2X2_2X1.programs,
                 (FragmentSize::Size2x2, FragmentSize::Size1x1) => BUILTIN_PRIMITIVE_SHADING_RATE_2X2_1X1.programs,
@@ -749,14 +898,14 @@ impl Kind {
         let black = CLEAR_COLOR;
 
         match self {
-            Kind::Position => (
+            Self::Position => (
                 default_params(),
                 Verifier::Pixels {
                     background: black,
                     pixels: vec![((0, 0), BLUE)],
                 },
             ),
-            Kind::PointSize => (
+            Self::PointSize => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,
@@ -765,7 +914,7 @@ impl Kind {
                     bottom_right: black,
                 },
             ),
-            Kind::ClipDistance { .. } => (
+            Self::ClipDistance { .. } => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,
@@ -774,7 +923,7 @@ impl Kind {
                     bottom_right: black,
                 },
             ),
-            Kind::CullDistance { .. } => (
+            Self::CullDistance { .. } => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,
@@ -783,8 +932,8 @@ impl Kind {
                     bottom_right: black,
                 },
             ),
-            Kind::PrimitiveIdGlsl | Kind::PrimitiveIdSpirv => (default_params(), Verifier::FullScreenColor(vec![BLUE])),
-            Kind::Layer {
+            Self::PrimitiveIdGlsl | Self::PrimitiveIdSpirv => (default_params(), Verifier::FullScreenColor(vec![BLUE])),
+            Self::Layer {
                 write_val,
                 share_vertices,
             } => {
@@ -800,7 +949,7 @@ impl Kind {
                 params.num_layers = used_layers;
                 (params, Verifier::FullScreenColor(expected_colors))
             }
-            Kind::ViewportIndex {
+            Self::ViewportIndex {
                 write_val,
                 share_vertices,
             } => {
@@ -831,11 +980,11 @@ impl Kind {
                     },
                 )
             }
-            Kind::WorkGroupId { .. } => (
+            Self::WorkGroupId { .. } => (
                 IterationParams::new(LINEAR_EXTENT, default_draw_commands(LINEAR_EXTENT.0)),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::NumWorkgroups {
+            Self::NumWorkgroups {
                 task_groups,
                 mesh_groups,
             } => {
@@ -851,18 +1000,18 @@ impl Kind {
                     Verifier::FullScreenColor(vec![BLUE]),
                 )
             }
-            Kind::LocalInvocation { .. } => (
+            Self::LocalInvocation { .. } => (
                 IterationParams::new(LINEAR_EXTENT, default_draw_commands(1)),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::GlobalInvocationId { .. } => (
+            Self::GlobalInvocationId { .. } => (
                 (IterationParams::new(
                     (GLOBAL_JOB_SIZE.0 * GLOBAL_JOB_SIZE.1, 1),
                     default_draw_commands(GLOBAL_JOB_SIZE.0),
                 )),
                 Verifier::FullScreenColor(vec![BLUE]),
             ),
-            Kind::DrawIndex { .. } => {
+            Self::DrawIndex { .. } => {
                 let commands = vec![
                     vk::DrawMeshTasksIndirectCommandEXT {
                         group_count_x: 1,
@@ -875,18 +1024,18 @@ impl Kind {
                 params.indirect = true;
                 (params, Verifier::FullScreenColor(vec![BLUE]))
             }
-            Kind::ViewIndex => {
+            Self::ViewIndex => {
                 let mut params = default_params();
                 params.num_layers = LAYER_COUNT;
                 params.multiview = true;
                 (params, Verifier::FullScreenColor(vec![BLUE, MAGENTA, CYAN, YELLOW]))
             }
-            Kind::PrimitiveShadingRate { top_size, bottom_size } => {
+            Self::PrimitiveShadingRate { top_size, bottom_size } => {
                 let mut params = default_params();
                 params.fragment_size = Some(get_bad_shading_rate_size(&[top_size, bottom_size]));
                 (params, Verifier::FullScreenColor(vec![BLUE]))
             }
-            Kind::CullPrimitives => (
+            Self::CullPrimitives => (
                 default_params(),
                 Verifier::Quadrants {
                     top_left: BLUE,

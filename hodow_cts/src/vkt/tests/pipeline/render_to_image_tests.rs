@@ -98,22 +98,22 @@ enum ViewKind {
 impl ViewKind {
     /// `isCube`
     fn is_cube(self) -> bool {
-        matches!(self, ViewKind::Cube | ViewKind::CubeArray)
+        matches!(self, Self::Cube | Self::CubeArray)
     }
 
     /// `getImageType`
     fn image_type(self) -> vk::ImageType {
         match self {
-            ViewKind::OneD | ViewKind::OneDArray => vk::ImageType::_1D,
-            ViewKind::TwoD | ViewKind::TwoDArray | ViewKind::Cube | ViewKind::CubeArray => vk::ImageType::_2D,
-            ViewKind::ThreeD => vk::ImageType::_3D,
+            Self::OneD | Self::OneDArray => vk::ImageType::_1D,
+            Self::TwoD | Self::TwoDArray | Self::Cube | Self::CubeArray => vk::ImageType::_2D,
+            Self::ThreeD => vk::ImageType::_3D,
         }
     }
 
     /// `getImageViewSliceType`: the view type for accessing a single layer/slice of an image.
     fn slice_view_type(self) -> vk::ImageViewType {
         match self {
-            ViewKind::OneD | ViewKind::OneDArray => vk::ImageViewType::_1D,
+            Self::OneD | Self::OneDArray => vk::ImageViewType::_1D,
             _ => vk::ImageViewType::_2D,
         }
     }
@@ -121,7 +121,7 @@ impl ViewKind {
     /// `getImageCreateFlags`
     fn create_flags(self) -> vk::ImageCreateFlags {
         let mut flags = vk::ImageCreateFlags::empty();
-        if self == ViewKind::ThreeD {
+        if self == Self::ThreeD {
             flags |= vk::ImageCreateFlags::_2D_ARRAY_COMPATIBLE;
         }
         if self.is_cube() {
@@ -133,13 +133,13 @@ impl ViewKind {
     /// `getShortImageViewTypeName`
     fn short_name(self) -> &'static str {
         match self {
-            ViewKind::OneD => "1d",
-            ViewKind::OneDArray => "1d_array",
-            ViewKind::TwoD => "2d",
-            ViewKind::TwoDArray => "2d_array",
-            ViewKind::ThreeD => "3d",
-            ViewKind::Cube => "cube",
-            ViewKind::CubeArray => "cube_array",
+            Self::OneD => "1d",
+            Self::OneDArray => "1d_array",
+            Self::TwoD => "2d",
+            Self::TwoDArray => "2d_array",
+            Self::ThreeD => "3d",
+            Self::Cube => "cube",
+            Self::CubeArray => "cube_array",
         }
     }
 }
@@ -287,50 +287,50 @@ enum ColorFormat {
 }
 
 impl ColorFormat {
-    const ALL: [ColorFormat; 8] = [
-        ColorFormat::R8g8b8a8Unorm,
-        ColorFormat::R32Uint,
-        ColorFormat::R16g16Sint,
-        ColorFormat::R32g32b32a32Sfloat,
-        ColorFormat::A1r5g5b5UnormPack16,
-        ColorFormat::R5g6b5UnormPack16,
-        ColorFormat::A2b10g10r10UintPack32,
-        ColorFormat::A2b10g10r10UnormPack32,
+    const ALL: [Self; 8] = [
+        Self::R8g8b8a8Unorm,
+        Self::R32Uint,
+        Self::R16g16Sint,
+        Self::R32g32b32a32Sfloat,
+        Self::A1r5g5b5UnormPack16,
+        Self::R5g6b5UnormPack16,
+        Self::A2b10g10r10UintPack32,
+        Self::A2b10g10r10UnormPack32,
     ];
 
     fn vk_format(self) -> vk::Format {
         match self {
-            ColorFormat::R8g8b8a8Unorm => vk::Format::R8G8B8A8_UNORM,
-            ColorFormat::R32Uint => vk::Format::R32_UINT,
-            ColorFormat::R16g16Sint => vk::Format::R16G16_SINT,
-            ColorFormat::R32g32b32a32Sfloat => vk::Format::R32G32B32A32_SFLOAT,
-            ColorFormat::A1r5g5b5UnormPack16 => vk::Format::A1R5G5B5_UNORM_PACK16,
-            ColorFormat::R5g6b5UnormPack16 => vk::Format::R5G6B5_UNORM_PACK16,
-            ColorFormat::A2b10g10r10UintPack32 => vk::Format::A2B10G10R10_UINT_PACK32,
-            ColorFormat::A2b10g10r10UnormPack32 => vk::Format::A2B10G10R10_UNORM_PACK32,
+            Self::R8g8b8a8Unorm => vk::Format::R8G8B8A8_UNORM,
+            Self::R32Uint => vk::Format::R32_UINT,
+            Self::R16g16Sint => vk::Format::R16G16_SINT,
+            Self::R32g32b32a32Sfloat => vk::Format::R32G32B32A32_SFLOAT,
+            Self::A1r5g5b5UnormPack16 => vk::Format::A1R5G5B5_UNORM_PACK16,
+            Self::R5g6b5UnormPack16 => vk::Format::R5G6B5_UNORM_PACK16,
+            Self::A2b10g10r10UintPack32 => vk::Format::A2B10G10R10_UINT_PACK32,
+            Self::A2b10g10r10UnormPack32 => vk::Format::A2B10G10R10_UNORM_PACK32,
         }
     }
 
     /// `getFormatString`
     fn name(self) -> &'static str {
         match self {
-            ColorFormat::R8g8b8a8Unorm => "r8g8b8a8_unorm",
-            ColorFormat::R32Uint => "r32_uint",
-            ColorFormat::R16g16Sint => "r16g16_sint",
-            ColorFormat::R32g32b32a32Sfloat => "r32g32b32a32_sfloat",
-            ColorFormat::A1r5g5b5UnormPack16 => "a1r5g5b5_unorm_pack16",
-            ColorFormat::R5g6b5UnormPack16 => "r5g6b5_unorm_pack16",
-            ColorFormat::A2b10g10r10UintPack32 => "a2b10g10r10_uint_pack32",
-            ColorFormat::A2b10g10r10UnormPack32 => "a2b10g10r10_unorm_pack32",
+            Self::R8g8b8a8Unorm => "r8g8b8a8_unorm",
+            Self::R32Uint => "r32_uint",
+            Self::R16g16Sint => "r16g16_sint",
+            Self::R32g32b32a32Sfloat => "r32g32b32a32_sfloat",
+            Self::A1r5g5b5UnormPack16 => "a1r5g5b5_unorm_pack16",
+            Self::R5g6b5UnormPack16 => "r5g6b5_unorm_pack16",
+            Self::A2b10g10r10UintPack32 => "a2b10g10r10_uint_pack32",
+            Self::A2b10g10r10UnormPack32 => "a2b10g10r10_unorm_pack32",
         }
     }
 
     fn is_uint(self) -> bool {
-        matches!(self, ColorFormat::R32Uint | ColorFormat::A2b10g10r10UintPack32)
+        matches!(self, Self::R32Uint | Self::A2b10g10r10UintPack32)
     }
 
     fn is_sint(self) -> bool {
-        self == ColorFormat::R16g16Sint
+        self == Self::R16g16Sint
     }
 
     fn is_integer(self) -> bool {
@@ -338,44 +338,44 @@ impl ColorFormat {
     }
 
     fn is_float32(self) -> bool {
-        self == ColorFormat::R32g32b32a32Sfloat
+        self == Self::R32g32b32a32Sfloat
     }
 
     fn pixel_size(self) -> usize {
         match self {
-            ColorFormat::R8g8b8a8Unorm
-            | ColorFormat::R32Uint
-            | ColorFormat::R16g16Sint
-            | ColorFormat::A2b10g10r10UintPack32
-            | ColorFormat::A2b10g10r10UnormPack32 => 4,
-            ColorFormat::R32g32b32a32Sfloat => 16,
-            ColorFormat::A1r5g5b5UnormPack16 | ColorFormat::R5g6b5UnormPack16 => 2,
+            Self::R8g8b8a8Unorm
+            | Self::R32Uint
+            | Self::R16g16Sint
+            | Self::A2b10g10r10UintPack32
+            | Self::A2b10g10r10UnormPack32 => 4,
+            Self::R32g32b32a32Sfloat => 16,
+            Self::A1r5g5b5UnormPack16 | Self::R5g6b5UnormPack16 => 2,
         }
     }
 
     fn channels(self) -> &'static [Channel] {
         match self {
-            ColorFormat::R8g8b8a8Unorm => &RGBA8_CHANNELS,
-            ColorFormat::R32Uint => &R32_CHANNELS,
-            ColorFormat::R16g16Sint => &RG16_CHANNELS,
-            ColorFormat::R32g32b32a32Sfloat => &RGBA32F_CHANNELS,
-            ColorFormat::A1r5g5b5UnormPack16 => &A1R5G5B5_CHANNELS,
-            ColorFormat::R5g6b5UnormPack16 => &R5G6B5_CHANNELS,
-            ColorFormat::A2b10g10r10UintPack32 | ColorFormat::A2b10g10r10UnormPack32 => &A2B10G10R10_CHANNELS,
+            Self::R8g8b8a8Unorm => &RGBA8_CHANNELS,
+            Self::R32Uint => &R32_CHANNELS,
+            Self::R16g16Sint => &RG16_CHANNELS,
+            Self::R32g32b32a32Sfloat => &RGBA32F_CHANNELS,
+            Self::A1r5g5b5UnormPack16 => &A1R5G5B5_CHANNELS,
+            Self::R5g6b5UnormPack16 => &R5G6B5_CHANNELS,
+            Self::A2b10g10r10UintPack32 | Self::A2b10g10r10UnormPack32 => &A2B10G10R10_CHANNELS,
         }
     }
 
     /// The shader whose output type is the one `initPrograms` derives from the format.
     fn programs(self) -> BinaryCollection {
         match self {
-            ColorFormat::R8g8b8a8Unorm
-            | ColorFormat::R32g32b32a32Sfloat
-            | ColorFormat::A1r5g5b5UnormPack16
-            | ColorFormat::A2b10g10r10UnormPack32 => RTI_VEC4.programs,
-            ColorFormat::R5g6b5UnormPack16 => RTI_VEC3.programs,
-            ColorFormat::R32Uint => RTI_UINT.programs,
-            ColorFormat::R16g16Sint => RTI_IVEC2.programs,
-            ColorFormat::A2b10g10r10UintPack32 => RTI_UVEC4.programs,
+            Self::R8g8b8a8Unorm
+            | Self::R32g32b32a32Sfloat
+            | Self::A1r5g5b5UnormPack16
+            | Self::A2b10g10r10UnormPack32 => RTI_VEC4.programs,
+            Self::R5g6b5UnormPack16 => RTI_VEC3.programs,
+            Self::R32Uint => RTI_UINT.programs,
+            Self::R16g16Sint => RTI_IVEC2.programs,
+            Self::A2b10g10r10UintPack32 => RTI_UVEC4.programs,
         }
     }
 
@@ -506,7 +506,7 @@ fn find_index_of_max_component(vec: [i32; 4]) -> usize {
     index
 }
 
-/// The default device of the context, or one created without VK_KHR_maintenance9 for the cases that must not run with it.
+/// The default device of the context, or one created without `VK_KHR_maintenance9` for the cases that must not run with it.
 struct CustomDevice {
     device: Device,
     allocator: SimpleAllocator,
@@ -651,7 +651,7 @@ fn get_format_aspect_flags(format: vk::Format) -> vk::ImageAspectFlags {
 /// A vertex of `Vertex4RGBA`: a position and a colour.
 type Vertex4Rgba = [f32; 8];
 
-/// `genFullQuadVertices`: a half-viewport quad per subpass, for TRIANGLE_STRIP.
+/// `genFullQuadVertices`: a half-viewport quad per subpass, for `TRIANGLE_STRIP`.
 fn gen_full_quad_vertices(subpass_count: i32) -> Vec<Vertex4Rgba> {
     let mut vertices = Vec::new();
     for subpass_ndx in 0..subpass_count as usize {
@@ -692,7 +692,7 @@ fn make_vertex_buffer<'a>(
             vertices.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -822,9 +822,9 @@ fn slice_draw_state(render_size: [i32; 2], use_depth: bool, use_stencil: bool) -
 
 /// `preparePipelineWrapper`, for the monolithic construction type; `base_pipeline` is the first pipeline of the render pass for the
 /// derivatives.
-#[allow(clippy::too_many_arguments)]
-fn prepare_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+fn prepare_pipeline(
+    device: &Device,
     base_pipeline: Option<vk::Pipeline>,
     layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
@@ -834,7 +834,7 @@ fn prepare_pipeline<'a>(
     subpass: u32,
     use_depth: bool,
     use_stencil: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let mut state = slice_draw_state(render_size, use_depth, use_stencil);
     state.subpass = subpass;
     state.create_flags = if base_pipeline.is_none() {
@@ -888,10 +888,10 @@ fn verify_image(
 /// `getMaxImageSize`: limits have been taken from the Vulkan specification.
 fn get_max_image_size(view_type: ViewKind, size_hint: [i32; 4]) -> [i32; 4] {
     let mut size = [
-        if size_hint[0] != MAX_SIZE { size_hint[0] } else { 4096 },
-        if size_hint[1] != MAX_SIZE { size_hint[1] } else { 4096 },
-        if size_hint[2] != MAX_SIZE { size_hint[2] } else { 256 },
-        if size_hint[3] != MAX_SIZE { size_hint[3] } else { 256 },
+        if size_hint[0] == MAX_SIZE { 4096 } else { size_hint[0] },
+        if size_hint[1] == MAX_SIZE { 4096 } else { size_hint[1] },
+        if size_hint[2] == MAX_SIZE { 256 } else { size_hint[2] },
+        if size_hint[3] == MAX_SIZE { 256 } else { size_hint[3] },
     ];
 
     match view_type {
@@ -1079,7 +1079,7 @@ fn select_any_memory_type(
 }
 
 /// Records one render pass with a subpass (and a draw of its own quad) per slice.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_slice_draws(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -1112,7 +1112,7 @@ fn record_slice_draws(
 
 /// `record_slice_draws` for shader objects: one dynamic rendering per slice (the subpasses of the render pass), the clear values
 /// laid out as the render pass attachments were (the colour ones, then the depth/stencil ones).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_slice_draws_shader_objects(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -1324,7 +1324,7 @@ fn test_with_size_reduction<'a>(context: &'a Context<'a>, case_def: CaseDef) -> 
             color_buffer.get_allocation().get_host_ptr(),
             0,
             color_buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, color_buffer.get_allocation())?;
 
@@ -1450,7 +1450,7 @@ fn test_with_size_reduction<'a>(context: &'a Context<'a>, case_def: CaseDef) -> 
 
         // We also have to create pipelines for each subpass
         if let Some(render_pass) = &render_pass {
-            let base_pipeline = pipelines.first().map(|pipeline| pipeline.get());
+            let base_pipeline = pipelines.first().map(hodow_cts_base::vk::Unique::get);
             pipelines.push(prepare_pipeline(
                 device,
                 base_pipeline,
@@ -1616,7 +1616,7 @@ fn test_with_size_reduction<'a>(context: &'a Context<'a>, case_def: CaseDef) -> 
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     color_buffer.get(),
                     &[region],
-                )
+                );
             };
 
             let buffer_barrier = vk::BufferMemoryBarrier::builder()
@@ -1673,7 +1673,7 @@ fn test_with_size_reduction<'a>(context: &'a Context<'a>, case_def: CaseDef) -> 
 }
 
 /// `testAttachmentSize`: a test that can exercise very big color and depth/stencil attachment sizes. If the total memory consumed by
-/// images is too large, or if the implementation returns OUT_OF_MEMORY error somewhere, the test can be retried with a next increment
+/// images is too large, or if the implementation returns `OUT_OF_MEMORY` error somewhere, the test can be retried with a next increment
 /// of size reduction index, making the attachments smaller.
 fn test_attachment_size<'a>(context: &'a Context<'a>, case_def: CaseDef) -> TestOutcome {
     test_with_size_reduction(context, case_def)
@@ -1703,7 +1703,7 @@ fn get_per_mip_level_storage_size(mip_level_sizes: &[[i32; 4]], pixel_size: vk::
 }
 
 /// `drawToMipLevel`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn draw_to_mip_level(
     context: &Context<'_>,
     shader_objects: Option<&ShaderObjectDraw<'_>>,
@@ -1758,7 +1758,7 @@ fn draw_to_mip_level(
 
         // We also have to create pipelines for each subpass
         if let Some(render_pass) = &render_pass {
-            let base_pipeline = pipelines.first().map(|pipeline| pipeline.get());
+            let base_pipeline = pipelines.first().map(hodow_cts_base::vk::Unique::get);
             pipelines.push(prepare_pipeline(
                 device,
                 base_pipeline,
@@ -1871,7 +1871,7 @@ fn test_render_to_mip_maps<'a>(context: &'a Context<'a>, case_def: CaseDef) -> T
             color_buffer.get_allocation().get_host_ptr(),
             0,
             color_buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, color_buffer.get_allocation())?;
 
@@ -1992,7 +1992,9 @@ fn test_render_to_mip_maps<'a>(context: &'a Context<'a>, case_def: CaseDef) -> T
             *mip_size,
             level_slices,
             color_image.get(),
-            depth_stencil_image.as_ref().map(|image| image.get()),
+            depth_stencil_image
+                .as_ref()
+                .map(hodow_cts_base::vk::ImageWithMemory::get),
             vertex_buffer.get(),
             *pipeline_layout,
             *vertex_module,
@@ -2060,7 +2062,7 @@ fn test_render_to_mip_maps<'a>(context: &'a Context<'a>, case_def: CaseDef) -> T
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 color_buffer.get(),
                 &regions,
-            )
+            );
         };
 
         let buffer_barrier = vk::BufferMemoryBarrier::builder()

@@ -47,7 +47,7 @@ fn test_device_drm_properties(context: &Context<'_>) -> TestOutcome {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut device_properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut device_properties2);
         };
     }
 

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opname_abuse_main.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opname_abuse_main.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opname_abuse_main.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPNAME_ABUSE_MAIN_HAS_MULTIPLE_NAMES_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 201);
 static PROGRAMS_SPVASM_OPNAME_ABUSE_MAIN_HAS_MULTIPLE_NAMES: [ProgramBinary; 1] = [ProgramBinary {
@@ -423,7 +427,8 @@ pub static SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXVIEWPORTS: SpvAsmCase = SpvAsmCase 
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXVIEWPORTS),
 };
 
-static SPV_SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 19662, 184);
+static SPV_SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19662, 184);
 static PROGRAMS_SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXCOMPUTEWORKGROUPCOUNT: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_SPVASM_OPNAME_ABUSE_MAIN_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_COMPUTE,

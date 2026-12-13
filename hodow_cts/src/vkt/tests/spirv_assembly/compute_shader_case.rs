@@ -35,6 +35,24 @@ use crate::vk::programs::{BinaryCollection, ProgramBinary, create_shader_module}
 use crate::vk::ref_util::Unique;
 use crate::vkt::{Context, TestCase, TestInstance};
 
+/// `VkShaderFloatControlsIndependence` as a request: how independent of each other the device must let the float widths be.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Independence {
+    None,
+    ThirtyTwoBitOnly,
+    All,
+}
+
+impl Independence {
+    fn is_provided_by(self, device: vk::ShaderFloatControlsIndependence) -> bool {
+        match self {
+            Self::None => true,
+            Self::ThirtyTwoBitOnly => device != vk::ShaderFloatControlsIndependence::NONE,
+            Self::All => device == vk::ShaderFloatControlsIndependence::ALL,
+        }
+    }
+}
+
 /// `VerifyIOFunc`
 pub type VerifyIo = fn(inputs: &[Vec<u8>], outputs: &[Vec<u8>], expected_outputs: &[Vec<u8>]) -> bool;
 
@@ -128,6 +146,8 @@ pub struct ComputeShaderSpec {
     pub float_controls_property: Option<(u32, &'static str)>,
     /// More float controls properties of the given width, by the name of their execution mode, that the device must have.
     pub extra_float_controls_properties: Vec<(u32, &'static str)>,
+    /// The denorm behaviour and rounding mode independence (`denormBehaviorIndependence`, `roundingModeIndependence`) the device must offer.
+    pub float_controls_independence: Option<(Independence, Independence)>,
     /// `shaderFloatControls2` of `VkPhysicalDeviceShaderFloatControls2FeaturesKHR`.
     pub float_controls2: bool,
     pub variable_pointers_storage_buffer: bool,
@@ -187,6 +207,7 @@ impl Default for ComputeShaderSpec {
             fma_float_bits: 0,
             float_controls_property: None,
             extra_float_controls_properties: Vec::new(),
+            float_controls_independence: None,
             float_controls2: false,
             variable_pointers_storage_buffer: false,
             variable_pointers: false,
@@ -287,7 +308,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             let core = features2.features;
             let mut long_vector = vk::PhysicalDeviceShaderLongVectorFeaturesEXT::default();
@@ -296,7 +317,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut long_vector_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut long_vector_features2);
                 };
             }
             let mut dot_product = vk::PhysicalDeviceShaderIntegerDotProductFeatures::default();
@@ -305,7 +326,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut dot_product_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut dot_product_features2);
                 };
             }
             let mut bfloat16 = vk::PhysicalDeviceShaderBfloat16FeaturesKHR::default();
@@ -316,7 +337,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut bfloat16_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut bfloat16_features2);
                 };
             }
             let mut shader_clock = vk::PhysicalDeviceShaderClockFeaturesKHR::default();
@@ -327,7 +348,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut shader_clock_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut shader_clock_features2);
                 };
             }
             let mut untyped_pointers = vk::PhysicalDeviceShaderUntypedPointersFeaturesKHR::default();
@@ -336,7 +357,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut untyped_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut untyped_features2);
                 };
             }
             let mut explicit_layout = vk::PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR::default();
@@ -352,7 +373,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut layout_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut layout_features2);
                 };
             }
             let mut atomic_float = vk::PhysicalDeviceShaderAtomicFloatFeaturesEXT::default();
@@ -377,7 +398,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut atomic_features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut atomic_features2);
                 };
             }
             for feature in &self.spec.features {
@@ -486,7 +507,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if self.spec.variable_pointers_storage_buffer
                 && variable_pointers.variable_pointers_storage_buffer == vk::FALSE
@@ -506,7 +527,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if bda.buffer_device_address == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -522,7 +543,7 @@ impl TestCase for SpvAsmComputeShaderCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if indexing.shader_64bit_indexing == vk::FALSE {
@@ -538,7 +559,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if float_controls2.shader_float_controls2 == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -554,7 +575,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             let (supported, name) = match self.spec.fma_float_bits {
                 16 => (shader_fma.shader_fma_float16, "shaderFmaFloat16"),
@@ -572,7 +593,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if maintenance8.maintenance8 == vk::FALSE {
                 return Err(TestError::NotSupported("maintenance8 not supported".to_string()));
@@ -585,10 +606,25 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if memory_model.vulkan_memory_model == vk::FALSE {
                 return Err(TestError::NotSupported("vulkanMemoryModel not supported".to_string()));
+            }
+        }
+
+        if let Some((denorm, rounding)) = self.spec.float_controls_independence {
+            let mut float_controls = vk::PhysicalDeviceFloatControlsProperties::default();
+            let mut properties2 = vk::PhysicalDeviceProperties2::builder().push_next(&mut float_controls);
+            unsafe {
+                context
+                    .get_instance()
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
+            };
+            if !denorm.is_provided_by(float_controls.denorm_behavior_independence)
+                || !rounding.is_provided_by(float_controls.rounding_mode_independence)
+            {
+                return Err(TestError::NotSupported("Property is not supported".to_string()));
             }
         }
 
@@ -603,7 +639,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             let supported = match (width, mode) {
                 (16, "DenormPreserve") => float_controls.shader_denorm_preserve_float16,
@@ -637,7 +673,7 @@ impl TestCase for SpvAsmComputeShaderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             let missing = (self.spec.signed_zero_inf_nan_preserve_float32
                 && float_controls.shader_signed_zero_inf_nan_preserve_float32 == vk::FALSE)
@@ -822,7 +858,7 @@ impl TestInstance for SpvAsmComputeShaderInstance<'_> {
             if kind == InputKind::Buffer {
                 let buffer = host_buffer(input.len(), input_usage)?;
                 unsafe {
-                    std::ptr::copy_nonoverlapping(input.as_ptr(), buffer.get_allocation().get_host_ptr(), input.len())
+                    std::ptr::copy_nonoverlapping(input.as_ptr(), buffer.get_allocation().get_host_ptr(), input.len());
                 };
                 flush_alloc(device, buffer.get_allocation())?;
                 input_bindings.push(InputBinding::Buffer {
@@ -842,7 +878,7 @@ impl TestInstance for SpvAsmComputeShaderInstance<'_> {
                     MemoryRequirement::HOST_VISIBLE,
                 )?;
                 unsafe {
-                    std::ptr::copy_nonoverlapping(input.as_ptr(), staging.get_allocation().get_host_ptr(), input.len())
+                    std::ptr::copy_nonoverlapping(input.as_ptr(), staging.get_allocation().get_host_ptr(), input.len());
                 };
                 flush_alloc(device, staging.get_allocation())?;
                 let image = upload_image(context, &staging, spec.input_format, kind == InputKind::StorageImage)?;
@@ -902,7 +938,7 @@ impl TestInstance for SpvAsmComputeShaderInstance<'_> {
                         initial.as_ptr(),
                         buffer.get_allocation().get_host_ptr(),
                         output.len().min(initial.len()),
-                    )
+                    );
                 },
                 None => unsafe { std::ptr::write_bytes(buffer.get_allocation().get_host_ptr(), 0xff, output.len()) },
             }
@@ -933,7 +969,7 @@ impl TestInstance for SpvAsmComputeShaderInstance<'_> {
                     addresses.as_ptr(),
                     buffer.get_allocation().get_host_ptr(),
                     addresses.len(),
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             Some((buffer, addresses.len()))
@@ -942,22 +978,21 @@ impl TestInstance for SpvAsmComputeShaderInstance<'_> {
         };
 
         // One binding per input, then one storage buffer binding per output.
-        let descriptor_types: Vec<vk::DescriptorType> = match &address_buffer {
-            Some(_) => vec![vk::DescriptorType::STORAGE_BUFFER],
-            None => {
-                let input_types = (0..spec.inputs.len()).map(|ndx| match kind_of(ndx) {
-                    InputKind::Buffer => input_descriptor_type,
-                    InputKind::StorageImage => vk::DescriptorType::STORAGE_IMAGE,
-                    InputKind::SampledImage => vk::DescriptorType::SAMPLED_IMAGE,
-                    InputKind::CombinedImageSampler => vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                    InputKind::Sampler => vk::DescriptorType::SAMPLER,
-                });
-                let output_types = std::iter::repeat_n(vk::DescriptorType::STORAGE_BUFFER, output_buffers.len());
-                if spec.output_first {
-                    output_types.chain(input_types).collect()
-                } else {
-                    input_types.chain(output_types).collect()
-                }
+        let descriptor_types: Vec<vk::DescriptorType> = if address_buffer.is_some() {
+            vec![vk::DescriptorType::STORAGE_BUFFER]
+        } else {
+            let input_types = (0..spec.inputs.len()).map(|ndx| match kind_of(ndx) {
+                InputKind::Buffer => input_descriptor_type,
+                InputKind::StorageImage => vk::DescriptorType::STORAGE_IMAGE,
+                InputKind::SampledImage => vk::DescriptorType::SAMPLED_IMAGE,
+                InputKind::CombinedImageSampler => vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
+                InputKind::Sampler => vk::DescriptorType::SAMPLER,
+            });
+            let output_types = std::iter::repeat_n(vk::DescriptorType::STORAGE_BUFFER, output_buffers.len());
+            if spec.output_first {
+                output_types.chain(input_types).collect()
+            } else {
+                input_types.chain(output_types).collect()
             }
         };
         let leading = spec.leading_unused_bindings as usize;

@@ -168,7 +168,7 @@ fn interpolate_vertex_quad(quad: Vec4, x: f32, y: f32) -> f32 {
 /// two scalar endpoints: it is `interpolateVertexQuad` over a quad whose two "shared-value"
 /// corners (`x1y0`/`x0y1`, both `(x0y0 + x1y1) / 2`) make the result also depend on `y`.
 fn interpolate_vertex(x0y0: f32, x1y1: f32, x: f32, y: f32) -> f32 {
-    let mid = (x0y0 + x1y1) * 0.5;
+    let mid = f32::midpoint(x0y0, x1y1);
     interpolate_vertex_quad(Vec4::new(x0y0, mid, mid, x1y1), x, y)
 }
 
@@ -231,7 +231,7 @@ fn interpolate_vertex_input(
 
 /// `rsg::interpolateFragmentInput` - same by-`&mut` reasoning as
 /// `interpolate_vertex_input` above.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn interpolate_fragment_input(
     dst: &mut ExecValueAccess<'_>,
     dst_comp: usize,
@@ -374,7 +374,7 @@ impl<'d, 't> ProgramExecutor<'d, 't> {
             // See this module's own top doc comment: a confirmed, faithfully-reproduced
             // upstream performance bug (`numVertices +`, not `numVertices /
             // EXEC_VEC_WIDTH +`).
-            #[allow(clippy::manual_is_multiple_of)]
+            #[expect(clippy::manual_is_multiple_of)]
             let num_packets = num_vertices + usize::from(num_vertices % EXEC_VEC_WIDTH != 0);
 
             // Snapshot input/output metadata before the loop - see this module's own top
@@ -447,7 +447,7 @@ impl<'d, 't> ProgramExecutor<'d, 't> {
             let inputs: Vec<VariableId> = fragment_shader
                 .get_inputs()
                 .iter()
-                .map(|input| input.get_variable())
+                .map(super::shader::ShaderInput::get_variable)
                 .collect();
 
             // Find fragment shader output assigned to location 0. This is fragment color.

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_broadcast_mesh_subgroupbroadcast_i16vec3.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_broadcast_mesh_subgroupbroadcast_i16vec3.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_broadcast_mesh_subgroupbroadcast_i16vec3.glsl")
 } else {
@@ -26,101 +28,133 @@ pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH),
 };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize1_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize1_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f1;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize2_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f2;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize2_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f2;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize4_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f4;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize4_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f4;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize8_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f8;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize8_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f8;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize16_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f16;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize16_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f16;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize32_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f32;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize32_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f32;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize64_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f64;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize64_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f64;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_MESH,
+        ),
+    };
 
-static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 6107),
-}];
+static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 6107),
+    }];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize128_mesh",
-    spec: "feature=ballot;type=i16;comps=3;rss=f128;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize128_mesh",
+        spec: "feature=ballot;type=i16;comps=3;rss=f128;check=0x3;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_MESH,
+        ),
+    };
 
 static SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 4098, 4087);
 static SPV_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 8185, 100);
@@ -156,11 +190,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize1_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f1;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize1_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f1;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE1_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -175,11 +212,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize2_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f2;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize2_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f2;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE2_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -194,11 +234,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize4_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f4;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize4_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f4;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE4_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -213,11 +256,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize8_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f8;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize8_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f8;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE8_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -232,11 +278,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize16_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f16;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize16_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f16;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE16_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -251,11 +300,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize32_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f32;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize32_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f32;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE32_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -270,11 +322,14 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize64_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f64;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize64_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f64;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE64_TASK,
+        ),
+    };
 
 static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_TASK: [ProgramBinary; 2] = [
     ProgramBinary {
@@ -289,8 +344,11 @@ static PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGR
     },
 ];
 
-pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize128_task",
-    spec: "feature=ballot;type=i16;comps=3;rss=f128;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_TASK),
-};
+pub static SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_broadcast/mesh/subgroupbroadcast_i16vec3_requiredsubgroupsize128_task",
+        spec: "feature=ballot;type=i16;comps=3;rss=f128;check=0x3;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_BROADCAST_MESH_SUBGROUPBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE128_TASK,
+        ),
+    };

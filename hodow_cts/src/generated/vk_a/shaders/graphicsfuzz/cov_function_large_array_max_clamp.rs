@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_large_array_max_clamp.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_function_large_array_max_clamp.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_function_large_array_max_clamp.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_FUNCTION_LARGE_ARRAY_MAX_CLAMP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_FUNCTION_LARGE_ARRAY_MAX_CLAMP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 811);

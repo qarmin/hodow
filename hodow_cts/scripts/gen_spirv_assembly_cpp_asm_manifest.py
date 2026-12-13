@@ -48,7 +48,14 @@ def floats(values):
 
 class Case:
     def __init__(self, name, source, expected, workgroups, features=(), spirv_version=None):
-        self.name, self.source, self.expected, self.workgroups, self.features, self.spirv_version = name, source, expected, workgroups, list(features), spirv_version
+        self.name, self.source, self.expected, self.workgroups, self.features, self.spirv_version = (
+            name,
+            source,
+            expected,
+            workgroups,
+            list(features),
+            spirv_version,
+        )
 
 
 def pointer_parameter_cases():
@@ -60,19 +67,39 @@ def pointer_parameter_cases():
     for vec in range(float_count // 8):
         workgroup_expected += [float((vec + 1) % 16)] * 4
     return [
-        Case("pointer_parameter/param_to_param", shader_source(path, "addComputePointerParamToParamTest"), floats([7.0] * float_count), (float_count, 1, 1)),
-        Case("pointer_parameter/param_to_global", shader_source(path, "addComputePointerParamToGlobalTest"), floats([7.0] * float_count), (float_count, 1, 1)),
         Case(
-            "pointer_parameter/buffer_memory", shader_source(path, "addComputePointerBufferMemoryTest"), floats([5.0] * (float_count // 2) + [2.0] * (float_count // 2)), (16, 1, 1),
+            "pointer_parameter/param_to_param",
+            shader_source(path, "addComputePointerParamToParamTest"),
+            floats([7.0] * float_count),
+            (float_count, 1, 1),
+        ),
+        Case(
+            "pointer_parameter/param_to_global",
+            shader_source(path, "addComputePointerParamToGlobalTest"),
+            floats([7.0] * float_count),
+            (float_count, 1, 1),
+        ),
+        Case(
+            "pointer_parameter/buffer_memory",
+            shader_source(path, "addComputePointerBufferMemoryTest"),
+            floats([5.0] * (float_count // 2) + [2.0] * (float_count // 2)),
+            (16, 1, 1),
             [VP_SSBO, "VK_KHR_variable_pointers"],
         ),
         Case(
-            "pointer_parameter/buffer_memory_variable_pointers", shader_source(path, "addComputePointerBufferMemoryVariablePointersTest"),
-            floats([5.0] * (float_count // 2) + [2.0] * (float_count // 2)), (16, 1, 1), [VP_SSBO, "VK_KHR_variable_pointers"],
+            "pointer_parameter/buffer_memory_variable_pointers",
+            shader_source(path, "addComputePointerBufferMemoryVariablePointersTest"),
+            floats([5.0] * (float_count // 2) + [2.0] * (float_count // 2)),
+            (16, 1, 1),
+            [VP_SSBO, "VK_KHR_variable_pointers"],
         ),
         Case(
-            "pointer_parameter/workgroup_memory_variable_pointers", shader_source(path, "addComputePointerWorkgroupMemoryVariablePointersTest"), floats(workgroup_expected), (1, 1, 1),
-            [VP_FULL, "VK_KHR_variable_pointers", "VK_KHR_workgroup_memory_explicit_layout", "VK_KHR_spirv_1_4"], "spirv1.4",
+            "pointer_parameter/workgroup_memory_variable_pointers",
+            shader_source(path, "addComputePointerWorkgroupMemoryVariablePointersTest"),
+            floats(workgroup_expected),
+            (1, 1, 1),
+            [VP_FULL, "VK_KHR_variable_pointers", "VK_KHR_workgroup_memory_explicit_layout", "VK_KHR_spirv_1_4"],
+            "spirv1.4",
         ),
     ]
 

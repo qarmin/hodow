@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::subgroup_lod_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_subgroup_lod.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_subgroup_lod.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_subgroup_lod.glsl")
+} else {
+    ""
+};
 
 static SPV_SUBGROUP_LOD_TEXELFETCH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 344);
 static SPV_SUBGROUP_LOD_TEXELFETCH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 344, 95);
@@ -69,4 +73,8 @@ pub static SUBGROUP_LOD_TEXTURELOD: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SUBGROUP_LOD_TEXTURELOD),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&SUBGROUP_LOD_TEXELFETCH, &SUBGROUP_LOD_TEXTUREGRAD, &SUBGROUP_LOD_TEXTURELOD];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &SUBGROUP_LOD_TEXELFETCH,
+    &SUBGROUP_LOD_TEXTUREGRAD,
+    &SUBGROUP_LOD_TEXTURELOD,
+];

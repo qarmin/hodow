@@ -116,7 +116,9 @@ def main():
     (SRC_DIR / "mesh_many_mesh.mesh").write_text(many_mesh())
     (SRC_DIR / "mesh_many_task.task").write_text(many_task())
     add_case("mesh_many", [entry("mesh", "mesh_many_mesh.mesh", "mesh")])
-    add_case("mesh_many_task", [entry("task", "mesh_many_task.task", "task"), entry("mesh", "mesh_many_mesh.mesh", "mesh")])
+    add_case(
+        "mesh_many_task", [entry("task", "mesh_many_task.task", "task"), entry("mesh", "mesh_many_mesh.mesh", "mesh")]
+    )
 
     for has_task in (False, True):
         for use_ies in (False, True):

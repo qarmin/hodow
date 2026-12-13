@@ -54,8 +54,7 @@ impl Identity {
             .fields
             .get("machine")
             .or(self.fields.get("model"))
-            .map(String::as_str)
-            .unwrap_or("");
+            .map_or("", String::as_str);
         format!("{machine}, identified by {}", self.source)
     }
 }
@@ -163,11 +162,10 @@ pub fn print_status(base: &Path, ip: &str) -> u8 {
                 .unwrap_or_default()
         );
         if let Ok(Some(state)) = super::findings::read_json::<super::plan::State>(&driver.join("state.json")) {
-            let at = state
-                .active
-                .as_ref()
-                .map(|u| format!("{} (from case {})", u.label, u.from + 1))
-                .unwrap_or_else(|| format!("{:?}", state.stage));
+            let at = state.active.as_ref().map_or_else(
+                || format!("{:?}", state.stage),
+                |u| format!("{} (from case {})", u.label, u.from + 1),
+            );
             println!("at:        {at}");
             println!("cycle:     {}", state.cycle);
             for (api, stats) in &state.apis {

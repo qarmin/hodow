@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_mesh_subgroupballotfindlsb.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("subgroups_ballot_other_mesh_subgroupballotfindlsb.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_mesh_subgroupballotfindlsb.glsl")
 } else {
@@ -26,11 +27,12 @@ pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_MESH),
 };
 
-static PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1636),
-}];
+static PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1636),
+    }];
 
 pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTFINDLSB_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/ballot_other/mesh/subgroupballotfindlsb_requiredsubgroupsize_mesh",

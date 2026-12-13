@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_array_element_bitfield_insert_undefined_never_read.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_loop_array_element_bitfield_insert_undefined_never_read.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_loop_array_element_bitfield_insert_undefined_never_read.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_LOOP_ARRAY_ELEMENT_BITFIELD_INSERT_UNDEFINED_NEVER_READ_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LOOP_ARRAY_ELEMENT_BITFIELD_INSERT_UNDEFINED_NEVER_READ_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 856);
+static SPV_GFZ_COV_LOOP_ARRAY_ELEMENT_BITFIELD_INSERT_UNDEFINED_NEVER_READ_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_LOOP_ARRAY_ELEMENT_BITFIELD_INSERT_UNDEFINED_NEVER_READ_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 856);
 static PROGRAMS_GFZ_COV_LOOP_ARRAY_ELEMENT_BITFIELD_INSERT_UNDEFINED_NEVER_READ: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

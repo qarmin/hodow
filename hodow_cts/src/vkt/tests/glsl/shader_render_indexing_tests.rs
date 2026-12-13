@@ -73,15 +73,11 @@ fn uniform_setup(array: Option<[[f32; 4]; 4]>) -> Vec<(u32, UniformValue)> {
 }
 
 /// `ShaderIndexingTests::init`
-#[expect(
-    clippy::assertions_on_constants,
-    reason = "checks a constant table that upstream edits by hand"
-)]
 pub fn create_indexing_tests() -> TestCaseGroup {
     let mut groups: Vec<(&str, TestCaseGroup)> = Vec::new();
-    debug_assert!(DEFAULT_CONST_COORDS[3] == 1.0);
+    debug_assert_eq!(DEFAULT_CONST_COORDS[3], 1.0);
 
-    for data in INDEX_CASES.iter() {
+    for data in &INDEX_CASES {
         if !groups.iter().any(|(name, _)| *name == data.group) {
             groups.push((data.group, TestCaseGroup::new(data.group)));
         }

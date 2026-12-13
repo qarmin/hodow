@@ -172,7 +172,7 @@ impl TestInstance for BufferSparseMemoryAliasingInstance<'_> {
             ));
         }
 
-        assert!(buffer_mem_requirements.size % buffer_mem_requirements.alignment == 0);
+        assert_eq!(buffer_mem_requirements.size % buffer_mem_requirements.alignment, 0);
 
         let memory_type = find_matching_memory_type(
             instance,
@@ -274,7 +274,7 @@ impl TestInstance for BufferSparseMemoryAliasingInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         {
@@ -304,7 +304,7 @@ impl TestInstance for BufferSparseMemoryAliasingInstance<'_> {
                     x_work_group_count,
                     y_work_group_count,
                     z_work_group_count,
-                )
+                );
             };
         }
 

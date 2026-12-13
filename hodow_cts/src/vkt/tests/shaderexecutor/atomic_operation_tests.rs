@@ -415,7 +415,7 @@ impl TestBuffer {
 
             // Special cases for NaN and +/-0 (the indices are those of upstream, whatever the vector size)
             let set = |data: &mut Vec<u8>, base: usize, index: usize, value: u64| {
-                write_element(data, base + index * size, size, value)
+                write_element(data, base + index * size, size, value);
             };
             // 0: min(sNaN, x)
             set(data, layout.inout, 0, kind.signaling_nan());
@@ -502,7 +502,7 @@ impl TestBuffer {
             ],
             AtomicOperation::Exchange => [(i1, o, i0), (i0, i1, o)],
             AtomicOperation::CompSwap => {
-                if element_ndx % 2 == 0 {
+                if element_ndx.is_multiple_of(2) {
                     [(i0, o, i0), (i0, o, o)]
                 } else {
                     [(i1, i1, o), (i1, o, o)]
@@ -727,7 +727,7 @@ impl TestInstance for AtomicOperationCaseInstance<'_> {
                     address.to_ne_bytes().as_ptr(),
                     aux_buffer.host_ptr(),
                     std::mem::size_of::<u64>(),
-                )
+                );
             };
             aux_buffer.flush(context)?;
             Some(aux_buffer)
@@ -741,7 +741,7 @@ impl TestInstance for AtomicOperationCaseInstance<'_> {
                 test_buffer.original.as_ptr(),
                 buffer.host_ptr(),
                 test_buffer.original.len(),
-            )
+            );
         };
         buffer.flush(context)?;
 
@@ -848,15 +848,15 @@ impl TestCase for AtomicOperationCase {
             let mut atomic_int64_features = vk::PhysicalDeviceShaderAtomicInt64Features::default();
             let mut features2 = vk::PhysicalDeviceFeatures2::builder().push_next(&mut atomic_int64_features);
             unsafe { instance.get_physical_device_features2(physical_device, &mut features2) };
-            if !shared_like {
-                require(
-                    atomic_int64_features.shader_buffer_int64_atomics != vk::FALSE,
-                    "VkShaderAtomicInt64: 64-bit integer atomic operations not supported for buffers",
-                )?;
-            } else {
+            if shared_like {
                 require(
                     atomic_int64_features.shader_shared_int64_atomics != vk::FALSE,
                     "VkShaderAtomicInt64: 64-bit integer atomic operations not supported for shared memory",
+                )?;
+            } else {
+                require(
+                    atomic_int64_features.shader_buffer_int64_atomics != vk::FALSE,
+                    "VkShaderAtomicInt64: 64-bit integer atomic operations not supported for buffers",
                 )?;
             }
         }

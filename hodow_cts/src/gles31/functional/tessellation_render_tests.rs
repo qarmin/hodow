@@ -449,7 +449,7 @@ impl TestCase for PerPatchDataCase {
             T::PrimitiveIdTcs => tes.push_str("\tbool ok = in_te_primitiveIDFromTCS == 3;\n"),
             T::PrimitiveIdTes => tes.push_str("\tbool ok = gl_PrimitiveID == 3;\n"),
             T::PatchVerticesInTcs => {
-                tes.push_str(&format!("\tbool ok = in_te_patchVerticesInFromTCS == {in_size_str};\n"))
+                tes.push_str(&format!("\tbool ok = in_te_patchVerticesInFromTCS == {in_size_str};\n"));
             }
             T::PatchVerticesInTes => tes.push_str(&format!("\tbool ok = gl_PatchVerticesIn == {out_size_str};\n")),
             T::TessLevelInner0Tes => tes.push_str("\tbool ok = abs(gl_TessLevelInner[0] - 9.0) < 0.1f;\n"),
@@ -557,9 +557,9 @@ impl GlPositionCaseType {
     }
 }
 
-/// Pass gl_Position between VS and TCS, or between TCS and TES.
+/// Pass `gl_Position` between VS and TCS, or between TCS and TES.
 ///
-/// In TCS gl_Position is in the gl_out[] block and in TES in the gl_in[] block, and has no special
+/// In TCS `gl_Position` is in the `gl_out`[] block and in TES in the `gl_in`[] block, and has no special
 /// semantics in those. Arbitrary vec4 data can thus be passed there.
 struct GlPositionCase {
     case_type: GlPositionCaseType,
@@ -693,13 +693,13 @@ impl TestCase for GlPositionCase {
 // BarrierCase
 // ---------------------------------------------------------------------------------------
 
-/// Basic barrier() usage in TCS.
+/// Basic `barrier()` usage in TCS.
 struct BarrierCase;
 
 const BARRIER_NUM_VERTICES: i32 = 32;
 
 impl TestCase for BarrierCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "barrier"
     }
 
@@ -827,7 +827,7 @@ enum BasicRenderKind {
     Isolines,
 }
 
-/// A case with one input attribute (in_v_position) and a TCS; tests with a couple of different sets of
+/// A case with one input attribute (`in_v_position`) and a TCS; tests with a couple of different sets of
 /// tessellation levels.
 struct BasicVariousTessLevelsPosAttrCase {
     name: String,
@@ -1124,7 +1124,7 @@ pub fn misc_draw_group() -> TestCaseGroup {
 // ---------------------------------------------------------------------------------------
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[allow(clippy::enum_variant_names)]
+#[expect(clippy::enum_variant_names)]
 enum IoType {
     PerPatch,
     PerPatchArray,
@@ -1137,9 +1137,9 @@ enum IoType {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum VertexIoArraySize {
     Implicit,
-    /// Use gl_MaxPatchVertices as size for per-vertex input array.
+    /// Use `gl_MaxPatchVertices` as size for per-vertex input array.
     ExplicitShaderBuiltin,
-    /// Query GL_MAX_PATCH_VERTICES, and use that as size for per-vertex input array.
+    /// Query `GL_MAX_PATCH_VERTICES`, and use that as size for per-vertex input array.
     ExplicitQuery,
 }
 
@@ -1147,9 +1147,9 @@ enum VertexIoArraySize {
 enum TessControlOutArraySize {
     Implicit,
     Layout,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     Query,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     ShaderBuiltin,
 }
 
@@ -1488,7 +1488,7 @@ fn basic_subobject_at_index(subobject_index: i32, objects: &[TopLevelObject], to
 ///
 /// TCS outputs various values to TES, including aggregates. The outputs can be per-patch or per-vertex,
 /// and if per-vertex, they can also be in an IO block. Per-vertex input array size can be left implicit
-/// (i.e. inputArray[]) or explicit either by gl_MaxPatchVertices or an integer literal whose value is
+/// (i.e. inputArray[]) or explicit either by `gl_MaxPatchVertices` or an integer literal whose value is
 /// queried from GL.
 ///
 /// The values output are generated in TCS and verified in TES against similarly generated values. In case
@@ -1572,7 +1572,7 @@ impl TestCase for UserDefinedIoCase {
                 }
 
                 block_members.push(("blockFa".to_string(), VarType::array(highp_float.clone(), 3)));
-                block_members.push(("blockSa".to_string(), VarType::array(struct_var_type.clone(), 2)));
+                block_members.push(("blockSa".to_string(), VarType::array(struct_var_type, 2)));
                 block_members.push(("blockF".to_string(), highp_float.clone()));
 
                 tcs_outputs.push(TopLevelObject::IoBlock {
@@ -1591,7 +1591,7 @@ impl TestCase for UserDefinedIoCase {
                 let is_array = io_type != IoType::PerPatch;
                 let var0 = TopLevelObject::Variable {
                     name: "in_te_s".to_string(),
-                    ty: struct_var_type.clone(),
+                    ty: struct_var_type,
                     is_array,
                 };
                 let var1 = TopLevelObject::Variable {
@@ -1616,7 +1616,7 @@ impl TestCase for UserDefinedIoCase {
             tcs_declarations.push_str(
                 &TopLevelObject::Variable {
                     name: "in_tc_attr".to_string(),
-                    ty: highp_float.clone(),
+                    ty: highp_float,
                     is_array: true,
                 }
                 .declare_array(&vertex_attr_array_input_size),
@@ -1631,15 +1631,15 @@ impl TestCase for UserDefinedIoCase {
 
             for output in &tcs_outputs {
                 // -1 means indexing with gl_InvocationID
-                let num_elements = if !is_per_patch_io {
-                    -1
-                } else {
+                let num_elements = if is_per_patch_io {
                     match io_type {
                         IoType::PerPatch | IoType::PerPatchBlock => 1,
                         IoType::PerPatchArray => NUM_PER_PATCH_ARRAY_ELEMS,
                         IoType::PerPatchBlockArray => NUM_PER_PATCH_BLOCKS,
                         _ => unreachable!("per-patch types only"),
                     }
+                } else {
+                    -1
                 };
                 let is_array = num_elements != 1;
 
@@ -1694,15 +1694,15 @@ impl TestCase for UserDefinedIoCase {
                 "\tbool allOk = true;\n\thighp uint firstFailedInputIndex = 0u;\n\t{\n\t\thighp float v = 1.3;\n",
             );
             for input in &tes_inputs {
-                let num_elements = if !is_per_patch_io {
-                    NUM_OUTPUT_VERTICES
-                } else {
+                let num_elements = if is_per_patch_io {
                     match io_type {
                         IoType::PerPatch | IoType::PerPatchBlock => 1,
                         IoType::PerPatchArray => NUM_PER_PATCH_ARRAY_ELEMS,
                         IoType::PerPatchBlockArray => NUM_PER_PATCH_BLOCKS,
                         _ => unreachable!("per-patch types only"),
                     }
+                } else {
+                    NUM_OUTPUT_VERTICES
                 };
                 let is_array = num_elements != 1;
 
@@ -1827,13 +1827,7 @@ impl TestCase for UserDefinedIoCase {
                 }
             }
 
-            if tf_result.varying.len() != num_vertices as usize {
-                log::warn!(
-                    "Failure: transform feedback returned {} vertices; expected {num_vertices}",
-                    tf_result.varying.len()
-                );
-                failure.get_or_insert("Wrong number of vertices");
-            } else {
+            if tf_result.varying.len() == num_vertices as usize {
                 let top_level_array_size = match io_type {
                     IoType::PerPatch | IoType::PerPatchBlock => 1,
                     IoType::PerPatchArray => NUM_PER_PATCH_ARRAY_ELEMS,
@@ -1858,6 +1852,12 @@ impl TestCase for UserDefinedIoCase {
                         failure.get_or_insert("Invalid input value in tessellation evaluation shader");
                     }
                 }
+            } else {
+                log::warn!(
+                    "Failure: transform feedback returned {} vertices; expected {num_vertices}",
+                    tf_result.varying.len()
+                );
+                failure.get_or_insert("Wrong number of vertices");
             }
         }
 

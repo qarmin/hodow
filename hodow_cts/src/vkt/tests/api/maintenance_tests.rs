@@ -148,7 +148,7 @@ fn maintenance7_layered_api_vulkan_properties(context: &Context<'_>) -> TestOutc
             layered_api_properties[i].next = (&raw mut layered_api_vulkan_properties[i]).cast::<c_void>();
         }
         // Read back through `properties2`' raw `pNext` pointer by the call below.
-        #[allow(unused_assignments)]
+        #[expect(unused_assignments)]
         {
             layered_api_properties_list.layered_apis = layered_api_properties.as_mut_ptr();
         }
@@ -230,7 +230,7 @@ fn maintenance7_total_dynamic_buffers_properties(context: &Context<'_>) -> TestO
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut prop2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut prop2);
         };
     }
 
@@ -278,7 +278,7 @@ fn maintenance7_total_dynamic_buffers_properties(context: &Context<'_>) -> TestO
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut prop2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut prop2);
         };
     }
 
@@ -362,7 +362,7 @@ fn check_support_maintenance11(context: &Context<'_>) -> Result<(), TestError> {
 }
 
 fn is_power_of_two32(x: u32) -> bool {
-    x > 0 && (x & (x - 1)) == 0
+    x > 0 && x.is_power_of_two()
 }
 
 /// `Maintenance11QueuePropsTestInstance::iterate`
@@ -372,7 +372,7 @@ fn maintenance11_queue_props(context: &Context<'_>) -> TestOutcome {
     let get_queue_family_properties2 = vki.commands().get_physical_device_queue_family_properties2;
 
     let mut num_queues: u32 = 0;
-    unsafe { get_queue_family_properties2(physical_device, &mut num_queues, std::ptr::null_mut()) };
+    unsafe { get_queue_family_properties2(physical_device, &raw mut num_queues, std::ptr::null_mut()) };
 
     let count = num_queues as usize;
     let mut transfer_granularity_props = vec![
@@ -393,7 +393,7 @@ fn maintenance11_queue_props(context: &Context<'_>) -> TestOutcome {
     for i in 0..count {
         queue_family_props[i].next = (&raw mut transfer_granularity_props[i]).cast::<c_void>();
     }
-    unsafe { get_queue_family_properties2(physical_device, &mut num_queues, queue_family_props.as_mut_ptr()) };
+    unsafe { get_queue_family_properties2(physical_device, &raw mut num_queues, queue_family_props.as_mut_ptr()) };
 
     for i in 0..queue_family_props.len() {
         let props = &queue_family_props[i].queue_family_properties;

@@ -1,0 +1,60 @@
+# Checks on every push and on pull requests from forks (own branches are covered by the push run).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.99.0"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.number || github.run_id) || github.ref_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
+
+jobs:
+  quality:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Toolchains (stable for clippy, the pinned nightly for rustfmt)
+        run: |
+          rustup default $RUST_VERSION
+          rustup component add clippy
+          toolchain=$(grep -m1 '^NIGHTLY' justfile | sed 's/.*"\(.*\)".*/\1/')
+          rustup toolchain install "$toolchain" --profile minimal --component rustfmt --no-self-update
+          echo "NIGHTLY=$toolchain" >> "$GITHUB_ENV"
+      - run: cargo +$NIGHTLY fmt --all --check
+      # The CTS crates are checked locally (just cts-clippy): one rustc process of the Vulkan half needs up to 19 GB.
+      - run: cargo clippy -p hodow_common -p hodow_cpu -p hodow_gpu -p hodow_bench -p hodow --all-targets -- -D warnings
+
+  test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Toolchain (the pinned nightly on macOS, whose aarch64 build of hodow_cpu needs #![feature])
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            toolchain=$(grep -m1 '^NIGHTLY' justfile | sed 's/.*"\(.*\)".*/\1/')
+            rustup toolchain install "$toolchain" --profile minimal --no-self-update
+            rustup default "$toolchain"
+          else
+            rustup default $RUST_VERSION
+          fi
+      - run: cargo test -p hodow_common -p hodow -p hodow_bench -p hodow_gpu
+
+  dashboard:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --test hodow/src/serve/ui/app.test.mjs

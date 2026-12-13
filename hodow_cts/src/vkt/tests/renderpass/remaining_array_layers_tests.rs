@@ -56,12 +56,12 @@ struct TestParams {
 
 /// `createRenderPass` / `createTransitionRenderPass`: one colour attachment, cleared on load and stored,
 /// in the same layout for the subpass and (for the transition passes) at both ends.
-fn create_render_pass<'a>(
-    device: &'a Device,
+fn create_render_pass(
+    device: &Device,
     rendering_type: RenderingType,
     initial_layout: vk::ImageLayout,
     layout: vk::ImageLayout,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     if rendering_type == RenderingType::RenderPass2 {
         let attachment_description = vk::AttachmentDescription2 {
             s_type: vk::StructureType::ATTACHMENT_DESCRIPTION_2,
@@ -92,7 +92,7 @@ fn create_render_pass<'a>(
             input_attachment_count: 0,
             input_attachments: std::ptr::null(),
             color_attachment_count: 1,
-            color_attachments: &attachment_reference,
+            color_attachments: &raw const attachment_reference,
             resolve_attachments: std::ptr::null(),
             depth_stencil_attachment: std::ptr::null(),
             preserve_attachment_count: 0,
@@ -103,9 +103,9 @@ fn create_render_pass<'a>(
             next: std::ptr::null(),
             flags: vk::RenderPassCreateFlags::empty(),
             attachment_count: 1,
-            attachments: &attachment_description,
+            attachments: &raw const attachment_description,
             subpass_count: 1,
-            subpasses: &subpass_description,
+            subpasses: &raw const subpass_description,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,
@@ -461,7 +461,7 @@ struct TransitionTest {
 }
 
 impl TestCase for TransitionTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "3d_texture_view_transition"
     }
 
@@ -481,7 +481,7 @@ impl TestCase for TransitionTest {
                 vk::ImageCreateFlags::_2D_ARRAY_COMPATIBLE,
             )
         };
-        if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+        if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
             return Err(TestError::NotSupported(
                 "VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT with 3D image format not supported".to_string(),
             ));

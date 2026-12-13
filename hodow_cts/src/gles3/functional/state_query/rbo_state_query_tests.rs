@@ -79,7 +79,7 @@ fn with_renderbuffer(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCase<'_>)
     let mut renderbuffer = 0;
     // SAFETY: the name is this case's own and is deleted below.
     unsafe {
-        gl.gen_renderbuffers(1, &mut renderbuffer);
+        gl.gen_renderbuffers(1, &raw mut renderbuffer);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -87,7 +87,7 @@ fn with_renderbuffer(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCase<'_>)
     body(case);
 
     // SAFETY: as above.
-    unsafe { gl.delete_renderbuffers(1, &renderbuffer) };
+    unsafe { gl.delete_renderbuffers(1, &raw const renderbuffer) };
 }
 
 /// `RboSizeCase`
@@ -240,7 +240,7 @@ fn renderbuffer_component_size_depth(case: &mut ApiCase<'_>) {
                 glw::GL_RENDERBUFFER,
                 glw::GL_RENDERBUFFER_STENCIL_SIZE,
                 state.as_mut_ptr(),
-            )
+            );
         };
         if state.verify_validity(case) && state.value() < 8 {
             case.fail(

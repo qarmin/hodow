@@ -220,7 +220,7 @@ fn eval_rgb_to_hsl(c: &mut ShaderEvalContext) {
     let b = c.unit_coords.z();
     let min_val = r.min(g).min(b);
     let max_val = r.max(g).max(b);
-    let l = (min_val + max_val) * 0.5;
+    let l = f32::midpoint(min_val, max_val);
 
     let hsl = if min_val == max_val {
         [0.0, 0.0, l]

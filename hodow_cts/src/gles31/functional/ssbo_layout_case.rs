@@ -1066,7 +1066,7 @@ enum LeafOp<'a> {
 }
 
 /// The shared `glu::SubTypeAccess` walk of upstream's three near-identical recursions.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn walk_sub_type(
     op: &mut LeafOp<'_>,
     layout: &BufferLayout,
@@ -1287,7 +1287,7 @@ fn generate_compute_shader(
     let get = |name: GLenum| {
         let mut value = 0;
         // SAFETY: each name below returns a single integer.
-        unsafe { gl.get_integerv(name, &mut value) };
+        unsafe { gl.get_integerv(name, &raw mut value) };
         value
     };
     let max_shader_storage_buffer_bindings = get(glw::GL_MAX_SHADER_STORAGE_BUFFER_BINDINGS);
@@ -1353,13 +1353,13 @@ fn get_gl_buffer_layout(gl: &glw::Functions, program: GLuint) -> Result<BufferLa
             program,
             glw::GL_BUFFER_VARIABLE,
             glw::GL_ACTIVE_RESOURCES,
-            &mut num_active_buffer_vars,
+            &raw mut num_active_buffer_vars,
         );
         gl.get_program_interfaceiv(
             program,
             glw::GL_SHADER_STORAGE_BLOCK,
             glw::GL_ACTIVE_RESOURCES,
-            &mut num_active_blocks,
+            &raw mut num_active_blocks,
         );
     }
     glu::expect_no_error(gl, "Failed to get number of buffer variables and buffer blocks")?;
@@ -1390,7 +1390,7 @@ fn get_gl_buffer_layout(gl: &glw::Functions, program: GLuint) -> Result<BufferLa
                     glw::GL_SHADER_STORAGE_BLOCK,
                     block_ndx,
                     1,
-                    &query,
+                    &raw const query,
                     num_block_vars,
                     std::ptr::null_mut(),
                     active_var_indices.as_mut_ptr(),
@@ -1438,7 +1438,7 @@ fn get_gl_buffer_layout(gl: &glw::Functions, program: GLuint) -> Result<BufferLa
                 QUERY_PARAMS.len() as i32,
                 QUERY_PARAMS.as_ptr(),
                 values.len() as i32,
-                &mut return_length,
+                &raw mut return_length,
                 values.as_mut_ptr(),
             );
         }
@@ -2168,7 +2168,7 @@ impl TestCase for SsboLayoutCase {
     }
 
     /// `SSBOLayoutCase::iterate`
-    #[allow(clippy::too_many_lines)]
+    #[expect(clippy::too_many_lines)]
     fn iterate(&self, context: &Context) -> TestOutcome {
         let gl = context.gl();
 
@@ -2240,7 +2240,12 @@ impl TestCase for SsboLayoutCase {
         } else {
             let mut binding_alignment = 0;
             // SAFETY: the query writes one integer.
-            unsafe { gl.get_integerv(glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT, &mut binding_alignment) };
+            unsafe {
+                gl.get_integerv(
+                    glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT,
+                    &raw mut binding_alignment,
+                )
+            };
 
             let mut cur_offset = 0;
             for size in &buffer_sizes {

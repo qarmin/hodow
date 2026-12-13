@@ -280,7 +280,7 @@ impl TestCase for InstancedDrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.vertex_input_dynamic_state == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -302,7 +302,7 @@ impl TestCase for InstancedDrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
 
             if params.attrib_divisor != 1 && features.vertex_attribute_instance_rate_divisor == vk::FALSE {
@@ -326,7 +326,7 @@ impl TestCase for InstancedDrawCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
                 if properties.supports_non_zero_first_instance == vk::FALSE {
                     return Err(TestError::NotSupported(
@@ -343,7 +343,7 @@ impl TestCase for InstancedDrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.multiview == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -364,7 +364,7 @@ impl TestCase for InstancedDrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.triangle_fans == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -454,8 +454,8 @@ fn prepare_vertex_data(
             }
         }
     } else {
-        for y in 0..QUAD_GRID_SIZE + 1 {
-            for x in 0..QUAD_GRID_SIZE + 1 {
+        for y in 0..=QUAD_GRID_SIZE {
+            for x in 0..=QUAD_GRID_SIZE {
                 let fx = -1.0 + (x as f32) / grid * 2.0 / instance_count as f32;
                 let fy = -1.0 + (y as f32) / grid * 2.0;
 
@@ -668,7 +668,7 @@ impl InstancedDrawInstance<'_> {
                             },
                             vk::IndexType::UINT32,
                         );
-                        (commands.bind_index_buffer3)(cmd_buffer, &bind_info);
+                        (commands.bind_index_buffer3)(cmd_buffer, &raw const bind_info);
                     }
                 }
             }
@@ -813,7 +813,7 @@ impl InstancedDrawInstance<'_> {
                             },
                             1,
                         );
-                        (commands.draw_indirect2)(cmd_buffer, &draw_info);
+                        (commands.draw_indirect2)(cmd_buffer, &raw const draw_info);
                     }
                 },
                 DrawFunction::DrawIndexedIndirect => match address_commands {
@@ -833,7 +833,7 @@ impl InstancedDrawInstance<'_> {
                             },
                             1,
                         );
-                        (commands.draw_indexed_indirect2)(cmd_buffer, &draw_info);
+                        (commands.draw_indexed_indirect2)(cmd_buffer, &raw const draw_info);
                     }
                 },
             }
@@ -884,14 +884,14 @@ impl InstancedDrawInstance<'_> {
         let renderer = Renderer::new();
 
         // The reference renderer treats a divisor of 0 as meaning per-vertex. Use i32::MAX instead; it should work just as well.
-        let instance_divisor = if params.test_attrib_divisor != AttributeDivisor::None {
+        let instance_divisor = if params.test_attrib_divisor == AttributeDivisor::None {
+            1
+        } else {
             if params.attrib_divisor == 0 {
                 i32::MAX
             } else {
                 params.attrib_divisor as i32
             }
-        } else {
-            1
         };
         let vertex_attribs = [
             VertexAttrib::from_pointer(VertexAttribType::Float, 4, 16, 0, vertices.as_ptr().cast::<u8>()),
@@ -1078,7 +1078,9 @@ impl TestInstance for InstancedDrawInstance<'_> {
         let fs = create_shader_module(device, binaries.get("InstancedDrawFrag")?)?;
 
         let mut state = DrawPipelineState::new(params.topology).with_full_viewport(WIDTH, HEIGHT);
-        if !params.dynamic_state {
+        if params.dynamic_state {
+            state.dynamic_states = vec![vk::DynamicState::VERTEX_INPUT_EXT];
+        } else {
             state.bindings = vec![
                 vk::VertexInputBindingDescription {
                     binding: 0,
@@ -1117,8 +1119,6 @@ impl TestInstance for InstancedDrawInstance<'_> {
                     divisor: params.attrib_divisor,
                 }];
             }
-        } else {
-            state.dynamic_states = vec![vk::DynamicState::VERTEX_INPUT_EXT];
         }
         if dynamic_rendering {
             state.rendering_format = Some(COLOR_FORMAT);
@@ -1176,10 +1176,10 @@ impl TestInstance for InstancedDrawInstance<'_> {
             for &first_instance in &first_instance_indices[..first_instance_indices_count] {
                 // Prepare vertex data for at least one instance
                 let prepare_count = instance_count.max(1);
-                let instance_divisor = if params.test_attrib_divisor != AttributeDivisor::None {
-                    params.attrib_divisor as i32
-                } else {
+                let instance_divisor = if params.test_attrib_divisor == AttributeDivisor::None {
                     1
+                } else {
+                    params.attrib_divisor as i32
                 };
                 let vertex_data = prepare_vertex_data(
                     params.function,
@@ -1252,8 +1252,12 @@ impl TestInstance for InstancedDrawInstance<'_> {
                 let draw_data = DrawData {
                     vertex_buffer: vertex_buffer.get(),
                     instance_buffer: instance_buffer.get(),
-                    index_buffer: index_buffer.as_ref().map(|buffer| buffer.get()),
-                    indirect_buffer: indirect_buffer.as_ref().map(|buffer| buffer.get()),
+                    index_buffer: index_buffer
+                        .as_ref()
+                        .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
+                    indirect_buffer: indirect_buffer
+                        .as_ref()
+                        .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
                     index_buffer_size: (vertex_data.indexes.len() * std::mem::size_of::<u32>()) as vk::DeviceSize,
                     vertex_buffer_size: std::mem::size_of_val(vertex_data.data.as_slice()) as vk::DeviceSize,
                     instance_buffer_size: std::mem::size_of_val(vertex_data.instanced_color.as_slice())

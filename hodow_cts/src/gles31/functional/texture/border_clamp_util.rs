@@ -34,7 +34,7 @@ use crate::tcu::texture::{ChannelOrder, ChannelType, TextureChannelClass, Textur
 use crate::tcu::vector::Vec4;
 
 /// `rr::GenericVec4` - four 32-bit words read as float, int or uint depending on the format class.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct GenericVec4(pub [u32; 4]);
 
 impl GenericVec4 {
@@ -66,7 +66,7 @@ impl GenericVec4 {
 /// `isDepthFormat` etc. take `tcu::Sampler::DepthStencilMode`, whose `MODE_LAST` is `None` here.
 pub type SampleMode = Option<DepthStencilMode>;
 
-/// GL_LUMINANCE, GL_LUMINANCE_ALPHA, GL_ALPHA and GL_BGRA are the "unsized formats are a special case" of the upstream file.
+/// `GL_LUMINANCE`, `GL_LUMINANCE_ALPHA`, `GL_ALPHA` and `GL_BGRA` are the "unsized formats are a special case" of the upstream file.
 pub fn is_unsized_special(format: GLenum) -> bool {
     format == glw::GL_LUMINANCE
         || format == glw::GL_LUMINANCE_ALPHA
@@ -335,7 +335,9 @@ enum BorderSwizzle {
 /// `getBorderColorReadSwizzle`
 fn border_color_read_swizzle(order: ChannelOrder) -> [BorderSwizzle; 4] {
     use BorderSwizzle::{Channel as C, One, Zero};
-    use ChannelOrder::*;
+    use ChannelOrder::{
+        A, ABGR, ARGB, BGR, BGRA, D, DS, I, L, LA, R, RA, RG, RGB, RGBA, S, sBGR, sBGRA, sR, sRG, sRGB, sRGBA,
+    };
 
     match order {
         R | sR | D | S => [C(0), Zero, Zero, One],
@@ -486,7 +488,7 @@ fn frac(x: f32) -> f32 {
     x - x.floor()
 }
 
-/// One texel of `level`, or the border colour when a CLAMP_TO_BORDER coordinate left the level (`wrap` yields -1/size).
+/// One texel of `level`, or the border colour when a `CLAMP_TO_BORDER` coordinate left the level (`wrap` yields -1/size).
 fn tap(level: &ConstPixelBufferAccess<'_>, i: i32, j: i32, k: i32, border: [f32; 4]) -> [f32; 4] {
     let [w, h, d] = level.size();
     if i < 0 || j < 0 || k < 0 || i >= w as i32 || j >= h as i32 || k >= d as i32 {
@@ -510,35 +512,32 @@ pub fn sample_2d(
     let u = s * w as f32;
     let v = t * h as f32;
 
-    match filter {
-        FilterMode::Linear => {
-            let x0 = (u - 0.5).floor() as i32;
-            let y0 = (v - 0.5).floor() as i32;
-            let i0 = wrap(wrap_s, x0, w as i32);
-            let i1 = wrap(wrap_s, x0 + 1, w as i32);
-            let j0 = wrap(wrap_t, y0, h as i32);
-            let j1 = wrap(wrap_t, y0 + 1, h as i32);
-            let a = frac(u - 0.5);
-            let b = frac(v - 0.5);
-            let p00 = tap(level, i0, j0, 0, border);
-            let p10 = tap(level, i1, j0, 0, border);
-            let p01 = tap(level, i0, j1, 0, border);
-            let p11 = tap(level, i1, j1, 0, border);
+    if filter == FilterMode::Linear {
+        let x0 = (u - 0.5).floor() as i32;
+        let y0 = (v - 0.5).floor() as i32;
+        let i0 = wrap(wrap_s, x0, w as i32);
+        let i1 = wrap(wrap_s, x0 + 1, w as i32);
+        let j0 = wrap(wrap_t, y0, h as i32);
+        let j1 = wrap(wrap_t, y0 + 1, h as i32);
+        let a = frac(u - 0.5);
+        let b = frac(v - 0.5);
+        let p00 = tap(level, i0, j0, 0, border);
+        let p10 = tap(level, i1, j0, 0, border);
+        let p01 = tap(level, i0, j1, 0, border);
+        let p11 = tap(level, i1, j1, 0, border);
 
-            std::array::from_fn(|c| {
-                p00[c] * (1.0 - a) * (1.0 - b) + p10[c] * a * (1.0 - b) + p01[c] * (1.0 - a) * b + p11[c] * a * b
-            })
-        }
-        _ => {
-            let i = wrap(wrap_s, u.floor() as i32, w as i32);
-            let j = wrap(wrap_t, v.floor() as i32, h as i32);
-            tap(level, i, j, 0, border)
-        }
+        std::array::from_fn(|c| {
+            p00[c] * (1.0 - a) * (1.0 - b) + p10[c] * a * (1.0 - b) + p01[c] * (1.0 - a) * b + p11[c] * a * b
+        })
+    } else {
+        let i = wrap(wrap_s, u.floor() as i32, w as i32);
+        let j = wrap(wrap_t, v.floor() as i32, h as i32);
+        tap(level, i, j, 0, border)
     }
 }
 
 /// `sample2DCompare` with `CLAMP_TO_BORDER` - every tap is compared before the bilinear blend.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn sample_2d_compare(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -556,33 +555,29 @@ pub fn sample_2d_compare(
     let is_fixed_point = is_fixed_point_depth_texture_format(level.format());
     let cmp = |color: [f32; 4]| exec_compare(color, compare, 0, ref_, is_fixed_point);
 
-    match filter {
-        FilterMode::Linear => {
-            let x0 = (u - 0.5).floor() as i32;
-            let y0 = (v - 0.5).floor() as i32;
-            let i0 = wrap(wrap_s, x0, w as i32);
-            let i1 = wrap(wrap_s, x0 + 1, w as i32);
-            let j0 = wrap(wrap_t, y0, h as i32);
-            let j1 = wrap(wrap_t, y0 + 1, h as i32);
-            let a = frac(u - 0.5);
-            let b = frac(v - 0.5);
-            let p00 = cmp(tap(level, i0, j0, 0, border));
-            let p10 = cmp(tap(level, i1, j0, 0, border));
-            let p01 = cmp(tap(level, i0, j1, 0, border));
-            let p11 = cmp(tap(level, i1, j1, 0, border));
+    if filter == FilterMode::Linear {
+        let x0 = (u - 0.5).floor() as i32;
+        let y0 = (v - 0.5).floor() as i32;
+        let i0 = wrap(wrap_s, x0, w as i32);
+        let i1 = wrap(wrap_s, x0 + 1, w as i32);
+        let j0 = wrap(wrap_t, y0, h as i32);
+        let j1 = wrap(wrap_t, y0 + 1, h as i32);
+        let a = frac(u - 0.5);
+        let b = frac(v - 0.5);
+        let p00 = cmp(tap(level, i0, j0, 0, border));
+        let p10 = cmp(tap(level, i1, j0, 0, border));
+        let p01 = cmp(tap(level, i0, j1, 0, border));
+        let p11 = cmp(tap(level, i1, j1, 0, border));
 
-            p00 * (1.0 - a) * (1.0 - b) + p10 * a * (1.0 - b) + p01 * (1.0 - a) * b + p11 * a * b
-        }
-        _ => {
-            let i = wrap(wrap_s, u.floor() as i32, w as i32);
-            let j = wrap(wrap_t, v.floor() as i32, h as i32);
-            cmp(tap(level, i, j, 0, border))
-        }
+        p00 * (1.0 - a) * (1.0 - b) + p10 * a * (1.0 - b) + p01 * (1.0 - a) * b + p11 * a * b
+    } else {
+        let i = wrap(wrap_s, u.floor() as i32, w as i32);
+        let j = wrap(wrap_t, v.floor() as i32, h as i32);
+        cmp(tap(level, i, j, 0, border))
     }
 }
 
 /// `sampleNearest3D`/`sampleLinear3D` with `CLAMP_TO_BORDER`, normalized coordinates.
-#[allow(clippy::too_many_arguments)]
 pub fn sample_3d(
     level: &ConstPixelBufferAccess<'_>,
     wraps: [WrapMode; 3],
@@ -597,40 +592,37 @@ pub fn sample_3d(
     let v = t * h as f32;
     let ww = r * d as f32;
 
-    match filter {
-        FilterMode::Linear => {
-            let x0 = (u - 0.5).floor() as i32;
-            let y0 = (v - 0.5).floor() as i32;
-            let z0 = (ww - 0.5).floor() as i32;
-            let i = [wrap(wraps[0], x0, w as i32), wrap(wraps[0], x0 + 1, w as i32)];
-            let j = [wrap(wraps[1], y0, h as i32), wrap(wraps[1], y0 + 1, h as i32)];
-            let k = [wrap(wraps[2], z0, d as i32), wrap(wraps[2], z0 + 1, d as i32)];
-            let a = frac(u - 0.5);
-            let b = frac(v - 0.5);
-            let c = frac(ww - 0.5);
-            let mut result = [0.0f32; 4];
+    if filter == FilterMode::Linear {
+        let x0 = (u - 0.5).floor() as i32;
+        let y0 = (v - 0.5).floor() as i32;
+        let z0 = (ww - 0.5).floor() as i32;
+        let i = [wrap(wraps[0], x0, w as i32), wrap(wraps[0], x0 + 1, w as i32)];
+        let j = [wrap(wraps[1], y0, h as i32), wrap(wraps[1], y0 + 1, h as i32)];
+        let k = [wrap(wraps[2], z0, d as i32), wrap(wraps[2], z0 + 1, d as i32)];
+        let a = frac(u - 0.5);
+        let b = frac(v - 0.5);
+        let c = frac(ww - 0.5);
+        let mut result = [0.0f32; 4];
 
-            for (kk, &kz) in k.iter().enumerate() {
-                for (jj, &jy) in j.iter().enumerate() {
-                    for (ii, &ix) in i.iter().enumerate() {
-                        let weight = (if ii == 0 { 1.0 - a } else { a })
-                            * (if jj == 0 { 1.0 - b } else { b })
-                            * (if kk == 0 { 1.0 - c } else { c });
-                        let p = tap(level, ix, jy, kz, border);
-                        for (r, pc) in result.iter_mut().zip(p) {
-                            *r += pc * weight;
-                        }
+        for (kk, &kz) in k.iter().enumerate() {
+            for (jj, &jy) in j.iter().enumerate() {
+                for (ii, &ix) in i.iter().enumerate() {
+                    let weight = (if ii == 0 { 1.0 - a } else { a })
+                        * (if jj == 0 { 1.0 - b } else { b })
+                        * (if kk == 0 { 1.0 - c } else { c });
+                    let p = tap(level, ix, jy, kz, border);
+                    for (r, pc) in result.iter_mut().zip(p) {
+                        *r += pc * weight;
                     }
                 }
             }
-            result
         }
-        _ => {
-            let i = wrap(wraps[0], u.floor() as i32, w as i32);
-            let j = wrap(wraps[1], v.floor() as i32, h as i32);
-            let k = wrap(wraps[2], ww.floor() as i32, d as i32);
-            tap(level, i, j, k, border)
-        }
+        result
+    } else {
+        let i = wrap(wraps[0], u.floor() as i32, w as i32);
+        let j = wrap(wraps[1], v.floor() as i32, h as i32);
+        let k = wrap(wraps[2], ww.floor() as i32, d as i32);
+        tap(level, i, j, k, border)
     }
 }
 
@@ -673,7 +665,7 @@ pub fn gather(
 }
 
 /// `gatherArray2DOffsetsCompare` (default offsets)
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn gather_compare(
     level: &ConstPixelBufferAccess<'_>,
     wrap_s: WrapMode,
@@ -752,7 +744,7 @@ pub fn verify_texture_border_errors(error_mask: &mut PixelBufferAccess<'_>, tex_
                 let mut is_ok = false;
 
                 // Pixel can belong to either of the triangles if it lies close enough to the edge.
-                for tri_ndx in (if tri0 { 0 } else { 1 })..=(if tri1 { 1 } else { 0 }) {
+                for tri_ndx in usize::from(!tri0)..=usize::from(tri1) {
                     let tri_nx = if tri_ndx == 1 { 1.0 - nx } else { nx };
                     let tri_ny = if tri_ndx == 1 { 1.0 - ny } else { ny };
                     let coord = [

@@ -188,7 +188,7 @@ fn read_lines(path: &Path) -> std::io::Result<Vec<String>> {
 fn write_justfile(path: &Path) -> std::io::Result<()> {
     let mut f = std::fs::File::create(path)?;
     f.write_all(
-        br##"# Does this still happen? Run it here, or on a board, and get an answer.
+        br#"# Does this still happen? Run it here, or on a board, and get an answer.
 #
 # A plain Rust project: `cargo build` needs nothing but a toolchain, and `just arm` needs
 # zig and cargo-zigbuild on top. Nothing from the repository this came out of.
@@ -280,7 +280,7 @@ arm-build:
 [group('dev')]
 clean:
     cargo clean
-"##,
+"#,
     )
 }
 
@@ -302,7 +302,7 @@ fn write_cargo_toml(path: &Path, name: &str) -> std::io::Result<()> {
 /// The one file a person still has to write, with everything around it already there.
 fn write_main(path: &Path, list: &[String]) -> std::io::Result<()> {
     let mut f = std::fs::File::create(path)?;
-    let family = list.first().map(String::as_str).unwrap_or("");
+    let family = list.first().map_or("", String::as_str);
     let inter_invocation = family.contains("synchronization.inter_invocation.");
 
     writeln!(f, "// SKELETON - this does not reproduce anything yet.")?;

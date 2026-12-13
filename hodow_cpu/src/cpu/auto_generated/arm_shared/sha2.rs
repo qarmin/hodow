@@ -38,10 +38,19 @@ impl ExtensionTest for SHA2 {
             (test_arm_shared_sha2_vsha1pq_u32, "test_arm_shared_sha2_vsha1pq_u32"),
             (test_arm_shared_sha2_vsha1su0q_u32, "test_arm_shared_sha2_vsha1su0q_u32"),
             (test_arm_shared_sha2_vsha1su1q_u32, "test_arm_shared_sha2_vsha1su1q_u32"),
-            (test_arm_shared_sha2_vsha256h2q_u32, "test_arm_shared_sha2_vsha256h2q_u32"),
+            (
+                test_arm_shared_sha2_vsha256h2q_u32,
+                "test_arm_shared_sha2_vsha256h2q_u32",
+            ),
             (test_arm_shared_sha2_vsha256hq_u32, "test_arm_shared_sha2_vsha256hq_u32"),
-            (test_arm_shared_sha2_vsha256su0q_u32, "test_arm_shared_sha2_vsha256su0q_u32"),
-            (test_arm_shared_sha2_vsha256su1q_u32, "test_arm_shared_sha2_vsha256su1q_u32"),
+            (
+                test_arm_shared_sha2_vsha256su0q_u32,
+                "test_arm_shared_sha2_vsha256su0q_u32",
+            ),
+            (
+                test_arm_shared_sha2_vsha256su1q_u32,
+                "test_arm_shared_sha2_vsha256su1q_u32",
+            ),
         ]
     }
 }

@@ -171,8 +171,8 @@ fn get_well_behaving_channel_color(v: f32, num_bits: i32) -> f32 {
         const NUM_SUB_BITS: u64 = 3;
         let sub_unit_border_lo: u64 = (1u64 << (NUM_SUB_BITS - 1)) - 1;
         let sub_unit_border_hi: u64 = 1u64 << (NUM_SUB_BITS - 1);
-        let max_fixed_value: u64 = (1u64 << (num_bits as u64 + NUM_SUB_BITS)) - 1;
-        let fixed_value = de_round_float_to_int64(v * max_fixed_value as f32);
+        let max_fixed_value: f32 = ((1u64 << (num_bits as u64 + NUM_SUB_BITS)) - 1) as f32;
+        let fixed_value = de_round_float_to_int64(v * max_fixed_value);
 
         let units = fixed_value >> NUM_SUB_BITS;
         let sub_units = fixed_value & ((1u64 << NUM_SUB_BITS) - 1);
@@ -186,7 +186,7 @@ fn get_well_behaving_channel_color(v: f32, num_bits: i32) -> f32 {
         };
         let tweaked_value = (units << NUM_SUB_BITS) | tweaked_sub_units;
 
-        tweaked_value as f32 / max_fixed_value as f32
+        tweaked_value as f32 / max_fixed_value
     }
 }
 
@@ -533,7 +533,7 @@ pub struct FragOpInteractionCase {
 }
 
 impl FragOpInteractionCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     pub fn new(name: impl Into<String>, params: ProgramParameters) -> Box<dyn TestCase> {
         Box::new(Self {
             name: name.into(),

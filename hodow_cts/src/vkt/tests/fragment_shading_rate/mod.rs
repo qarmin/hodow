@@ -49,7 +49,7 @@ fn fragment_shading_rate_features(context: &Context<'_>) -> vk::PhysicalDeviceFr
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -62,7 +62,7 @@ fn fragment_shading_rate_properties(context: &Context<'_>) -> vk::PhysicalDevice
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -82,7 +82,7 @@ fn test_limits(context: &Context<'_>) -> TestOutcome {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     let mut multiview_features = vk::PhysicalDeviceMultiviewFeatures::default();
@@ -91,7 +91,7 @@ fn test_limits(context: &Context<'_>) -> TestOutcome {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -239,7 +239,21 @@ fn test_limits(context: &Context<'_>) -> TestOutcome {
 
     let max_attachment_texel_size = fragment_shading_rate_properties.max_fragment_shading_rate_attachment_texel_size;
     let min_attachment_texel_size = fragment_shading_rate_properties.min_fragment_shading_rate_attachment_texel_size;
-    if fragment_shading_rate_features.attachment_fragment_shading_rate != vk::FALSE {
+    if fragment_shading_rate_features.attachment_fragment_shading_rate == vk::FALSE {
+        if max_attachment_texel_size.width != 0 || max_attachment_texel_size.height != 0 {
+            log::info!(
+                "maxFragmentShadingRateAttachmentTexelSize should be {{ 0,0 }} when attachmentFragmentShadingRate is not supported"
+            );
+            all_checks_passed = false;
+        }
+
+        if min_attachment_texel_size.width != 0 || min_attachment_texel_size.height != 0 {
+            log::info!(
+                "minFragmentShadingRateAttachmentTexelSize should be {{ 0,0 }} when attachmentFragmentShadingRate is not supported"
+            );
+            all_checks_passed = false;
+        }
+    } else {
         if max_attachment_texel_size.width < 8 || max_attachment_texel_size.height < 8 {
             log::info!("maxFragmentShadingRateAttachmentTexelSize should at least be {{ 8,8 }}");
             all_checks_passed = false;
@@ -266,20 +280,6 @@ fn test_limits(context: &Context<'_>) -> TestOutcome {
 
         if !de_int_is_pow2(min_attachment_texel_size.width) || !de_int_is_pow2(min_attachment_texel_size.height) {
             log::info!("minFragmentShadingRateAttachmentTexelSize should be power of 2");
-            all_checks_passed = false;
-        }
-    } else {
-        if max_attachment_texel_size.width != 0 || max_attachment_texel_size.height != 0 {
-            log::info!(
-                "maxFragmentShadingRateAttachmentTexelSize should be {{ 0,0 }} when attachmentFragmentShadingRate is not supported"
-            );
-            all_checks_passed = false;
-        }
-
-        if min_attachment_texel_size.width != 0 || min_attachment_texel_size.height != 0 {
-            log::info!(
-                "minFragmentShadingRateAttachmentTexelSize should be {{ 0,0 }} when attachmentFragmentShadingRate is not supported"
-            );
             all_checks_passed = false;
         }
     }

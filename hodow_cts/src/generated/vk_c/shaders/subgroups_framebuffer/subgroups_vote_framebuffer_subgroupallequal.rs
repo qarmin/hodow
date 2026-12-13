@@ -27,7 +27,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_VERTEX: SubgroupFramebuff
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 682, 820);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 1502, 840);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 1502, 840);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -47,8 +48,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 2342, 877);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 3219, 910);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2342, 877);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3219, 910);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +65,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_int8_t_tess_control",
-    spec: "feature=vote;type=i8;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_int8_t_tess_control",
+        spec: "feature=vote;type=i8;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4129, 758);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 4887, 782);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4887, 782);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -103,7 +108,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_VERTEX: SubgroupFramebuff
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 6384, 853);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 7237, 873);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7237, 873);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -123,8 +129,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 8110, 910);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 9020, 943);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 8110, 910);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9020, 943);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +146,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i8vec2_tess_control",
-    spec: "feature=vote;type=i8;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i8vec2_tess_control",
+        spec: "feature=vote;type=i8;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 9963, 791);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 10754, 815);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 10754, 815);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -178,8 +188,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 12288, 853);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 13141, 873);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 12288, 853);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 13141, 873);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -199,8 +211,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 14014, 914);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 14928, 947);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 14014, 914);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14928, 947);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +228,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i8vec3_tess_control",
-    spec: "feature=vote;type=i8;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i8vec3_tess_control",
+        spec: "feature=vote;type=i8;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 15875, 795);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 16670, 819);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 16670, 819);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -254,8 +270,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 18208, 857);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 19065, 877);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 18208, 857);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 19065, 877);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -275,8 +293,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 19942, 914);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 20856, 947);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 19942, 914);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 20856, 947);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +310,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i8vec4_tess_control",
-    spec: "feature=vote;type=i8;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i8vec4_tess_control",
+        spec: "feature=vote;type=i8;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 21803, 795);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 22598, 819);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 22598, 819);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -317,7 +339,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I8VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 23417, 753);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 23417, 753);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX_TEST_VERT,
@@ -330,8 +353,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 24170, 891);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 25061, 911);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 24170, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 25061, 911);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +370,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_tess_eval",
-    spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_tess_eval",
+        spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 25972, 948);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 26920, 981);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 25972, 948);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 26920, 981);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +394,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL: [
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_tess_control",
-    spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_tess_control",
+        spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 27901, 829);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 28730, 853);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 27901, 829);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 28730, 853);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,11 +418,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_geometry",
-    spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int8_t_geometry",
+        spec: "feature=vote;type=i8;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT8_T_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 29583, 670);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -406,8 +438,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 30253, 808);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 31061, 828);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30253, 808);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 31061, 828);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -427,8 +461,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 31889, 865);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 32754, 898);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 31889, 865);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 32754, 898);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +478,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_uint8_t_tess_control",
-    spec: "feature=vote;type=u8;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_uint8_t_tess_control",
+        spec: "feature=vote;type=u8;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 33652, 746);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 34398, 770);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 33652, 746);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 34398, 770);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -482,8 +521,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 35871, 841);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 36712, 861);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35871, 841);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 36712, 861);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -503,8 +544,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 37573, 898);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 38471, 931);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 37573, 898);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 38471, 931);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +561,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u8vec2_tess_control",
-    spec: "feature=vote;type=u8;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u8vec2_tess_control",
+        spec: "feature=vote;type=u8;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 39402, 779);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 40181, 803);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 40181, 803);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -558,8 +603,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 41691, 841);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 42532, 861);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 41691, 841);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 42532, 861);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -579,8 +626,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 43393, 902);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 44295, 935);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 43393, 902);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 44295, 935);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +643,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u8vec3_tess_control",
-    spec: "feature=vote;type=u8;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u8vec3_tess_control",
+        spec: "feature=vote;type=u8;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 45230, 783);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 46013, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 46013, 807);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -634,8 +685,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 47527, 845);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 48372, 865);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47527, 845);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 48372, 865);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -655,8 +708,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 49237, 902);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 50139, 935);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 49237, 902);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 50139, 935);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +725,16 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u8vec4_tess_control",
-    spec: "feature=vote;type=u8;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u8vec4_tess_control",
+        spec: "feature=vote;type=u8;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_TESS_CONTROL),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 51074, 783);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 51857, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 51857, 807);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -697,21 +754,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U8VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 52664, 741);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 52664, 741);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 60504, 992),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_vertex",
-    spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_vertex",
+        spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 53405, 879);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 54284, 899);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53405, 879);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 54284, 899);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,14 +786,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_tess_eval",
-    spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_tess_eval",
+        spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 55183, 936);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 56119, 969);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 55183, 936);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 56119, 969);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -746,14 +810,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL: 
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_tess_control",
-    spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_tess_control",
+        spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 57088, 817);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 57905, 841);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 57088, 817);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 57905, 841);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,11 +834,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_geometry",
-    spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint8_t_geometry",
+        spec: "feature=vote;type=u8;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT8_T_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 58746, 675);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -786,8 +854,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 59421, 813);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 60234, 833);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59421, 813);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 60234, 833);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -807,8 +877,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 61067, 870);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 61937, 903);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 61067, 870);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 61937, 903);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +894,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_int16_t_tess_control",
-    spec: "feature=vote;type=i16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_int16_t_tess_control",
+        spec: "feature=vote;type=i16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 62840, 751);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 63591, 775);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 62840, 751);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 63591, 775);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -862,8 +937,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 65074, 846);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 65920, 866);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65074, 846);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 65920, 866);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -883,8 +960,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 66786, 903);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 67689, 936);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 66786, 903);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 67689, 936);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -898,14 +977,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i16vec2_tess_control",
-    spec: "feature=vote;type=i16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i16vec2_tess_control",
+        spec: "feature=vote;type=i16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 68625, 784);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 69409, 808);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 68625, 784);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 69409, 808);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -938,8 +1020,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 70929, 846);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 71775, 866);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 70929, 846);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 71775, 866);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -959,8 +1043,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 72641, 907);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 73548, 940);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 72641, 907);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 73548, 940);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -974,14 +1060,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i16vec3_tess_control",
-    spec: "feature=vote;type=i16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i16vec3_tess_control",
+        spec: "feature=vote;type=i16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 74488, 788);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 75276, 812);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 74488, 788);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 75276, 812);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1014,8 +1103,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 76800, 850);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 77650, 870);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76800, 850);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 77650, 870);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1035,8 +1126,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 78520, 907);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 79427, 940);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 78520, 907);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 79427, 940);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1050,14 +1143,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i16vec4_tess_control",
-    spec: "feature=vote;type=i16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i16vec4_tess_control",
+        spec: "feature=vote;type=i16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 80367, 788);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 81155, 812);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 80367, 788);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 81155, 812);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1077,21 +1173,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I16VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 81967, 746);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 81967, 746);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 94724, 993),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_vertex",
-    spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_vertex",
+        spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 82713, 884);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 83597, 904);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 82713, 884);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 83597, 904);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1105,14 +1205,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_tess_eval",
-    spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_tess_eval",
+        spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 84501, 941);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 85442, 974);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 84501, 941);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 85442, 974);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1126,14 +1229,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL: 
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_tess_control",
-    spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_tess_control",
+        spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 86416, 822);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 87238, 846);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 86416, 822);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 87238, 846);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1147,11 +1253,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_geometry",
-    spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int16_t_geometry",
+        spec: "feature=vote;type=i16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT16_T_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 88084, 663);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -1166,8 +1273,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_VERTEX: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 88747, 801);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 89548, 821);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88747, 801);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 89548, 821);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1187,8 +1296,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 90369, 858);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 91227, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 90369, 858);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 91227, 891);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1202,14 +1313,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_uint16_t_tess_control",
-    spec: "feature=vote;type=u16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_uint16_t_tess_control",
+        spec: "feature=vote;type=u16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 92118, 739);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 92857, 763);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 92118, 739);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 92857, 763);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1242,8 +1356,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 94316, 834);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 95150, 854);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94316, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 95150, 854);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1263,8 +1379,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 96004, 891);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 96895, 924);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 96004, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 96895, 924);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1278,14 +1396,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u16vec2_tess_control",
-    spec: "feature=vote;type=u16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u16vec2_tess_control",
+        spec: "feature=vote;type=u16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 97819, 772);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 98591, 796);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 97819, 772);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 98591, 796);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1318,8 +1439,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 100087, 834);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 100921, 854);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 100087, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 100921, 854);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1339,8 +1462,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 101775, 895);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 102670, 928);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 101775, 895);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 102670, 928);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1354,14 +1479,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u16vec3_tess_control",
-    spec: "feature=vote;type=u16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u16vec3_tess_control",
+        spec: "feature=vote;type=u16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 103598, 776);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 104374, 800);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 103598, 776);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 104374, 800);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1394,8 +1522,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 105874, 838);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 106712, 858);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105874, 838);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 106712, 858);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1415,8 +1545,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 107570, 895);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 108465, 928);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 107570, 895);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 108465, 928);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1430,14 +1562,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u16vec4_tess_control",
-    spec: "feature=vote;type=u16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u16vec4_tess_control",
+        spec: "feature=vote;type=u16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 109393, 776);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 110169, 800);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 109393, 776);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 110169, 800);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1457,21 +1592,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U16VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 110969, 734);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 110969, 734);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 129000, 1000),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_vertex",
-    spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_vertex",
+        spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 111703, 872);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 112575, 892);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111703, 872);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 112575, 892);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1485,14 +1624,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL: [P
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_tess_eval",
-    spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_tess_eval",
+        spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 113467, 929);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 114396, 962);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 113467, 929);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 114396, 962);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1506,14 +1648,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL:
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_tess_control",
-    spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_tess_control",
+        spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 115358, 810);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 116168, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 115358, 810);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 116168, 834);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1527,11 +1672,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_geometry",
-    spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint16_t_geometry",
+        spec: "feature=vote;type=u16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT16_T_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 117002, 632);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -1547,7 +1693,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_VERTEX: SubgroupFramebufferC
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 117634, 770);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 118404, 790);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 118404, 790);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1567,8 +1714,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 119194, 827);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 120021, 860);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 119194, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 120021, 860);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1589,7 +1738,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_TESS_CONTROL: SubgroupFrameb
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 120881, 708);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 121589, 732);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 121589, 732);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1622,8 +1772,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 122986, 803);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 123789, 823);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 122986, 803);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 123789, 823);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1643,8 +1795,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 124612, 860);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 125472, 893);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 124612, 860);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 125472, 893);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1665,7 +1819,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 126365, 741);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 127106, 765);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 127106, 765);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1698,8 +1853,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 128540, 803);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 129343, 823);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128540, 803);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 129343, 823);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1719,8 +1876,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 130166, 864);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 131030, 897);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 130166, 864);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 131030, 897);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1741,7 +1900,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 131927, 745);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 132672, 769);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 132672, 769);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1774,8 +1934,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 134110, 807);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 134917, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134110, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 134917, 827);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1795,8 +1957,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 135744, 864);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 136608, 897);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 135744, 864);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 136608, 897);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1817,7 +1981,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 137505, 745);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 138250, 769);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 138250, 769);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1837,7 +2002,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_IVEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 139019, 697);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 139019, 697);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX_TEST_VERT,
@@ -1850,8 +2016,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 139716, 835);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 140551, 855);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 139716, 835);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 140551, 855);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1871,8 +2039,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 141406, 892);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 142298, 925);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 141406, 892);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 142298, 925);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1886,14 +2056,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int_tess_control",
-    spec: "feature=vote;type=i32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int_tess_control",
+        spec: "feature=vote;type=i32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 143223, 773);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 143996, 797);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 143223, 773);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 143996, 797);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1927,7 +2100,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_VERTEX: SubgroupFramebuffer
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 145407, 752);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 146159, 772);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 146159, 772);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1947,8 +2121,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 146931, 809);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 147740, 842);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 146931, 809);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 147740, 842);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1969,7 +2145,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_TESS_CONTROL: SubgroupFrame
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 148582, 690);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 149272, 714);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 149272, 714);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2002,8 +2179,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 150637, 789);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 151426, 809);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 150637, 789);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 151426, 809);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2023,8 +2202,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 152235, 846);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 153081, 879);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 152235, 846);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 153081, 879);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2045,7 +2226,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 153960, 727);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 154687, 751);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 154687, 751);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2078,8 +2260,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 156093, 789);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 156882, 809);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 156093, 789);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 156882, 809);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2099,8 +2283,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 157691, 850);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 158541, 883);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 157691, 850);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 158541, 883);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2121,7 +2307,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 159424, 731);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 160155, 755);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 160155, 755);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2154,8 +2341,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 161565, 793);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 162358, 813);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 161565, 793);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 162358, 813);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2175,8 +2364,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 163171, 850);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 164021, 883);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 163171, 850);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 164021, 883);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2197,7 +2388,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 164904, 731);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 165635, 755);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 165635, 755);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2217,7 +2409,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UVEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 166390, 689);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 166390, 689);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX_TEST_VERT,
@@ -2230,8 +2423,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 167079, 827);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 167906, 847);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 167079, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 167906, 847);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2245,14 +2440,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint_tess_eval",
-    spec: "feature=vote;type=u32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint_tess_eval",
+        spec: "feature=vote;type=u32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 168753, 884);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 169637, 917);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 168753, 884);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 169637, 917);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2266,14 +2464,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint_tess_control",
-    spec: "feature=vote;type=u32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint_tess_control",
+        spec: "feature=vote;type=u32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 170554, 765);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 171319, 789);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 170554, 765);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 171319, 789);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2306,8 +2507,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 172782, 812);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 173594, 832);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 172782, 812);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 173594, 832);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2327,8 +2530,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 174426, 869);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 175295, 902);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 174426, 869);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 175295, 902);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2342,14 +2547,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_int64_t_tess_control",
-    spec: "feature=vote;type=i64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_int64_t_tess_control",
+        spec: "feature=vote;type=i64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 176197, 750);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 176947, 774);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 176197, 750);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 176947, 774);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2382,8 +2590,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 178428, 845);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 179273, 865);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 178428, 845);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 179273, 865);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2403,8 +2613,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 180138, 902);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 181040, 935);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 180138, 902);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 181040, 935);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2418,14 +2630,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i64vec2_tess_control",
-    spec: "feature=vote;type=i64;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i64vec2_tess_control",
+        spec: "feature=vote;type=i64;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 181975, 783);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 182758, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 181975, 783);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 182758, 807);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2458,8 +2673,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 184276, 845);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 185121, 865);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 184276, 845);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 185121, 865);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2479,8 +2696,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 185986, 906);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 186892, 939);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 185986, 906);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 186892, 939);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2494,14 +2713,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i64vec3_tess_control",
-    spec: "feature=vote;type=i64;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i64vec3_tess_control",
+        spec: "feature=vote;type=i64;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 187831, 787);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 188618, 811);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 187831, 787);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 188618, 811);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2534,8 +2756,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 190140, 849);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 190989, 869);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 190140, 849);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 190989, 869);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2555,8 +2779,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 191858, 906);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 192764, 939);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 191858, 906);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 192764, 939);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2570,14 +2796,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_i64vec4_tess_control",
-    spec: "feature=vote;type=i64;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_i64vec4_tess_control",
+        spec: "feature=vote;type=i64;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 193703, 787);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 194490, 811);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 193703, 787);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 194490, 811);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2597,21 +2826,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_I64VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 195301, 745);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 195301, 745);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 225976, 993),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_vertex",
-    spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_vertex",
+        spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 196046, 883);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 196929, 903);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 196046, 883);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 196929, 903);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2625,14 +2858,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_tess_eval",
-    spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_tess_eval",
+        spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 197832, 940);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 198772, 973);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 197832, 940);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 198772, 973);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2646,14 +2882,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL: 
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_tess_control",
-    spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_tess_control",
+        spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 199745, 821);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 200566, 845);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 199745, 821);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 200566, 845);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2667,13 +2906,15 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_geometry",
-    spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_int64_t_geometry",
+        spec: "feature=vote;type=i64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 201411, 662);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 201411, 662);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX_TEST_VERT,
@@ -2686,8 +2927,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 202073, 800);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 202873, 820);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 202073, 800);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 202873, 820);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2707,8 +2950,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 203693, 857);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 204550, 890);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 203693, 857);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 204550, 890);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2722,14 +2967,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_uint64_t_tess_control",
-    spec: "feature=vote;type=u64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_uint64_t_tess_control",
+        spec: "feature=vote;type=u64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 205440, 738);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 206178, 762);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 205440, 738);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 206178, 762);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2762,8 +3010,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 207635, 833);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 208468, 853);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 207635, 833);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 208468, 853);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2783,8 +3033,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 209321, 890);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 210211, 923);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 209321, 890);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 210211, 923);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2798,14 +3050,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u64vec2_tess_control",
-    spec: "feature=vote;type=u64;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u64vec2_tess_control",
+        spec: "feature=vote;type=u64;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 211134, 771);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 211905, 795);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 211134, 771);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 211905, 795);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2838,8 +3093,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 213399, 833);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 214232, 853);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 213399, 833);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 214232, 853);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2859,8 +3116,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 215085, 894);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 215979, 927);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 215085, 894);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 215979, 927);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2874,14 +3133,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u64vec3_tess_control",
-    spec: "feature=vote;type=u64;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u64vec3_tess_control",
+        spec: "feature=vote;type=u64;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 216906, 775);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 217681, 799);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 216906, 775);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 217681, 799);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2914,8 +3176,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 219179, 837);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 220016, 857);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 219179, 837);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 220016, 857);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2935,8 +3199,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 220873, 894);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 221767, 927);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 220873, 894);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 221767, 927);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2950,14 +3216,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_u64vec4_tess_control",
-    spec: "feature=vote;type=u64;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_u64vec4_tess_control",
+        spec: "feature=vote;type=u64;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 222694, 775);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 223469, 799);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 222694, 775);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 223469, 799);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2977,21 +3246,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_U64VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 224268, 733);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 224268, 733);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 260252, 1000),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_vertex",
-    spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_vertex",
+        spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 225001, 871);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 225872, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 225001, 871);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 225872, 891);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3005,14 +3278,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL: [P
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_tess_eval",
-    spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_tess_eval",
+        spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 226763, 928);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 227691, 961);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 226763, 928);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 227691, 961);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3026,14 +3302,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL:
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_tess_control",
-    spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_tess_control",
+        spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 228652, 809);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 229461, 833);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 228652, 809);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 229461, 833);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3047,13 +3326,15 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_geometry",
-    spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_uint64_t_geometry",
+        spec: "feature=vote;type=u64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_UINT64_T_GEOMETRY),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 230294, 663);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 230294, 663);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX_TEST_VERT,
@@ -3066,8 +3347,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 230957, 801);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 231758, 821);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 230957, 801);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 231758, 821);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3081,14 +3364,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_float16_t_tess_eval",
-    spec: "feature=vote;type=f16;comps=1;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_float16_t_tess_eval",
+        spec: "feature=vote;type=f16;comps=1;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 232579, 858);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 233437, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 232579, 858);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 233437, 891);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3102,14 +3388,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_float16_t_tess_control",
-    spec: "feature=vote;type=f16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_float16_t_tess_control",
+        spec: "feature=vote;type=f16;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 234328, 739);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 235067, 763);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 234328, 739);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 235067, 763);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3142,8 +3431,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 236526, 834);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 237360, 854);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 236526, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 237360, 854);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3163,8 +3454,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 238214, 891);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 239105, 924);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 238214, 891);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 239105, 924);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3178,14 +3471,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_f16vec2_tess_control",
-    spec: "feature=vote;type=f16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_f16vec2_tess_control",
+        spec: "feature=vote;type=f16;comps=2;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 240029, 772);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 240801, 796);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 240029, 772);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 240801, 796);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3218,8 +3514,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 242297, 834);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 243131, 854);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 242297, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 243131, 854);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3239,8 +3537,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 243985, 895);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 244880, 928);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 243985, 895);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 244880, 928);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3254,14 +3554,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_f16vec3_tess_control",
-    spec: "feature=vote;type=f16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_f16vec3_tess_control",
+        spec: "feature=vote;type=f16;comps=3;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 245808, 776);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 246584, 800);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 245808, 776);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 246584, 800);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3294,8 +3597,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 248084, 838);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 248922, 858);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 248084, 838);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 248922, 858);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3315,8 +3620,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 249780, 895);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 250675, 928);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 249780, 895);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 250675, 928);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3330,14 +3637,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_f16vec4_tess_control",
-    spec: "feature=vote;type=f16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_f16vec4_tess_control",
+        spec: "feature=vote;type=f16;comps=4;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 251603, 776);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 252379, 800);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 251603, 776);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 252379, 800);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3357,21 +3667,25 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_F16VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 253179, 734);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 253179, 734);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 294682, 1009),
 }];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_vertex",
-    spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_vertex",
+        spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=vert;inputs=zero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_VERTEX),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 253913, 872);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 254785, 892);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 253913, 872);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 254785, 892);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3385,14 +3699,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL: [
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_tess_eval",
-    spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_tess_eval",
+        spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 255677, 929);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 256606, 962);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 255677, 929);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 256606, 962);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3406,14 +3723,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_tess_control",
-    spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_tess_control",
+        spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 257568, 810);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 258378, 834);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 257568, 810);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 258378, 834);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3427,11 +3747,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY: [P
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_geometry",
-    spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float16_t_geometry",
+        spec: "feature=vote;type=f16;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT16_T_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 259212, 624);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -3446,8 +3767,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 259836, 766);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 260602, 786);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 259836, 766);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 260602, 786);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3467,8 +3790,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 261388, 819);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 262207, 852);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 261388, 819);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 262207, 852);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3489,7 +3814,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 263059, 704);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 263763, 728);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 263763, 728);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3523,7 +3849,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_VERTEX: SubgroupFramebuffer
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 265144, 795);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 265939, 815);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 265939, 815);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3543,8 +3870,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 266754, 848);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 267602, 881);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 266754, 848);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 267602, 881);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3565,7 +3894,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_TESS_CONTROL: SubgroupFrame
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 268483, 733);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 269216, 757);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 269216, 757);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3599,7 +3929,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_VERTEX: SubgroupFramebuffer
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 270630, 795);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 271425, 815);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 271425, 815);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3619,8 +3950,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 272240, 852);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 273092, 885);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 272240, 852);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 273092, 885);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3641,7 +3974,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_TESS_CONTROL: SubgroupFrame
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 273977, 737);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 274714, 761);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 274714, 761);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3675,7 +4009,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_VERTEX: SubgroupFramebuffer
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 276132, 799);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 276931, 819);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 276931, 819);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3695,8 +4030,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 277750, 852);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 278602, 885);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 277750, 852);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 278602, 885);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3717,7 +4054,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_TESS_CONTROL: SubgroupFrame
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 279487, 737);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 280224, 761);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 280224, 761);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3737,7 +4075,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 280985, 685);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 280985, 685);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX_TEST_VERT,
@@ -3750,8 +4089,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 281670, 827);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 282497, 847);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 281670, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 282497, 847);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3765,14 +4106,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_tess_eval",
-    spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_tess_eval",
+        spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 283344, 880);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 284224, 913);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 283344, 880);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 284224, 913);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3786,14 +4130,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL: [P
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_tess_control",
-    spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_tess_control",
+        spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 285137, 765);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 285902, 789);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 285137, 765);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 285902, 789);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3807,11 +4154,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_geometry",
-    spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_float_geometry",
+        spec: "feature=vote;type=f32;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_FLOAT_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 286691, 636);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -3826,8 +4174,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_VERTEX: SubgroupFramebuff
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 287327, 774);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 288101, 794);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 287327, 774);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 288101, 794);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3847,8 +4197,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 288895, 831);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 289726, 864);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 288895, 831);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 289726, 864);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3862,14 +4214,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_double_tess_control",
-    spec: "feature=vote;type=f64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_double_tess_control",
+        spec: "feature=vote;type=f64;comps=1;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 290590, 712);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 291302, 736);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 290590, 712);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 291302, 736);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3902,8 +4257,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 292707, 807);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 293514, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 292707, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 293514, 827);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3923,8 +4280,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 294341, 864);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 295205, 897);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 294341, 864);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 295205, 897);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3945,7 +4304,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 296102, 745);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 296847, 769);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 296847, 769);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3978,8 +4338,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 298289, 807);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 299096, 827);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 298289, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 299096, 827);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3999,8 +4361,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 299923, 868);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 300791, 901);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 299923, 868);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 300791, 901);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4021,7 +4385,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 301692, 749);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 302441, 773);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 302441, 773);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4054,8 +4419,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 303887, 811);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 304698, 831);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 303887, 811);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 304698, 831);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4075,8 +4442,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 305529, 868);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 306397, 901);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 305529, 868);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 306397, 901);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4097,7 +4466,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 307298, 749);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 308047, 773);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 308047, 773);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4117,7 +4487,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_DVEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 308820, 707);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 308820, 707);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX_TEST_VERT,
@@ -4130,8 +4501,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX: SubgroupFram
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 309527, 845);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 310372, 865);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 309527, 845);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 310372, 865);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4145,14 +4518,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL: [Pro
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_tess_eval",
-    spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_tess_eval",
+        spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 311237, 902);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 312139, 935);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 311237, 902);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 312139, 935);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4166,14 +4542,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL: [
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_tess_control",
-    spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_tess_control",
+        spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 313074, 783);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 313857, 807);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 313074, 783);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 313857, 807);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4187,11 +4566,12 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY: [Prog
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_geometry",
-    spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_double_geometry",
+        spec: "feature=vote;type=f64;comps=8;rss=0;check=0x1f;req=;stage=geom;inputs=zero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_DOUBLE_GEOMETRY),
+    };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 314664, 617);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
@@ -4207,7 +4587,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_VERTEX: SubgroupFramebuffer
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 315281, 755);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 316036, 775);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 316036, 775);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4227,8 +4608,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 316811, 808);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 317619, 841);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 316811, 808);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 317619, 841);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4249,7 +4632,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_TESS_CONTROL: SubgroupFrame
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 318460, 697);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 319157, 721);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 319157, 721);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4282,8 +4666,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 320542, 802);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 321344, 822);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 320542, 802);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 321344, 822);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4303,8 +4689,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 322166, 855);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 323021, 888);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 322166, 855);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 323021, 888);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4325,7 +4713,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 323909, 744);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 324653, 768);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 324653, 768);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4358,8 +4747,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 326091, 804);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 326895, 824);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 326091, 804);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 326895, 824);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4379,8 +4770,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 327719, 861);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 328580, 894);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 327719, 861);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 328580, 894);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4401,7 +4794,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 329474, 750);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 330224, 774);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 330224, 774);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4434,8 +4828,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_VERTEX: SubgroupFramebuffe
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 331670, 810);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 332480, 830);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 331670, 810);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 332480, 830);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4455,8 +4851,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL: SubgroupFramebu
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_EVAL),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 333310, 863);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 334173, 896);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 333310, 863);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 334173, 896);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4477,7 +4875,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_TESS_CONTROL: SubgroupFram
 };
 
 static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 335069, 752);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 335821, 776);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 335821, 776);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4497,7 +4896,8 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_BVEC4_GEOMETRY),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 336597, 714);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 336597, 714);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX_TEST_VERT,
@@ -4510,8 +4910,10 @@ pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX: SubgroupFrameb
     programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_VERTEX),
 };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 337311, 852);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 338163, 872);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 337311, 852);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 338163, 872);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4525,14 +4927,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL: [Progr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_bool_tess_eval",
-    spec: "feature=vote;type=b32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_bool_tess_eval",
+        spec: "feature=vote;type=b32;comps=8;rss=0;check=0x1f;req=;stage=tese;inputs=zero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 339035, 905);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 339940, 938);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 339035, 905);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 339940, 938);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4546,14 +4951,17 @@ static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL: [Pr
     },
 ];
 
-pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/vote/framebuffer/subgroupallequal_vec8_bool_tess_control",
-    spec: "feature=vote;type=b32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL),
-};
+pub static SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/vote/framebuffer/subgroupallequal_vec8_bool_tess_control",
+        spec: "feature=vote;type=b32;comps=8;rss=0;check=0x1f;req=;stage=tesc;inputs=zero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_TESS_CONTROL),
+    };
 
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 340878, 794);
-static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 341672, 818);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 340878, 794);
+static SPV_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 341672, 818);
 static PROGRAMS_SG_VOTE_FRAMEBUFFER_SUBGROUPALLEQUAL_VEC8_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",

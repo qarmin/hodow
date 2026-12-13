@@ -58,7 +58,7 @@ fn framebuffer_samples(case: &mut ApiCase<'_>) {
         // SAFETY: a sample count the implementation is required to accept.
         unsafe {
             case.gl()
-                .framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_SAMPLES, 1)
+                .framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_SAMPLES, 1);
         };
         case.expect_no_error("set state");
         verify_state_framebuffer_integer_min(
@@ -72,7 +72,7 @@ fn framebuffer_samples(case: &mut ApiCase<'_>) {
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_SAMPLES, 0)
+                .framebuffer_parameteri(glw::GL_DRAW_FRAMEBUFFER, glw::GL_FRAMEBUFFER_DEFAULT_SAMPLES, 0);
         };
         case.expect_no_error("set state");
         verify_state_framebuffer_integer(
@@ -104,7 +104,7 @@ fn framebuffer_fixed_sample_locations(case: &mut ApiCase<'_>) {
                 glw::GL_DRAW_FRAMEBUFFER,
                 glw::GL_FRAMEBUFFER_DEFAULT_FIXED_SAMPLE_LOCATIONS,
                 glw::GL_TRUE as i32,
-            )
+            );
         };
         case.expect_no_error("set state");
         verify_state_framebuffer_integer(

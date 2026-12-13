@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_render::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_render_builtin_var.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_render_builtin_var.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_render_builtin_var.glsl")
+} else {
+    ""
+};
 
 static SPV_SR_BUILTIN_VAR_FRAGCOORD_XYZ_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_SR_BUILTIN_VAR_FRAGCOORD_XYZ_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 139, 198);

@@ -33,6 +33,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 CRATE_DIR = Path(__file__).resolve().parent.parent
@@ -62,6 +64,28 @@ KNOWN_STATUSES = {
     "DeviceLost",
     "Waiver",
 }
+
+
+_builtin_print = print
+
+
+def print(*args, **kwargs):
+    """Every line this script prints on stdout starts with the wall-clock time, so a quiet stretch is visible as a gap."""
+    if args and kwargs.get("file") in (None, sys.stdout):
+        args = (f"[{time.strftime('%H:%M:%S')}]", *args)
+    _builtin_print(*args, **kwargs)
+
+
+def stamp_stream(stream) -> threading.Thread:
+    """Copies a child's stderr to ours with a time prefix on every line."""
+
+    def pump() -> None:
+        for raw in stream:
+            _builtin_print(f"[{time.strftime('%H:%M:%S')}] {raw.decode(errors='replace').rstrip()}", flush=True)
+
+    thread = threading.Thread(target=pump, daemon=True)
+    thread.start()
+    return thread
 
 
 def parse_qpa(path: Path) -> dict[str, str]:
@@ -159,7 +183,12 @@ def main() -> int:
     ap.add_argument("--deqp-gles2", type=Path, default=None, help="path to the upstream deqp-gles2 binary")
     ap.add_argument("--deqp-gles3", type=Path, default=None, help="path to the upstream deqp-gles3 binary")
     ap.add_argument("--deqp-gles31", type=Path, default=None, help="path to the upstream deqp-gles31 binary")
-    ap.add_argument("--glcts", type=Path, default=None, help="path to the Khronos glcts binary (just glcts-build); compares the KHR-GL46 cases")
+    ap.add_argument(
+        "--glcts",
+        type=Path,
+        default=None,
+        help="path to the Khronos glcts binary (just glcts-build); compares the KHR-GL46 cases",
+    )
     ap.add_argument(
         "--case",
         action="append",
@@ -185,11 +214,19 @@ def main() -> int:
 
     binaries = [
         (api, path)
-        for api, path in (("vk", args.deqp_vk), ("gles2", args.deqp_gles2), ("gles3", args.deqp_gles3), ("gles31", args.deqp_gles31), *[(f"gl{v}", args.glcts) for v in GLCTS_VERSIONS])
+        for api, path in (
+            ("vk", args.deqp_vk),
+            ("gles2", args.deqp_gles2),
+            ("gles3", args.deqp_gles3),
+            ("gles31", args.deqp_gles31),
+            *[(f"gl{v}", args.glcts) for v in GLCTS_VERSIONS],
+        )
         if path
     ]
     if not binaries:
-        print("error: pass at least one of --deqp-vk, --deqp-gles2, --deqp-gles3, --deqp-gles31, --glcts", file=sys.stderr)
+        print(
+            "error: pass at least one of --deqp-vk, --deqp-gles2, --deqp-gles3, --deqp-gles31, --glcts", file=sys.stderr
+        )
         return 2
     for api, path in binaries:
         if not path.is_file():
@@ -204,6 +241,34 @@ def main() -> int:
         if len(binaries) > 1:
             print()
     return status
+
+
+def wait_with_progress(procs, label: str, total: int, count_done) -> None:
+    """Waits for every process, printing a line every 15 s so a long comparison visibly moves (a silent run looks hung)."""
+    started = time.monotonic()
+    while any(proc.poll() is None for proc in procs):
+        time.sleep(15)
+        done = count_done()
+        print(f"  [{label}] {done}/{total} cases, {int(time.monotonic() - started)} s", flush=True)
+
+
+def count_lines(path: Path) -> int:
+    try:
+        with open(path, "rb") as handle:
+            return sum(1 for _ in handle)
+    except OSError:
+        return 0
+
+
+def count_qpa_cases(paths: list[Path]) -> int:
+    total = 0
+    for path in paths:
+        try:
+            with open(path, "rb") as handle:
+                total += sum(line.startswith(b"#beginTestCaseResult") for line in handle)
+        except OSError:
+            pass
+    return total
 
 
 def compare(api: str, binary: Path, args) -> int:
@@ -242,12 +307,21 @@ def compare(api: str, binary: Path, args) -> int:
 
         # 2. Run ours.
         run_args = list_cmd + [
-            "--case-list", str(case_list),
-            "--output", str(ours_path),
-            "--device-id", str(args.device_id),
-            "--jobs", str(args.jobs),
+            "--case-list",
+            str(case_list),
+            "--output",
+            str(ours_path),
+            "--device-id",
+            str(args.device_id),
+            "--jobs",
+            str(args.jobs),
         ]
-        subprocess.run(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL)
+        print("running hodow_cts:", flush=True)
+        ours_proc = subprocess.Popen(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        pump = stamp_stream(ours_proc.stderr)
+        wait_with_progress([ours_proc], "hodow_cts", len(names), lambda: count_lines(ours_path))
+        ours_proc.wait()
+        pump.join()
 
         # 3. Run upstream, from its own directory - deqp resolves its data archive
         #    relative to the working directory.
@@ -274,6 +348,10 @@ def compare(api: str, binary: Path, args) -> int:
                     ),
                 )
             )
+        print("running upstream:", flush=True)
+        wait_with_progress(
+            [proc for _, proc in procs], binary.name, len(names), lambda: count_qpa_cases([log for log, _ in procs])
+        )
         with open(theirs_path, "wb") as merged:
             for shard_log, proc in procs:
                 proc.wait()
@@ -301,8 +379,15 @@ def compare(api: str, binary: Path, args) -> int:
             disagree.append((name, a, b))
 
     # A desktop version the driver cannot give a context for: neither side ran anything. Not a disagreement, and the report must say so.
-    if api.startswith("gl") and api[2:].isdigit() and all(a is None and b is None for _, a, b in missing) and len(missing) == len(names):
-        print(f"{spec['prefix'].rstrip('.')}: not run by either side (no OpenGL {api[2]}.{api[3]} context from this driver), {len(names)} case(s) unchecked")
+    if (
+        api.startswith("gl")
+        and api[2:].isdigit()
+        and all(a is None and b is None for _, a, b in missing)
+        and len(missing) == len(names)
+    ):
+        print(
+            f"{spec['prefix'].rstrip('.')}: not run by either side (no OpenGL {api[2]}.{api[3]} context from this driver), {len(names)} case(s) unchecked"
+        )
         return 0
 
     width = max((len(n) for n in names), default=0)
